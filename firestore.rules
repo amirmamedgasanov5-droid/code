@@ -3,12 +3,21 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ───────────────────────── Helpers ─────────────────────────
-    function isSignedIn() {
+    // Any authenticated session (also accounts that are still waiting for approval).
+    function rawSignedIn() {
       return request.auth != null;
     }
 
+    // Only accounts approved by the administrator can use the data.
+    // Accounts created before approval existed have no status and count as approved.
+    function isSignedIn() {
+      return request.auth != null &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('status', 'approved') == 'approved';
+    }
+
     function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
+      return rawSignedIn() && request.auth.uid == userId;
     }
 
     function myDoc() {
@@ -65,13 +74,16 @@ service cloud.firestore {
       function validNewUser() {
         // Nobody can make themselves a teacher/admin. Teachers are approved by the administrator.
         return validBase() && (
-          (incoming().role == 'student' && incoming().get('group', '') in ['sisters', 'brothers']) ||
-          validParent()
+          // students and teacher applicants always start as "pending" and must pick a class
+          (incoming().role == 'student' && incoming().get('status', '') == 'pending' &&
+             incoming().get('group', '') in ['sisters', 'brothers']) ||
+          (validParent() && incoming().get('status', 'approved') == 'approved')
         );
       }
 
       function protectedFieldsUnchanged() {
         return incoming().get('role', 'student') == existing().get('role', 'student') &&
+               incoming().get('status', 'approved') == existing().get('status', 'approved') &&
                incoming().get('isBlocked', false) == existing().get('isBlocked', false) &&
                incoming().get('blockedUntil', null) == existing().get('blockedUntil', null) &&
                incoming().get('blockReason', '') == existing().get('blockReason', '') &&
@@ -79,7 +91,8 @@ service cloud.firestore {
                incoming().get('childUid', '') == existing().get('childUid', '');
       }
 
-      allow get, list: if isSignedIn();
+      allow get: if isOwner(userId) || isSignedIn();   // a pending user can read their own profile (to see the decision)
+      allow list: if isSignedIn();
       allow create: if isOwner(userId) && validNewUser();
       allow update: if
         // the user edits their own profile (but not role / block state)
@@ -106,12 +119,12 @@ service cloud.firestore {
     // ───────────────────────── Parent invites ─────────────────────────
     // The administrator/teachers issue a one-time code per parent. The parent registers with it.
     match /parent_invites/{code} {
-      allow get: if isSignedIn();
+      allow get: if rawSignedIn();   // the parent checks the code right after creating the account
       allow list: if isStaff();
       allow create: if isStaff() && incoming().used == false;
       allow delete: if isStaff();
       // a freshly registered parent marks their own code as used (and nothing else)
-      allow update: if isStaff() || (isSignedIn() && existing().used == false &&
+      allow update: if isStaff() || (rawSignedIn() && existing().used == false &&
                        incoming().used == true && incoming().parentUid == request.auth.uid &&
                        incoming().diff(existing()).affectedKeys().hasOnly(['used', 'parentUid', 'usedAt']));
     }

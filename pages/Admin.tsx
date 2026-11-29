@@ -7,6 +7,7 @@ import { Role, User, ParentInvite } from '../types';
 import { ADMIN_EMAIL, isAdminUser } from '../src/utils/roles';
 import { handleFirestoreError, OperationType } from '../src/utils/firestoreError';
 import { Toast, ToastType } from '../components/Toast';
+import { groupLabel } from '../constants';
 
 const ROLE_LABEL: Record<Role, string> = { student: 'Tələbə', teacher: 'Müəllim', admin: 'İdarəçi', parent: 'Valideyn' };
 
@@ -14,7 +15,7 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<'all' | 'requests' | Role>('all');
+  const [filter, setFilter] = useState<'all' | 'pending' | 'requests' | Role>('all');
   const [seeding, setSeeding] = useState(false);
   const [invites, setInvites] = useState<ParentInvite[]>([]);
   const [lastCode, setLastCode] = useState<{ code: string; student: string } | null>(null);
@@ -42,6 +43,7 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
     );
   }, []);
 
+  const pending = useMemo(() => users.filter(u => u.status === 'pending' && !isAdminUser(u)), [users]);
   const requests = useMemo(() => users.filter(u => u.requestedRole === 'teacher' && u.role === 'student'), [users]);
 
   const counts = useMemo(
@@ -59,6 +61,7 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
     const q = search.trim().toLowerCase();
     return users
       .filter(u => {
+        if (filter === 'pending') return u.status === 'pending' && !isAdminUser(u);
         if (filter === 'requests') return u.requestedRole === 'teacher' && u.role === 'student';
         if (filter !== 'all') return u.role === filter;
         return true;
@@ -136,6 +139,30 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
     }
   };
 
+  const approveUser = async (target: User) => {
+    try {
+      const asTeacher = target.requestedRole === 'teacher' && target.role === 'student';
+      await updateDoc(doc(db, 'users', target.uid), {
+        status: 'approved',
+        ...(asTeacher ? { role: 'teacher', requestedRole: null } : {}),
+      });
+      notify(`Принято: ${target.name}${asTeacher ? ' (учитель)' : ''}`);
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, `users/${target.uid}`);
+      notify('Не удалось принять заявку', 'error');
+    }
+  };
+
+  const rejectUser = async (target: User) => {
+    try {
+      await updateDoc(doc(db, 'users', target.uid), { status: 'rejected' });
+      notify(`Отклонено: ${target.name}`);
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, `users/${target.uid}`);
+      notify('Не удалось отклонить заявку', 'error');
+    }
+  };
+
   const rejectRequest = async (target: User) => {
     try {
       await updateDoc(doc(db, 'users', target.uid), { requestedRole: null });
@@ -178,6 +205,7 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
   };
 
   const tabs: { id: typeof filter; label: string; n?: number }[] = [
+    { id: 'pending', label: 'Заявки', n: pending.length },
     { id: 'all', label: 'Hamısı', n: counts.all },
     { id: 'requests', label: 'Müəllim sorğuları', n: requests.length },
     { id: 'teacher', label: 'Müəllimlər', n: counts.teacher },
@@ -307,10 +335,12 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-text truncate">{u.name}</span>
+                      {u.status === 'pending' && <span className="text-[11px] px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Ожидает</span>}
+                      {u.status === 'rejected' && <span className="text-[11px] px-2 py-0.5 rounded-md bg-red-50 text-red-600">Отклонён</span>}
                       {wantsTeacher && <span className="text-[11px] px-2 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300">Müəllim sorğusu</span>}
                       {u.isBlocked && <span className="text-[11px] px-2 py-0.5 rounded-md bg-red-50 text-red-600">Bloklanıb</span>}
                     </div>
-                    <div className="text-[11px] text-muted truncate">{u.email}{u.className ? ` · ${u.className}` : ''}{u.username ? ` · @${u.username}` : ''}{u.role === 'parent' && u.childName ? ` · Ребёнок: ${u.childName}` : ''}</div>
+                    <div className="text-[11px] text-muted truncate">{u.email}{u.group ? ` · ${groupLabel(u.group)}` : u.className ? ` · ${u.className}` : ''}{u.username ? ` · @${u.username}` : ''}{u.role === 'parent' && u.childName ? ` · Ребёнок: ${u.childName}` : ''}</div>
                   </div>
                 </div>
 
@@ -327,7 +357,16 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
                       <span className="hidden sm:inline">Şifrə sıfırla</span>
                     </button>
                   )}
-                  {wantsTeacher && (
+                  {(u.status === 'pending' || u.status === 'rejected') && (
+                    <>
+                      <button onClick={() => approveUser(u)} className="btn-primary !px-3 !py-1.5">
+                        <Check className="w-3.5 h-3.5" />
+                        <span>{wantsTeacher ? 'Принять учителя' : 'Принять'}</span>
+                      </button>
+                      {u.status === 'pending' && <button onClick={() => rejectUser(u)} className="btn-secondary !px-3 !py-1.5">Отклонить</button>}
+                    </>
+                  )}
+                  {wantsTeacher && u.status !== 'pending' && u.status !== 'rejected' && (
                     <>
                       <button onClick={() => changeRole(u, 'teacher')} className="btn-primary !px-3 !py-1.5">
                         <Check className="w-3.5 h-3.5" />

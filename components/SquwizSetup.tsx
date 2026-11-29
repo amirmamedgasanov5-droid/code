@@ -51,6 +51,7 @@ export const SquwizSetup: React.FC<SquwizSetupProps> = ({ onComplete }) => {
                 lastName: lastName.trim(),
                 email: email.trim(),
                 role: 'student',
+                status: 'pending',
                 ...(role === 'teacher' ? { requestedRole: 'teacher' as const } : {}),
                 className: groupLabel(group),
                 group,

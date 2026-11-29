@@ -69,6 +69,7 @@ export const Login: React.FC = () => {
               lastName: lastName.trim(),
               email: email.trim().toLowerCase(),
               role: 'parent',
+              status: 'approved',
               childUid: invite.data().studentUid,
               childName: invite.data().studentName,
               inviteCode: code,
@@ -102,6 +103,7 @@ export const Login: React.FC = () => {
           lastName: lastName.trim(),
           email: email.trim().toLowerCase(),
           role: 'student',
+          status: 'pending',
           ...(role === 'teacher' ? { requestedRole: 'teacher' as const } : {}),
           theme: 'light',
           language: 'ru',
@@ -115,7 +117,7 @@ export const Login: React.FC = () => {
         };
 
         await setDoc(doc(db, 'users', userCredential.user.uid), newUser);
-        showToast(role === 'teacher' ? "Hesab yaradıldı. Müəllim hüququ idarəçi təsdiqindən sonra aktiv olacaq." : "Akademik hesab uğurla təsis edildi.", "success");
+        showToast("Заявка отправлена. Доступ откроется после подтверждения администратором.", "success");
       } else {
         await signInWithEmailAndPassword(auth, email, password);
         showToast("Sistemə giriş təsdiqləndi.", "success");

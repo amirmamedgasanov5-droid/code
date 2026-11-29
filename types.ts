@@ -17,6 +17,8 @@ export interface User {
   className?: string;
   /** Class: sisters or brothers. Chosen at registration (students and teachers). */
   group?: 'sisters' | 'brothers';
+  /** Registration approval. Missing = approved (accounts created before approval existed). */
+  status?: 'pending' | 'approved' | 'rejected';
   class?: string;
   language?: Language;
   theme?: Theme;

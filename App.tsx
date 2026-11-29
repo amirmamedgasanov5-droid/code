@@ -41,11 +41,12 @@ import { BlockedScreen } from './components/BlockedScreen';
 import { User } from './types';
 import { auth, db } from './firebase';
 import { onAuthStateChanged, signOut, signInAnonymously, type Unsubscribe } from 'firebase/auth';
-import { doc, onSnapshot } from 'firebase/firestore';
+import { doc, onSnapshot, getDoc } from 'firebase/firestore';
 import { isAdminUser, isStaffUser, isParentUser } from './src/utils/roles';
 import { handleFirestoreError, OperationType } from './src/utils/firestoreError';
 import { AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { PendingScreen } from './components/PendingScreen';
 import { getUiLang, onUiLangChange, startRu, stopRu } from './src/utils/uiLang';
 
 export default function App() {
@@ -249,6 +250,20 @@ export default function App() {
           ) : (
             <Login key="login" />
           )
+        ) : (!isAdminUser(user) && (user.status === 'pending' || user.status === 'rejected')) ? (
+          <PendingScreen
+            key="pending"
+            user={user}
+            onLogout={handleLogout}
+            onRefresh={async () => {
+              const snap = await getDoc(doc(db, 'users', user.uid));
+              if (snap.exists()) {
+                const next = { ...snap.data(), uid: snap.id, id: snap.id } as User;
+                setUser(next);
+                if (localStorage.getItem('squwiz_user')) localStorage.setItem('squwiz_user', JSON.stringify(next));
+              }
+            }}
+          />
         ) : isUserBlocked(user) ? (
           <BlockedScreen user={user} onLogout={handleLogout} />
         ) : (
