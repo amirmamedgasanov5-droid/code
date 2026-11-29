@@ -9,9 +9,11 @@ import { useNavigate } from 'react-router-dom';
 import { db } from '../firebase';
 import { collection, onSnapshot, query, orderBy, addDoc, serverTimestamp, doc, limit, getDocs, where } from 'firebase/firestore';
 import { handleFirestoreError, OperationType } from '../src/utils/firestoreError';
+import { NextLessonCard } from '../components/NextLessonCard';
+import { PrayerTimes } from '../components/PrayerTimes';
 import { Toast } from '../components/Toast';
 import { BannerCarousel } from '../components/BannerCarousel';
-import { isStaffUser } from '../src/utils/roles';
+import { isStaffUser, isParentUser } from '../src/utils/roles';
 import { formatTodayAz } from '../src/utils/date';
 
 interface DashboardProps {
@@ -233,9 +235,16 @@ export const Dashboard: React.FC<DashboardProps> = ({ user }) => {
           <h1 className="text-xl font-semibold tracking-tight text-text">
             Xoş gəlmisiniz{firstName ? `, ${firstName}` : ''}
           </h1>
-          <p className="text-xs text-muted mt-0.5 capitalize">{todayLabel}</p>
+          <p className="text-xs text-muted mt-0.5">{todayLabel}</p>
         </div>
       </header>
+
+      {!isParentUser(user) && (
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <div className="lg:col-span-2"><NextLessonCard lessons={todaySchedule} /></div>
+          <div className="lg:col-span-3"><PrayerTimes /></div>
+        </div>
+      )}
 
       <BannerCarousel banners={banners} />
 

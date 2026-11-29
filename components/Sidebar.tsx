@@ -9,6 +9,7 @@ import { isAdminUser } from '../src/utils/roles';
 import { NotificationBell } from './NotificationBell';
 import { buildNavSections } from './navItems';
 import { Logo } from './Logo';
+import { BottomNav } from './BottomNav';
 
 interface SidebarProps {
   user: UserType | null;
@@ -128,6 +129,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ user, onLogout, collapsed, onT
           </div>
         </div>
       </aside>
+
+      <BottomNav items={navSections.flatMap(s => s.items)} onMenu={toggleSidebar} />
 
       {isOpen && (
         <div className="lg:hidden fixed inset-0 bg-slate-900/30 z-[105]" onClick={toggleSidebar} />
