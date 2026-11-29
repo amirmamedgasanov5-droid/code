@@ -395,3 +395,28 @@ export interface ParentInvite {
   createdAt: string;
   usedAt?: string;
 }
+
+export interface PaymentSettings {
+  /** Monthly price, in the currency below. */
+  price: number;
+  currency: string;
+  bank?: string;
+  cardNumber?: string;
+  holder?: string;
+  note?: string;
+}
+
+export interface Payment {
+  id: string;
+  studentUid: string;
+  studentName: string;
+  group?: 'sisters' | 'brothers';
+  /** "YYYY-MM" */
+  month: string;
+  amount: number;
+  status: 'pending' | 'confirmed' | 'rejected';
+  comment?: string;
+  rejectReason?: string;
+  createdAt: string;
+  reviewedAt?: string;
+}

@@ -3,7 +3,7 @@ import {
   Calendar, BookOpen, User, ClipboardList, MessageCircle,
   Library, Settings, Bookmark, LayoutGrid,
   Award, Headphones, ShieldAlert,
-  Trophy, ShieldCheck, Home, Megaphone, BarChart3
+  Trophy, ShieldCheck, Home, Megaphone, BarChart3, Wallet
 } from 'lucide-react';
 import { User as UserType } from '../types';
 import { translations } from '../i18n';
@@ -48,6 +48,7 @@ export const buildNavSections = (user: UserType | null, t: (typeof translations)
       items: [
         { to: "/messages", icon: MessageCircle, label: t.messages || "Mesajlar" },
         { to: "/services", icon: LayoutGrid, label: "Xidmətlər" },
+        ...(isStaffUser(user) ? [] : [{ to: "/payments", icon: Wallet, label: "Оплата" }]),
         { to: "/settings", icon: Settings, label: t.settings || "Tənzimləmələr" },
         { to: "/profile", icon: User, label: t.profile || "Profil & Vəsiqə" },
       ]
@@ -71,7 +72,7 @@ export const buildNavSections = (user: UserType | null, t: (typeof translations)
       title: 'İdarəetmə',
       items: [
         { to: '/banners', icon: Megaphone, label: 'Bannerlər' },
-        ...(isAdminUser(user) ? [{ to: '/admin', icon: ShieldCheck, label: 'İdarə paneli' }, { to: '/analytics', icon: BarChart3, label: 'Analitika' }] : []),
+        ...(isAdminUser(user) ? [{ to: '/owner', icon: Wallet, label: 'Консоль владельца' }, { to: '/admin', icon: ShieldCheck, label: 'İdarə paneli' }, { to: '/analytics', icon: BarChart3, label: 'Analitika' }] : []),
       ],
     });
   }

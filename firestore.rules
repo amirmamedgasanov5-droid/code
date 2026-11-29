@@ -152,6 +152,19 @@ service cloud.firestore {
       allow create, update: if isSignedIn();
     }
 
+    // ───────────────────────── Payments (receipts) ─────────────────────────
+    // A student sends a receipt photo; only the administrator (owner) reviews it.
+    match /payments/{id} {
+      allow read: if isSignedIn() && (existing().studentUid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && incoming().studentUid == request.auth.uid &&
+                       incoming().status == 'pending' && incoming().month is string;
+    }
+    match /payment_receipts/{id} {
+      allow read: if isSignedIn() && (existing().studentUid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && incoming().studentUid == request.auth.uid &&
+                       incoming().data is string && incoming().data.size() < 900000;
+    }
+
     match /school_settings/{id} {
       allow read: if isSignedIn();
     }
