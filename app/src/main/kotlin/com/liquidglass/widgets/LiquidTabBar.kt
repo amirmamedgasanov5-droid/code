@@ -292,7 +292,7 @@ class LiquidTabBar(context: Context) : GlassView(context) {
         if (la > 0.02f) {
             val layer = if (la < 0.98f) canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (la * 255).toInt()) else -1
             val pv = lensVis.coerceIn(0f, 1f)
-            val rest = if (dark) Color.argb(34, 255, 255, 255) else Color.argb(22, 0, 0, 0)
+            val rest = if (dark) Color.argb(34, 255, 255, 255) else Color.argb(34, 0, 0, 0)
             val style = lensStyle.copy(tint = lerpColor(rest, lensStyle.tint, pv))
             drawGlass(
                 canvas, 1, lens, lens.height() / 2f, style,

@@ -24,19 +24,19 @@ data class GlassStyle(
     val dark: Boolean,
 ) {
     companion object {
-        /** Regular glass of bars and buttons. */
+        /** Regular glass of bars and buttons: frosted, light grey veil over bright content (Apple Music tab bar). */
         fun regular(dark: Boolean) = GlassStyle(
-            blurDp = 5f, bevelDp = 20f, amountDp = 16f, chroma = 0f, saturation = 1.5f,
-            tint = if (dark) Color.argb(80, 28, 28, 34) else Color.argb(54, 255, 255, 255),
-            specular = 0.9f, shininess = 20f, fresnel = 0.5f, innerShadow = 0.6f, rimWidthDp = 5f,
-            shadowAlpha = if (dark) 0.40f else 0.15f, shadowBlurDp = 22f, shadowOffsetDp = 8f, dark = dark,
+            blurDp = 7f, bevelDp = 12f, amountDp = 12f, chroma = 0.12f, saturation = 1.3f,
+            tint = if (dark) Color.argb(120, 30, 30, 36) else Color.argb(150, 232, 232, 236),
+            specular = 0.95f, shininess = 24f, fresnel = 0.5f, innerShadow = 0.5f, rimWidthDp = 3f,
+            shadowAlpha = if (dark) 0.40f else 0.13f, shadowBlurDp = 22f, shadowOffsetDp = 8f, dark = dark,
         )
 
-        /** Moving thumb / selection lens: clear glass, strong refraction + aberration when active. */
+        /** Moving thumb / selection lens: clear glass; the whole body acts as a dome lens when active. */
         fun lens(dark: Boolean) = GlassStyle(
-            blurDp = 0f, bevelDp = 22f, amountDp = 18f, chroma = 0.25f, saturation = 1.2f,
-            tint = if (dark) Color.argb(26, 255, 255, 255) else Color.argb(18, 255, 255, 255),
-            specular = 1f, shininess = 20f, fresnel = 0.6f, innerShadow = 1f, rimWidthDp = 5f,
+            blurDp = 0f, bevelDp = 40f, amountDp = 20f, chroma = 0.55f, saturation = 1.15f,
+            tint = if (dark) Color.argb(22, 255, 255, 255) else Color.argb(10, 255, 255, 255),
+            specular = 1.1f, shininess = 24f, fresnel = 0.6f, innerShadow = 1f, rimWidthDp = 3f,
             shadowAlpha = if (dark) 0.34f else 0.16f, shadowBlurDp = 14f, shadowOffsetDp = 5f, dark = dark,
         )
 
@@ -50,7 +50,7 @@ data class GlassStyle(
 
         /** Tinted ("prominent") glass. */
         fun prominent(accent: Int, dark: Boolean) = GlassStyle(
-            blurDp = 4f, bevelDp = 16f, amountDp = 11f, chroma = 0f, saturation = 1.5f,
+            blurDp = 4f, bevelDp = 12f, amountDp = 10f, chroma = 0.1f, saturation = 1.5f,
             tint = Color.argb(214, Color.red(accent), Color.green(accent), Color.blue(accent)),
             specular = 1f, shininess = 20f, fresnel = 0.5f, innerShadow = 0.6f, rimWidthDp = 4.5f,
             shadowAlpha = if (dark) 0.40f else 0.22f, shadowBlurDp = 18f, shadowOffsetDp = 6f, dark = dark,

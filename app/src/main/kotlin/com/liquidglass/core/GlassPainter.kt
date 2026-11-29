@@ -78,7 +78,7 @@ class GlassPainter {
         }
 
         val blurPx = style.blurDp * d
-        val bevel = style.bevelDp * d
+        val bevel = min(style.bevelDp * d, min(rect.width(), rect.height()) / 2f)
         val refract = style.amountDp * d * refraction
         val margin = ceil(blurPx * 3f + refract * 1.25f + 6f).toInt()
         val nw = ceil(rect.width()).toInt() + margin * 2

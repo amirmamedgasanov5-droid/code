@@ -105,8 +105,12 @@ half4 main(float2 frag) {
     float inner = (1.0 - smoothstep(0.0, uRimW * 3.0, -d));
     float shade = clamp(-dot(gn, L1.xy) * 1.3, 0.0, 1.0) * inner * uInner;
 
+    // crisp thin edge line: a hairline of slight occlusion right at the rim (visible on light backgrounds)
+    float edgeLine = 1.0 - smoothstep(0.0, uRimW * 0.45, -d);
+    float edgeDark = edgeLine * 0.11 * clamp(uSpec, 0.0, 1.0) * (1.0 - 0.6 * uDark) * (1.0 - min(spec * band, 1.0));
+
     col = col + float3(light);
-    col = col * (1.0 - shade * 0.38);
+    col = col * (1.0 - shade * 0.38) * (1.0 - edgeDark);
 
     // ---- interactive touch light -----------------------------------------------------------------
     float td = length(frag - uTouch);
