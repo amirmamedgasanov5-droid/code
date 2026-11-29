@@ -281,6 +281,14 @@ export interface ExtraCourse {
   teacherId: string;
   teacherName: string;
   createdAt: string;
+  /** Course as a product */
+  coverUrl?: string;
+  tariffName?: string;
+  /** Price per month; 0 or missing = free */
+  price?: number;
+  groupName?: string;
+  /** Topics shown as a checklist; students tick them off. */
+  topics?: string[];
 }
 
 export interface CourseEnrollment {
@@ -291,6 +299,9 @@ export interface CourseEnrollment {
   studentName: string;
   studentClass?: string;
   enrolledAt: string;
+  /** ISO date until which this course is paid (set when the owner confirms a payment). */
+  paidUntil?: string;
+  completedTopics?: number[];
 }
 
 export interface Service {
@@ -419,9 +430,25 @@ export interface Payment {
   amount: number;
   /** Receipt photo hosted on ImgBB. */
   receiptUrl?: string;
+  /** Course payments: which course and for how many months. */
+  courseId?: string;
+  courseTitle?: string;
+  months?: number;
   status: 'pending' | 'confirmed' | 'rejected';
   comment?: string;
   rejectReason?: string;
   createdAt: string;
   reviewedAt?: string;
+}
+
+export interface LessonRecording {
+  id: string;
+  title: string;
+  courseId?: string;
+  courseTitle?: string;
+  url: string;
+  /** YYYY-MM-DD */
+  date: string;
+  teacherName?: string;
+  createdAt: string;
 }

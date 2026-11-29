@@ -30,6 +30,8 @@ import { Banners } from './pages/Banners';
 import { Admin } from './pages/Admin';
 import { Analytics } from './pages/Analytics';
 import { Payments } from './pages/Payments';
+import { Courses } from './pages/Courses';
+import { Recordings } from './pages/Recordings';
 import { Charter } from './pages/Charter';
 import { Owner } from './pages/Owner';
 import { ActivityTracker } from './components/ActivityTracker';
@@ -50,14 +52,14 @@ import { handleFirestoreError, OperationType } from './src/utils/firestoreError'
 import { AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PendingScreen } from './components/PendingScreen';
-import { getUiLang, onUiLangChange, startRu, stopRu } from './src/utils/uiLang';
+import { getUiLang, onUiLangChange, startTranslator, stopTranslator } from './src/utils/uiLang';
 
 export default function App() {
   const [userBase, setUser] = useState<User | null>(null);
   const [uiLang, setUiLangState] = useState(getUiLang());
   useEffect(() => onUiLangChange(() => setUiLangState(getUiLang())), []);
-  useEffect(() => { if (uiLang === 'ru') startRu(); else stopRu(); return () => stopRu(); }, [uiLang]);
-  const user = useMemo(() => (userBase ? { ...userBase, language: 'ru' as const } : userBase), [userBase, uiLang]);
+  useEffect(() => { document.documentElement.lang = uiLang; startTranslator(uiLang); return () => stopTranslator(); }, [uiLang]);
+  const user = useMemo(() => (userBase ? { ...userBase, language: uiLang } : userBase), [userBase, uiLang]);
   const [loading, setLoading] = useState(true);
   const [showSplash, setShowSplash] = useState(true);
   const [authChecked, setAuthChecked] = useState(false);
@@ -352,6 +354,8 @@ function AnimatedRoutes({ user }: { user: User }) {
           <Route path="/services" element={<Services user={user} />} />
           <Route path="/banners" element={isStaffUser(user) ? <Banners user={user} /> : <Navigate to="/" replace />} />
           <Route path="/admin" element={isAdminUser(user) ? <Admin user={user} /> : <Navigate to="/" replace />} />
+          <Route path="/courses" element={<Courses user={user} />} />
+          <Route path="/recordings" element={<Recordings user={user} />} />
           <Route path="/charter" element={<Charter />} />
           <Route path="/payments" element={<Payments user={user} />} />
           <Route path="/owner" element={isAdminUser(user) ? <Owner user={user} /> : <Navigate to="/" replace />} />

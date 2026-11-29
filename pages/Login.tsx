@@ -1,4 +1,6 @@
 import { Logo } from '../components/Logo';
+import { LangSwitch } from '../components/LangSwitch';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { GROUPS, GroupId, groupLabel, ENABLE_GROUPS } from '../constants';
 import { CharterModal } from '../components/CharterModal';
 import { CHARTER_VERSION } from '../src/data/charter';
@@ -136,6 +138,7 @@ export const Login: React.FC = () => {
   return (
     <div className="min-h-screen flex bg-background text-text">
       <CharterModal open={charterOpen} onClose={() => setCharterOpen(false)} onAccept={() => setAgreed(true)} />
+      <div className="fixed top-3 right-3 z-50 flex items-center gap-0.5"><LangSwitch /><ThemeToggle /></div>
       <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
       <Toast 
         isVisible={toast.visible} 

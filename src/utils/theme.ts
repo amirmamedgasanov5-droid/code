@@ -36,6 +36,15 @@ export const setPreviewTheme = (id: ThemeId | null) => {
   window.dispatchEvent(new Event('ui-theme-changed'));
 };
 
+/** Personal light/dark switch (top bar). Stored only in this browser; the school theme stays the default. */
+export const getPersonalMode = (): 'light' | 'dark' | null => {
+  try { const v = localStorage.getItem('ui_mode'); return v === 'dark' || v === 'light' ? v : null; } catch { return null; }
+};
+export const setPersonalMode = (m: 'light' | 'dark' | null) => {
+  try { m ? localStorage.setItem('ui_mode', m) : localStorage.removeItem('ui_mode'); } catch {}
+  window.dispatchEvent(new Event('ui-theme-changed'));
+};
+
 export const applyTheme = (id: ThemeId) => {
   active = id;
   document.documentElement.setAttribute('data-theme', id);

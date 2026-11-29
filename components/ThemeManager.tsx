@@ -3,7 +3,7 @@ import { doc, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
 import { User } from '../types';
 import { isAdminUser } from '../src/utils/roles';
-import { ThemeId, applyTheme, getPreviewTheme, isThemeId } from '../src/utils/theme';
+import { ThemeId, applyTheme, getPersonalMode, getPreviewTheme, isThemeId } from '../src/utils/theme';
 
 /**
  * Chooses the active theme:
@@ -36,7 +36,10 @@ export const ThemeManager: React.FC<{ user: User }> = ({ user }) => {
 
   useEffect(() => {
     const preview = isAdminUser(user) ? getPreviewTheme() : null;
-    applyTheme(preview || schoolTheme || 'classic');
+    const personal = getPersonalMode();
+    const base = schoolTheme || 'classic';
+    const personalTheme: ThemeId | null = personal === 'dark' ? 'dark' : personal === 'light' ? (base === 'dark' ? 'classic' : base) : null;
+    applyTheme(preview || personalTheme || base);
   }, [schoolTheme, user, previewTick]);
 
   return null;

@@ -4,6 +4,8 @@ import { formatTodayAz } from '../src/utils/date';
 import { NotificationBell } from './NotificationBell';
 import { isAdminUser } from '../src/utils/roles';
 import { groupLabel } from '../constants';
+import { ThemeToggle } from './ThemeToggle';
+import { LangSwitch } from './LangSwitch';
 
 export const TopBar: React.FC<{ user: User }> = ({ user }) => {
   const roleLabel = isAdminUser(user) ? (user.role === 'student' ? 'Ученик · администратор' : 'Администратор') : user.role === 'teacher' ? 'Учитель' : user.role === 'admin' ? 'Администратор' : user.role === 'parent' ? 'Родитель' : 'Ученик';
@@ -13,9 +15,12 @@ export const TopBar: React.FC<{ user: User }> = ({ user }) => {
   return (
     <header className="hidden lg:flex items-center justify-between h-16 mb-6 -mx-10 px-10 glass border-b border-black/5 sticky top-0 z-30">
       <div className="text-xs text-muted">{today}</div>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-1">
+        <LangSwitch />
+        <ThemeToggle />
         <NotificationBell user={user} />
-        <div className="h-5 w-px bg-border" />
+        <div className="w-3" />
+        <div className="h-5 w-px bg-border mx-2" />
         <div className="flex items-center gap-3">
           <div className="text-right leading-tight">
             <div className="text-[13px] font-medium text-text">{user.name}</div>

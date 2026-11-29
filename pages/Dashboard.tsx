@@ -336,7 +336,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user }) => {
         <section className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold tracking-tight">Kurslarım</h2>
-            <button onClick={() => navigate('/extra')} className="text-xs text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+            <button onClick={() => navigate('/courses')} className="text-xs text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
               Hamısı <ChevronRight className="w-3 h-3" />
             </button>
           </div>
@@ -349,7 +349,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user }) => {
                 return (
                   <button
                     key={c.id}
-                    onClick={() => navigate('/extra')}
+                    onClick={() => navigate('/courses')}
                     className="card card-hover text-left flex flex-col justify-between gap-4 min-h-[148px] cursor-pointer"
                   >
                     <div className="space-y-1">

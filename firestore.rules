@@ -178,9 +178,15 @@ service cloud.firestore {
 
     match /course_enrollments/{id} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && incoming().studentId == request.auth.uid;
+      allow create: if isSignedIn() && incoming().studentId == request.auth.uid && !('paidUntil' in incoming());
       allow delete: if isSignedIn() && existing().studentId == request.auth.uid;
+      // a student ticks off topics of their own course (nothing else; paidUntil is set by the administrator)
+      allow update: if isSignedIn() && existing().studentId == request.auth.uid &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['completedTopics']);
     }
+
+    // Recordings of lessons: everyone approved watches, teachers publish.
+    match /lesson_recordings/{id} { allow read: if isSignedIn(); allow write: if isStaff(); }
 
     // ───────────────────────── Homework, exams, journal ─────────────────────────
     match /homeworks/{id} { allow read: if isSignedIn(); allow write: if isStaff(); }

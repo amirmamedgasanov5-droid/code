@@ -1,18 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Users, Wallet, Clock, AlertCircle, Check, X, Copy, Bell, Loader2, Save } from 'lucide-react';
-import { addDoc, collection, doc, onSnapshot, setDoc, updateDoc } from 'firebase/firestore';
+import { addDoc, collection, doc, getDocs, onSnapshot, query, setDoc, updateDoc, where } from 'firebase/firestore';
 import { db } from '../firebase';
-import { Payment, PaymentSettings, User } from '../types';
+import { CourseEnrollment, ExtraCourse, Payment, PaymentSettings, User } from '../types';
+import { addMonthsISO, fmtDate, isPaidCourse, paidState } from '../src/utils/courses';
 import { isAdminUser } from '../src/utils/roles';
 import { GROUPS, groupLabel } from '../constants';
 import { Toast, ToastType } from '../components/Toast';
 import { DEFAULT_PAYMENT_SETTINGS, monthKey, monthLabel, shiftMonth } from '../src/utils/payments';
 
-type Tab = 'receipts' | 'debtors' | 'all' | 'settings';
+type Tab = 'receipts' | 'debtors' | 'courses' | 'all' | 'settings';
 
 export const Owner: React.FC<{ user: User }> = ({ user }) => {
   const [users, setUsers] = useState<User[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
+  const [courses, setCourses] = useState<ExtraCourse[]>([]);
+  const [enrolls, setEnrolls] = useState<CourseEnrollment[]>([]);
   const [settings, setSettings] = useState<PaymentSettings>(DEFAULT_PAYMENT_SETTINGS);
   const [draft, setDraft] = useState<PaymentSettings>(DEFAULT_PAYMENT_SETTINGS);
   const [tab, setTab] = useState<Tab>('receipts');
@@ -25,6 +28,8 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
 
   useEffect(() => onSnapshot(collection(db, 'users'), s => setUsers(s.docs.map(d => ({ ...d.data(), uid: d.id } as User))), () => {}), []);
   useEffect(() => onSnapshot(collection(db, 'payments'), s => setPayments(s.docs.map(d => ({ ...d.data(), id: d.id } as Payment)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))), () => {}), []);
+  useEffect(() => onSnapshot(collection(db, 'extra_courses'), s => setCourses(s.docs.map(d => ({ ...d.data(), id: d.id } as ExtraCourse))), () => {}), []);
+  useEffect(() => onSnapshot(collection(db, 'course_enrollments'), s => setEnrolls(s.docs.map(d => ({ ...d.data(), id: d.id } as CourseEnrollment))), () => {}), []);
   useEffect(() => onSnapshot(doc(db, 'school_settings', 'payments'), s => {
     const v = { ...DEFAULT_PAYMENT_SETTINGS, ...(s.exists() ? (s.data() as PaymentSettings) : {}) };
     setSettings(v); setDraft(v);
@@ -48,14 +53,21 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
 
   const confirm = async (p: Payment) => {
     await updateDoc(doc(db, 'payments', p.id), { status: 'confirmed', reviewedAt: new Date().toISOString() });
-    await tell(p.studentUid, 'Оплата подтверждена', `Оплата за ${monthLabel(p.month)} принята. Спасибо!`, 'success');
+    let until = '';
+    if (p.courseId) {
+      // a course payment extends "paid until" of the student's enrollment
+      const snap = await getDocs(query(collection(db, 'course_enrollments'), where('studentId', '==', p.studentUid)));
+      const en = snap.docs.find(d => d.data().courseId === p.courseId);
+      if (en) { until = addMonthsISO(en.data().paidUntil, p.months || 1); await updateDoc(doc(db, 'course_enrollments', en.id), { paidUntil: until }); }
+    }
+    await tell(p.studentUid, 'Оплата подтверждена', p.courseId ? `Курс «${p.courseTitle}» оплачен${until ? ` до ${fmtDate(until)}` : ''}. Спасибо!` : `Оплата за ${monthLabel(p.month)} принята. Спасибо!`, 'success');
     setReceipt(null); notify(`Принято: ${p.studentName}`);
   };
   const reject = async (p: Payment) => {
     const reason = window.prompt('Причина отказа (увидит ученик):', 'Чек нечитаем или сумма не совпадает');
     if (reason === null) return;
     await updateDoc(doc(db, 'payments', p.id), { status: 'rejected', rejectReason: reason, reviewedAt: new Date().toISOString() });
-    await tell(p.studentUid, 'Чек отклонён', `Оплата за ${monthLabel(p.month)}: ${reason}. Отправьте чек ещё раз.`, 'warning');
+    await tell(p.studentUid, 'Чек отклонён', `${p.courseTitle ? `Курс «${p.courseTitle}»` : `Оплата за ${monthLabel(p.month)}`}: ${reason}. Отправьте чек ещё раз.`, 'warning');
     setReceipt(null); notify('Чек отклонён');
   };
 
@@ -83,6 +95,7 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
   const tabs: { id: Tab; label: string; n?: number }[] = [
     { id: 'receipts', label: 'Чеки', n: toReview.length },
     { id: 'debtors', label: 'Должники', n: debtors.length },
+    { id: 'courses', label: 'Курсы' },
     { id: 'all', label: 'Платежи' },
     { id: 'settings', label: 'Реквизиты и тариф' },
   ];
@@ -137,7 +150,7 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
             <div key={p.id} className="px-5 py-3.5 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-sm font-medium text-text truncate">{p.studentName}</div>
-                <div className="text-[11px] text-muted">{groupLabel(p.group)} · за {monthLabel(p.month)} · {new Date(p.createdAt).toLocaleDateString('ru-RU')}{p.comment ? ` · ${p.comment}` : ''}</div>
+                <div className="text-[11px] text-muted">{groupLabel(p.group)} · {p.courseTitle ? `курс «${p.courseTitle}», ${p.months || 1} мес.` : `за ${monthLabel(p.month)}`} · {new Date(p.createdAt).toLocaleDateString('ru-RU')}{p.comment ? ` · ${p.comment}` : ''}</div>
               </div>
               <button onClick={() => openReceipt(p)} className="btn-primary !px-4">Проверить чек</button>
             </div>
@@ -167,6 +180,34 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {tab === 'courses' && (
+        <div className="card !p-0 divide-y divide-border overflow-hidden">
+          {(() => {
+            const rows = enrolls
+              .map(e => ({ e, c: courses.find(c => c.id === e.courseId) }))
+              .filter((x): x is { e: CourseEnrollment; c: ExtraCourse } => !!x.c && isPaidCourse(x.c))
+              .filter(x => group === 'all' || users.find(u => u.uid === x.e.studentId)?.group === group)
+              .sort((a, b) => Number(paidState(a.e) === 'paid') - Number(paidState(b.e) === 'paid'));
+            if (!rows.length) return <div className="p-10 text-center text-sm text-muted">Нет учеников на платных курсах.</div>;
+            return rows.map(({ e, c }) => {
+              const st = paidState(e);
+              return (
+                <div key={e.id} className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-text truncate">{e.studentName}</div>
+                    <div className="text-[11px] text-muted">{c.title}{c.tariffName ? ` · ${c.tariffName}` : ''} · {c.price} {settings.currency}/мес</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${st === 'paid' ? 'bg-brand-50 text-brand-700' : 'bg-red-50 text-red-600'}`}>{st === 'paid' ? `до ${fmtDate(e.paidUntil)}` : st === 'expired' ? `истекло ${fmtDate(e.paidUntil)}` : 'не оплачено'}</span>
+                    {st !== 'paid' && <button onClick={async () => { await tell(e.studentId || e.studentUid, 'Напоминание об оплате', `Продлите обучение на курсе «${c.title}» в разделе «Оплата».`, 'warning'); notify(`Напоминание отправлено: ${e.studentName}`); }} className="btn-secondary !px-3"><Bell className="w-4 h-4" />Напомнить</button>}
+                  </div>
+                </div>
+              );
+            });
+          })()}
         </div>
       )}
 

@@ -9,6 +9,8 @@ import { isAdminUser } from '../src/utils/roles';
 import { NotificationBell } from './NotificationBell';
 import { buildNavSections } from './navItems';
 import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
+import { LangSwitch } from './LangSwitch';
 import { BottomNav } from './BottomNav';
 
 interface SidebarProps {
@@ -40,7 +42,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ user, onLogout, collapsed, onT
           <Logo className="w-7 h-7" />
           <span className="text-sm font-semibold tracking-tight text-text">İsnad</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-0.5">
+          <LangSwitch />
+          <ThemeToggle />
           {user && <NotificationBell user={user} />}
           <button
             onClick={toggleSidebar}

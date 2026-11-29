@@ -3,7 +3,7 @@ import {
   Calendar, BookOpen, User, ClipboardList, MessageCircle,
   Library, Settings, Bookmark, LayoutGrid,
   Award, Headphones, ShieldAlert,
-  Trophy, ShieldCheck, Home, Megaphone, BarChart3, Wallet, ScrollText
+  Trophy, ShieldCheck, Home, Megaphone, BarChart3, Wallet, ScrollText, GraduationCap, PlayCircle
 } from 'lucide-react';
 import { User as UserType } from '../types';
 import { translations } from '../i18n';
@@ -27,6 +27,8 @@ export const buildNavSections = (user: UserType | null, t: (typeof translations)
     {
       title: "Tədris & Elm",
       items: [
+        { to: "/courses", icon: GraduationCap, label: "Курсы" },
+        { to: "/recordings", icon: PlayCircle, label: "Записи занятий" },
         { to: "/library", icon: Library, label: t.library || "Kitabxana" },
         { to: "/quran", icon: Headphones, label: t.quran || "Qurani-Kərim" },
         { to: "/knowledge-base", icon: BookOpen, label: t.knowledge_base || "Elmi Baza" },
