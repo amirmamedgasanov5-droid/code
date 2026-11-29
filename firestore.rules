@@ -157,14 +157,9 @@ service cloud.firestore {
     match /payments/{id} {
       allow read: if isSignedIn() && (existing().studentUid == request.auth.uid || isAdmin());
       allow create: if isSignedIn() && incoming().studentUid == request.auth.uid &&
-                       incoming().status == 'pending' && incoming().month is string;
+                       incoming().status == 'pending' && incoming().month is string &&
+                       incoming().receiptUrl is string;
     }
-    match /payment_receipts/{id} {
-      allow read: if isSignedIn() && (existing().studentUid == request.auth.uid || isAdmin());
-      allow create: if isSignedIn() && incoming().studentUid == request.auth.uid &&
-                       incoming().data is string && incoming().data.size() < 900000;
-    }
-
     match /school_settings/{id} {
       allow read: if isSignedIn();
     }

@@ -4,6 +4,7 @@ import { addDoc, collection, doc, onSnapshot, query, where } from 'firebase/fire
 import { db } from '../firebase';
 import { Payment, PaymentSettings, User } from '../types';
 import { Toast, ToastType } from '../components/Toast';
+import { uploadImageToImgBB } from '../src/utils/imgbb';
 import { DEFAULT_PAYMENT_SETTINGS, compressImage, monthKey, monthLabel, shiftMonth } from '../src/utils/payments';
 
 const STATUS: Record<Payment['status'], { label: string; cls: string; Icon: React.ElementType }> = {
@@ -53,18 +54,21 @@ export const Payments: React.FC<{ user: User }> = ({ user }) => {
     if (!file || busy) return;
     setBusy(true);
     try {
-      const data = await compressImage(file);
-      const ref = await addDoc(collection(db, 'payments'), {
+      // The receipt is hosted on ImgBB (like the other photos on the platform); only the link is stored.
+      const small = await compressImage(file);
+      const blob = await (await fetch(small)).blob();
+      const receiptUrl = await uploadImageToImgBB(new File([blob], 'receipt.jpg', { type: 'image/jpeg' }));
+      await addDoc(collection(db, 'payments'), {
         studentUid: user.uid,
         studentName: user.name,
         ...(user.group ? { group: user.group } : {}),
         month,
+        receiptUrl,
         amount: settings.price || 0,
         status: 'pending',
         comment: comment.trim(),
         createdAt: new Date().toISOString(),
       });
-      await addDoc(collection(db, 'payment_receipts'), { paymentId: ref.id, studentUid: user.uid, data, createdAt: new Date().toISOString() });
       pick(null); setComment('');
       notify('Чек отправлен. Администратор проверит оплату.');
     } catch (e: any) {

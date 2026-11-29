@@ -414,6 +414,8 @@ export interface Payment {
   /** "YYYY-MM" */
   month: string;
   amount: number;
+  /** Receipt photo hosted on ImgBB. */
+  receiptUrl?: string;
   status: 'pending' | 'confirmed' | 'rejected';
   comment?: string;
   rejectReason?: string;

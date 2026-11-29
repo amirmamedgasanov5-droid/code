@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Users, Wallet, Clock, AlertCircle, Check, X, Copy, Bell, Loader2, Save } from 'lucide-react';
-import { addDoc, collection, doc, getDocs, onSnapshot, query, setDoc, updateDoc, where } from 'firebase/firestore';
+import { addDoc, collection, doc, onSnapshot, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { Payment, PaymentSettings, User } from '../types';
 import { isAdminUser } from '../src/utils/roles';
@@ -41,13 +41,7 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
   const toReview = payments.filter(p => p.status === 'pending' && (group === 'all' || p.group === group));
   const income = payments.filter(p => p.month === month && p.status === 'confirmed' && (group === 'all' || p.group === group)).reduce((s, p) => s + (p.amount || 0), 0);
 
-  const openReceipt = async (p: Payment) => {
-    setReceipt({ p, data: null });
-    try {
-      const snap = await getDocs(query(collection(db, 'payment_receipts'), where('paymentId', '==', p.id)));
-      setReceipt({ p, data: snap.docs[0]?.data().data || '' });
-    } catch { setReceipt({ p, data: '' }); }
-  };
+  const openReceipt = (p: Payment) => setReceipt({ p, data: p.receiptUrl || '' });
 
   const tell = (userId: string, title: string, message: string, type: 'info' | 'success' | 'warning') =>
     addDoc(collection(db, 'notifications'), { userId, title, message, type, read: false, createdAt: new Date().toISOString() }).catch(() => {});
@@ -220,7 +214,7 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
               <button onClick={() => setReceipt(null)} className="p-1 text-muted hover:text-text"><X className="w-5 h-5" /></button>
             </div>
             {receipt.data === null ? <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>
-              : receipt.data ? <img src={receipt.data} alt="Чек" className="w-full rounded-2xl bg-background" />
+              : receipt.data ? <a href={receipt.data} target="_blank" rel="noreferrer"><img src={receipt.data} alt="Чек" className="w-full rounded-2xl bg-background" /></a>
               : <div className="py-10 text-center text-sm text-muted">Фото чека не найдено.</div>}
             {receipt.p.comment && <p className="text-sm text-muted">Комментарий: {receipt.p.comment}</p>}
             {receipt.p.status !== 'confirmed' && (
