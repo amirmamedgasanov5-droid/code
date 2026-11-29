@@ -25,7 +25,10 @@ export const ANNOUNCEMENTS: Announcement[] = [];
 export const HOMEWORKS: Homework[] = [];
 export const MOCK_GRADES: Grade[] = [];
 
-/** Classes (groups) of the madrasa. */
+/** Classes (groups) of the madrasa.
+ *  Set to true to bring back the «Сёстры / Братья» choice at registration. */
+export const ENABLE_GROUPS = false;
+
 export const GROUPS = [
   { id: 'sisters', label: 'Сёстры' },
   { id: 'brothers', label: 'Братья' },

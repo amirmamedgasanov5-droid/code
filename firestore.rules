@@ -74,9 +74,9 @@ service cloud.firestore {
       function validNewUser() {
         // Nobody can make themselves a teacher/admin. Teachers are approved by the administrator.
         return validBase() && (
-          // students and teacher applicants always start as "pending" and must pick a class
+          // students and teacher applicants always start as "pending"; the class (group) is optional
           (incoming().role == 'student' && incoming().get('status', '') == 'pending' &&
-             incoming().get('group', '') in ['sisters', 'brothers']) ||
+             incoming().get('group', '') in ['', 'sisters', 'brothers']) ||
           (validParent() && incoming().get('status', 'approved') == 'approved')
         );
       }

@@ -19,6 +19,9 @@ export interface User {
   group?: 'sisters' | 'brothers';
   /** Registration approval. Missing = approved (accounts created before approval existed). */
   status?: 'pending' | 'approved' | 'rejected';
+  /** Acceptance of the internal charter at registration. */
+  charterAcceptedAt?: string;
+  charterVersion?: string;
   class?: string;
   language?: Language;
   theme?: Theme;

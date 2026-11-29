@@ -1,5 +1,7 @@
 import { Logo } from '../components/Logo';
-import { GROUPS, GroupId, groupLabel } from '../constants';
+import { GROUPS, GroupId, groupLabel, ENABLE_GROUPS } from '../constants';
+import { CharterModal } from '../components/CharterModal';
+import { CHARTER_VERSION } from '../src/data/charter';
 import React, { useState } from 'react';
 import { User, Role } from '../types';
 import { Eye, EyeOff, Loader2, ShieldCheck, ArrowRight, Check } from 'lucide-react';
@@ -29,6 +31,7 @@ export const Login: React.FC = () => {
   const [agreed, setAgreed] = useState(false);
   const [inviteCode, setInviteCode] = useState('');
   const [group, setGroup] = useState<GroupId | ''>('');
+  const [charterOpen, setCharterOpen] = useState(false);
 
   const showToast = (message: string, type: ToastType) => {
     setToast({ visible: true, message, type });
@@ -38,10 +41,10 @@ export const Login: React.FC = () => {
     e.preventDefault();
     if (isLoading) return;
     if (isRegistering && !agreed) {
-      showToast("Zəhmət olmasa daxili qaydalar və istifadə şərtləri ilə razılaşın.", "error");
+      showToast("Подтвердите согласие с внутренним уставом и условиями обучения.", "error");
       return;
     }
-    if (isRegistering && role !== 'parent' && !group) {
+    if (ENABLE_GROUPS && isRegistering && role !== 'parent' && !group) {
       showToast('Выберите класс: «Сёстры» или «Братья».', 'error');
       return;
     }
@@ -107,8 +110,9 @@ export const Login: React.FC = () => {
           ...(role === 'teacher' ? { requestedRole: 'teacher' as const } : {}),
           theme: 'light',
           language: 'ru',
-          className: groupLabel(group),
-          group: group as GroupId,
+          ...(ENABLE_GROUPS ? { className: groupLabel(group), group: group as GroupId } : {}),
+          charterAcceptedAt: new Date().toISOString(),
+          charterVersion: CHARTER_VERSION,
           effectsEnabled: false,
           animationsEnabled: true,
           glassmorphism: false,
@@ -131,6 +135,7 @@ export const Login: React.FC = () => {
 
   return (
     <div className="min-h-screen flex bg-background text-text">
+      <CharterModal open={charterOpen} onClose={() => setCharterOpen(false)} onAccept={() => setAgreed(true)} />
       <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
       <Toast 
         isVisible={toast.visible} 
@@ -274,7 +279,7 @@ export const Login: React.FC = () => {
                       <span>Valideyn</span>
                     </button>
                   </div>
-                  {role !== 'parent' && (
+                  {ENABLE_GROUPS && role !== 'parent' && (
                     <div className="mt-4">
                       <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1.5">
                         Класс
@@ -369,8 +374,10 @@ export const Login: React.FC = () => {
                   onChange={(e) => setAgreed(e.target.checked)}
                   className="mt-0.5 w-3.5 h-3.5 rounded border-neutral-300 dark:border-neutral-700 text-brand-600 focus:ring-brand-600"
                 />
-                <label htmlFor="agreed" className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-normal">
-                  Mən akademiya daxili nizamnaməsi və tədris şərtləri ilə razıyam.
+                <label htmlFor="agreed" className="text-[12px] text-neutral-500 dark:text-neutral-400 leading-normal">
+                  Я согласен с{' '}
+                  <button type="button" onClick={() => setCharterOpen(true)} className="text-brand-700 underline underline-offset-2 font-medium">внутренним уставом</button>
+                  {' '}и условиями обучения.
                 </label>
               </div>
             )}

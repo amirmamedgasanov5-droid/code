@@ -30,6 +30,7 @@ import { Banners } from './pages/Banners';
 import { Admin } from './pages/Admin';
 import { Analytics } from './pages/Analytics';
 import { Payments } from './pages/Payments';
+import { Charter } from './pages/Charter';
 import { Owner } from './pages/Owner';
 import { ActivityTracker } from './components/ActivityTracker';
 import { ThemeManager } from './components/ThemeManager';
@@ -351,6 +352,7 @@ function AnimatedRoutes({ user }: { user: User }) {
           <Route path="/services" element={<Services user={user} />} />
           <Route path="/banners" element={isStaffUser(user) ? <Banners user={user} /> : <Navigate to="/" replace />} />
           <Route path="/admin" element={isAdminUser(user) ? <Admin user={user} /> : <Navigate to="/" replace />} />
+          <Route path="/charter" element={<Charter />} />
           <Route path="/payments" element={<Payments user={user} />} />
           <Route path="/owner" element={isAdminUser(user) ? <Owner user={user} /> : <Navigate to="/" replace />} />
           <Route path="/analytics" element={isAdminUser(user) ? <Analytics user={user} /> : <Navigate to="/" replace />} />

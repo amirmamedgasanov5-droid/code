@@ -1,5 +1,5 @@
 
-import { GROUPS, GroupId, groupLabel } from '../constants';
+import { GROUPS, GroupId, groupLabel, ENABLE_GROUPS } from '../constants';
 import React, { useState, useEffect } from 'react';
 import { User, Role } from '../types';
 import { User as UserIcon, Check, Loader2 } from 'lucide-react';
@@ -53,8 +53,7 @@ export const SquwizSetup: React.FC<SquwizSetupProps> = ({ onComplete }) => {
                 role: 'student',
                 status: 'pending',
                 ...(role === 'teacher' ? { requestedRole: 'teacher' as const } : {}),
-                className: groupLabel(group),
-                group,
+                ...(ENABLE_GROUPS ? { className: groupLabel(group), group } : {}),
                 theme: 'light',
                 language: 'ru',
                 effectsEnabled: true,
@@ -156,7 +155,7 @@ export const SquwizSetup: React.FC<SquwizSetupProps> = ({ onComplete }) => {
                         </div>
                     </div>
 
-                    <div>
+                    {ENABLE_GROUPS && <div>
                         <label className="block text-[11px] font-semibold text-muted mb-2.5 ml-1">Класс</label>
                         <div className="grid grid-cols-2 gap-3">
                             {GROUPS.map(g => (
@@ -170,7 +169,7 @@ export const SquwizSetup: React.FC<SquwizSetupProps> = ({ onComplete }) => {
                                 </button>
                             ))}
                         </div>
-                    </div>
+                    </div>}
 
                     <button 
                         type="submit" 

@@ -3,7 +3,7 @@ import {
   Calendar, BookOpen, User, ClipboardList, MessageCircle,
   Library, Settings, Bookmark, LayoutGrid,
   Award, Headphones, ShieldAlert,
-  Trophy, ShieldCheck, Home, Megaphone, BarChart3, Wallet
+  Trophy, ShieldCheck, Home, Megaphone, BarChart3, Wallet, ScrollText
 } from 'lucide-react';
 import { User as UserType } from '../types';
 import { translations } from '../i18n';
@@ -49,6 +49,7 @@ export const buildNavSections = (user: UserType | null, t: (typeof translations)
         { to: "/messages", icon: MessageCircle, label: t.messages || "Mesajlar" },
         { to: "/services", icon: LayoutGrid, label: "Xidmətlər" },
         ...(isStaffUser(user) ? [] : [{ to: "/payments", icon: Wallet, label: "Оплата" }]),
+        { to: "/charter", icon: ScrollText, label: "Устав" },
         { to: "/settings", icon: Settings, label: t.settings || "Tənzimləmələr" },
         { to: "/profile", icon: User, label: t.profile || "Profil & Vəsiqə" },
       ]
