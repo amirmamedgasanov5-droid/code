@@ -31,10 +31,12 @@ service cloud.firestore {
     }
 
     // Main administrator. Other admins can be promoted by this account.
+    // The main administrator is recognised by e-mail ALONE: his own profile may still say "pending"
+    // (he registered like everybody else), and he must still be able to approve applications.
     function isAdmin() {
-      return isSignedIn() && (
+      return rawSignedIn() && (
         request.auth.token.email == 'amirmamedgasanov5@gmail.com' ||
-        myRole() == 'admin'
+        (isSignedIn() && myRole() == 'admin')
       );
     }
 
