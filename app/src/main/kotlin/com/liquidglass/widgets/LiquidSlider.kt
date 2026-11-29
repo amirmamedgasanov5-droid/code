@@ -12,6 +12,8 @@ import com.liquidglass.core.Spring
 import com.liquidglass.core.SpringClock
 import com.liquidglass.core.dp
 import com.liquidglass.core.lerp
+import kotlin.math.abs
+import kotlin.math.min
 
 /**
  * iOS 26 slider: thin track with a tinted fill and a glass capsule thumb that is solid at rest
@@ -31,8 +33,8 @@ class LiquidSlider(context: Context) : GlassView(context) {
     override fun onDarkChanged(dark: Boolean) { knobStyle = GlassStyle.lens(dark) }
 
     private val clock = SpringClock(this)
-    private val pos = clock.add(Spring(0.5f, 0.16f, 1f).apply { epsilon = 0.0004f })
-    private val press = clock.add(Spring(0f, 0.30f, 0.62f))
+    private val pos = clock.add(Spring(0.5f, 0.07f, 1f).apply { epsilon = 0.0003f })
+    private val press = clock.add(Spring(0f, 0.26f, 0.66f))
     private val touchLight = clock.add(Spring(0f, 0.22f, 1f))
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -56,17 +58,20 @@ class LiquidSlider(context: Context) : GlassView(context) {
     private fun geometry() {
         val tH = dp(6f)
         track.set(pad + dp(2f), height / 2f - tH / 2f, width - pad - dp(2f), height / 2f + tH / 2f)
-        val pr = press.value
-        val kw = lerp(knobW, dp(54f), pr)
-        val kh = lerp(dp(26f), dp(38f), pr)
+        val v = min(1f, abs(pos.velocity) / 2.5f)
+        val scale = lerp(1f, 1.45f, press.value)
+        val kw = knobW * scale * (1f + 0.20f * v)
+        val kh = dp(24f) * scale * (1f - 0.08f * v)
         val travel = track.width() - knobW
         val cx = track.left + knobW / 2f + travel * pos.value
         knob.set(cx - kw / 2f, track.centerY() - kh / 2f, cx + kw / 2f, track.centerY() + kh / 2f)
     }
 
+    private var grab = 0f
+
     private fun setFromX(x: Float) {
         val travel = track.width() - knobW
-        value = ((x - track.left - knobW / 2f) / travel).coerceIn(0f, 1f)
+        value = ((x - grab - track.left - knobW / 2f) / travel).coerceIn(0f, 1f)
         pos.target = value
         onValueChange?.invoke(value)
     }
@@ -81,10 +86,23 @@ class LiquidSlider(context: Context) : GlassView(context) {
                 if (!RectF(0f, pad, width.toFloat(), height - pad).contains(e.x, e.y)) return false
                 parent?.requestDisallowInterceptTouchEvent(true)
                 touchX = e.x; touchY = e.y
+                val onKnob = RectF(knob).apply { inset(-dp(10f), -dp(10f)) }.contains(e.x, e.y)
+                if (onKnob) {
+                    grab = e.x - knob.centerX()
+                    pos.response = 0.07f
+                } else {
+                    // tap on the track: glide there with a soft spring, then follow the finger tightly
+                    grab = 0f
+                    pos.response = 0.24f
+                }
                 press.target = 1f; touchLight.target = 1f
                 setFromX(e.x); clock.kick(); return true
             }
-            MotionEvent.ACTION_MOVE -> { touchX = e.x; touchY = e.y; setFromX(e.x); clock.kick(); return true }
+            MotionEvent.ACTION_MOVE -> {
+                touchX = e.x; touchY = e.y
+                pos.response = 0.07f
+                setFromX(e.x); clock.kick(); return true
+            }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 touchX = Float.NaN
                 press.target = 0f; touchLight.target = 0f
@@ -105,15 +123,12 @@ class LiquidSlider(context: Context) : GlassView(context) {
     override fun onDraw(canvas: Canvas) {
         geometry()
         drawTrack(canvas)
-        val pr = press.value
-        val tintA = lerp(0.96f, 0.10f, (pr * 1.25f).coerceIn(0f, 1f))
-        val style = knobStyle.copy(
-            tint = Color.argb((tintA * 255).toInt(), 255, 255, 255),
-            blurDp = lerp(0f, 1.2f, pr),
-        )
+        val pr = press.value.coerceIn(0f, 1f)
+        val tintA = lerp(0.97f, 0.03f, (pr * 1.15f).coerceIn(0f, 1f))
+        val style = knobStyle.copy(tint = Color.argb((tintA * 255).toInt(), 255, 255, 255))
         drawGlass(
             canvas, 0, knob, knob.height() / 2f, style,
-            press = pr, magnify = 0.07f * pr,
+            press = pr, refraction = pr, highlight = 0.25f + 0.75f * pr,
             touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
             underlay = { c -> drawTrack(c) },
         )

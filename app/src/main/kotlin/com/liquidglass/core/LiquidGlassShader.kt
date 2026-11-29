@@ -1,21 +1,21 @@
 package com.liquidglass.core
 
 /**
- * AGSL source of the Liquid Glass material.
+ * AGSL Liquid Glass material, physically based.
  *
- * The shader runs on the (already blurred) backdrop of a glass shape and does what Apple's
- * material does on top of the blur:
+ *  - Rounded-rect SDF gives distance-to-edge and the in-plane outward direction `g`.
+ *  - The glass has a convex-squircle bevel: height h(x) = (1 - (1-x)^4)^(1/4), x = 0 at the rim, 1 at the
+ *    end of the bevel (flat plateau = perfectly clear glass, no distortion).
+ *  - Real Snell refraction (n = 1.5) of a ray looking straight down on that surface: the slope h'(x)
+ *    gives the incidence angle, the deflection is tan(theta1 - theta2). The backdrop is sampled from the
+ *    INSIDE of the shape (convex lens: rim pixels show content pulled from the interior), concentrated in a
+ *    thin ring right at the rim exactly like the real material.
+ *  - Optional chromatic aberration (per-channel deflection).
+ *  - Lighting from the same surface: a 3D normal N = (g * slope, 1), Blinn-Phong highlight from a key
+ *    light top-left plus a weaker one from the opposite side, Fresnel term, and an inner shadow on the
+ *    side facing away from the light. No drawn outline: the rim exists only where the surface is tilted.
  *
- *  1. Signed-distance-field of the rounded rectangle -> exact edge position + outward normal.
- *  2. Lens refraction: inside the "bevel" band the backdrop is sampled from *outside* the shape
- *     (content is bent / compressed towards the rim like a convex glass dome).
- *  3. Chromatic dispersion: R/G/B are sampled with slightly different refraction strength.
- *  4. Optional interior magnification (the selected-tab "lens" while it is pressed / moving).
- *  5. Saturation boost + tint (the "regular" glass look).
- *  6. Specular rim lit from the top-left (and a weaker bounce from the bottom-right) + soft inner glow.
- *  7. Interactive touch light (the shimmer that follows the finger on `.interactive()` glass).
- *
- * Output is premultiplied, anti-aliased by the SDF, so no clipping is required.
+ * Output is premultiplied and anti-aliased by the SDF.
  */
 object LiquidGlassShader {
     const val SOURCE: String = """
@@ -25,14 +25,15 @@ uniform float2 uCenter;
 uniform float2 uHalf;
 uniform float  uRadius;
 uniform float  uBevel;
-uniform float  uRefract;
-uniform float  uDisp;
-uniform float  uMag;
+uniform float  uAmount;
+uniform float  uCA;
 uniform float  uSat;
 uniform float4 uTint;
-uniform float  uRim;
+uniform float  uSpec;
+uniform float  uShine;
+uniform float  uFres;
+uniform float  uInner;
 uniform float  uRimW;
-uniform float  uPress;
 uniform float  uDark;
 uniform float2 uTouch;
 uniform float  uTouchAmt;
@@ -50,59 +51,67 @@ half4 main(float2 frag) {
         return half4(0.0);
     }
 
-    // Outward normal from the SDF gradient.
     float e = 0.75;
     float2 g = float2(
         sdRR(p + float2(e, 0.0), uHalf, uRadius) - sdRR(p - float2(e, 0.0), uHalf, uRadius),
         sdRR(p + float2(0.0, e), uHalf, uRadius) - sdRR(p - float2(0.0, e), uHalf, uRadius));
     float gl = length(g);
-    float2 n = gl > 0.0001 ? g / gl : float2(0.0, -1.0);
+    float2 gn = gl > 0.0001 ? g / gl : float2(0.0, -1.0);
 
-    // Refraction profile: 0 in the interior, 1 at the very edge (steep near the rim).
-    float depth = clamp(-d / uBevel, 0.0, 1.0);
-    float k = 1.0 - depth;
-    float f = k * k * (0.30 + 0.70 * k);
-    float refr = uRefract * (1.0 + 0.6 * uPress);
-    float2 off = n * f * refr;
+    // ---- bevel height profile (convex squircle) -------------------------------------------------
+    float x = clamp(-d / uBevel, 0.0, 1.0);
+    float uu = 1.0 - x;
+    float u2 = uu * uu;
+    float u4 = u2 * u2;
+    float h = pow(max(1.0 - u4, 0.0001), 0.25);
+    float slope = min(uu * u2 / (h * h * h), 60.0);
 
-    // Interior magnification around the shape centre.
-    float2 base = uCenter + p * (1.0 - uMag);
+    // ---- Snell refraction, n = 1.5 -------------------------------------------------------------
+    float th1 = atan(slope);
+    float th2 = asin(sin(th1) / 1.5);
+    float defl = tan(th1 - th2) / 1.1161;
+    float mag = uAmount * defl;
+    float edgeW = uu;
+    float2 inward = -gn;
 
     float2 lo = float2(1.0);
     float2 hi = uBounds - float2(1.0);
-    half4 c0 = content.eval(clamp(base + off * (1.0 - uDisp), lo, hi));
-    half4 c1 = content.eval(clamp(base + off,                 lo, hi));
-    half4 c2 = content.eval(clamp(base + off * (1.0 + uDisp), lo, hi));
+    half4 c0 = content.eval(clamp(frag + inward * mag * (1.0 + uCA * edgeW), lo, hi));
+    half4 c1 = content.eval(clamp(frag + inward * mag, lo, hi));
+    half4 c2 = content.eval(clamp(frag + inward * mag * (1.0 - uCA * edgeW), lo, hi));
     float3 col = float3(c0.r, c1.g, c2.b);
 
-    // Saturation + tint.
-    float l = dot(col, float3(0.299, 0.587, 0.114));
+    // ---- material: vibrancy + tint ---------------------------------------------------------------
+    float l = dot(col, float3(0.2126, 0.7152, 0.0722));
     col = mix(float3(l), col, uSat);
     col = mix(col, uTint.rgb, uTint.a);
 
-    // Lighting on the rim.
-    float2 L = normalize(float2(-0.55, -0.83));
-    float s1 = max(dot(n, L), 0.0);
-    float s2 = max(dot(n, -L), 0.0);
-    float spec = pow(s1, 1.6) + 0.55 * pow(s2, 1.6);
-    float rimK = mix(1.0, 0.72, uDark);
+    // ---- lighting from the surface normal --------------------------------------------------------
+    float3 N = normalize(float3(gn * slope * 0.7, 1.0));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 L1 = normalize(float3(-0.50, -0.68, 0.55));
+    float3 L2 = normalize(float3(0.50, 0.68, 0.55));
+    float3 H1 = normalize(L1 + V);
+    float3 H2 = normalize(L2 + V);
 
-    float rimMask = 1.0 - smoothstep(0.0, uRimW, -d);
-    float rim = rimMask * (0.20 + 0.95 * spec) * uRim * rimK;
+    float rd = -d / uRimW;
+    float band = exp(-pow((rd - 0.32) / 0.50, 2.0));
+    float spec = pow(max(dot(N, H1), 0.0), uShine) + 0.55 * pow(max(dot(N, H2), 0.0), uShine);
+    float fres = pow(1.0 - clamp(N.z, 0.0, 1.0), 4.0);
+    float wide = exp(-pow((rd - 0.9) / 1.6, 2.0));
+    float light = spec * band * uSpec + fres * wide * uFres;
+    light = light * mix(1.0, 0.7, uDark);
 
-    float glowMask = 1.0 - smoothstep(0.0, uBevel * 0.9, -d);
-    float glow = glowMask * glowMask * (0.035 + 0.17 * spec) * uRim * rimK;
+    float inner = (1.0 - smoothstep(0.0, uRimW * 3.0, -d));
+    float shade = clamp(-dot(gn, L1.xy) * 1.3, 0.0, 1.0) * inner * uInner;
 
-    // Subtle inner shade on the side facing away from the light -> thickness.
-    float shade = glowMask * glowMask * (1.0 - min(spec, 1.0)) * 0.05;
+    col = col + float3(light);
+    col = col * (1.0 - shade * 0.38);
 
-    col = col + float3(rim + glow) - float3(shade);
-    col = col + float3(0.09 * uPress);
-
-    // Interactive touch light.
+    // ---- interactive touch light -----------------------------------------------------------------
     float td = length(frag - uTouch);
-    float tl = uTouchAmt * (1.0 - smoothstep(0.0, uBevel * 3.2, td));
-    col = col + float3(0.20 * tl * tl + 0.05 * tl);
+    float tl = uTouchAmt * (1.0 - smoothstep(0.0, uBevel * 3.5, td));
+    col = col + float3(0.16 * tl * tl + 0.04 * tl);
 
     col = clamp(col, 0.0, 1.0);
     return half4(half3(col * cover), half(cover));

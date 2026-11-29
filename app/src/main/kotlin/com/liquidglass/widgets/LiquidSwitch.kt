@@ -16,6 +16,7 @@ import com.liquidglass.core.dp
 import com.liquidglass.core.lerp
 import com.liquidglass.core.lerpColor
 import kotlin.math.abs
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
@@ -36,8 +37,8 @@ class LiquidSwitch(context: Context) : GlassView(context) {
     override fun onDarkChanged(dark: Boolean) { knobStyle = GlassStyle.lens(dark) }
 
     private val clock = SpringClock(this)
-    private val pos = clock.add(Spring(0f, 0.38f, 0.64f))
-    private val press = clock.add(Spring(0f, 0.30f, 0.62f))
+    private val pos = clock.add(Spring(0f, 0.30f, 0.74f))
+    private val press = clock.add(Spring(0f, 0.26f, 0.66f))
     private val touchLight = clock.add(Spring(0f, 0.22f, 1f))
 
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -65,11 +66,12 @@ class LiquidSwitch(context: Context) : GlassView(context) {
 
     private fun geometry() {
         track.set(pad, height / 2f - th / 2f, pad + tw, height / 2f + th / 2f)
-        val pr = press.value
-        val kw = lerp(dp(38f), dp(52f), pr)
-        val kh = lerp(dp(26f), dp(36f), pr)
-        val c0 = track.left + dp(2f) + dp(38f) / 2f
-        val c1 = track.right - dp(2f) - dp(38f) / 2f
+        val v = min(1f, abs(pos.velocity) / 5f)
+        val scale = lerp(1f, 1.4f, press.value)
+        val kw = dp(40f) * scale * (1f + 0.18f * v)
+        val kh = dp(24f) * scale * (1f - 0.08f * v)
+        val c0 = track.left + dp(2f) + dp(40f) / 2f
+        val c1 = track.right - dp(2f) - dp(40f) / 2f
         val cx = lerp(c0, c1, pos.value)
         knob.set(cx - kw / 2f, track.centerY() - kh / 2f, cx + kw / 2f, track.centerY() + kh / 2f)
     }
@@ -98,7 +100,7 @@ class LiquidSwitch(context: Context) : GlassView(context) {
                 if (!dragging && abs(e.x - downX) > slop) dragging = true
                 if (dragging) {
                     pos.response = 0.12f; pos.damping = 1f
-                    val travel = tw - dp(4f) - dp(38f)
+                    val travel = tw - dp(4f) - dp(40f)
                     pos.target = (startPos + (e.x - downX) / travel).coerceIn(0f, 1f)
                 }
                 clock.kick(); return true
@@ -110,7 +112,7 @@ class LiquidSwitch(context: Context) : GlassView(context) {
                     up -> !checked
                     else -> checked
                 }
-                pos.response = 0.38f; pos.damping = 0.64f
+                pos.response = 0.30f; pos.damping = 0.74f
                 dragging = false; touchX = Float.NaN
                 press.target = 0f; touchLight.target = 0f
                 if (newState != checked) {
@@ -133,17 +135,16 @@ class LiquidSwitch(context: Context) : GlassView(context) {
     override fun onDraw(canvas: Canvas) {
         geometry()
         drawTrack(canvas)
-        val pr = press.value
-        // solid white at rest -> clear glass when touched
-        val tintA = lerp(0.96f, 0.10f, (pr * 1.25f).coerceIn(0f, 1f))
+        val pr = press.value.coerceIn(0f, 1f)
+        // solid white at rest -> clear refracting glass while touched
+        val tintA = lerp(0.97f, 0.03f, (pr * 1.15f).coerceIn(0f, 1f))
         val style = knobStyle.copy(
             tint = Color.argb((tintA * 255).toInt(), 255, 255, 255),
-            blurDp = lerp(0f, 1.2f, pr),
-            shadowAlpha = knobStyle.shadowAlpha * lerp(0.9f, 1.3f, pr),
+            shadowAlpha = knobStyle.shadowAlpha * lerp(0.7f, 1.2f, pr),
         )
         drawGlass(
             canvas, 0, knob, knob.height() / 2f, style,
-            press = pr, magnify = 0.07f * pr,
+            press = pr, refraction = pr, highlight = 0.25f + 0.75f * pr,
             touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
             underlay = { c -> drawTrack(c) },
         )

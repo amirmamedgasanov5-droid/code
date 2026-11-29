@@ -40,7 +40,9 @@ class MainActivity : Activity() {
 
     private val pages = ArrayList<ScrollView>()
     private val pageContent = ArrayList<LinearLayout>()
-    private val titles = listOf("Home", "Explore", "Favorites", "Settings")
+    private val titles = listOf("Home", "Explore", "Favorites", "Settings", "Search")
+    private val accents = listOf(Color.rgb(0, 122, 255), Color.rgb(255, 45, 85), Color.rgb(52, 199, 89), Color.rgb(175, 82, 222), Color.rgb(255, 149, 0))
+    private var accentIdx = 0
     private val inkViews = ArrayList<TextView>()
     private val glassControls = ArrayList<GlassView>()
     private var current = 0
@@ -57,7 +59,7 @@ class MainActivity : Activity() {
         wallpaper = WallpaperView(this)
         backdrop.addView(wallpaper, FrameLayout.LayoutParams(-1, -1))
 
-        pages += buildHome(); pages += buildExplore(); pages += buildFavorites(); pages += buildSettings()
+        pages += buildHome(); pages += buildExplore(); pages += buildFavorites(); pages += buildSettings(); pages += buildSearch()
         pages.forEachIndexed { i, p ->
             p.visibility = if (i == 0) View.VISIBLE else View.INVISIBLE
             p.alpha = if (i == 0) 1f else 0f
@@ -76,6 +78,14 @@ class MainActivity : Activity() {
             title = titles[0]
         }
         root.addView(nav, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
+        nav.backButton.onClick = { bottom.selectTab(0); showPage(0) }
+        nav.actions.onClick = { seg ->
+            if (seg == 0) android.widget.Toast.makeText(this, "New item", android.widget.Toast.LENGTH_SHORT).show()
+            else {
+                accentIdx = (accentIdx + 1) % accents.size
+                bottom.accent = accents[accentIdx]; nav.accent = accents[accentIdx]
+            }
+        }
 
         bottom = LiquidBottomBar(this).apply {
             backdrop = this@MainActivity.backdrop
@@ -86,7 +96,7 @@ class MainActivity : Activity() {
                 )
             )
             onTabSelected = { showPage(it) }
-            onSearchClick = { nav.title = "Search"; nav.scrollProgress = 0f }
+            onSearchClick = { showPage(if (searchBubble.isSelectedTab) 4 else tabBar.selectedIndex.coerceAtLeast(0)) }
         }
         root.addView(bottom, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
         setContentView(root)
@@ -206,6 +216,15 @@ class MainActivity : Activity() {
             row.addView(tx, LinearLayout.LayoutParams(-1, -2))
             col.addView(row)
         }
+        return sv
+    }
+
+    private fun buildSearch(): ScrollView {
+        val (sv, col) = page()
+        col.addView(header("Top results"))
+        col.card(2, "Northern Lights", "Nature · 5 min", 160f)
+        col.card(0, "Golden Hour", "Photography · 12 min", 160f)
+        col.card(4, "Neon Dreams", "Design · 14 min", 160f)
         return sv
     }
 

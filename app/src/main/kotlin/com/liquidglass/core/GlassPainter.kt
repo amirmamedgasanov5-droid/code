@@ -37,11 +37,15 @@ class GlassPainter {
     private val hostLoc = IntArray(2)
     private val srcLoc = IntArray(2)
     private var shadowBlurPx = -1f
+    private var lastOx = 0f
+    private var lastOy = 0f
+    private var hasLast = false
 
     /**
      * @param rect shape in [host] coordinates
-     * @param press 0..1 pressed/active amount (stronger refraction + a touch brighter)
-     * @param magnify 0..~0.15 interior magnification
+     * @param press 0..1 pressed amount (only drives the shadow strength / node margin)
+     * @param refraction 0..1 scale of the refraction amount (thumbs: = press progress)
+     * @param highlight 0..1 scale of the specular / fresnel / inner-shadow lighting
      * @param touchX/touchY finger position in host coordinates (NaN = none) and [touchAmt] light strength
      * @param underlay drawn *beneath* the glass inside the refracted image (e.g. a switch track),
      *        receives a canvas in host coordinates
@@ -54,7 +58,8 @@ class GlassPainter {
         radius: Float,
         style: GlassStyle,
         press: Float = 0f,
-        magnify: Float = 0f,
+        refraction: Float = 1f,
+        highlight: Float = 1f,
         touchX: Float = Float.NaN,
         touchY: Float = Float.NaN,
         touchAmt: Float = 0f,
@@ -74,8 +79,8 @@ class GlassPainter {
 
         val blurPx = style.blurDp * d
         val bevel = style.bevelDp * d
-        val refract = style.refractDp * d
-        val margin = ceil(blurPx * 3f + refract * (1f + 0.6f * press) * 1.2f + 4f).toInt()
+        val refract = style.amountDp * d * refraction
+        val margin = ceil(blurPx * 3f + refract * 1.25f + 6f).toInt()
         val nw = ceil(rect.width()).toInt() + margin * 2
         val nh = ceil(rect.height()).toInt() + margin * 2
         val originX = rect.left - margin
@@ -110,17 +115,18 @@ class GlassPainter {
         shader.setFloatUniform("uHalf", rect.width() / 2f, rect.height() / 2f)
         shader.setFloatUniform("uRadius", r)
         shader.setFloatUniform("uBevel", bevel)
-        shader.setFloatUniform("uRefract", refract)
-        shader.setFloatUniform("uDisp", style.dispersion)
-        shader.setFloatUniform("uMag", magnify)
+        shader.setFloatUniform("uAmount", refract)
+        shader.setFloatUniform("uCA", style.chroma * refraction)
         shader.setFloatUniform("uSat", style.saturation)
         val t = style.tint
         shader.setFloatUniform(
             "uTint", Color.red(t) / 255f, Color.green(t) / 255f, Color.blue(t) / 255f, Color.alpha(t) / 255f
         )
-        shader.setFloatUniform("uRim", style.rim)
+        shader.setFloatUniform("uSpec", style.specular * highlight)
+        shader.setFloatUniform("uShine", style.shininess)
+        shader.setFloatUniform("uFres", style.fresnel * highlight)
+        shader.setFloatUniform("uInner", style.innerShadow * highlight)
         shader.setFloatUniform("uRimW", style.rimWidthDp * d)
-        shader.setFloatUniform("uPress", press)
         shader.setFloatUniform("uDark", if (style.dark) 1f else 0f)
         val hasTouch = !touchX.isNaN() && !touchY.isNaN()
         shader.setFloatUniform("uTouch", if (hasTouch) touchX - originX else -9999f, if (hasTouch) touchY - originY else -9999f)
@@ -135,8 +141,18 @@ class GlassPainter {
             } else glassEffect
         )
 
+        lastOx = originX; lastOy = originY; hasLast = true
         canvas.save()
         canvas.translate(originX, originY)
+        canvas.drawRenderNode(node)
+        canvas.restore()
+    }
+
+    /** Re-draws the glass rendered by the last [draw] (no re-record, no shadow). Used to refract nested glass. */
+    fun drawLast(canvas: Canvas) {
+        if (!hasLast || !canvas.isHardwareAccelerated) return
+        canvas.save()
+        canvas.translate(lastOx, lastOy)
         canvas.drawRenderNode(node)
         canvas.restore()
     }

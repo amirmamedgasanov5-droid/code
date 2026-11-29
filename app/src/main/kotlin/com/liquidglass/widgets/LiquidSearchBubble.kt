@@ -87,10 +87,10 @@ class LiquidSearchBubble(context: Context) : GlassView(context) {
 
     override fun onDraw(canvas: Canvas) {
         val pr = press.value
-        circle(dp(4f) * pr)
+        circle(dp(DIAMETER_DP) * 0.07f * pr)
         drawGlass(
             canvas, 0, rect, rect.width() / 2f, style,
-            press = pr, magnify = 0.05f * pr,
+            press = pr, refraction = 0.75f + 0.25f * pr, highlight = 0.85f + 0.15f * pr,
             touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
         )
         val inactive = if (dark) Color.argb(168, 235, 235, 245) else Color.argb(172, 38, 38, 46)

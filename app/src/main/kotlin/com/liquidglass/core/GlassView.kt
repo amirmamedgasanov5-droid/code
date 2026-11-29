@@ -34,6 +34,12 @@ open class GlassView(context: Context) : View(context) {
     protected open fun onDarkChanged(dark: Boolean) {}
 
     private val painters = ArrayList<GlassPainter>(3)
+
+    /** Painter of a layer, to refract already rendered glass of that layer. */
+    protected fun painter(layer: Int): GlassPainter {
+        while (painters.size <= layer) painters.add(GlassPainter())
+        return painters[layer]
+    }
     private val lastLoc = IntArray(2) { Int.MIN_VALUE }
     private val tmpLoc = IntArray(2)
     private var bound = false
@@ -45,7 +51,8 @@ open class GlassView(context: Context) : View(context) {
         radius: Float,
         style: GlassStyle,
         press: Float = 0f,
-        magnify: Float = 0f,
+        refraction: Float = 1f,
+        highlight: Float = 1f,
         touchX: Float = Float.NaN,
         touchY: Float = Float.NaN,
         touchAmt: Float = 0f,
@@ -53,7 +60,7 @@ open class GlassView(context: Context) : View(context) {
     ) {
         while (painters.size <= layer) painters.add(GlassPainter())
         painters[layer].draw(
-            canvas, this, backdrop, rect, radius, style, press, magnify, touchX, touchY, touchAmt, underlay
+            canvas, this, backdrop, rect, radius, style, press, refraction, highlight, touchX, touchY, touchAmt, underlay
         )
     }
 

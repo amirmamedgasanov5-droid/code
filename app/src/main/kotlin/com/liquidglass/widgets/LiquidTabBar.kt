@@ -72,7 +72,7 @@ class LiquidTabBar(context: Context) : GlassView(context) {
     private val clock = SpringClock(this)
     private val lensX = clock.add(Spring(0f, 0.44f, 0.70f))
     private val minimize = clock.add(Spring(0f, 0.52f, 0.86f).apply { epsilon = 0.0015f })
-    private val press = clock.add(Spring(0f, 0.28f, 0.62f))
+    private val press = clock.add(Spring(0f, 0.26f, 0.66f))
     private val lensAlpha = clock.add(Spring(1f, 0.30f, 1f))
     private val touchLight = clock.add(Spring(0f, 0.22f, 1f))
 
@@ -235,38 +235,12 @@ class LiquidTabBar(context: Context) : GlassView(context) {
     private fun withAlpha(c: Int, a: Float) =
         Color.argb((Color.alpha(c) * a.coerceIn(0f, 1f)).toInt(), Color.red(c), Color.green(c), Color.blue(c))
 
-    override fun onDraw(canvas: Canvas) {
-        computeGeometry()
-        if (needsSnap && items.isNotEmpty() && width > 0) {
-            needsSnap = false
-            if (selectedIndex >= 0) lensX.snap(logicalCx(selectedIndex))
-        }
+    private var lcx = 0f
+    private var la = 1f
+
+    /** Icons + labels. Drawn on the canvas AND into the lens' refracted image (underlay). */
+    private fun drawItems(canvas: Canvas) {
         val p = minimize.value
-
-        drawGlass(canvas, 0, bar, bar.height() / 2f, bodyStyle)
-        if (items.isEmpty()) return
-
-        // --- selection lens
-        val speed = abs(lensX.velocity)
-        lensVis = max(press.value, min(1f, speed / (itemW * 5f)) * 0.85f).coerceIn(0f, 1f)
-        val stretch = min(1f, speed / (itemW * 6f)) * dp(12f)
-        val lcx = displayCx(lensX.value)
-        val lw = lerp(itemW, bar.width() - 2 * inset, p) + dp(6f) * lensVis + stretch
-        val lh = bar.height() - 2 * inset + dp(8f) * lensVis
-        lens.set(lcx - lw / 2f, bar.centerY() - lh / 2f, lcx + lw / 2f, bar.centerY() + lh / 2f)
-
-        val la = lensAlpha.value.coerceIn(0f, 1f)
-        if (la > 0.02f) {
-            val layer = if (la < 0.98f) canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (la * 255).toInt()) else -1
-            drawGlass(
-                canvas, 1, lens, lens.height() / 2f, lensStyle,
-                press = lensVis, magnify = 0.06f * lensVis,
-                touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
-            )
-            if (layer >= 0) canvas.restoreToCount(layer)
-        }
-
-        // --- icons + labels
         val inactive = if (dark) Color.argb(168, 235, 235, 245) else Color.argb(172, 38, 38, 46)
         val iconSize = dp(25f)
         val shown = if (selectedIndex >= 0) selectedIndex else max(0, nearest(lensX.value))
@@ -281,12 +255,52 @@ class LiquidTabBar(context: Context) : GlassView(context) {
             val color = withAlpha(lerpColor(inactive, accent, sel), fade)
             val cy = lerp(bar.centerY() - dp(7.5f), bar.centerY(), p)
             Glyphs.draw(canvas, items[i].glyph, cx, cy, iconSize * scale, color, filled = sel > 0.5f)
-
             val labelAlpha = (1f - p * 2.2f).coerceIn(0f, 1f) * fade
             if (labelAlpha > 0.01f) {
                 labelPaint.color = withAlpha(lerpColor(inactive, accent, sel), labelAlpha)
                 canvas.drawText(items[i].title, cx, bar.centerY() + dp(17.5f), labelPaint)
             }
+        }
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        computeGeometry()
+        if (needsSnap && items.isNotEmpty() && width > 0) {
+            needsSnap = false
+            if (selectedIndex >= 0) lensX.snap(logicalCx(selectedIndex))
+        }
+        val p = minimize.value
+
+        drawGlass(canvas, 0, bar, bar.height() / 2f, bodyStyle)
+        if (items.isEmpty()) return
+
+        // ---- lens geometry: one progress value drives scale, refraction and light (no ad-hoc inflation)
+        val speed = abs(lensX.velocity)
+        val v = min(1f, speed / (itemW * 8f))
+        lensVis = max(press.value, v * 0.9f).coerceIn(0f, 1.2f)
+        lcx = displayCx(lensX.value)
+        la = lensAlpha.value.coerceIn(0f, 1f)
+        val scale = lerp(1f, 1.39f, press.value)
+        val baseW = lerp(itemW, bar.width() - 2 * inset, p)
+        val baseH = bar.height() - 2 * inset
+        val lw = baseW * scale * (1f + 0.30f * v)
+        val lh = baseH * scale * (1f - 0.14f * v)
+        lens.set(lcx - lw / 2f, bar.centerY() - lh / 2f, lcx + lw / 2f, bar.centerY() + lh / 2f)
+
+        drawItems(canvas)
+
+        if (la > 0.02f) {
+            val layer = if (la < 0.98f) canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (la * 255).toInt()) else -1
+            val pv = lensVis.coerceIn(0f, 1f)
+            val rest = if (dark) Color.argb(34, 255, 255, 255) else Color.argb(22, 0, 0, 0)
+            val style = lensStyle.copy(tint = lerpColor(rest, lensStyle.tint, pv))
+            drawGlass(
+                canvas, 1, lens, lens.height() / 2f, style,
+                press = pv, refraction = pv, highlight = 0.15f + 0.85f * pv,
+                touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
+                underlay = { c -> painter(0).drawLast(c); drawItems(c) },
+            )
+            if (layer >= 0) canvas.restoreToCount(layer)
         }
     }
 }

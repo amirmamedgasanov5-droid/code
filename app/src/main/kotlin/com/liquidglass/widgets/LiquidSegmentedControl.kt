@@ -20,6 +20,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import com.liquidglass.core.lerp
 
 /**
  * iOS 26 segmented picker: a recessed glass track with a glass thumb that slides on a spring,
@@ -75,9 +76,9 @@ class LiquidSegmentedControl(context: Context) : GlassView(context) {
         segW = (track.width() - 2 * inset) / max(items.size, 1)
     }
 
-    private fun thumbRect(posIdx: Float, inflate: Float) {
+    private fun thumbRect(posIdx: Float, @Suppress("UNUSED_PARAMETER") unused: Float) {
         val l = track.left + inset + posIdx * segW
-        thumb.set(l - inflate * 1.4f, track.top + inset - inflate, l + segW + inflate * 1.4f, track.bottom - inset + inflate)
+        thumb.set(l, track.top + inset, l + segW, track.bottom - inset)
     }
 
     private var dragging = false
@@ -118,7 +119,7 @@ class LiquidSegmentedControl(context: Context) : GlassView(context) {
                 var idx = -1
                 if (dragging) idx = pos.target.roundToInt()
                 else if (up) idx = ((e.x - track.left - inset) / segW).toInt().coerceIn(0, items.size - 1)
-                pos.response = 0.40f; pos.damping = 0.72f
+                pos.response = 0.34f; pos.damping = 0.74f
                 press.target = 0f; touchLight.target = 0f; touchX = Float.NaN
                 dragging = false; onThumb = false
                 if (idx >= 0) {
@@ -132,23 +133,10 @@ class LiquidSegmentedControl(context: Context) : GlassView(context) {
         return super.onTouchEvent(e)
     }
 
-    override fun onDraw(canvas: Canvas) {
-        geometry()
-        if (items.isEmpty()) return
-        drawGlass(canvas, 0, track, track.height() / 2f, trackStyle)
+    private val primary get() = if (dark) Color.argb(240, 255, 255, 255) else Color.argb(240, 0, 0, 0)
+    private val secondary get() = if (dark) Color.argb(170, 235, 235, 245) else Color.argb(170, 60, 60, 67)
 
-        val pr = press.value
-        val speed = abs(pos.velocity)
-        val vis = max(pr, min(1f, speed / 5f) * 0.8f)
-        thumbRect(pos.value, dp(3f) * vis)
-        drawGlass(
-            canvas, 1, thumb, thumb.height() / 2f, thumbStyle,
-            press = vis, magnify = 0.05f * vis,
-            touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
-        )
-
-        val primary = if (dark) Color.argb(240, 255, 255, 255) else Color.argb(240, 0, 0, 0)
-        val secondary = if (dark) Color.argb(170, 235, 235, 245) else Color.argb(170, 60, 60, 67)
+    private fun drawLabels(canvas: Canvas) {
         val cy = track.centerY() - (textPaint.ascent() + textPaint.descent()) / 2f
         for (i in items.indices) {
             val cx = track.left + inset + segW * (i + 0.5f)
@@ -156,5 +144,30 @@ class LiquidSegmentedControl(context: Context) : GlassView(context) {
             textPaint.color = lerpColor(secondary, primary, close)
             canvas.drawText(items[i], cx, cy, textPaint)
         }
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        geometry()
+        if (items.isEmpty()) return
+        drawGlass(canvas, 0, track, track.height() / 2f, trackStyle)
+
+        val v = min(1f, abs(pos.velocity) / 6f)
+        val pv = max(press.value, v * 0.9f).coerceIn(0f, 1f)
+        val scale = lerp(1f, 1.32f, press.value)
+        val l = track.left + inset + pos.value * segW
+        val cx = l + segW / 2f
+        val tw = segW * scale * (1f + 0.22f * v)
+        val th = (track.height() - 2 * inset) * scale * (1f - 0.10f * v)
+        thumb.set(cx - tw / 2f, track.centerY() - th / 2f, cx + tw / 2f, track.centerY() + th / 2f)
+
+        drawLabels(canvas)
+        val rest = if (dark) Color.argb(60, 255, 255, 255) else Color.argb(120, 255, 255, 255)
+        drawGlass(
+            canvas, 1, thumb, thumb.height() / 2f,
+            thumbStyle.copy(tint = lerpColor(rest, thumbStyle.tint, pv)),
+            press = pv, refraction = pv, highlight = 0.35f + 0.65f * pv,
+            touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
+            underlay = { c -> painter(0).drawLast(c); drawLabels(c) },
+        )
     }
 }

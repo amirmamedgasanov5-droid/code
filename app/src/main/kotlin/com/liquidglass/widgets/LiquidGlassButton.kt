@@ -119,10 +119,10 @@ class LiquidGlassButton(context: Context) : GlassView(context) {
 
     override fun onDraw(canvas: Canvas) {
         val pr = press.value
-        base(dp(3.5f) * pr)
+        base(h * 0.07f * pr)
         drawGlass(
             canvas, 0, rect, rect.height() / 2f, style,
-            press = pr, magnify = 0.04f * pr,
+            press = pr, refraction = 0.7f + 0.3f * pr, highlight = 0.8f + 0.2f * pr,
             touchX = touchX, touchY = touchY, touchAmt = touchLight.value,
         )
         val ink = when {
