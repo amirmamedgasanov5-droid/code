@@ -15,6 +15,8 @@ export interface User {
   avatar?: string;
   photoURL?: string;
   className?: string;
+  /** Class: sisters or brothers. Chosen at registration (students and teachers). */
+  group?: 'sisters' | 'brothers';
   class?: string;
   language?: Language;
   theme?: Theme;

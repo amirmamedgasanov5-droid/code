@@ -1,4 +1,5 @@
 import { Logo } from '../components/Logo';
+import { GROUPS, GroupId, groupLabel } from '../constants';
 import React, { useState } from 'react';
 import { User, Role } from '../types';
 import { Eye, EyeOff, Loader2, ShieldCheck, ArrowRight, Check } from 'lucide-react';
@@ -27,6 +28,7 @@ export const Login: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [inviteCode, setInviteCode] = useState('');
+  const [group, setGroup] = useState<GroupId | ''>('');
 
   const showToast = (message: string, type: ToastType) => {
     setToast({ visible: true, message, type });
@@ -37,6 +39,10 @@ export const Login: React.FC = () => {
     if (isLoading) return;
     if (isRegistering && !agreed) {
       showToast("Zəhmət olmasa daxili qaydalar və istifadə şərtləri ilə razılaşın.", "error");
+      return;
+    }
+    if (isRegistering && role !== 'parent' && !group) {
+      showToast('Выберите класс: «Сёстры» или «Братья».', 'error');
       return;
     }
     setIsLoading(true);
@@ -99,7 +105,8 @@ export const Login: React.FC = () => {
           ...(role === 'teacher' ? { requestedRole: 'teacher' as const } : {}),
           theme: 'light',
           language: 'ru',
-          className: '1-A',
+          className: groupLabel(group),
+          group: group as GroupId,
           effectsEnabled: false,
           animationsEnabled: true,
           glassmorphism: false,
@@ -265,6 +272,30 @@ export const Login: React.FC = () => {
                       <span>Valideyn</span>
                     </button>
                   </div>
+                  {role !== 'parent' && (
+                    <div className="mt-4">
+                      <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1.5">
+                        Класс
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {GROUPS.map(g => (
+                          <button
+                            key={g.id}
+                            type="button"
+                            onClick={() => setGroup(g.id)}
+                            className={`py-2 px-3 text-xs font-medium rounded-xl border text-center transition-all flex items-center justify-center gap-1.5 ${
+                              group === g.id
+                                ? 'border-brand-600 bg-brand-600 text-white'
+                                : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900'
+                            }`}
+                          >
+                            {group === g.id && <Check className="w-3.5 h-3.5" />}
+                            <span>{g.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {role === 'parent' && (
                     <div className="mt-3">
                       <label className="block text-[11px] font-medium text-neutral-600 dark:text-neutral-400 mb-1">

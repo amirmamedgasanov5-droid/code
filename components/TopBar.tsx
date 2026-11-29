@@ -3,6 +3,7 @@ import { User } from '../types';
 import { formatTodayAz } from '../src/utils/date';
 import { NotificationBell } from './NotificationBell';
 import { isAdminUser } from '../src/utils/roles';
+import { groupLabel } from '../constants';
 
 export const TopBar: React.FC<{ user: User }> = ({ user }) => {
   const roleLabel = isAdminUser(user) ? (user.role === 'student' ? 'Ученик · администратор' : 'Администратор') : user.role === 'teacher' ? 'Учитель' : user.role === 'admin' ? 'Администратор' : user.role === 'parent' ? 'Родитель' : 'Ученик';
@@ -18,7 +19,7 @@ export const TopBar: React.FC<{ user: User }> = ({ user }) => {
         <div className="flex items-center gap-3">
           <div className="text-right leading-tight">
             <div className="text-[13px] font-medium text-text">{user.name}</div>
-            <div className="text-[11px] text-muted">{roleLabel}</div>
+            <div className="text-[11px] text-muted">{roleLabel}{user.group ? ` · ${groupLabel(user.group)}` : ''}</div>
           </div>
           <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center text-xs font-semibold overflow-hidden">
             {user.photoURL || user.avatar ? (

@@ -64,7 +64,10 @@ service cloud.firestore {
 
       function validNewUser() {
         // Nobody can make themselves a teacher/admin. Teachers are approved by the administrator.
-        return validBase() && (incoming().role == 'student' || validParent());
+        return validBase() && (
+          (incoming().role == 'student' && incoming().get('group', '') in ['sisters', 'brothers']) ||
+          validParent()
+        );
       }
 
       function protectedFieldsUnchanged() {

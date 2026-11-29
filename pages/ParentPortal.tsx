@@ -252,7 +252,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ user }) => {
         studentId: selectedStudent.id,
         studentUid: selectedStudent.uid,
         studentName: selectedStudent.name,
-        studentClass: selectedStudent.className || selectedStudent.class || '1-A',
+        studentClass: selectedStudent.className || selectedStudent.class || '—',
         parentName: parentName.trim() || 'Valideyn',
         parentPhone: parentPhone.trim() || '',
         subject: noteSubject.trim(),
@@ -353,7 +353,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ user }) => {
                 {selectedStudent.name}
               </span>
               <span className="text-[11px] text-neutral-400 tabular-nums">
-                {selectedStudent.className || '1-A'}
+                {selectedStudent.className || '—'}
               </span>
             </div>
             {isTeacherOrAdmin && (
@@ -396,7 +396,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ user }) => {
                   <option value="">-- Tələbəni seçin --</option>
                   {studentsList.map(st => (
                     <option key={st.uid} value={st.uid}>
-                      {st.name} ({st.className || '1-A'})
+                      {st.name} ({st.className || '—'})
                     </option>
                   ))}
                 </select>
@@ -504,7 +504,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ user }) => {
                   <div className="space-y-1">
                     <span className="text-[11px] font-semibold text-muted">Tələbə Profili</span>
                     <h2 className="text-xl font-semibold text-text">{selectedStudent?.name}</h2>
-                    <span className="text-xs font-semibold text-brand-600 block">{selectedStudent?.className || '1-A sinfi'}</span>
+                    <span className="text-xs font-semibold text-brand-600 block">{selectedStudent?.className || 'Класс не указан'}</span>
                     <div className="flex items-center gap-2 pt-1">
                       <span className="px-3 py-1 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-semibold text-[11px]">
                         {currentRank.icon} {currentRank.name} Rütbəsi

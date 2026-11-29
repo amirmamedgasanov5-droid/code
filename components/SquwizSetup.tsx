@@ -1,4 +1,5 @@
 
+import { GROUPS, GroupId, groupLabel } from '../constants';
 import React, { useState, useEffect } from 'react';
 import { User, Role } from '../types';
 import { User as UserIcon, Check, Loader2 } from 'lucide-react';
@@ -16,7 +17,7 @@ export const SquwizSetup: React.FC<SquwizSetupProps> = ({ onComplete }) => {
     const [lastName, setLastName] = useState('');
     const [email, setEmail] = useState('');
     const [role, setRole] = useState<Role>('student');
-    const [className, setClassName] = useState('1-A');
+    const [group, setGroup] = useState<GroupId>('sisters');
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -51,7 +52,8 @@ export const SquwizSetup: React.FC<SquwizSetupProps> = ({ onComplete }) => {
                 email: email.trim(),
                 role: 'student',
                 ...(role === 'teacher' ? { requestedRole: 'teacher' as const } : {}),
-                className,
+                className: groupLabel(group),
+                group,
                 theme: 'light',
                 language: 'ru',
                 effectsEnabled: true,
@@ -153,21 +155,21 @@ export const SquwizSetup: React.FC<SquwizSetupProps> = ({ onComplete }) => {
                         </div>
                     </div>
 
-                    {role === 'student' && (
-                        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}>
-                            <label className="block text-[11px] font-semibold text-muted mb-2.5 ml-1">Sinfiz</label>
-                            <select 
-                                value={className} 
-                                onChange={e => setClassName(e.target.value)}
-                                className="w-full px-6 py-4 bg-background border border-border rounded-2xl focus:border-brand outline-none text-xs font-semibold transition-all text-text appearance-none"
-                            >
-                                <option value="1-A">1-A</option>
-                                <option value="1-B">1-B</option>
-                                <option value="2-A">2-A</option>
-                                <option value="2-B">2-B</option>
-                            </select>
-                        </motion.div>
-                    )}
+                    <div>
+                        <label className="block text-[11px] font-semibold text-muted mb-2.5 ml-1">Класс</label>
+                        <div className="grid grid-cols-2 gap-3">
+                            {GROUPS.map(g => (
+                                <button
+                                    key={g.id}
+                                    type="button"
+                                    onClick={() => setGroup(g.id)}
+                                    className={`py-4 text-[11px] font-semibold rounded-2xl border transition-all ${group === g.id ? 'bg-brand text-white border-brand' : 'border-border text-muted hover:border-brand/20'}`}
+                                >
+                                    {g.label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
 
                     <button 
                         type="submit" 

@@ -41,7 +41,7 @@ export const Leagues: React.FC<LeaguesProps> = ({ user }) => {
           uid: d.id,
           name: d.data().name || 'Tələbə',
           username: d.data().username,
-          className: d.data().className || d.data().class || '1-A',
+          className: d.data().className || d.data().class || '—',
           avatar: d.data().avatar || d.data().photoURL
         }));
 
@@ -140,7 +140,7 @@ export const Leagues: React.FC<LeaguesProps> = ({ user }) => {
     uid: user.uid,
     name: user.name || 'Tələbə',
     username: user.username,
-    className: user.className || '1-A',
+    className: user.className || '—',
     xp: 0,
     fivesCount: 0,
     foursCount: 0,

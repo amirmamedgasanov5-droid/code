@@ -24,3 +24,11 @@ export const SCHEDULE: Lesson[] = [];
 export const ANNOUNCEMENTS: Announcement[] = [];
 export const HOMEWORKS: Homework[] = [];
 export const MOCK_GRADES: Grade[] = [];
+
+/** Classes (groups) of the madrasa. */
+export const GROUPS = [
+  { id: 'sisters', label: 'Сёстры' },
+  { id: 'brothers', label: 'Братья' },
+] as const;
+export type GroupId = (typeof GROUPS)[number]['id'];
+export const groupLabel = (id?: string | null) => GROUPS.find(g => g.id === id)?.label || '';
