@@ -1,3 +1,4 @@
+import { escapeHtml, pageStyles } from '../src/utils/url';
 import { Logo } from './Logo';
 import React, { useRef, useState } from 'react';
 import { Download, Printer } from 'lucide-react';
@@ -56,8 +57,8 @@ export const DiplomaCard: React.FC<DiplomaCardProps> = ({ data }) => {
     if (!cardRef.current) return;
     const w = window.open('', '_blank');
     if (!w) return;
-    w.document.write(`<html><head><title>${data.title || 'Diplom'} - ${data.studentName}</title>
-      <script src="https://cdn.tailwindcss.com"></script>
+    w.document.write(`<html><head><title>${escapeHtml(`${data.title || 'Diplom'} - ${data.studentName}`)}</title>
+      ${pageStyles()}
       <style>
         @page { size: A4 landscape; margin: 0; }
         body { margin: 0; padding: 20px; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: system-ui, sans-serif;

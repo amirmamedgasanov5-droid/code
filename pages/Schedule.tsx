@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 import React, { useEffect, useState, useMemo } from 'react';
 import { Lesson, User, Language } from '../types';
 import { db } from '../firebase';
@@ -382,7 +383,7 @@ export const Schedule: React.FC<ScheduleProps> = ({ user }) => {
                               </span>
                               {lesson.lessonLink && (
                                 <a
-                                  href={lesson.lessonLink}
+                                  href={safeUrl(lesson.lessonLink)}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="btn-secondary text-xs font-medium px-2.5 py-1 rounded-xl flex items-center gap-1.5 cursor-pointer text-neutral-700 dark:text-neutral-300"

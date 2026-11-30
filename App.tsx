@@ -52,6 +52,7 @@ import { handleFirestoreError, OperationType } from './src/utils/firestoreError'
 import { AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PendingScreen } from './components/PendingScreen';
+import { EmailVerifyBanner } from './components/EmailVerifyBanner';
 import { getUiLang, onUiLangChange, startTranslator, stopTranslator } from './src/utils/uiLang';
 
 export default function App() {
@@ -281,6 +282,7 @@ export default function App() {
             `}
           >
               <ThemeManager user={user} />
+              {isAdminUser(user) && <EmailVerifyBanner />}
               <ActivityTracker user={user} />
               <Sidebar user={user} onLogout={handleLogout} collapsed={navCollapsed} onToggleCollapsed={toggleCollapsed} hideDesktop={topLayout} />
               {topLayout && <TopNav user={user} onLogout={handleLogout} />}

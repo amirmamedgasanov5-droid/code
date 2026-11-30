@@ -25,7 +25,7 @@
       }
     },
     "presence": {
-      ".read": "auth != null && auth.token.email === 'amirmamedgasanov5@gmail.com'",
+      ".read": "auth != null && auth.token.email === 'amirmamedgasanov5@gmail.com' && auth.token.email_verified === true",
       "$uid": {
         ".write": "auth != null && auth.uid === $uid"
       }

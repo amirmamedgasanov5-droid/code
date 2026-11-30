@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Search, Star, Users, X, Check, Loader2, Video, Trash2, ImagePlus, Wallet, Clock } from 'lucide-react';
@@ -94,7 +95,7 @@ export const Courses: React.FC<{ user: User }> = ({ user }) => {
   };
 
   const Cover: React.FC<{ c: ExtraCourse; className?: string }> = ({ c, className = '' }) => c.coverUrl
-    ? <img src={c.coverUrl} alt="" className={`object-cover ${className}`} />
+    ? <img src={safeUrl(c.coverUrl)} alt="" className={`object-cover ${className}`} />
     : <div className={`bg-brand-50 flex items-center justify-center ${className}`}><Logo className="w-1/3 h-1/3 opacity-60" /></div>;
 
   const price = (c: ExtraCourse) => isPaidCourse(c) ? `${c.price} ₽ / мес` : 'Бесплатный';
@@ -204,7 +205,7 @@ export const Courses: React.FC<{ user: User }> = ({ user }) => {
                 )}
                 <div className="flex flex-wrap gap-3 pt-1">
                   {!e && !staff && <button onClick={() => enroll(c)} className="btn-primary flex-1"><Check className="w-4 h-4" />Записаться</button>}
-                  {e && c.lessonLink && <a href={c.lessonLink} target="_blank" rel="noreferrer" className="btn-primary flex-1"><Video className="w-4 h-4" />Продолжить</a>}
+                  {e && c.lessonLink && <a href={safeUrl(c.lessonLink)} target="_blank" rel="noreferrer" className="btn-primary flex-1"><Video className="w-4 h-4" />Продолжить</a>}
                   {e && paid && st !== 'paid' && <button onClick={() => nav(`/payments?course=${c.id}`)} className="btn-primary flex-1"><Wallet className="w-4 h-4" />Оплатить</button>}
                   {e && <button onClick={() => leave(c)} className="btn-secondary">Выйти из курса</button>}
                   {staff && <button onClick={() => remove(c)} className="btn-secondary !text-red-600"><Trash2 className="w-4 h-4" />Удалить</button>}

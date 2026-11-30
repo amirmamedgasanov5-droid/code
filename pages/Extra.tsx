@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 
 import React, { useState, useEffect } from 'react';
 import { User, LibraryItem, ExtraCourse, CourseEnrollment, Language } from '../types';
@@ -302,7 +303,7 @@ export const Extra: React.FC<ExtraProps> = ({ user }) => {
                                             <div className="flex flex-col gap-2 pt-3 border-t border-border w-full">
                                                 {course.lessonLink && (
                                                     <a 
-                                                        href={course.lessonLink} 
+                                                        href={safeUrl(course.lessonLink)} 
                                                         target="_blank" 
                                                         rel="noopener noreferrer"
                                                         className="w-full h-10 px-4 rounded-xl font-semibold text-[11px] transition-all flex items-center justify-center gap-2 bg-brand-500 text-white shadow-sm hover:opacity-95"

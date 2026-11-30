@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -26,7 +27,7 @@ export const BannerCarousel: React.FC<Props> = ({ banners }) => {
           {b.text && <p className="text-sm leading-relaxed opacity-80 whitespace-pre-wrap">{b.text}</p>}
           {b.linkUrl && (
             <a
-              href={b.linkUrl}
+              href={safeUrl(b.linkUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-medium transition-colors"

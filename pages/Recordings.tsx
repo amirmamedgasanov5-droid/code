@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Play, Lock, X, Loader2, Trash2 } from 'lucide-react';
@@ -86,7 +87,7 @@ export const Recordings: React.FC<{ user: User }> = ({ user }) => {
               {locked ? (
                 <button onClick={() => nav(`/payments?course=${r.courseId}`)} className="btn-secondary !px-4 text-brand-800"><Lock className="w-4 h-4" />Продлить обучение</button>
               ) : (
-                <a href={r.url} target="_blank" rel="noreferrer" className="btn-primary !px-4"><Play className="w-4 h-4" />Смотреть</a>
+                <a href={safeUrl(r.url)} target="_blank" rel="noreferrer" className="btn-primary !px-4"><Play className="w-4 h-4" />Смотреть</a>
               )}
               {staff && <button onClick={async () => { if (window.confirm('Удалить запись?')) { await deleteDoc(doc(db, 'lesson_recordings', r.id)); notify('Запись удалена'); } }} className="text-muted hover:text-red-600 p-1"><Trash2 className="w-4 h-4" /></button>}
             </div>

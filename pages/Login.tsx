@@ -14,6 +14,7 @@ import {
   setPersistence, 
   browserLocalPersistence,
   sendPasswordResetEmail,
+  sendEmailVerification,
   signOut,
 } from 'firebase/auth';
 import { doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
@@ -56,6 +57,7 @@ export const Login: React.FC = () => {
       await setPersistence(auth, browserLocalPersistence);
       if (isRegistering) {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        sendEmailVerification(userCredential.user).catch(() => {});
 
         if (role === 'parent') {
           const code = inviteCode.trim().toUpperCase();

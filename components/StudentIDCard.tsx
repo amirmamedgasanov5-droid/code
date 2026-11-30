@@ -1,3 +1,4 @@
+import { escapeHtml, pageStyles } from '../src/utils/url';
 import { Logo } from './Logo';
 import React, { useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
@@ -54,8 +55,8 @@ export const StudentIDCard: React.FC<StudentIDCardProps> = ({ user, className = 
   const print = () => {
     const w = window.open('', '_blank');
     if (!w || !frontRef.current || !backRef.current) return;
-    w.document.write(`<html><head><title>Tələbə vəsiqəsi - ${user.name}</title>
-      <script src="https://cdn.tailwindcss.com"></script>
+    w.document.write(`<html><head><title>${escapeHtml(`Tələbə vəsiqəsi - ${user.name}`)}</title>
+      ${pageStyles()}
       <style>
         @page { size: A4 portrait; margin: 15mm; }
         body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 24px;

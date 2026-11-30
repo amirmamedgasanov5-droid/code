@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 import React, { useEffect, useState, useRef } from 'react';
 import { User, Banner, Announcement, Lesson, Notification, Homework, GlobalMessage, ExtraCourse } from '../types';
 import { 
@@ -413,7 +414,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user }) => {
                   <div className="flex items-center justify-between text-[11px] text-muted">
                     <span className="truncate">{lesson.teacherName}</span>
                     {lesson.lessonLink ? (
-                      <a href={lesson.lessonLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-brand-600 dark:text-brand-400 hover:underline">
+                      <a href={safeUrl(lesson.lessonLink)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-brand-600 dark:text-brand-400 hover:underline">
                         Qoşul <ExternalLink className="w-3 h-3" />
                       </a>
                     ) : (

@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 import React, { useEffect, useState } from 'react';
 import { Video, Clock, MapPin } from 'lucide-react';
 import { Lesson } from '../types';
@@ -54,7 +55,7 @@ export const NextLessonCard: React.FC<{ lessons: Lesson[] }> = ({ lessons }) => 
               </div>
             </div>
             {next.l.lessonLink && (
-              <a href={next.l.lessonLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white text-brand-800 font-semibold text-sm rounded-xl px-5 h-11 hover:bg-brand-50 transition active:scale-95">
+              <a href={safeUrl(next.l.lessonLink)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white text-brand-800 font-semibold text-sm rounded-xl px-5 h-11 hover:bg-brand-50 transition active:scale-95">
                 <Video className="w-4 h-4" /> Войти в урок
               </a>
             )}

@@ -33,9 +33,11 @@ service cloud.firestore {
     // Main administrator. Other admins can be promoted by this account.
     // The main administrator is recognised by e-mail ALONE: his own profile may still say "pending"
     // (he registered like everybody else), and he must still be able to approve applications.
+    // SECURITY: the e-mail must be VERIFIED, otherwise anybody could register that address first
+    // and become the administrator.
     function isAdmin() {
       return rawSignedIn() && (
-        request.auth.token.email == 'amirmamedgasanov5@gmail.com' ||
+        (request.auth.token.email == 'amirmamedgasanov5@gmail.com' && request.auth.token.email_verified == true) ||
         (isSignedIn() && myRole() == 'admin')
       );
     }
@@ -43,6 +45,20 @@ service cloud.firestore {
     // Teachers and administrators.
     function isStaff() {
       return isAdmin() || (isSignedIn() && myRole() == 'teacher');
+    }
+
+    // The ids under which the signed-in user appears in data (uid, or the short id of legacy SQUWIZ accounts).
+    function myIds() {
+      return [request.auth.uid, myDoc().get('id', request.auth.uid)];
+    }
+
+    // True for the student themself and for their parents (linked by invite code).
+    function ownsStudent(sid) {
+      return sid in myIds() ||
+             (myRole() == 'parent' && (
+                myDoc().get('childUid', '') == sid ||
+                exists(/databases/$(database)/documents/parent_links/$(request.auth.uid + '_' + sid))
+             ));
     }
 
     function incoming() { return request.resource.data; }
@@ -154,6 +170,13 @@ service cloud.firestore {
       allow create, update: if isSignedIn();
     }
 
+    // Public leaderboard: only non-sensitive summary numbers. A student writes their own line; teachers write all.
+    match /leaderboard/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && (isStaff() || (request.auth.uid == uid && incoming().uid == uid)) &&
+                               incoming().xp is number && incoming().xp >= 0 && incoming().xp < 1000000;
+    }
+
     // ───────────────────────── Payments (receipts) ─────────────────────────
     // A student sends a receipt photo; only the administrator (owner) reviews it.
     match /payments/{id} {
@@ -191,20 +214,26 @@ service cloud.firestore {
     // ───────────────────────── Homework, exams, journal ─────────────────────────
     match /homeworks/{id} { allow read: if isSignedIn(); allow write: if isStaff(); }
 
-    // Read by everyone signed in: the leaderboard needs all submissions.
+    // Answers of students: visible to the student, their parents and teachers only.
     match /submissions/{id} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn() && incoming().studentId is string;
+      allow read: if isSignedIn() && (isStaff() || ownsStudent(existing().get('studentId', '')));
+      allow create: if isSignedIn() && incoming().studentId in myIds();
       allow update: if isStaff();
     }
 
     match /grades/{id} {
       allow read: if isSignedIn() && (existing().get('studentId', '') == request.auth.uid || isStaff());
-      allow create: if isStaff() || (isSignedIn() && incoming().studentId == request.auth.uid && incoming().teacherId == 'SYSTEM');
+      // the only grade a student may create is the automatic "2" for an overdue survey
+      allow create: if isStaff() || (isSignedIn() && incoming().studentId in myIds() && incoming().teacherId == 'SYSTEM' &&
+                                     incoming().score == 2 && incoming().get('subject', '') == 'SORĞU');
       allow update, delete: if isStaff();
     }
 
-    match /journal_v2/{id} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    // Marks: the student, their parents and teachers.
+    match /journal_v2/{id} {
+      allow read: if isSignedIn() && (isStaff() || ownsStudent(existing().get('studentId', '')));
+      allow write: if isStaff();
+    }
 
     match /exams/{id} { allow read: if isSignedIn(); allow write: if isStaff(); }
     // An exam can be sent with a deadline (expiresAtMs). After it passes, answers are rejected by the server.
@@ -225,8 +254,8 @@ service cloud.firestore {
     match /awards/{id}       { allow read: if isSignedIn(); allow write: if isStaff(); }
 
     match /survey_responses/{id} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn();
+      allow read: if isSignedIn() && (isStaff() || existing().get('studentUid', '') == request.auth.uid);
+      allow create: if isSignedIn() && incoming().studentUid == request.auth.uid;
     }
 
     // ───────────────────────── Communication ─────────────────────────
@@ -266,28 +295,34 @@ service cloud.firestore {
 
     // Parent portal signs in anonymously, so it only needs a signed-in session.
     match /parent_notes/{id} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn();
+      allow read: if isSignedIn() && (isStaff() || ownsStudent(existing().get('studentUid', '')));
+      allow create: if isSignedIn() && (isStaff() || ownsStudent(incoming().studentUid));
       allow update, delete: if isStaff();
     }
 
     // ───────────────────────── Discipline ─────────────────────────
+    // Discipline records: the student, their parents and teachers.
     match /complaints/{id} {
-      allow read: if isSignedIn();
+      allow read: if isSignedIn() && (isStaff() || ownsStudent(existing().get('studentUid', '')));
       allow write: if isStaff();
     }
 
     // ───────────────────────── Services & personal data ─────────────────────────
     match /services_store/{id} { allow read: if isSignedIn(); }
 
+    // Personal data: only the owner. (create checks the new document, everything else the existing one,
+    // so nobody can take over somebody else's document by writing their own userId into it.)
     match /user_services/{id} {
-      allow read, write: if isSignedIn() && (existing().userId == request.auth.uid || incoming().userId == request.auth.uid);
+      allow read, update, delete: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
     }
     match /notes/{id} {
-      allow read, write: if isSignedIn() && (existing().userId == request.auth.uid || incoming().userId == request.auth.uid);
+      allow read, update, delete: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
     }
     match /todos/{id} {
-      allow read, write: if isSignedIn() && (existing().userId == request.auth.uid || incoming().userId == request.auth.uid);
+      allow read, update, delete: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
     }
 
     match /user_hifz/{userId} {
@@ -297,13 +332,17 @@ service cloud.firestore {
     match /game_questions/{id} { allow read: if isSignedIn(); allow write: if isStaff(); }
     match /game_scores/{id} {
       allow read: if isSignedIn();
-      allow create, update: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow update: if isSignedIn() && existing().userId == request.auth.uid && incoming().userId == request.auth.uid;
     }
 
     match /posts/{id} {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && incoming().authorId == request.auth.uid;
-      allow update: if isSignedIn();
+      // the author edits freely; everybody else may only add exactly one like
+      allow update: if isSignedIn() && (existing().authorId == request.auth.uid ||
+                       (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount']) &&
+                        incoming().likesCount == existing().get('likesCount', 0) + 1));
       allow delete: if isSignedIn() && existing().authorId == request.auth.uid;
     }
   }

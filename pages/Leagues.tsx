@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { User } from '../types';
 import { db } from '../firebase';
-import { collection, onSnapshot, query, where, getDocs } from 'firebase/firestore';
+import { collection, doc, setDoc, query, where, getDocs } from 'firebase/firestore';
+import { isStaffUser } from '../src/utils/roles';
 import { handleFirestoreError, OperationType } from '../src/utils/firestoreError';
 import { 
   Trophy, Medal, Flame, Star, Bookmark, ChevronRight, 
@@ -35,70 +36,59 @@ export const Leagues: React.FC<LeaguesProps> = ({ user }) => {
       try {
         setLoading(true);
 
-        // 1. Fetch Students
-        const userSnap = await getDocs(query(collection(db, 'users'), where('role', '==', 'student')));
-        const userList = userSnap.docs.map(d => ({
-          uid: d.id,
-          name: d.data().name || 'Tələbə',
-          username: d.data().username,
-          className: d.data().className || d.data().class || '—',
-          avatar: d.data().avatar || d.data().photoURL
-        }));
+        // The leaderboard is a public, non-sensitive summary (name, XP, counters) stored in `leaderboard/{uid}`.
+        // Marks and homework answers themselves are private (see firestore.rules), so:
+        //  - a student computes THEIR OWN numbers from their own data and publishes them;
+        //  - a teacher / administrator computes everybody's numbers and publishes them.
+        const staff = isStaffUser(user);
 
-        // 2. Fetch all Journal entries
-        const journalSnap = await getDocs(collection(db, 'journal_v2'));
-        const journalData = journalSnap.docs.map(d => d.data() as { studentId: string; mark: string; type?: string });
+        const computeFor = (stu: { uid: string; name: string; username?: string; className: string; avatar?: string }, marks: any[], hw: any[], ach: number, cong: number): Omit<StudentStats, 'rank' | 'league' | 'rankPosition'> => {
+          const r = calculateStudentXP(marks, hw, ach, cong);
+          return {
+            uid: stu.uid, name: stu.name, username: stu.username, className: stu.className, avatar: stu.avatar,
+            xp: r.xp, fivesCount: r.fivesCount, foursCount: r.foursCount, threesCount: r.threesCount, twosCount: r.twosCount,
+            attendancePlusCount: r.attendancePlusCount, attendanceMinusCount: r.attendanceMinusCount,
+            totalGrades: marks.length + hw.length, gpa: r.gpa,
+            streakDays: Math.min(30, Math.max(1, Math.floor(r.attendancePlusCount / 2) + 1)),
+          } as any;
+        };
+        const publish = (x: any) => setDoc(doc(db, 'leaderboard', x.uid), JSON.parse(JSON.stringify(x)), { merge: true }).catch(() => {});
 
-        // 3. Fetch Submissions
-        const hwSnap = await getDocs(collection(db, 'submissions'));
-        const hwData = hwSnap.docs.map(d => d.data() as { studentId: string; grade?: string; score?: number });
-
-        // 4. Fetch Achievements
-        const achSnap = await getDocs(collection(db, 'achievements'));
-        const achData = achSnap.docs.map(d => d.data() as { studentId: string });
-
-        // 5. Fetch Congratulations
-        const congSnap = await getDocs(collection(db, 'congratulations'));
-        const congData = congSnap.docs.map(d => d.data() as { studentId: string });
+        if (staff) {
+          const userSnap = await getDocs(query(collection(db, 'users'), where('role', '==', 'student')));
+          const userList = userSnap.docs.map(d => ({
+            uid: d.id, name: d.data().name || 'Tələbə', username: d.data().username,
+            className: d.data().className || d.data().class || '—', avatar: d.data().avatar || d.data().photoURL,
+          }));
+          const journalData = (await getDocs(collection(db, 'journal_v2'))).docs.map(d => d.data() as { studentId: string; mark: string; type?: string });
+          const hwData = (await getDocs(collection(db, 'submissions'))).docs.map(d => d.data() as { studentId: string; grade?: string; score?: number });
+          const achData = (await getDocs(collection(db, 'achievements'))).docs.map(d => d.data() as { studentId: string });
+          const congData = (await getDocs(collection(db, 'congratulations'))).docs.map(d => d.data() as { studentId: string });
+          await Promise.all(userList.map(stu => publish(computeFor(
+            stu,
+            journalData.filter(j => j.studentId === stu.uid),
+            hwData.filter(h => h.studentId === stu.uid),
+            achData.filter(a => a.studentId === stu.uid).length,
+            congData.filter(c => c.studentId === stu.uid).length,
+          ))));
+        } else {
+          const own = (c: string, field = 'studentId', val = user.uid) => getDocs(query(collection(db, c), where(field, '==', val))).then(s => s.docs.map(d => d.data() as any));
+          const [marks, hw, ach, cong] = await Promise.all([
+            own('journal_v2'), own('submissions', 'studentId', user.id || user.uid), own('achievements'), own('congratulations'),
+          ]);
+          await publish(computeFor(
+            { uid: user.uid, name: user.name || 'Tələbə', username: user.username, className: user.className || user.class || '—', avatar: user.avatar || user.photoURL },
+            marks, hw, ach.length, cong.length,
+          ));
+        }
 
         if (!isMounted) return;
 
-        // Compute stats for every student
-        const statsList: StudentStats[] = userList.map((stu) => {
-          const stuMarks = journalData.filter(j => j.studentId === stu.uid);
-          const stuHw = hwData.filter(h => h.studentId === stu.uid);
-          const stuAchCount = achData.filter(a => a.studentId === stu.uid).length;
-          const stuCongCount = congData.filter(c => c.studentId === stu.uid).length;
-
-          const { xp, fivesCount, foursCount, threesCount, twosCount, attendancePlusCount, attendanceMinusCount, gpa } = calculateStudentXP(
-            stuMarks,
-            stuHw,
-            stuAchCount,
-            stuCongCount
-          );
-
-          const rank = getRankByXP(xp);
-          const totalGrades = stuMarks.length + stuHw.length;
-
-          return {
-            uid: stu.uid,
-            name: stu.name,
-            username: stu.username,
-            className: stu.className,
-            avatar: stu.avatar,
-            xp,
-            fivesCount,
-            foursCount,
-            threesCount,
-            twosCount,
-            attendancePlusCount,
-            attendanceMinusCount,
-            rank,
-            league: rank,
-            totalGrades,
-            gpa,
-            streakDays: Math.min(30, Math.max(1, Math.floor(attendancePlusCount / 2) + 1))
-          };
+        const lbSnap = await getDocs(collection(db, 'leaderboard'));
+        const statsList: StudentStats[] = lbSnap.docs.map(d => {
+          const x = d.data() as any;
+          const rank = getRankByXP(x.xp || 0);
+          return { ...x, uid: d.id, rank, league: rank } as StudentStats;
         });
 
         // Sort descending by XP

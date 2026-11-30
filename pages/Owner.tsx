@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Users, Wallet, Clock, AlertCircle, Check, X, Copy, Bell, Loader2, Save } from 'lucide-react';
 import { addDoc, collection, doc, getDocs, onSnapshot, query, setDoc, updateDoc, where } from 'firebase/firestore';
@@ -255,7 +256,7 @@ export const Owner: React.FC<{ user: User }> = ({ user }) => {
               <button onClick={() => setReceipt(null)} className="p-1 text-muted hover:text-text"><X className="w-5 h-5" /></button>
             </div>
             {receipt.data === null ? <div className="py-16 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-muted" /></div>
-              : receipt.data ? <a href={receipt.data} target="_blank" rel="noreferrer"><img src={receipt.data} alt="Чек" className="w-full rounded-2xl bg-background" /></a>
+              : receipt.data ? <a href={safeUrl(receipt.data)} target="_blank" rel="noreferrer"><img src={safeUrl(receipt.data)} alt="Чек" className="w-full rounded-2xl bg-background" /></a>
               : <div className="py-10 text-center text-sm text-muted">Фото чека не найдено.</div>}
             {receipt.p.comment && <p className="text-sm text-muted">Комментарий: {receipt.p.comment}</p>}
             {receipt.p.status !== 'confirmed' && (

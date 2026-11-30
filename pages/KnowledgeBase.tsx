@@ -1,3 +1,4 @@
+import { safeUrl } from '../src/utils/url';
 
 import React, { useState, useEffect } from 'react';
 import { User } from '../types';
@@ -207,7 +208,7 @@ export const KnowledgeBase: React.FC<KnowledgeBaseProps> = ({ user }) => {
 
                             <div className="mt-8 flex items-center gap-3">
                                 <a 
-                                    href={resource.url} 
+                                    href={safeUrl(resource.url)} 
                                     target="_blank" 
                                     rel="noopener noreferrer"
                                     className="flex-1 bg-background border border-border hover:border-brand p-4 rounded-2xl flex items-center justify-center gap-2 text-[11px] font-semibold text-muted hover:text-brand transition-all"
