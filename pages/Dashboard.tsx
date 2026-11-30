@@ -326,7 +326,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user }) => {
                       <div className="text-[11px] text-muted">{typeLabel[hw.type] || 'Tapşırıq'}</div>
                       <div className="text-sm font-medium text-text truncate">{hw.subject || hw.title}</div>
                     </div>
-                    <div className="text-[11px] text-muted whitespace-nowrap">Son tarix: {formatDue(hw.dueDate)}</div>
+                    <div className="text-[11px] text-muted whitespace-nowrap">Срок: {formatDue(hw.dueDate)}</div>
                   </button>
                 ))}
               </div>
@@ -359,7 +359,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user }) => {
                     </div>
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-muted truncate">Müəllim: {c.teacherName}</span>
-                      <span className={`px-2 py-0.5 rounded-xl font-medium ${enrolled ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300' : 'bg-neutral-100 text-muted dark:bg-neutral-800'}`}>
+                      <span className={`px-2 py-0.5 rounded-xl font-medium whitespace-nowrap ${enrolled ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300' : 'bg-neutral-100 text-muted dark:bg-neutral-800'}`}>
                         {enrolled ? 'Qeydiyyatdasınız' : 'Açıqdır'}
                       </span>
                     </div>
