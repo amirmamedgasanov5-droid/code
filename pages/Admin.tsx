@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Search, Loader2, ShieldCheck, UserCheck, Database, Check, KeyRound, Copy, Trash2, UserPlus } from 'lucide-react';
+import { Eye, Search, Loader2, ShieldCheck, UserCheck, Database, Check, KeyRound, Copy, Trash2, UserPlus } from 'lucide-react';
 import { sendPasswordResetEmail } from 'firebase/auth';
 import { collection, onSnapshot, updateDoc, doc, setDoc, getDoc, addDoc, deleteDoc, query, where } from 'firebase/firestore';
 import { db, auth } from '../firebase';
@@ -8,6 +8,7 @@ import { ADMIN_EMAIL, isAdminUser } from '../src/utils/roles';
 import { handleFirestoreError, OperationType } from '../src/utils/firestoreError';
 import { Toast, ToastType } from '../components/Toast';
 import { groupLabel } from '../constants';
+import { startViewAs } from '../src/utils/viewAs';
 
 const ROLE_LABEL: Record<Role, string> = { student: 'Tələbə', teacher: 'Müəllim', admin: 'İdarəçi', parent: 'Valideyn' };
 
@@ -345,6 +346,12 @@ export const Admin: React.FC<{ user: User }> = ({ user }) => {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
+                  {!isAdminUser(u) && u.uid !== user.uid && (
+                    <button onClick={() => startViewAs(u)} className="btn-secondary !px-3 !py-1.5" title="Открыть платформу глазами этого пользователя">
+                      <Eye className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">Войти как</span>
+                    </button>
+                  )}
                   {u.role === 'student' && (
                     <button onClick={() => createInvite(u)} className="btn-secondary !px-3 !py-1.5" title="Valideyn üçün bir dəfəlik kod">
                       <UserPlus className="w-3.5 h-3.5" />

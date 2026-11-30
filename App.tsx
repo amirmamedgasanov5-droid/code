@@ -53,6 +53,8 @@ import { AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PendingScreen } from './components/PendingScreen';
 import { EmailVerifyBanner } from './components/EmailVerifyBanner';
+import { ViewAsBanner } from './components/ViewAsBanner';
+import { getViewAsId, onViewAsChange } from './src/utils/viewAs';
 import { getUiLang, onUiLangChange, startTranslator, stopTranslator } from './src/utils/uiLang';
 
 export default function App() {
@@ -60,7 +62,21 @@ export default function App() {
   const [uiLang, setUiLangState] = useState(getUiLang());
   useEffect(() => onUiLangChange(() => setUiLangState(getUiLang())), []);
   useEffect(() => { document.documentElement.lang = uiLang; startTranslator(uiLang); return () => stopTranslator(); }, [uiLang]);
-  const user = useMemo(() => (userBase ? { ...userBase, language: uiLang } : userBase), [userBase, uiLang]);
+  const realUser = useMemo(() => (userBase ? { ...userBase, language: uiLang } : userBase), [userBase, uiLang]);
+
+  // "Войти как": the administrator sees the platform exactly as the chosen user does.
+  const [viewAsId, setViewAsId] = useState<string | null>(getViewAsId());
+  const [viewAsDoc, setViewAsDoc] = useState<User | null>(null);
+  useEffect(() => onViewAsChange(() => setViewAsId(getViewAsId())), []);
+  useEffect(() => {
+    if (!viewAsId || !userBase || !isAdminUser(userBase) || viewAsId === userBase.uid) { setViewAsDoc(null); return; }
+    return onSnapshot(doc(db, 'users', viewAsId), s => {
+      if (!s.exists() || isAdminUser({ role: s.data().role, email: s.data().email })) { setViewAsDoc(null); return; }
+      setViewAsDoc({ ...s.data(), uid: s.id, id: s.data().id || s.id } as User);
+    }, () => setViewAsDoc(null));
+  }, [viewAsId, userBase?.uid]);
+  const viewing = !!viewAsDoc && !!realUser;
+  const user = useMemo(() => (viewAsDoc ? { ...viewAsDoc, language: uiLang } : realUser), [viewAsDoc, realUser, uiLang]);
   const [loading, setLoading] = useState(true);
   const [showSplash, setShowSplash] = useState(true);
   const [authChecked, setAuthChecked] = useState(false);
@@ -221,6 +237,7 @@ export default function App() {
   if (loading || showSplash) return <SplashScreen />;
 
   const handleLogout = () => {
+    try { sessionStorage.removeItem('view_as'); } catch {}
     localStorage.removeItem('isLoggedIn');
     localStorage.removeItem('squwiz_user');
     localStorage.removeItem('squwiz_token');
@@ -281,18 +298,20 @@ export default function App() {
               ${user.compactMode ? 'text-[0.9em]' : ''}
             `}
           >
-              <ThemeManager user={user} />
+              <ThemeManager user={realUser || user} />
+              {viewing && <ViewAsBanner target={user} />}
               {isAdminUser(user) && <EmailVerifyBanner />}
-              <ActivityTracker user={user} />
+              {!viewing && <ActivityTracker user={user} />}
               <Sidebar user={user} onLogout={handleLogout} collapsed={navCollapsed} onToggleCollapsed={toggleCollapsed} hideDesktop={topLayout} />
               {topLayout && <TopNav user={user} onLogout={handleLogout} />}
               
-              {!user.username && !isParentUser(user) && <UsernameSetup user={user} />}
+              {/* While the administrator is looking through somebody's eyes nothing may be written on their behalf automatically */}
+              {!viewing && !user.username && !isParentUser(user) && <UsernameSetup user={user} />}
 
-              {!isParentUser(user) && <Tutorial user={user} />}
-              <CongratulationsOverlay user={user} />
-              {!isParentUser(user) && <SurveyModal user={user} />}
-              {!isParentUser(user) && <SurveyAutoGrader user={user} />}
+              {!viewing && !isParentUser(user) && <Tutorial user={user} />}
+              {!viewing && <CongratulationsOverlay user={user} />}
+              {!viewing && !isParentUser(user) && <SurveyModal user={user} />}
+              {!viewing && !isParentUser(user) && <SurveyAutoGrader user={user} />}
               <main
                 className={
                   topLayout
