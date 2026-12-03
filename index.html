@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Football Tracker — разметка матча и рейтинги</title>
+<title>Football Tracker</title>
 <style>
-:root{--bg:#0f1419;--panel:#171e26;--panel2:#1f2833;--line:#2b3744;--tx:#e6edf3;--mut:#8b9bab;--acc:#2fbf71;--warn:#f5a524;--bad:#e5484d}
+:root{color-scheme:dark;--bg:#0f1419;--panel:#171e26;--panel2:#1f2833;--line:#2b3744;--tx:#e6edf3;--mut:#8b9bab;--acc:#2fbf71;--warn:#f5a524;--bad:#e5484d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
 header h1{font-size:16px;margin:0;margin-right:auto}
 .score{font-size:22px;font-weight:700;display:flex;gap:10px;align-items:center}
 .score small{font-size:12px;font-weight:400;color:var(--mut)}
 .clock{font:600 18px ui-monospace,Consolas,monospace;background:var(--panel2);padding:4px 10px;border-radius:6px}
-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:12px;padding:12px 16px;max-width:1500px;margin:0 auto}
-@media(max-width:900px){main{grid-template-columns:1fr}}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:12px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+main>section,.card{min-width:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 8px}
+input[type=text],input:not([type]){font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0;flex:1}
 button,select,input[type=file]{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
 button:hover{border-color:var(--acc)}
 button.on{background:var(--acc);color:#04210f;border-color:var(--acc);font-weight:600}
 button.danger:hover{border-color:var(--bad);color:var(--bad)}
 #cv{width:100%;display:block;border-radius:8px;touch-action:none;cursor:crosshair}
-video{width:100%;max-height:300px;background:#000;border-radius:8px;display:none;margin-bottom:8px}
+#vwrap{position:relative;margin-bottom:8px;display:none}
+video{width:100%;max-height:60vh;background:#000;border-radius:8px;display:block}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
 .hint{margin:8px 0;padding:8px 10px;border-radius:6px;background:var(--panel2);border-left:3px solid var(--acc);min-height:38px}
 .hint.busy{border-color:var(--warn)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -44,8 +48,8 @@ tr.sel{background:#2fbf7120}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .mvp{color:var(--warn)}
 .full{grid-column:1/-1}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:900px){.two{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 #varbox{display:none;margin-top:8px;padding:8px;background:var(--panel2);border-radius:6px;gap:6px;flex-direction:column}
 #varbox select{width:100%}
 .sttab td:nth-child(2){text-align:center}.sttab td:nth-child(3){text-align:center}
@@ -66,7 +70,12 @@ tr.sel{background:#2fbf7120}
         <label>🎬 Видео матча (необязательно): <input type="file" id="vf" accept="video/*"></label>
         <span style="color:var(--mut)">Если видео загружено, время событий берётся из него.</span>
       </div>
-      <video id="vid" controls></video>
+      <div id="vwrap"><video id="vid" controls playsinline></video><canvas id="ov"></canvas></div>
+      <div class="row" style="margin-bottom:8px">
+        <button id="lcam" class="on">📷 Камера (live)</button><button id="lvid">▶ Авто-трекинг видео</button>
+        <button id="lstop">⏹ Стоп</button><button id="lswap" title="Поменять команды местами, если цвета определились наоборот">⇄ Команды</button>
+        <span id="lst" style="color:var(--mut)"></span>
+      </div>
       <canvas id="cv"></canvas>
       <div class="hint" id="hint">Выберите событие справа, затем кликните игрока на поле (или в таблице). Игроков и мяч можно перетаскивать.</div>
     </div>
@@ -100,6 +109,11 @@ tr.sel{background:#2fbf7120}
         <button id="undo" class="danger">↶ Отменить последнее</button></span></h2>
       <div class="log" id="log"></div>
     </div>
+    <div class="card" id="edcard" style="margin-top:12px;display:none">
+      <h2>Редактирование</h2>
+      <div class="row"><input id="ed1" placeholder="Имя"><input id="ed2" placeholder="№" style="width:70px"><select id="ed3"><option>GK</option><option>DEF</option><option>MID</option><option>FWD</option></select>
+      <button id="edok" class="on">Сохранить</button><button id="edno">Закрыть</button></div>
+    </div>
     <div class="card" style="margin-top:12px">
       <h2>Данные</h2>
       <div class="row">
@@ -112,6 +126,7 @@ tr.sel{background:#2fbf7120}
   <section class="full two" id="tables"></section>
 </main>
 
+<script src="live.js"></script>
 <script>
 // ---------- Настройки рейтинга (можно менять) ----------
 const W={passOk:.04,passProg:.06,passFail:-.10,intercepted:.12,shotOn:.25,shotOff:-.05,goal:1.2,assist:.8,
@@ -345,7 +360,7 @@ function renderLog(c){
   if(!S.events.length){L.innerHTML='<div style="color:var(--mut)">Событий пока нет</div>';return}
   L.innerHTML=[...S.events].reverse().map(e=>{
     const cx=c.can.has(e.id);
-    return `<div><span class="t" data-t="${e.t}">${fmt(e.t)}</span><span class="d ${cx?'cx':''}">${esc(describe(e))}</span>${cx?'<span class="tag">VAR отмена</span>':''}${e.auto?'<span class="tag" style="background:#3e8cf4;color:#fff">авто</span>':''}<button data-del="${e.id}" class="danger" title="Удалить">✕</button></div>`
+    return `<div><span class="t" data-t="${e.t}">${fmt(e.t)}</span><span class="d ${cx?'cx':''}">${esc(describe(e))}</span>${cx?'<span class="tag">VAR отмена</span>':''}${e.review?'<span class="tag">проверить</span>':''}${e.auto?'<span class="tag" style="background:#3e8cf4;color:#fff">авто</span>':''}<button data-del="${e.id}" class="danger" title="Удалить">✕</button></div>`
   }).join('');
   L.querySelectorAll('[data-t]').forEach(s=>s.onclick=()=>{if(vidLoaded)vid.currentTime=+s.dataset.t});
   L.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.events=S.events.filter(e=>e.id!==+b.dataset.del);refresh()});
@@ -363,17 +378,23 @@ function renderTables(c){
     <div style="overflow:auto"><table><tr><th>#</th><th>Игрок</th><th>Поз</th><th>Рейтинг</th><th>Г/А</th><th>Пасы</th><th>Уд.</th><th>Сейв</th><th>Отб.</th><th>Фол</th><th></th></tr>${rows}</table></div></div>`}).join('');
   document.querySelectorAll('tr.pl').forEach(r=>r.onclick=e=>{if(e.target.dataset.ed)return;pick(+r.dataset.id)});
   document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editPlayer(+b.dataset.ed));
-  document.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>{const t=+b.dataset.tn,n=prompt('Название команды',S.teams[t].name);if(n){S.teams[t].name=n;refresh()}});
+  document.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>openEd('t',+b.dataset.tn));
 }
-function editPlayer(id){
-  const p=byId(id);
-  const name=prompt('Имя игрока',p.name);if(name===null)return;
-  const num=prompt('Номер',p.num);if(num===null)return;
-  const pos=prompt('Позиция (GK, DEF, MID, FWD)',p.pos);if(pos===null)return;
-  p.name=name||p.name;p.num=+num||p.num;
-  const P=pos.toUpperCase();if(['GK','DEF','MID','FWD'].includes(P))p.pos=P;
-  refresh();
+let edT=null;
+function openEd(kind,id){
+  edT={kind,id};const c=$('#edcard');c.style.display='';
+  if(kind==='p'){const p=byId(id);$('#ed1').value=p.name;$('#ed2').value=p.num;$('#ed3').value=p.pos;$('#ed2').style.display='';$('#ed3').style.display=''}
+  else{$('#ed1').value=S.teams[id].name;$('#ed2').style.display='none';$('#ed3').style.display='none'}
+  $('#ed1').focus();c.scrollIntoView({block:'nearest'});
 }
+$('#edno').onclick=()=>{$('#edcard').style.display='none';edT=null};
+$('#edok').onclick=()=>{
+  if(!edT)return;
+  if(edT.kind==='p'){const p=byId(edT.id);p.name=$('#ed1').value||p.name;p.num=+$('#ed2').value||p.num;p.pos=$('#ed3').value}
+  else S.teams[edT.id].name=$('#ed1').value||S.teams[edT.id].name;
+  $('#edcard').style.display='none';edT=null;refresh();
+};
+function editPlayer(id){openEd('p',id)}
 function renderStats(c){
   const a=c.tm[0],b=c.tm[1];
   const row=(n,x,y)=>`<tr><td>${x}</td><td style="text-align:center;color:var(--mut)">${n}</td><td style="text-align:right">${y}</td></tr>`;
@@ -396,13 +417,18 @@ function refresh(){
 setInterval(()=>{$('#clock').textContent=fmt(clock())},250);
 $('#tm').onclick=()=>{const t=S.timer;if(t.running){t.base=clock();t.running=false;$('#tm').textContent='▶ Таймер'}else{t.start=Date.now();t.running=true;$('#tm').textContent='⏸ Пауза'}save()};
 $('#tmr').onclick=()=>{S.timer={running:false,base:0,start:0};$('#tm').textContent='▶ Таймер';save()};
-$('#vf').onchange=e=>{const f=e.target.files[0];if(!f)return;vid.src=URL.createObjectURL(f);vid.style.display='block';vidLoaded=true;$('#tm').disabled=true;$('#tmr').disabled=true;resize()};
-function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$('#vf').onchange=e=>{const f=e.target.files[0];if(!f)return;vid.src=URL.createObjectURL(f);$('#vwrap').style.display='block';vidLoaded=true;$('#tm').disabled=true;$('#tmr').disabled=true;resize()};
+function dl(name,text){
+  let b=$('#expbox');if(!b){b=document.createElement('div');b.id='expbox';b.style.marginTop='8px';b.innerHTML='<div class="row"><b id="expn"></b><button id="expcp">Копировать</button></div><textarea id="expt" readonly style="width:100%;height:140px;margin-top:6px;background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:6px"></textarea>';$('#expj').parentElement.after(b);
+    $('#expcp').onclick=()=>{const t=$('#expt');t.select();navigator.clipboard.writeText(t.value).then(()=>{$('#expcp').textContent='Скопировано'},()=>{})}}
+  $('#expn').textContent=name;$('#expt').value=text;$('#expcp').textContent='Копировать'}
 $('#expj').onclick=()=>dl('match.json',JSON.stringify({state:S,result:calc().st},null,1),'application/json');
 $('#expc').onclick=()=>{const c=calc();let s='team,num,name,pos,rating,goals,assists,passes,pass_ok,shots,on_target,saves,tackles,interceptions,fouls,yellow,red\n';
   S.players.forEach(p=>{const v=c.st[p.id];s+=[S.teams[p.t].name,p.num,p.name,p.pos,v.r.toFixed(2),v.g,v.a,v.pass,v.ok,v.sh,v.sot,v.sv,v.tk,v.ic,v.fl,v.yc,v.rc].join(',')+'\n'});
   dl('ratings.csv',s,'text/csv')};
-$('#rst').onclick=()=>{if(confirm('Начать новый матч? Все события будут удалены.')){S=fresh();pend=null;selId=null;refresh()}};
+let rstArm=0;$('#rst').onclick=()=>{
+  if(!rstArm){rstArm=1;$('#rst').textContent='Точно? Нажмите ещё раз';setTimeout(()=>{rstArm=0;$('#rst').textContent='Новый матч'},3000);return}
+  rstArm=0;$('#rst').textContent='Новый матч';S=fresh();pend=null;selId=null;refresh()};
 $('#imp').onclick=()=>$('#impf').click();
 $('#impf').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;const J=JSON.parse(await f.text()),map={};
@@ -421,6 +447,47 @@ $('#impf').onchange=async e=>{
   S.events.sort((a,b)=>a.t-b.t);refresh();setHint(`🤖 Импортировано ${n} событий. Проверьте их по видео (клик по времени), лишние удалите ✕, фолы и VAR добавьте вручную.`);
   e.target.value='';
 };
+// ---------- Live-трекинг (TensorFlow.js) ----------
+const trSlot={};
+function slot(id,team){
+  if(trSlot[id])return trSlot[id];
+  const used=new Set(Object.values(trSlot));
+  const pool=S.players.filter(p=>p.t===team&&!used.has(p.id)).sort((a,b)=>(a.pos==='GK')-(b.pos==='GK'));
+  return pool[0]?(trSlot[id]=pool[0].id):null;
+}
+const liveCfg=()=>({video:vid,overlay:$('#ov'),colors:[S.teams[0].c,S.teams[1].c],time:clock,
+  status:t=>{$('#lst').textContent=t},
+  onLost:id=>{delete trSlot[id]},
+  onFrame:f=>{
+    let n=0;
+    for(const tr of f.tracks){if(!tr.seen||tr.team==null)continue;const pid=slot(tr.id,tr.team);if(!pid)continue;
+      const p=byId(pid);p.x=clamp(tr.cx/f.vw*PW,0,PW);p.y=clamp(tr.fy/f.vh*PH,0,PH);tr.label='#'+p.num;n++}
+    if(f.ball){S.ball.x=clamp(f.ball.x/f.vw*PW,0,PW);S.ball.y=clamp(f.ball.y/f.vh*PH,0,PH)}
+    $('#lst').textContent=`Идёт трекинг: игроков ${n}, мяч ${f.ball?'виден':'не виден'}`;draw();
+  },
+  onEvent:ev=>{
+    const A=byId(trSlot[ev.a]);if(!A)return;const B=ev.b!=null?byId(trSlot[ev.b]):null;
+    if(ev.b!=null&&!B)return;
+    const o={id:++S.nid,type:ev.type,t:ev.t,a:A.id,ax:A.x,ay:A.y,auto:true};
+    if(B){o.b=B.id;o.bx=B.x;o.by=B.y}if(ev.review)o.review=true;
+    S.events.push(o);refresh();setHint('🤖 '+describe(o)+(ev.review?' — проверьте и удалите ✕, если ошибка':''));
+  }});
+async function liveGo(fn){
+  try{await fn()}catch(e){$('#lst').textContent='⚠ '+(e&&e.message||e)}
+}
+$('#lcam').onclick=()=>liveGo(async()=>{
+  if(Live.isRunning())Live.stop();
+  $('#vwrap').style.display='block';vidLoaded=false;$('#tm').disabled=false;$('#tmr').disabled=false;
+  vid.removeAttribute('src');vid.controls=false;
+  await Live.startCamera(liveCfg());
+  if(!S.timer.running){S.timer.start=Date.now();S.timer.running=true;$('#tm').textContent='⏸ Пауза'}resize();
+});
+$('#lvid').onclick=()=>liveGo(async()=>{
+  if(!vidLoaded)throw new Error('Сначала выберите видеофайл выше');
+  if(Live.isRunning())Live.stop();await Live.startVideo(liveCfg());
+});
+$('#lstop').onclick=()=>{Live.stop();$('#lst').textContent='Трекинг остановлен';save()};
+$('#lswap').onclick=()=>Live.swapTeams();
 window.addEventListener('resize',resize);
 refresh();resize();
 </script>
