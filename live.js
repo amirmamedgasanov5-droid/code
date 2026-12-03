@@ -3,7 +3,7 @@
    ручное указание мяча (шаблонный трекер), «следить только за одной командой».
    События: пасы, перехваты, дриблинг, удары, сейвы, голы, предполагаемые фолы. */
 const Live=(()=>{
-  const LIBS=['lib/ort.wasm.min.js','https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js'];
+  const LIBS=['lib/ort.wasm.min.js','https://cdn.jsdelivr.net/npm/onnxruntime-web@1.16.3/dist/ort.wasm.min.js'];
   const MODELS={640:'models/yolov8n.onnx',416:'models/yolov8n-416.onnx'};
   let N=640,sess={};
   let running=false,stream=null,cfg=null,vid=null;
