@@ -9,3 +9,8 @@
   <a href="https://aistudio.google.com/apps">Start building</a>
 
 </div>
+
+## Авто-трекинг по видео (tracker.py)
+`pip install ultralytics opencv-python scikit-learn`, затем `python tracker.py match.mp4 --out events.json` —
+выделите зону ворот, получите события (пасы, перехваты, удары, голы, сейвы). В `index.html` → «🤖 Импорт авто-событий».
+Работает в пикселях кадра, поэтому годится и для ракурса «видны только ворота». Фолы/офсайды/VAR — вручную.

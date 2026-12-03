@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Tracker — разметка матча и рейтинги</title>
+<style>
+:root{--bg:#0f1419;--panel:#171e26;--panel2:#1f2833;--line:#2b3744;--tx:#e6edf3;--mut:#8b9bab;--acc:#2fbf71;--warn:#f5a524;--bad:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;margin-right:auto}
+.score{font-size:22px;font-weight:700;display:flex;gap:10px;align-items:center}
+.score small{font-size:12px;font-weight:400;color:var(--mut)}
+.clock{font:600 18px ui-monospace,Consolas,monospace;background:var(--panel2);padding:4px 10px;border-radius:6px}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:12px;padding:12px 16px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 8px}
+button,select,input[type=file]{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:#04210f;border-color:var(--acc);font-weight:600}
+button.danger:hover{border-color:var(--bad);color:var(--bad)}
+#cv{width:100%;display:block;border-radius:8px;touch-action:none;cursor:crosshair}
+video{width:100%;max-height:300px;background:#000;border-radius:8px;display:none;margin-bottom:8px}
+.hint{margin:8px 0;padding:8px 10px;border-radius:6px;background:var(--panel2);border-left:3px solid var(--acc);min-height:38px}
+.hint.busy{border-color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.log{max-height:300px;overflow:auto;font-size:13px}
+.log div{display:flex;gap:8px;padding:4px 2px;border-bottom:1px solid var(--line);align-items:center}
+.log .t{font-family:ui-monospace,Consolas,monospace;color:var(--mut);cursor:pointer}
+.log .d{flex:1}
+.log .cx{text-decoration:line-through;opacity:.5}
+.tag{font-size:11px;padding:1px 6px;border-radius:10px;background:var(--warn);color:#241700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:12px}
+tr.pl{cursor:pointer}
+tr.pl:hover{background:var(--panel2)}
+tr.sel{background:#2fbf7120}
+.bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.r{font-weight:700;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.mvp{color:var(--warn)}
+.full{grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+#varbox{display:none;margin-top:8px;padding:8px;background:var(--panel2);border-radius:6px;gap:6px;flex-direction:column}
+#varbox select{width:100%}
+.sttab td:nth-child(2){text-align:center}.sttab td:nth-child(3){text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚽ Football Tracker</h1>
+  <div class="score"><span id="n0"></span><span id="sc">0 : 0</span><span id="n1"></span></div>
+  <div class="clock" id="clock">00:00</div>
+  <button id="tm">▶ Таймер</button>
+  <button id="tmr" title="Сбросить таймер">⟲</button>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <label>🎬 Видео матча (необязательно): <input type="file" id="vf" accept="video/*"></label>
+        <span style="color:var(--mut)">Если видео загружено, время событий берётся из него.</span>
+      </div>
+      <video id="vid" controls></video>
+      <canvas id="cv"></canvas>
+      <div class="hint" id="hint">Выберите событие справа, затем кликните игрока на поле (или в таблице). Игроков и мяч можно перетаскивать.</div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>Сравнение команд</h2>
+      <div id="stats"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Событие</h2>
+      <div class="grid" id="evb"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="skip" style="display:none">Без ассиста</button>
+        <button id="cancel" style="display:none" class="danger">Отмена (Esc)</button>
+      </div>
+      <div id="varbox">
+        <b>VAR-проверка</b>
+        <select id="vref"></select>
+        <select id="vreason">
+          <option>Гол / нарушение в атаке</option><option>Пенальти</option>
+          <option>Прямая красная карточка</option><option>Ошибка в идентификации игрока</option>
+        </select>
+        <select id="vdec"><option value="confirm">Решение судьи подтверждено</option><option value="cancel">Решение ОТМЕНЕНО</option></select>
+        <div class="row"><button id="vok" class="on">Записать VAR</button><button id="vno">Закрыть</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>Лента событий <span class="row" style="display:inline-flex;float:right;margin-top:-4px">
+        <button id="undo" class="danger">↶ Отменить последнее</button></span></h2>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>Данные</h2>
+      <div class="row">
+        <button id="expj">⬇ JSON</button><button id="expc">⬇ CSV рейтингов</button>
+        <button id="imp">🤖 Импорт авто-событий</button><input type="file" id="impf" accept=".json" style="display:none"><button id="rst" class="danger">Новый матч</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="full two" id="tables"></section>
+</main>
+
+<script>
+// ---------- Настройки рейтинга (можно менять) ----------
+const W={passOk:.04,passProg:.06,passFail:-.10,intercepted:.12,shotOn:.25,shotOff:-.05,goal:1.2,assist:.8,
+  save:.5,conceded:-.15,tackle:.25,interception:.25,clearance:.15,dribble:.2,foul:-.25,fouled:.1,
+  yellow:-.5,red:-2.5,offside:-.15,ownGoal:-1.5,base:6};
+const PW=105,PH=68;
+
+// ---------- Типы событий ----------
+const EV={
+  pass:{l:'Пас',s:[{k:'b',p:'Кому пас? Игрок своей команды — точный пас, игрок соперника — перехват'}]},
+  shot_on:{l:'Удар в створ',s:[]},
+  shot_off:{l:'Удар мимо',s:[]},
+  goal:{l:'ГОЛ',s:[{k:'b',p:'Кто отдал голевой пас? (или «Без ассиста»)',opt:true}]},
+  owngoal:{l:'Автогол',s:[]},
+  save:{l:'Сейв вратаря',s:[],gk:true},
+  tackle:{l:'Отбор',s:[]},
+  interception:{l:'Перехват',s:[]},
+  clearance:{l:'Вынос',s:[]},
+  dribble:{l:'Обводка',s:[]},
+  foul:{l:'Фол',s:[{k:'b',p:'Против кого фол? (игрок соперника)'}]},
+  yellow:{l:'Жёлтая',s:[]},
+  red:{l:'Красная',s:[]},
+  offside:{l:'Офсайд',s:[]},
+  var:{l:'🖥 VAR',s:[]}
+};
+
+// ---------- Состояние ----------
+function fresh(){
+  const F=[[5,34,'GK'],[22,10,'DEF'],[20,25,'DEF'],[20,43,'DEF'],[22,58,'DEF'],[45,10,'MID'],[42,26,'MID'],[42,42,'MID'],[45,58,'MID'],[65,26,'FWD'],[65,42,'FWD']];
+  const players=[];
+  for(const t of [0,1])F.forEach(([x,y,pos],i)=>players.push({id:t*11+i+1,t,num:i+1,name:'Игрок '+(i+1),pos,x:t?PW-x:x,y}));
+  return {teams:[{name:'Хозяева',c:'#e5484d'},{name:'Гости',c:'#3e8cf4'}],players,events:[],nid:0,ball:{x:52.5,y:34},timer:{running:false,base:0,start:0}};
+}
+let S=fresh();
+try{const j=localStorage.getItem('ftracker');if(j)S=JSON.parse(j)}catch(e){}
+const save=()=>{try{localStorage.setItem('ftracker',JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=id=>S.players.find(p=>p.id===id);
+const lab=id=>{const p=byId(id);return p?`#${p.num} ${p.name}`:'?'};
+const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+let pend=null, selId=null, vidLoaded=false;
+const vid=$('#vid');
+const clock=()=>vidLoaded?vid.currentTime:(S.timer.running?S.timer.base+(Date.now()-S.timer.start)/1000:S.timer.base);
+
+// ---------- Расчёт рейтингов ----------
+function calc(){
+  const can=new Set(S.events.filter(e=>e.type==='var'&&e.dec==='cancel').map(e=>e.ref));
+  const st={};S.players.forEach(p=>st[p.id]={d:0,n:0,pass:0,ok:0,sh:0,sot:0,g:0,a:0,sv:0,tk:0,ic:0,fl:0,fw:0,yc:0,rc:0,of:0,og:0});
+  const tm=[0,1].map(()=>({g:0,sh:0,sot:0,pass:0,ok:0,fl:0,yc:0,rc:0,of:0,sv:0}));
+  const gk=t=>S.players.find(p=>p.t===t&&p.pos==='GK');
+  const add=(id,k,v)=>{if(st[id]){st[id].d+=v;st[id].n++}};
+  let vars=0,over=0;
+  for(const e of S.events){
+    if(e.type==='var'){vars++;if(e.dec==='cancel')over++;continue}
+    if(can.has(e.id))continue;
+    const A=byId(e.a),B=byId(e.b);if(!A)continue;const s=st[A.id],T=tm[A.t];
+    switch(e.type){
+      case 'pass':{s.pass++;T.pass++;
+        if(B&&B.t===A.t){s.ok++;T.ok++;const dx=A.t===0?e.bx-e.ax:e.ax-e.bx;add(A.id,0,dx>=10?W.passProg:W.passOk)}
+        else{add(A.id,0,W.passFail);if(B){st[B.id].ic++;add(B.id,0,W.intercepted)}}break}
+      case 'shot_on':s.sh++;s.sot++;T.sh++;T.sot++;add(A.id,0,W.shotOn);break;
+      case 'shot_off':s.sh++;T.sh++;add(A.id,0,W.shotOff);break;
+      case 'goal':s.sh++;s.sot++;s.g++;T.sh++;T.sot++;T.g++;add(A.id,0,W.goal);
+        if(B){st[B.id].a++;add(B.id,0,W.assist)}
+        {const k=gk(1-A.t);if(k)add(k.id,0,W.conceded)}break;
+      case 'owngoal':s.og++;tm[1-A.t].g++;add(A.id,0,W.ownGoal);{const k=gk(A.t);if(k&&k.id!==A.id)add(k.id,0,W.conceded)}break;
+      case 'save':s.sv++;T.sv++;add(A.id,0,W.save);break;
+      case 'tackle':s.tk++;add(A.id,0,W.tackle);break;
+      case 'interception':s.ic++;add(A.id,0,W.interception);break;
+      case 'clearance':add(A.id,0,W.clearance);break;
+      case 'dribble':add(A.id,0,W.dribble);break;
+      case 'foul':s.fl++;T.fl++;add(A.id,0,W.foul);if(B){st[B.id].fw++;add(B.id,0,W.fouled)}break;
+      case 'yellow':s.yc++;T.yc++;add(A.id,0,W.yellow);break;
+      case 'red':s.rc++;T.rc++;add(A.id,0,W.red);break;
+      case 'offside':s.of++;T.of++;add(A.id,0,W.offside);break;
+    }
+  }
+  for(const id in st)st[id].r=clamp(W.base+st[id].d,1,10);
+  return {st,tm,score:[tm[0].g,tm[1].g],can,vars,over};
+}
+
+// ---------- Поле ----------
+const cv=$('#cv'),ctx=cv.getContext('2d');
+let sc=8,dpr=1;
+function resize(){
+  const w=cv.parentElement.clientWidth-20;dpr=window.devicePixelRatio||1;
+  cv.style.width=w+'px';cv.style.height=(w*PH/PW)+'px';
+  cv.width=w*dpr;cv.height=w*PH/PW*dpr;sc=cv.width/PW;draw();
+}
+const X=v=>v*sc;
+function drawPitch(){
+  ctx.fillStyle='#2d8a4e';ctx.fillRect(0,0,cv.width,cv.height);
+  for(let i=0;i<10;i++){if(i%2){ctx.fillStyle='rgba(255,255,255,.04)';ctx.fillRect(X(i*10.5),0,X(10.5),cv.height)}}
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=Math.max(1,sc*.18);
+  const r=(x,y,w,h)=>ctx.strokeRect(X(x),X(y),X(w),X(h));
+  r(0,0,PW,PH);ctx.beginPath();ctx.moveTo(X(PW/2),0);ctx.lineTo(X(PW/2),X(PH));ctx.stroke();
+  ctx.beginPath();ctx.arc(X(PW/2),X(PH/2),X(9.15),0,7);ctx.stroke();
+  r(0,PH/2-20.16,16.5,40.32);r(PW-16.5,PH/2-20.16,16.5,40.32);
+  r(0,PH/2-9.16,5.5,18.32);r(PW-5.5,PH/2-9.16,5.5,18.32);
+  r(-2,PH/2-3.66,2,7.32);r(PW,PH/2-3.66,2,7.32);
+}
+function arrow(x1,y1,x2,y2,col,dash){
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=Math.max(1.5,sc*.22);ctx.setLineDash(dash?[sc,sc*.6]:[]);
+  ctx.beginPath();ctx.moveTo(X(x1),X(y1));ctx.lineTo(X(x2),X(y2));ctx.stroke();ctx.setLineDash([]);
+  const a=Math.atan2(y2-y1,x2-x1),h=sc*1.4;
+  ctx.beginPath();ctx.moveTo(X(x2),X(y2));ctx.lineTo(X(x2)-h*Math.cos(a-.4),X(y2)-h*Math.sin(a-.4));
+  ctx.lineTo(X(x2)-h*Math.cos(a+.4),X(y2)-h*Math.sin(a+.4));ctx.fill();
+}
+function draw(){
+  drawPitch();
+  const can=calc().can;
+  const evs=S.events.filter(e=>e.type!=='var'&&!can.has(e.id)).slice(-10);
+  evs.forEach((e,i)=>{
+    ctx.globalAlpha=.25+.75*(i+1)/evs.length;
+    if(e.type==='pass'&&e.bx!=null){const B=byId(e.b),A=byId(e.a);arrow(e.ax,e.ay,e.bx,e.by,B&&A&&B.t===A.t?'#9dffb5':'#ff8a8a')}
+    else if(e.type==='goal'||e.type==='shot_on'||e.type==='shot_off'){const A=byId(e.a);if(A)arrow(e.ax,e.ay,A.t?0:PW,PH/2,e.type==='goal'?'#ffe066':'#ffffff',true)}
+    ctx.globalAlpha=1;
+  });
+  for(const p of S.players){
+    const R=sc*1.9;ctx.beginPath();ctx.arc(X(p.x),X(p.y),R,0,7);
+    ctx.fillStyle=S.teams[p.t].c;ctx.fill();
+    ctx.lineWidth=p.pos==='GK'?sc*.45:sc*.2;ctx.strokeStyle=p.pos==='GK'?'#ffd84d':'#fff';ctx.stroke();
+    if(pend&&pend.actor===p.id||selId===p.id){ctx.beginPath();ctx.arc(X(p.x),X(p.y),R+sc*.8,0,7);ctx.strokeStyle='#fff';ctx.lineWidth=sc*.3;ctx.stroke()}
+    ctx.fillStyle='#fff';ctx.font=`700 ${sc*1.7}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(p.num,X(p.x),X(p.y)+sc*.1);
+  }
+  ctx.beginPath();ctx.arc(X(S.ball.x),X(S.ball.y),sc*1.1,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=sc*.3;ctx.strokeStyle='#111';ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.7)';ctx.font=`${sc*1.6}px system-ui`;
+  ctx.textAlign='left';ctx.fillText(S.teams[0].name+' →',X(1),X(2.5));ctx.textAlign='right';ctx.fillText('← '+S.teams[1].name,X(PW-1),X(2.5));
+}
+
+// ---------- Ввод на поле ----------
+const mpos=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*PW,y:(e.clientY-b.top)/b.height*PH}};
+function hit(p){
+  if(Math.hypot(p.x-S.ball.x,p.y-S.ball.y)<1.8)return{ball:true};
+  let best=null,bd=2.6;
+  for(const q of S.players){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<bd){bd=d;best=q}}
+  return best?{pl:best}:null;
+}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={h:hit(mpos(e)),sx:e.clientX,sy:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;
+  if(drag.moved&&drag.h){const p=mpos(e),o=drag.h.ball?S.ball:drag.h.pl;o.x=clamp(p.x,0,PW);o.y=clamp(p.y,0,PH);draw()}
+});
+cv.addEventListener('pointerup',e=>{
+  if(!drag)return;const d=drag;drag=null;
+  if(d.moved){save();return}
+  const p=mpos(e);
+  if(d.h&&d.h.pl)pick(d.h.pl.id);
+  else if(!d.h){S.ball.x=clamp(p.x,0,PW);S.ball.y=clamp(p.y,0,PH);draw();save()}
+});
+
+// ---------- Логика событий ----------
+function setHint(t,busy){const h=$('#hint');h.textContent=t;h.classList.toggle('busy',!!busy)}
+function buildButtons(){
+  $('#evb').innerHTML=Object.entries(EV).map(([k,v])=>`<button data-k="${k}" class="${pend&&pend.type===k?'on':''}">${v.l}</button>`).join('');
+  $('#evb').querySelectorAll('button').forEach(b=>b.onclick=()=>startEvent(b.dataset.k));
+}
+function startEvent(k){
+  if(k==='var'){cancelPend();openVar();return}
+  closeVar();pend={type:k,actor:null,step:0};
+  setHint(`${EV[k].l}: кликните игрока, который совершил действие`+(EV[k].gk?' (вратарь)':''),true);
+  $('#cancel').style.display='';$('#skip').style.display='none';buildButtons();draw();
+}
+function cancelPend(){pend=null;$('#cancel').style.display='none';$('#skip').style.display='none';setHint('Выберите событие справа, затем кликните игрока на поле (или в таблице).');buildButtons();draw()}
+function toast(t){setHint('⚠ '+t,true)}
+function pick(id){
+  const p=byId(id);selId=id;
+  if(!pend){setHint(`Выбран ${lab(id)} (${S.teams[p.t].name}, ${p.pos}). Выберите событие.`);refresh();return}
+  const def=EV[pend.type];
+  if(pend.actor==null){
+    if(def.gk&&p.pos!=='GK')return toast('Сейв может записать только вратарь (поз. GK)');
+    pend.actor=id;
+    if(!def.s.length)return commit();
+    $('#skip').style.display=def.s[0].opt?'':'none';
+    setHint(`${lab(id)} → ${def.s[0].p}`,true);draw();return;
+  }
+  const A=byId(pend.actor);
+  if(id===pend.actor)return toast('Нужен другой игрок');
+  if(pend.type==='foul'&&p.t===A.t)return toast('Фол: выберите игрока команды соперника');
+  if(pend.type==='goal'&&p.t!==A.t)return toast('Ассистент должен быть из той же команды');
+  pend.b=id;commit();
+}
+$('#skip').onclick=()=>{if(pend&&pend.actor!=null)commit()};
+$('#cancel').onclick=cancelPend;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cancelPend();closeVar()}if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}});
+function commit(){
+  const A=byId(pend.actor),B=pend.b?byId(pend.b):null;
+  const ev={id:++S.nid,type:pend.type,t:clock(),a:A.id,ax:A.x,ay:A.y};
+  if(B){ev.b=B.id;ev.bx=B.x;ev.by=B.y}
+  S.ball.x=B?B.x:A.x;S.ball.y=B?B.y:A.y;
+  S.events.push(ev);
+  const type=EV[pend.type].l;pend=null;
+  $('#cancel').style.display='none';$('#skip').style.display='none';
+  buildButtons();refresh();setHint('✔ Записано: '+type+' — '+lab(ev.a)+'. Следующее событие?')
+}
+function undo(){if(!S.events.length)return;S.events.pop();refresh()}
+$('#undo').onclick=undo;
+
+// ---------- VAR ----------
+function openVar(){
+  const evs=S.events.filter(e=>e.type!=='var').slice(-20).reverse();
+  if(!evs.length)return toast('Пока нечего проверять — сначала запишите событие');
+  $('#vref').innerHTML=evs.map(e=>`<option value="${e.id}">${fmt(e.t)} — ${esc(describe(e))}</option>`).join('');
+  $('#varbox').style.display='flex';setHint('VAR: выберите проверяемый эпизод и решение',true);
+}
+function closeVar(){$('#varbox').style.display='none'}
+$('#vno').onclick=()=>{closeVar();cancelPend()};
+$('#vok').onclick=()=>{
+  S.events.push({id:++S.nid,type:'var',t:clock(),ref:+$('#vref').value,reason:$('#vreason').value,dec:$('#vdec').value});
+  closeVar();refresh();setHint('✔ VAR записан'+($('#vdec').value==='cancel'?': эпизод отменён, статистика и рейтинг пересчитаны':''));
+};
+
+// ---------- Отображение ----------
+function describe(e){
+  if(e.type==='var'){const r=S.events.find(x=>x.id===e.ref);return `VAR (${e.reason}): ${r?describe(r):'—'} → ${e.dec==='cancel'?'ОТМЕНЕНО':'подтверждено'}`}
+  const n=EV[e.type].l;
+  if(e.type==='pass'){const A=byId(e.a),B=byId(e.b);return `${n}: ${lab(e.a)} → ${lab(e.b)} ${A&&B&&A.t===B.t?'✓':'✗ перехват'}`}
+  if(e.type==='goal')return `⚽ ГОЛ: ${lab(e.a)}`+(e.b?` (ассист ${lab(e.b)})`:'');
+  if(e.type==='foul')return `${n}: ${lab(e.a)} на ${lab(e.b)}`;
+  return `${n}: ${lab(e.a)}`;
+}
+function renderLog(c){
+  const L=$('#log');
+  if(!S.events.length){L.innerHTML='<div style="color:var(--mut)">Событий пока нет</div>';return}
+  L.innerHTML=[...S.events].reverse().map(e=>{
+    const cx=c.can.has(e.id);
+    return `<div><span class="t" data-t="${e.t}">${fmt(e.t)}</span><span class="d ${cx?'cx':''}">${esc(describe(e))}</span>${cx?'<span class="tag">VAR отмена</span>':''}${e.auto?'<span class="tag" style="background:#3e8cf4;color:#fff">авто</span>':''}<button data-del="${e.id}" class="danger" title="Удалить">✕</button></div>`
+  }).join('');
+  L.querySelectorAll('[data-t]').forEach(s=>s.onclick=()=>{if(vidLoaded)vid.currentTime=+s.dataset.t});
+  L.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.events=S.events.filter(e=>e.id!==+b.dataset.del);refresh()});
+}
+function renderTables(c){
+  const mvp=Object.entries(c.st).filter(([,v])=>v.n).sort((a,b)=>b[1].r-a[1].r)[0];
+  $('#tables').innerHTML=[0,1].map(t=>{
+    const rows=S.players.filter(p=>p.t===t).map(p=>{const s=c.st[p.id];
+      const col=s.r>=7.5?'#2fbf71':s.r>=6.5?'#9bd36b':s.r>=5.5?'#f5a524':'#e5484d';
+      const acc=s.pass?Math.round(s.ok/s.pass*100)+'%':'–';
+      return `<tr class="pl ${selId===p.id?'sel':''}" data-id="${p.id}"><td>${p.num}</td><td>${esc(p.name)} <button data-ed="${p.id}" style="padding:0 5px" title="Изменить имя/номер/позицию">✎</button>${mvp&&mvp[0]==p.id?' <span class="mvp">★ MVP</span>':''}</td><td>${p.pos}</td>
+      <td><span class="bar" style="width:${s.r*6}px;background:${col}"></span><span class="r">${s.n?s.r.toFixed(1):'–'}</span></td>
+      <td>${s.g||''}${s.a?'+'+s.a+'А':''}</td><td>${acc}</td><td>${s.sot||''}${s.sh?'/'+s.sh:''}</td><td>${s.sv||''}</td><td>${s.tk+s.ic||''}</td><td>${s.fl||''}</td><td>${s.yc?'🟨':''}${s.rc?'🟥':''}</td></tr>`}).join('');
+    return `<div class="card"><h2><span class="dot" style="background:${S.teams[t].c}"></span>${esc(S.teams[t].name)} <button data-tn="${t}" style="padding:0 5px">✎</button></h2>
+    <div style="overflow:auto"><table><tr><th>#</th><th>Игрок</th><th>Поз</th><th>Рейтинг</th><th>Г/А</th><th>Пасы</th><th>Уд.</th><th>Сейв</th><th>Отб.</th><th>Фол</th><th></th></tr>${rows}</table></div></div>`}).join('');
+  document.querySelectorAll('tr.pl').forEach(r=>r.onclick=e=>{if(e.target.dataset.ed)return;pick(+r.dataset.id)});
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editPlayer(+b.dataset.ed));
+  document.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>{const t=+b.dataset.tn,n=prompt('Название команды',S.teams[t].name);if(n){S.teams[t].name=n;refresh()}});
+}
+function editPlayer(id){
+  const p=byId(id);
+  const name=prompt('Имя игрока',p.name);if(name===null)return;
+  const num=prompt('Номер',p.num);if(num===null)return;
+  const pos=prompt('Позиция (GK, DEF, MID, FWD)',p.pos);if(pos===null)return;
+  p.name=name||p.name;p.num=+num||p.num;
+  const P=pos.toUpperCase();if(['GK','DEF','MID','FWD'].includes(P))p.pos=P;
+  refresh();
+}
+function renderStats(c){
+  const a=c.tm[0],b=c.tm[1];
+  const row=(n,x,y)=>`<tr><td>${x}</td><td style="text-align:center;color:var(--mut)">${n}</td><td style="text-align:right">${y}</td></tr>`;
+  const acc=t=>t.pass?Math.round(t.ok/t.pass*100)+'%':'–';
+  const tot=a.pass+b.pass,pos=tot?Math.round(a.pass/tot*100):50;
+  $('#stats').innerHTML=`<table class="sttab">
+   <tr><th>${esc(S.teams[0].name)}</th><th style="text-align:center">&nbsp;</th><th style="text-align:right">${esc(S.teams[1].name)}</th></tr>
+   ${row('Голы',a.g,b.g)}${row('Удары (в створ)',`${a.sh} (${a.sot})`,`${b.sh} (${b.sot})`)}${row('Пасы',a.pass,b.pass)}${row('Точность пасов',acc(a),acc(b))}
+   ${row('Владение (по пасам)',pos+'%',(100-pos)+'%')}${row('Сейвы вратарей',a.sv,b.sv)}${row('Фолы',a.fl,b.fl)}${row('Жёлтые',a.yc,b.yc)}${row('Красные',a.rc,b.rc)}${row('Офсайды',a.of,b.of)}
+  </table><div style="margin-top:6px;color:var(--mut)">VAR: проверок ${c.vars}, решений отменено ${c.over}</div>`;
+}
+function refresh(){
+  const c=calc();
+  $('#n0').innerHTML=`<small>${esc(S.teams[0].name)}</small>`;$('#n1').innerHTML=`<small>${esc(S.teams[1].name)}</small>`;
+  $('#sc').textContent=c.score[0]+' : '+c.score[1];
+  buildButtons();renderLog(c);renderTables(c);renderStats(c);draw();save();
+}
+
+// ---------- Таймер, видео, экспорт ----------
+setInterval(()=>{$('#clock').textContent=fmt(clock())},250);
+$('#tm').onclick=()=>{const t=S.timer;if(t.running){t.base=clock();t.running=false;$('#tm').textContent='▶ Таймер'}else{t.start=Date.now();t.running=true;$('#tm').textContent='⏸ Пауза'}save()};
+$('#tmr').onclick=()=>{S.timer={running:false,base:0,start:0};$('#tm').textContent='▶ Таймер';save()};
+$('#vf').onchange=e=>{const f=e.target.files[0];if(!f)return;vid.src=URL.createObjectURL(f);vid.style.display='block';vidLoaded=true;$('#tm').disabled=true;$('#tmr').disabled=true;resize()};
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$('#expj').onclick=()=>dl('match.json',JSON.stringify({state:S,result:calc().st},null,1),'application/json');
+$('#expc').onclick=()=>{const c=calc();let s='team,num,name,pos,rating,goals,assists,passes,pass_ok,shots,on_target,saves,tackles,interceptions,fouls,yellow,red\n';
+  S.players.forEach(p=>{const v=c.st[p.id];s+=[S.teams[p.t].name,p.num,p.name,p.pos,v.r.toFixed(2),v.g,v.a,v.pass,v.ok,v.sh,v.sot,v.sv,v.tk,v.ic,v.fl,v.yc,v.rc].join(',')+'\n'});
+  dl('ratings.csv',s,'text/csv')};
+$('#rst').onclick=()=>{if(confirm('Начать новый матч? Все события будут удалены.')){S=fresh();pend=null;selId=null;refresh()}};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;const J=JSON.parse(await f.text()),map={};
+  [0,1].forEach(t=>{
+    const tr=Object.entries(J.tracks).filter(([,v])=>v.team===t).sort((a,b)=>(b[1].gk-a[1].gk)||(b[1].frames-a[1].frames));
+    const pl=S.players.filter(p=>p.t===t);const gkp=pl.find(p=>p.pos==='GK'),rest=pl.filter(p=>p!==gkp);
+    tr.forEach(([id,v])=>{const p=v.gk?gkp:rest.shift();if(p)map[id]=p});
+  });
+  let n=0;
+  for(const ev of J.events){
+    const A=map[ev.a];if(!A)continue;let B=ev.b!=null?map[ev.b]:null;
+    const o={id:++S.nid,type:ev.type,t:ev.t,a:A.id,ax:A.x,ay:A.y,auto:true};
+    if(ev.type==='pass'){if(!B)continue;o.b=B.id;o.bx=B.x;o.by=B.y}
+    S.events.push(o);n++;
+  }
+  S.events.sort((a,b)=>a.t-b.t);refresh();setHint(`🤖 Импортировано ${n} событий. Проверьте их по видео (клик по времени), лишние удалите ✕, фолы и VAR добавьте вручную.`);
+  e.target.value='';
+};
+window.addEventListener('resize',resize);
+refresh();resize();
+</script>
+</body>
+</html>
