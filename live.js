@@ -7,7 +7,7 @@ const Live=(()=>{
   const MODELS={640:'models/yolov8n.onnx',416:'models/yolov8n-416.onnx'};
   let N=640,sess={};
   let running=false,stream=null,cfg=null,vid=null;
-  let st={mode:'auto',watch:'both',goals:[],roi:null,samples:[],tiles:1,thr:.3};
+  let st={mode:'auto',watch:'both',goals:[],roi:null,samples:[],tiles:1,thr:.3,sens:'field'};
   let tracks=[],nid=0,ball=null,ballT=0,hist=[],cur=null,cand=null,cc=0,lastCurT=0,pend=null,shotCool=0,drib=null,tool='none';
   let centers=[null,null],fps=0,lastLoop=0,tpl=null,drag=null;
   const px=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
@@ -76,7 +76,8 @@ const Live=(()=>{
     for(const t of tracks){
       if(t.manual){t.team=t.manual.team;t.role=t.manual.role;continue}
       t.role=null;t.team=null;if(!t.col)continue;
-      if(st.mode==='auto'&&c)t.team=d3(t.col,c[0])<=d3(t.col,c[1])?0:1;
+      if(st.mode==='one')t.team=0;
+      else if(st.mode==='auto')t.team=c?(d3(t.col,c[0])<=d3(t.col,c[1])?0:1):0;
       else if(st.mode==='samples'&&st.samples.length){
         let best=null,bd=1e9;for(const s of st.samples){const d=d3(t.col,s.c);if(d<bd){bd=d;best=s}}
         if(bd<80){t.team=best.team;t.role=best.role||null}
@@ -107,19 +108,23 @@ const Live=(()=>{
   // ---------- мяч: детектор + шаблонный трекер по тапу ----------
   const PS=16;
   function grab(v,x,y,r){px.canvas.width=r*2;px.canvas.height=r*2;try{px.drawImage(v,x-r,y-r,r*2,r*2,0,0,r*2,r*2);return px.getImageData(0,0,r*2,r*2).data}catch(e){return null}}
-  function setTemplate(v,x,y){const d=grab(v,x,y,PS/2);if(d)tpl={d:Float32Array.from(d),x,y,lost:0}}
+  function setTemplate(v,x,y){const d=grab(v,x,y,PS/2);if(d)tpl={d:Float32Array.from(d),x,y,lost:0,vx:0,vy:0}}
   function matchBall(v){
-    if(!tpl)return null;const R=Math.round(PS*3+tpl.lost*4),S=R*2+PS;
-    const d=grab(v,tpl.x,tpl.y,S/2);if(!d)return null;
+    if(!tpl)return null;
+    const vx=tpl.vx||0,vy=tpl.vy||0,cx=tpl.x+vx,cy=tpl.y+vy;
+    const R=Math.min(260,Math.round(Math.max(PS*3,v.videoWidth*.1)+Math.hypot(vx,vy)*.8+tpl.lost*40)),S=R*2+PS;
+    const d=grab(v,cx,cy,S/2);if(!d)return null;
     let best=1e18,bx=0,by=0;
-    for(let y=0;y<=S-PS;y+=2)for(let x=0;x<=S-PS;x+=2){
+    const step=S>150?3:2;
+    for(let y=0;y<=S-PS;y+=step)for(let x=0;x<=S-PS;x+=step){
       let s=0;for(let j=0;j<PS;j+=2){const ro=((y+j)*S+x)*4,to=(j*PS)*4;for(let i=0;i<PS;i+=2){const a=ro+i*4,b=to+i*4;
         const e0=d[a]-tpl.d[b],e1=d[a+1]-tpl.d[b+1],e2=d[a+2]-tpl.d[b+2];s+=e0*e0+e1*e1+e2*e2}}
       if(s<best){best=s;bx=x;by=y}
     }
     const per=best/((PS/2)*(PS/2)*3);
     if(per>1400){tpl.lost++;return null}
-    const nx=tpl.x-S/2+bx+PS/2,ny=tpl.y-S/2+by+PS/2;tpl.x=nx;tpl.y=ny;tpl.lost=0;
+    const nx=cx-S/2+bx+PS/2,ny=cy-S/2+by+PS/2;
+    tpl.vx=(nx-tpl.x)*.6+vx*.4;tpl.vy=(ny-tpl.y)*.6+vy*.4;tpl.x=nx;tpl.y=ny;tpl.lost=0;
     return{x:nx,y:ny,score:.5,tpl:true};
   }
 
@@ -130,7 +135,8 @@ const Live=(()=>{
     if(ball){
       let best=null,bd=1e9;
       for(const tr of act){const d=Math.hypot(tr.cx-ball.x,tr.fy-ball.y-tr.h*.1)/tr.h;if(d<bd){bd=d;best=tr}}
-      const h=bd<.75?best:null;
+      const PR=st.sens==='room'?{hold:1.1,sp:.12,cos:.7}:{hold:.75,sp:.35,cos:.82};
+      const h=bd<PR.hold?best:null;
       if(h){
         if(cur&&h.id===cur.id){cand=null;cc=0;lastCurT=t;
           // дриблинг: игрок с мячом прошёл > 1.5 роста и рядом был соперник
@@ -147,10 +153,10 @@ const Live=(()=>{
     if(st.goals.length&&ball&&hist.length>3&&t>shotCool&&!pend){
       const o=hist.find(p=>t-p.t<.6)||hist[0],dt=t-o.t;
       if(dt>.12){const vx=(ball.x-o.x)/dt,vy=(ball.y-o.y)/dt,sp=Math.hypot(vx,vy)/vw;
-        if(sp>.35)for(const g of st.goals){
+        if(sp>(st.sens==='room'?.12:.35))for(const g of st.goals){
           const c=ctr(g),dx=c[0]-ball.x,dy=c[1]-ball.y,cos=(vx*dx+vy*dy)/(Math.hypot(vx,vy)*Math.hypot(dx,dy)+1e-9);
           const sh=cur&&cur.team!==g.def?cur:null;
-          if(cos>.82&&sh){pend={t,g,shooter:sh.id,zone:0,saved:null};shotCool=t+3;break}
+          if(cos>(st.sens==='room'?.7:.82)&&sh){pend={t,g,shooter:sh.id,zone:0,saved:null};shotCool=t+3;break}
         }}
     }
     if(pend){
@@ -177,7 +183,7 @@ const Live=(()=>{
     const v=vid,t0=now();
     if(v.readyState>=2&&!v.paused&&v.videoWidth){
       let r={p:[],b:[]};try{r=await detect(v)}catch(e){cfg.status('⚠ '+(e.message||e))}
-      const t=cfg.time?cfg.time():t0;
+      const t=t0;
       track(r.p,v,t);classify();
       const B=r.b.sort((a,b)=>b.s-a.s)[0];
       if(B){const x=B.x+B.w/2,y=B.y+B.h/2;ball={x,y,score:B.s};ballT=t;hist.push({t,x,y});if(tpl||st.tplAuto)setTemplate(v,x,y)}
@@ -223,7 +229,7 @@ const Live=(()=>{
       const R={x1:Math.min(d.x1,d.x2),y1:Math.min(d.y1,d.y2),x2:Math.max(d.x1,d.x2),y2:Math.max(d.y1,d.y2)};
       if(tool==='roi'&&moved)st.roi=R;
       else if((tool==='goal0'||tool==='goal1')&&moved){const def=+tool.slice(-1);st.goals=st.goals.filter(g=>g.def!==def).concat([{...R,def}])}
-      else if(tool==='ball'){setTemplate(vid,p.x,p.y);ball={x:p.x,y:p.y,score:1};ballT=cfg.time?cfg.time():now();api.tplOn=true}
+      else if(tool==='ball'){setTemplate(vid,p.x,p.y);ball={x:p.x,y:p.y,score:1};ballT=now()}
       else if(!moved&&/^(team|gk|ignore)/.test(tool)){
         let best=null,ba=1e18;for(const tr of tracks){if(!tr.seen)continue;const b=tr.box;
           if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h&&b.w*b.h<ba){ba=b.w*b.h;best=tr}}

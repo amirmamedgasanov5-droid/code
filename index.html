@@ -78,8 +78,9 @@ tr.sel{background:#2fbf7120}
       </div>
       <div style="border-top:1px solid var(--line);padding-top:8px;margin-top:4px"><b style="color:var(--mut);font-size:12px">НАСТРОЙКА ТРЕКИНГА</b>
       <div class="row" style="margin-bottom:8px">
-        <label>Команды определять: <select id="smode"><option value="auto">автоматически по цвету формы</option><option value="samples">по образцам (я нажимаю на игроков)</option><option value="manual">только вручную</option></select></label>
+        <label>Команды определять: <select id="smode"><option value="auto">автоматически по цвету формы</option><option value="samples">по образцам (я нажимаю на игроков)</option><option value="manual">только вручную</option><option value="one">все игроки в одной команде A (тренировка, один игрок)</option></select></label>
         <label>Следить за: <select id="swatch"><option value="both">обеими командами</option><option value="0">только A</option><option value="1">только B</option></select></label>
+        <label>Масштаб: <select id="ssens"><option value="field">поле / улица</option><option value="room">комната / малое пространство</option></select></label>
         <label>Точность: <select id="stiles"><option value="0">быстро (416)</option><option value="1">обычно (640)</option><option value="2">точно (2 части кадра)</option></select></label>
       </div>
       <div class="row" id="tools"></div>
@@ -457,7 +458,7 @@ $('#impf').onchange=async e=>{
   let n=0;
   for(const ev of J.events){
     const A=map[ev.a];if(!A)continue;let B=ev.b!=null?map[ev.b]:null;
-    const o={id:++S.nid,type:ev.type,t:ev.t,a:A.id,ax:A.x,ay:A.y,auto:true};
+    const o={id:++S.nid,type:ev.type,t:clock(),a:A.id,ax:A.x,ay:A.y,auto:true};
     if(ev.type==='pass'){if(!B)continue;o.b=B.id;o.bx=B.x;o.by=B.y}
     S.events.push(o);n++;
   }
@@ -472,7 +473,7 @@ function slot(id,team,role){
   const pool=S.players.filter(p=>p.t===team&&!used.has(p.id)).sort((a,b)=>role==='gk'?(b.pos==='GK')-(a.pos==='GK'):(a.pos==='GK')-(b.pos==='GK'));
   return pool[0]?(trSlot[id]=pool[0].id):null;
 }
-S.live=Object.assign({mode:'auto',watch:'both',goals:[],roi:null,samples:[],tiles:1},S.live||{});
+S.live=Object.assign({mode:'auto',watch:'both',goals:[],roi:null,samples:[],tiles:1,sens:'field'},S.live||{});
 Live.set(S.live);
 const liveCfg=()=>({overlay:$('#ov'),colors:[S.teams[0].c,S.teams[1].c],time:clock,
   status:t=>{$('#lst').textContent=t},
@@ -483,12 +484,17 @@ const liveCfg=()=>({overlay:$('#ov'),colors:[S.teams[0].c,S.teams[1].c],time:clo
     for(const tr of f.tracks){if(!tr.seen||tr.team==null||tr.team<0)continue;const pid=slot(tr.id,tr.team,tr.role);if(!pid)continue;
       const p=byId(pid);p.x=clamp(tr.cx/f.vw*PW,0,PW);p.y=clamp(tr.fy/f.vh*PH,0,PH);tr.label='#'+p.num;n++}
     if(f.ball){S.ball.x=clamp(f.ball.x/f.vw*PW,0,PW);S.ball.y=clamp(f.ball.y/f.vh*PH,0,PH)}
-    $('#lst').textContent=`Трекинг: игроков ${n}, мяч ${f.ball?'виден':'не виден'}, ${f.fps.toFixed(1)} кадр/с`+(S.live.goals.length?'':' · нарисуйте ворота, чтобы считались удары и голы');draw();
+    const seen=f.tracks.filter(t=>t.seen),free=seen.filter(t=>t.team==null).length,hint=[];
+    if(!seen.length)hint.push('людей в кадре нет');
+    if(free)hint.push(`${free} без команды — нажмите «Игрок → A/B» или режим «все в одной команде»`);
+    if(!f.ball)hint.push('мяч не найден — нажмите «Указать мяч» и тапните по нему');
+    if(!S.live.goals.length)hint.push('нет ворот — нарисуйте «Ворота A/B» (иначе удары и голы не считаются)');
+    $('#lst').textContent=`Трекинг: людей ${seen.length}, в учёте ${n}, мяч ${f.ball?'виден':'нет'}, ${f.fps.toFixed(1)} кадр/с`+(hint.length?' · ⚠ '+hint.join('; '):' · ✔ всё настроено');draw();
   },
   onEvent:ev=>{
     const A=byId(trSlot[ev.a]);if(!A)return;const B=ev.b!=null?byId(trSlot[ev.b]):null;
     if(ev.b!=null&&!B)return;
-    const o={id:++S.nid,type:ev.type,t:ev.t,a:A.id,ax:A.x,ay:A.y,auto:true};
+    const o={id:++S.nid,type:ev.type,t:clock(),a:A.id,ax:A.x,ay:A.y,auto:true};
     if(B){o.b=B.id;o.bx=B.x;o.by=B.y}if(ev.review)o.review=true;
     S.events.push(o);refresh();setHint('🤖 '+describe(o)+(ev.review?' — проверьте и удалите ✕, если ошибка':''));
   }});
@@ -520,11 +526,12 @@ $('#tools').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{
 });
 $('#tclr').onclick=()=>{Live.set({goals:[],roi:null});Live.clearTeams();S.live=Live.get();save();syncSettingsUI();Live.redraw()};
 function syncSettingsUI(){
-  $('#smode').value=S.live.mode;$('#swatch').value=S.live.watch;$('#stiles').value=S.live.tiles;
+  $('#smode').value=S.live.mode;$('#ssens').value=S.live.sens||'field';$('#swatch').value=S.live.watch;$('#stiles').value=S.live.tiles;
   $('#thint').dataset.info=`ворот: ${S.live.goals.length}, образцов формы: ${S.live.samples.length}`;
 }
 $('#smode').onchange=e=>{Live.set({mode:e.target.value});S.live=Live.get();save()};
 $('#swatch').onchange=e=>{Live.set({watch:e.target.value});S.live=Live.get();save()};
+$('#ssens').onchange=e=>{Live.set({sens:e.target.value});S.live=Live.get();save()};
 $('#stiles').onchange=e=>{Live.set({tiles:+e.target.value});S.live=Live.get();save()};
 syncSettingsUI();
 
