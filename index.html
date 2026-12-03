@@ -73,9 +73,18 @@ tr.sel{background:#2fbf7120}
       <div id="vwrap"><video id="vid" controls playsinline></video><canvas id="ov"></canvas></div>
       <div class="row" style="margin-bottom:8px">
         <button id="lcam" class="on">📷 Камера (live)</button><button id="lvid">▶ Авто-трекинг видео</button>
-        <button id="lstop">⏹ Стоп</button><button id="lswap" title="Поменять команды местами, если цвета определились наоборот">⇄ Команды</button>
+        <button id="lstop">⏹ Стоп</button>
         <span id="lst" style="color:var(--mut)"></span>
       </div>
+      <div style="border-top:1px solid var(--line);padding-top:8px;margin-top:4px"><b style="color:var(--mut);font-size:12px">НАСТРОЙКА ТРЕКИНГА</b>
+      <div class="row" style="margin-bottom:8px">
+        <label>Команды определять: <select id="smode"><option value="auto">автоматически по цвету формы</option><option value="samples">по образцам (я нажимаю на игроков)</option><option value="manual">только вручную</option></select></label>
+        <label>Следить за: <select id="swatch"><option value="both">обеими командами</option><option value="0">только A</option><option value="1">только B</option></select></label>
+        <label>Точность: <select id="stiles"><option value="0">быстро (416)</option><option value="1">обычно (640)</option><option value="2">точно (2 части кадра)</option></select></label>
+      </div>
+      <div class="row" id="tools"></div>
+      <div class="hint" id="thint" style="margin-bottom:0">Выберите инструмент и рисуйте/нажимайте прямо на видео. Ворота можно задать только одни, если вторые не видны.</div>
+    </div>
       <canvas id="cv"></canvas>
       <div class="hint" id="hint">Выберите событие справа, затем кликните игрока на поле (или в таблице). Игроков и мяч можно перетаскивать.</div>
     </div>
@@ -113,6 +122,11 @@ tr.sel{background:#2fbf7120}
       <h2>Редактирование</h2>
       <div class="row"><input id="ed1" placeholder="Имя"><input id="ed2" placeholder="№" style="width:70px"><select id="ed3"><option>GK</option><option>DEF</option><option>MID</option><option>FWD</option></select>
       <button id="edok" class="on">Сохранить</button><button id="edno">Закрыть</button></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>Баллы за действия</h2>
+      <div id="wbox" class="row" style="gap:6px"></div>
+      <div class="row" style="margin-top:8px"><input id="cname" placeholder="Своё действие, например «Пресс»"><input id="cpts" placeholder="баллы" style="width:80px;flex:none"><button id="cadd">Добавить</button><button id="wreset" class="danger">Сбросить баллы</button></div>
     </div>
     <div class="card" style="margin-top:12px">
       <h2>Данные</h2>
@@ -176,6 +190,7 @@ const vid=$('#vid');
 const clock=()=>vidLoaded?vid.currentTime:(S.timer.running?S.timer.base+(Date.now()-S.timer.start)/1000:S.timer.base);
 
 // ---------- Расчёт рейтингов ----------
+const w=k=>(S.weights&&S.weights[k]!=null)?S.weights[k]:W[k];
 function calc(){
   const can=new Set(S.events.filter(e=>e.type==='var'&&e.dec==='cancel').map(e=>e.ref));
   const st={};S.players.forEach(p=>st[p.id]={d:0,n:0,pass:0,ok:0,sh:0,sot:0,g:0,a:0,sv:0,tk:0,ic:0,fl:0,fw:0,yc:0,rc:0,of:0,og:0});
@@ -189,26 +204,26 @@ function calc(){
     const A=byId(e.a),B=byId(e.b);if(!A)continue;const s=st[A.id],T=tm[A.t];
     switch(e.type){
       case 'pass':{s.pass++;T.pass++;
-        if(B&&B.t===A.t){s.ok++;T.ok++;const dx=A.t===0?e.bx-e.ax:e.ax-e.bx;add(A.id,0,dx>=10?W.passProg:W.passOk)}
-        else{add(A.id,0,W.passFail);if(B){st[B.id].ic++;add(B.id,0,W.intercepted)}}break}
-      case 'shot_on':s.sh++;s.sot++;T.sh++;T.sot++;add(A.id,0,W.shotOn);break;
-      case 'shot_off':s.sh++;T.sh++;add(A.id,0,W.shotOff);break;
-      case 'goal':s.sh++;s.sot++;s.g++;T.sh++;T.sot++;T.g++;add(A.id,0,W.goal);
-        if(B){st[B.id].a++;add(B.id,0,W.assist)}
-        {const k=gk(1-A.t);if(k)add(k.id,0,W.conceded)}break;
-      case 'owngoal':s.og++;tm[1-A.t].g++;add(A.id,0,W.ownGoal);{const k=gk(A.t);if(k&&k.id!==A.id)add(k.id,0,W.conceded)}break;
-      case 'save':s.sv++;T.sv++;add(A.id,0,W.save);break;
-      case 'tackle':s.tk++;add(A.id,0,W.tackle);break;
-      case 'interception':s.ic++;add(A.id,0,W.interception);break;
-      case 'clearance':add(A.id,0,W.clearance);break;
-      case 'dribble':add(A.id,0,W.dribble);break;
-      case 'foul':s.fl++;T.fl++;add(A.id,0,W.foul);if(B){st[B.id].fw++;add(B.id,0,W.fouled)}break;
-      case 'yellow':s.yc++;T.yc++;add(A.id,0,W.yellow);break;
-      case 'red':s.rc++;T.rc++;add(A.id,0,W.red);break;
-      case 'offside':s.of++;T.of++;add(A.id,0,W.offside);break;
+        if(B&&B.t===A.t){s.ok++;T.ok++;const dx=A.t===0?e.bx-e.ax:e.ax-e.bx;add(A.id,0,dx>=10?w('passProg'):w('passOk'))}
+        else{add(A.id,0,w('passFail'));if(B){st[B.id].ic++;add(B.id,0,w('intercepted'))}}break}
+      case 'shot_on':s.sh++;s.sot++;T.sh++;T.sot++;add(A.id,0,w('shotOn'));break;
+      case 'shot_off':s.sh++;T.sh++;add(A.id,0,w('shotOff'));break;
+      case 'goal':s.sh++;s.sot++;s.g++;T.sh++;T.sot++;T.g++;add(A.id,0,w('goal'));
+        if(B){st[B.id].a++;add(B.id,0,w('assist'))}
+        {const k=gk(1-A.t);if(k)add(k.id,0,w('conceded'))}break;
+      case 'owngoal':s.og++;tm[1-A.t].g++;add(A.id,0,w('ownGoal'));{const k=gk(A.t);if(k&&k.id!==A.id)add(k.id,0,w('conceded'))}break;
+      case 'save':s.sv++;T.sv++;add(A.id,0,w('save'));break;
+      case 'tackle':s.tk++;add(A.id,0,w('tackle'));break;
+      case 'interception':s.ic++;add(A.id,0,w('interception'));break;
+      case 'clearance':add(A.id,0,w('clearance'));break;
+      case 'dribble':add(A.id,0,w('dribble'));break;
+      case 'foul':s.fl++;T.fl++;add(A.id,0,w('foul'));if(B){st[B.id].fw++;add(B.id,0,w('fouled'))}break;
+      case 'yellow':s.yc++;T.yc++;add(A.id,0,w('yellow'));break;
+      case 'red':s.rc++;T.rc++;add(A.id,0,w('red'));break;
+      case 'offside':s.of++;T.of++;add(A.id,0,w('offside'));break;
     }
   }
-  for(const id in st)st[id].r=clamp(W.base+st[id].d,1,10);
+  for(const id in st)st[id].r=clamp(w('base')+st[id].d,1,10);
   return {st,tm,score:[tm[0].g,tm[1].g],can,vars,over};
 }
 
@@ -287,11 +302,13 @@ cv.addEventListener('pointerup',e=>{
 
 // ---------- Логика событий ----------
 function setHint(t,busy){const h=$('#hint');h.textContent=t;h.classList.toggle('busy',!!busy)}
+const allEV=()=>{const o={...EV};(S.custom||[]).forEach(c=>o[c.k]={l:c.l+(c.pts>=0?' +':' ')+c.pts,s:[]});return o};
 function buildButtons(){
-  $('#evb').innerHTML=Object.entries(EV).map(([k,v])=>`<button data-k="${k}" class="${pend&&pend.type===k?'on':''}">${v.l}</button>`).join('');
+  $('#evb').innerHTML=Object.entries(allEV()).map(([k,v])=>`<button data-k="${k}" class="${pend&&pend.type===k?'on':''}">${v.l}</button>`).join('');
   $('#evb').querySelectorAll('button').forEach(b=>b.onclick=()=>startEvent(b.dataset.k));
 }
 function startEvent(k){
+  const EV=allEV();
   if(k==='var'){cancelPend();openVar();return}
   closeVar();pend={type:k,actor:null,step:0};
   setHint(`${EV[k].l}: кликните игрока, который совершил действие`+(EV[k].gk?' (вратарь)':''),true);
@@ -302,7 +319,7 @@ function toast(t){setHint('⚠ '+t,true)}
 function pick(id){
   const p=byId(id);selId=id;
   if(!pend){setHint(`Выбран ${lab(id)} (${S.teams[p.t].name}, ${p.pos}). Выберите событие.`);refresh();return}
-  const def=EV[pend.type];
+  const def=allEV()[pend.type];
   if(pend.actor==null){
     if(def.gk&&p.pos!=='GK')return toast('Сейв может записать только вратарь (поз. GK)');
     pend.actor=id;
@@ -325,7 +342,7 @@ function commit(){
   if(B){ev.b=B.id;ev.bx=B.x;ev.by=B.y}
   S.ball.x=B?B.x:A.x;S.ball.y=B?B.y:A.y;
   S.events.push(ev);
-  const type=EV[pend.type].l;pend=null;
+  const type=allEV()[pend.type].l;pend=null;
   $('#cancel').style.display='none';$('#skip').style.display='none';
   buildButtons();refresh();setHint('✔ Записано: '+type+' — '+lab(ev.a)+'. Следующее событие?')
 }
@@ -349,7 +366,7 @@ $('#vok').onclick=()=>{
 // ---------- Отображение ----------
 function describe(e){
   if(e.type==='var'){const r=S.events.find(x=>x.id===e.ref);return `VAR (${e.reason}): ${r?describe(r):'—'} → ${e.dec==='cancel'?'ОТМЕНЕНО':'подтверждено'}`}
-  const n=EV[e.type].l;
+  const n=(allEV()[e.type]||{l:e.type}).l;
   if(e.type==='pass'){const A=byId(e.a),B=byId(e.b);return `${n}: ${lab(e.a)} → ${lab(e.b)} ${A&&B&&A.t===B.t?'✓':'✗ перехват'}`}
   if(e.type==='goal')return `⚽ ГОЛ: ${lab(e.a)}`+(e.b?` (ассист ${lab(e.b)})`:'');
   if(e.type==='foul')return `${n}: ${lab(e.a)} на ${lab(e.b)}`;
@@ -447,23 +464,26 @@ $('#impf').onchange=async e=>{
   S.events.sort((a,b)=>a.t-b.t);refresh();setHint(`🤖 Импортировано ${n} событий. Проверьте их по видео (клик по времени), лишние удалите ✕, фолы и VAR добавьте вручную.`);
   e.target.value='';
 };
-// ---------- Live-трекинг (TensorFlow.js) ----------
+// ---------- Live-трекинг (YOLOv8) ----------
 const trSlot={};
-function slot(id,team){
+function slot(id,team,role){
   if(trSlot[id])return trSlot[id];
   const used=new Set(Object.values(trSlot));
-  const pool=S.players.filter(p=>p.t===team&&!used.has(p.id)).sort((a,b)=>(a.pos==='GK')-(b.pos==='GK'));
+  const pool=S.players.filter(p=>p.t===team&&!used.has(p.id)).sort((a,b)=>role==='gk'?(b.pos==='GK')-(a.pos==='GK'):(a.pos==='GK')-(b.pos==='GK'));
   return pool[0]?(trSlot[id]=pool[0].id):null;
 }
-const liveCfg=()=>({video:vid,overlay:$('#ov'),colors:[S.teams[0].c,S.teams[1].c],time:clock,
+S.live=Object.assign({mode:'auto',watch:'both',goals:[],roi:null,samples:[],tiles:1},S.live||{});
+Live.set(S.live);
+const liveCfg=()=>({overlay:$('#ov'),colors:[S.teams[0].c,S.teams[1].c],time:clock,
   status:t=>{$('#lst').textContent=t},
   onLost:id=>{delete trSlot[id]},
+  onSettings:st=>{S.live=st;save();syncSettingsUI()},
   onFrame:f=>{
     let n=0;
-    for(const tr of f.tracks){if(!tr.seen||tr.team==null)continue;const pid=slot(tr.id,tr.team);if(!pid)continue;
+    for(const tr of f.tracks){if(!tr.seen||tr.team==null||tr.team<0)continue;const pid=slot(tr.id,tr.team,tr.role);if(!pid)continue;
       const p=byId(pid);p.x=clamp(tr.cx/f.vw*PW,0,PW);p.y=clamp(tr.fy/f.vh*PH,0,PH);tr.label='#'+p.num;n++}
     if(f.ball){S.ball.x=clamp(f.ball.x/f.vw*PW,0,PW);S.ball.y=clamp(f.ball.y/f.vh*PH,0,PH)}
-    $('#lst').textContent=`Идёт трекинг: игроков ${n}, мяч ${f.ball?'виден':'не виден'}`;draw();
+    $('#lst').textContent=`Трекинг: игроков ${n}, мяч ${f.ball?'виден':'не виден'}, ${f.fps.toFixed(1)} кадр/с`+(S.live.goals.length?'':' · нарисуйте ворота, чтобы считались удары и голы');draw();
   },
   onEvent:ev=>{
     const A=byId(trSlot[ev.a]);if(!A)return;const B=ev.b!=null?byId(trSlot[ev.b]):null;
@@ -472,22 +492,55 @@ const liveCfg=()=>({video:vid,overlay:$('#ov'),colors:[S.teams[0].c,S.teams[1].c
     if(B){o.b=B.id;o.bx=B.x;o.by=B.y}if(ev.review)o.review=true;
     S.events.push(o);refresh();setHint('🤖 '+describe(o)+(ev.review?' — проверьте и удалите ✕, если ошибка':''));
   }});
-async function liveGo(fn){
-  try{await fn()}catch(e){$('#lst').textContent='⚠ '+(e&&e.message||e)}
-}
+async function liveGo(fn){try{await fn()}catch(e){$('#lst').textContent='⚠ '+(e&&e.message||e)}}
 $('#lcam').onclick=()=>liveGo(async()=>{
   if(Live.isRunning())Live.stop();
   $('#vwrap').style.display='block';vidLoaded=false;$('#tm').disabled=false;$('#tmr').disabled=false;
   vid.removeAttribute('src');vid.controls=false;
-  await Live.startCamera(liveCfg());
+  await Live.startCamera(liveCfg(),vid);
   if(!S.timer.running){S.timer.start=Date.now();S.timer.running=true;$('#tm').textContent='⏸ Пауза'}resize();
 });
 $('#lvid').onclick=()=>liveGo(async()=>{
   if(!vidLoaded)throw new Error('Сначала выберите видеофайл выше');
-  if(Live.isRunning())Live.stop();await Live.startVideo(liveCfg());
+  if(Live.isRunning())Live.stop();await Live.startVideo(liveCfg(),vid);
 });
 $('#lstop').onclick=()=>{Live.stop();$('#lst').textContent='Трекинг остановлен';save()};
-$('#lswap').onclick=()=>Live.swapTeams();
+vid.addEventListener('loadedmetadata',()=>{Live.attach(liveCfg(),vid)});
+window.addEventListener('resize',()=>Live.redraw());
+
+// панель настройки трекинга
+const TOOLBTN=[['roi','⬚ Зона поля'],['goal0','🥅 Ворота A'],['goal1','🥅 Ворота B'],['ball','⚽ Указать мяч'],['team0','👕 Игрок → A'],['team1','👕 Игрок → B'],['gk0','🧤 Вратарь A'],['gk1','🧤 Вратарь B'],['ignore','🚫 Судья / не считать']];
+let tool='none';
+$('#tools').innerHTML=TOOLBTN.map(([k,l])=>`<button data-tool="${k}">${l}</button>`).join('')+'<button id="tclr" class="danger">Сбросить настройки</button>';
+$('#tools').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{
+  tool=tool===b.dataset.tool?'none':b.dataset.tool;
+  $('#thint').textContent=Live.tool(tool)||'Выберите инструмент и рисуйте/нажимайте прямо на видео.';
+  $('#tools').querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x.dataset.tool===tool));
+  if(!vid.videoWidth)$('#thint').textContent='Сначала запустите камеру или выберите видеофайл — настройки делаются на картинке.';
+});
+$('#tclr').onclick=()=>{Live.set({goals:[],roi:null});Live.clearTeams();S.live=Live.get();save();syncSettingsUI();Live.redraw()};
+function syncSettingsUI(){
+  $('#smode').value=S.live.mode;$('#swatch').value=S.live.watch;$('#stiles').value=S.live.tiles;
+  $('#thint').dataset.info=`ворот: ${S.live.goals.length}, образцов формы: ${S.live.samples.length}`;
+}
+$('#smode').onchange=e=>{Live.set({mode:e.target.value});S.live=Live.get();save()};
+$('#swatch').onchange=e=>{Live.set({watch:e.target.value});S.live=Live.get();save()};
+$('#stiles').onchange=e=>{Live.set({tiles:+e.target.value});S.live=Live.get();save()};
+syncSettingsUI();
+
+// редактор баллов и свои действия
+const WL={passOk:'Точный пас',passProg:'Пас вперёд',passFail:'Потерянный пас',intercepted:'Перехват паса',shotOn:'Удар в створ',shotOff:'Удар мимо',goal:'Гол',assist:'Ассист',save:'Сейв',conceded:'Пропущенный гол (вратарь)',tackle:'Отбор',interception:'Перехват',clearance:'Вынос',dribble:'Дриблинг',foul:'Фол',fouled:'Заработал фол',yellow:'Жёлтая',red:'Красная',offside:'Офсайд',ownGoal:'Автогол',base:'Стартовый рейтинг'};
+function renderWeights(){
+  S.weights=S.weights||{};
+  $('#wbox').innerHTML=Object.entries(WL).map(([k,l])=>`<label style="display:flex;gap:4px;align-items:center;width:calc(50% - 6px);justify-content:space-between"><span>${l}</span><input type="number" step="0.01" data-w="${k}" value="${w(k)}" style="width:76px;flex:none"></label>`).join('')+
+   (S.custom||[]).map(c=>`<label style="display:flex;gap:4px;align-items:center;width:calc(50% - 6px);justify-content:space-between"><span>★ ${esc(c.l)}</span><span><input type="number" step="0.01" data-c="${c.k}" value="${c.pts}" style="width:76px"> <button data-cd="${c.k}" class="danger" style="padding:2px 6px">✕</button></span></label>`).join('');
+  $('#wbox').querySelectorAll('[data-w]').forEach(i=>i.onchange=()=>{S.weights[i.dataset.w]=+i.value;refresh()});
+  $('#wbox').querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{S.custom.find(c=>c.k===i.dataset.c).pts=+i.value;refresh()});
+  $('#wbox').querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{S.custom=S.custom.filter(c=>c.k!==b.dataset.cd);renderWeights();refresh()});
+}
+$('#cadd').onclick=()=>{const l=$('#cname').value.trim();if(!l)return;S.custom=S.custom||[];S.custom.push({k:'c'+(++S.nid),l,pts:+$('#cpts').value||0.2});$('#cname').value='';renderWeights();refresh()};
+$('#wreset').onclick=()=>{S.weights={};renderWeights();refresh()};
+renderWeights();
 window.addEventListener('resize',resize);
 refresh();resize();
 </script>
