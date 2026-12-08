@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VAR Судья</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--line:#233044;--txt:#e8eef6;--mut:#8b9bb0;--acc:#2f9bff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px system-ui,Roboto,sans-serif;overflow:hidden}
+#main{display:flex;flex-direction:column;height:100%}
+#stage{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:#000;touch-action:none}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#vid{display:block;width:100%;height:100%;background:#000}
+#svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#empty h1{margin:0;font-size:34px;letter-spacing:4px}
+#empty p{margin:0;color:var(--mut);max-width:340px}
+#top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;padding:8px;pointer-events:none;align-items:center}
+#top>*{pointer-events:auto}
+#verdict{position:absolute;left:50%;top:10px;transform:translateX(-50%);padding:8px 22px;border-radius:10px;font-weight:800;font-size:22px;letter-spacing:2px;pointer-events:none;display:none;box-shadow:0 4px 18px #0008}
+#toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#000c;border:1px solid var(--line);padding:8px 14px;border-radius:10px;display:none;max-width:90%;text-align:center;pointer-events:none}
+#panel{background:var(--panel);border-top:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;max-height:46%}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.b{min-height:40px;min-width:40px;padding:0 11px;border-radius:10px;background:#1c2733;border:1px solid var(--line);color:var(--txt);font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.b:active{filter:brightness(1.4)}
+.b.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.b.big{min-width:56px;font-size:20px}
+.b.red{background:#5a1d1a;border-color:#8b2a25}
+.b.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+select{min-height:40px;border-radius:10px;background:#1c2733;border:1px solid var(--line);color:var(--txt);font:inherit;padding:0 6px}
+#seek{flex:1;min-width:120px;height:34px;accent-color:var(--acc)}
+#tl{font-variant-numeric:tabular-nums;color:var(--mut);min-width:118px;text-align:right;font-size:13px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #0006;padding:0}
+.sw.on{border-color:#fff}
+#hint{color:var(--mut);font-size:12.5px;line-height:1.35;min-height:17px}
+.chip{display:inline-flex;align-items:center;gap:2px;background:#1c2733;border:1px solid var(--line);border-radius:999px;padding:0 4px 0 12px;min-height:34px}
+.chip button{background:none;border:0;color:var(--txt);font:inherit;padding:0 8px;min-height:34px}
+.chip .x{color:var(--mut)}
+.lbl{color:var(--mut);font-size:12px}
+@media (orientation:landscape) and (max-height:560px){
+  #main{flex-direction:row}
+  #panel{width:330px;max-height:none;border-top:0;border-left:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div id="main">
+  <div id="stage">
+    <div id="world">
+      <video id="vid" playsinline preload="auto" muted></video>
+      <svg id="svg"></svg>
+    </div>
+    <div id="empty">
+      <h1>VAR</h1>
+      <p>Помощник судьи: откройте видеозапись момента, пролистайте покадрово и проведите линию офсайда.</p>
+      <button class="b pri" id="openBig" style="min-height:52px;font-size:17px;padding:0 26px">📂 Открыть видео</button>
+    </div>
+    <div id="top">
+      <button class="b" id="open">📂 Видео</button>
+      <span style="flex:1"></span>
+      <button class="b" id="vbtn">⚖️ Решение</button>
+      <button class="b" id="snap">📷 Снимок</button>
+    </div>
+    <div id="verdict"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="panel">
+    <div class="row">
+      <input id="seek" type="range" min="0" max="10000" value="0">
+      <div id="tl">0:00.00 · #0</div>
+    </div>
+    <div class="row">
+      <button class="b" id="m1">−1с</button>
+      <button class="b big" id="bk">◀|</button>
+      <button class="b big pri" id="pl">▶</button>
+      <button class="b big" id="fw">|▶</button>
+      <button class="b" id="p1">+1с</button>
+      <select id="spd" title="Скорость">
+        <option value="0.1">0.1×</option><option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+      </select>
+      <select id="fps" title="Частота кадров">
+        <option>23.976</option><option>24</option><option selected>25</option><option>29.97</option>
+        <option>30</option><option>50</option><option>59.94</option><option>60</option>
+      </select><span class="lbl">к/с</span>
+      <button class="b" id="mk">⚑ Метка</button>
+    </div>
+    <div class="row" id="marks"></div>
+    <div class="row" id="tools">
+      <button class="b on" data-t="pan">✋ Рука</button>
+      <button class="b" data-t="line">✏️ Линия</button>
+      <button class="b" data-t="guide">📐 Калибровка</button>
+      <button class="b" data-t="vp">⚽ Офсайд-линия</button>
+    </div>
+    <div id="hint"></div>
+    <div class="row">
+      <button class="sw on" data-c="#ff3b30" style="background:#ff3b30" title="Нападающий"></button>
+      <button class="sw" data-c="#2f9bff" style="background:#2f9bff" title="Защитник"></button>
+      <button class="sw" data-c="#ffd60a" style="background:#ffd60a" title="Мяч"></button>
+      <button class="sw" data-c="#ffffff" style="background:#ffffff" title="Белый"></button>
+      <button class="sw" data-c="#30d158" style="background:#30d158" title="Зелёный"></button>
+      <span style="flex:1"></span>
+      <button class="b" id="ext">⟷ Продлить</button>
+      <button class="b" id="hide">👁 Линии</button>
+      <button class="b" id="rst">⤢ Вид</button>
+      <button class="b red" id="del">🗑 Удалить</button>
+      <button class="b red" id="clr">Очистить</button>
+    </div>
+  </div>
+</div>
+<input id="file" type="file" accept="video/*" hidden>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const vid = $('#vid'), world = $('#world'), svg = $('#svg'), stage = $('#stage');
+const NS = 'http://www.w3.org/2000/svg';
+
+// ---------- состояние ----------
+let vw = 1280, vh = 720;            // размер видео в пикселях = мировые координаты
+let S = 1, TX = 0, TY = 0, fitS = 1, zoomed = false;
+let lines = [];                      // {id, kind:'free'|'guide'|'vp', a, b, color}
+let sel = null, tool = 'pan', color = '#ff3b30', extend = true, hidden = false;
+let verdict = 0, fps = 25, marks = [], nextId = 1, loaded = false;
+let lastPts = null;                  // точное время показанного кадра (если доступно)
+
+const HINTS = {
+  pan: 'Перетаскивание — сдвиг, два пальца — масштаб. Точки и линии можно двигать.',
+  line: 'Проведите пальцем: линия по двум точкам. Концы можно подтянуть.',
+  guide: 'Проведите 2 пунктирные линии вдоль разметки поля, параллельной линии ворот (вратарская, штрафная). Они задают перспективу.',
+  vp: 'Коснитесь точки (нога/плечо защитника) — линия офсайда пройдёт через неё с учётом перспективы. Точку можно тянуть.'
+};
+
+// ---------- утилиты ----------
+function toast(msg, ms = 2400) {
+  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', ms);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmtT = t => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
+
+// ---------- вид (масштаб / сдвиг) ----------
+function applyView() {
+  world.style.transform = `translate(${TX}px,${TY}px) scale(${S})`;
+  render();
+}
+function fitView() {
+  const r = stage.getBoundingClientRect();
+  fitS = Math.min(r.width / vw, r.height / vh);
+  S = fitS; TX = (r.width - vw * S) / 2; TY = (r.height - vh * S) / 2; zoomed = false;
+  applyView();
+}
+function zoomAt(cx, cy, f) {
+  const ns = clamp(S * f, fitS * 0.5, fitS * 16), k = ns / S;
+  TX = cx - (cx - TX) * k; TY = cy - (cy - TY) * k; S = ns; zoomed = true;
+  applyView();
+}
+function toWorld(cx, cy) { return { x: (cx - TX) / S, y: (cy - TY) / S }; }
+function local(e) { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+window.addEventListener('resize', () => { if (loaded && !zoomed) fitView(); });
+
+// ---------- геометрия ----------
+function guides() { return lines.filter(l => l.kind === 'guide'); }
+function norm(d) { const n = Math.hypot(d.x, d.y) || 1; return { x: d.x / n, y: d.y / n }; }
+// точка схода двух направляющих (или общее направление, если они параллельны)
+function vanish() {
+  const g = guides(); if (g.length < 2) return null;
+  const g1 = g[g.length - 2], g2 = g[g.length - 1];
+  const d1 = { x: g1.b.x - g1.a.x, y: g1.b.y - g1.a.y }, d2 = { x: g2.b.x - g2.a.x, y: g2.b.y - g2.a.y };
+  const n = Math.hypot(d1.x, d1.y) * Math.hypot(d2.x, d2.y); if (n < 1e-6) return null;
+  const det = d1.x * d2.y - d1.y * d2.x;
+  if (Math.abs(det) / n < 0.002) {
+    const u1 = norm(d1), u2 = norm(d2), sg = (u1.x * u2.x + u1.y * u2.y) < 0 ? -1 : 1;
+    return { dir: norm({ x: u1.x + sg * u2.x, y: u1.y + sg * u2.y }) };
+  }
+  const t = ((g2.a.x - g1.a.x) * d2.y - (g2.a.y - g1.a.y) * d2.x) / det;
+  return { pt: { x: g1.a.x + d1.x * t, y: g1.a.y + d1.y * t } };
+}
+function dirOf(l) {
+  if (l.kind === 'vp') {
+    const v = vanish(); if (!v) return null;
+    if (v.dir) return v.dir;
+    const d = { x: v.pt.x - l.a.x, y: v.pt.y - l.a.y };
+    if (Math.hypot(d.x, d.y) < 1e-3) return null;
+    return norm(d);
+  }
+  const d = { x: l.b.x - l.a.x, y: l.b.y - l.a.y };
+  return Math.hypot(d.x, d.y) < 1e-6 ? null : norm(d);
+}
+const FAR = () => (vw + vh) * 6;
+function seg(l) {
+  const d = dirOf(l); if (!d) return null;
+  if (l.kind === 'vp' || l.kind === 'guide' || extend) {
+    const K = FAR(), c = l.a;
+    return [{ x: c.x - d.x * K, y: c.y - d.y * K }, { x: c.x + d.x * K, y: c.y + d.y * K }];
+  }
+  return [l.a, l.b];
+}
+function handles(l) { return l.kind === 'vp' ? [['a', l.a]] : [['a', l.a], ['b', l.b]]; }
+function distLine(p, l) {
+  const s = seg(l); if (!s) return Infinity;
+  const [p1, p2] = s, dx = p2.x - p1.x, dy = p2.y - p1.y, L2 = dx * dx + dy * dy || 1;
+  const t = clamp(((p.x - p1.x) * dx + (p.y - p1.y) * dy) / L2, 0, 1);
+  return Math.hypot(p.x - (p1.x + t * dx), p.y - (p1.y + t * dy));
+}
+
+// ---------- отрисовка линий ----------
+function el(n, a) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; }
+function render() {
+  svg.setAttribute('width', vw); svg.setAttribute('height', vh);
+  svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  svg.replaceChildren();
+  if (!loaded || hidden) { updateGuideInfo(); return; }
+  for (const l of lines) {
+    const s = seg(l), isSel = l.id === sel, col = l.kind === 'guide' ? '#ffb020' : l.color;
+    if (s) {
+      const dash = l.kind === 'guide' ? '9 7' : null;
+      const mk = (c, w, o) => { const a = { x1: s[0].x, y1: s[0].y, x2: s[1].x, y2: s[1].y, stroke: c, 'stroke-width': w, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round', opacity: o }; if (dash) a['stroke-dasharray'] = dash; return el('line', a); };
+      if (isSel) svg.appendChild(mk(col, 12, 0.25));
+      svg.appendChild(mk('#000', 5.5, 0.55));
+      svg.appendChild(mk(col, 2.6, 1));
+    }
+    for (const [, p] of handles(l)) {
+      const r = (isSel ? 11 : 8) / S;
+      svg.appendChild(el('circle', { cx: p.x, cy: p.y, r, fill: col, 'fill-opacity': 0.35, stroke: isSel ? '#fff' : col, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
+      svg.appendChild(el('circle', { cx: p.x, cy: p.y, r: 2 / S, fill: '#fff' }));
+    }
+  }
+  updateGuideInfo();
+}
+function updateGuideInfo() {
+  const h = $('#hint'), g = guides().length;
+  let t = HINTS[tool];
+  if (tool === 'guide' || tool === 'vp') t += `  Калибровка: ${Math.min(g, 2)}/2${g >= 2 ? ' ✓' : ''}`;
+  h.textContent = t;
+}
+
+// ---------- ввод (касания) ----------
+const ptrs = new Map();
+let drag = null, pinch = null;
+const HIT = 24;                       // радиус захвата в экранных пикселях
+
+function hitHandle(p) {
+  let best = null, bd = HIT / S;
+  for (let i = lines.length - 1; i >= 0; i--) for (const [w, q] of handles(lines[i])) {
+    const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < bd) { bd = d; best = { l: lines[i], w }; }
+  }
+  return best;
+}
+function hitBody(p) {
+  let best = null, bd = 18 / S;
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (lines[i].kind === 'vp') { const d = distLine(p, lines[i]); if (d < bd) { bd = d; best = lines[i]; } continue; }
+    const d = distLine(p, lines[i]); if (d < bd) { bd = d; best = lines[i]; }
+  }
+  return best;
+}
+function select(id) { sel = id; if (id) { const l = lines.find(x => x.id === id); if (l && l.kind !== 'guide') { color = l.color; syncSw(); } } }
+
+stage.addEventListener('pointerdown', e => {
+  if (!loaded || e.target.closest('#top')) return;
+  stage.setPointerCapture(e.pointerId);
+  const c = local(e); ptrs.set(e.pointerId, c);
+  if (ptrs.size === 2) {                          // щипок
+    drag = null;
+    const [a, b] = [...ptrs.values()];
+    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+    return;
+  }
+  if (ptrs.size > 2) return;
+  const p = toWorld(c.x, c.y);
+  const h = hitHandle(p);
+  if (h) { select(h.l.id); drag = { type: 'handle', l: h.l, w: h.w }; render(); return; }
+  const bdy = hitBody(p);
+  if (bdy) { select(bdy.id); drag = { type: 'body', l: bdy, last: p }; render(); return; }
+  if (tool === 'line' || tool === 'guide') {
+    const l = { id: nextId++, kind: tool === 'guide' ? 'guide' : 'free', a: p, b: { ...p }, color };
+    if (l.kind === 'guide') { const g = guides(); while (g.length >= 2) { lines.splice(lines.indexOf(g.shift()), 1); } }
+    lines.push(l); select(l.id); drag = { type: 'handle', l, w: 'b', creating: true }; render(); return;
+  }
+  if (tool === 'vp') {
+    if (guides().length < 2) { toast('Сначала проведите 2 линии калибровки (📐) по разметке поля'); return; }
+    const l = { id: nextId++, kind: 'vp', a: p, b: { ...p }, color };
+    lines.push(l); select(l.id); drag = { type: 'handle', l, w: 'a' }; render(); return;
+  }
+  select(null); drag = { type: 'pan', last: c }; render();
+});
+stage.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const c = local(e); ptrs.set(e.pointerId, c);
+  if (pinch && ptrs.size >= 2) {
+    const [a, b] = [...ptrs.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y) || 1, cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+    TX += cx - pinch.cx; TY += cy - pinch.cy; zoomed = true;
+    zoomAt(cx, cy, d / pinch.d);
+    pinch = { d, cx, cy }; return;
+  }
+  if (!drag) return;
+  const p = toWorld(c.x, c.y);
+  if (drag.type === 'pan') { TX += c.x - drag.last.x; TY += c.y - drag.last.y; drag.last = c; zoomed = true; applyView(); }
+  else if (drag.type === 'handle') { drag.l[drag.w] = p; render(); }
+  else if (drag.type === 'body') {
+    const dx = p.x - drag.last.x, dy = p.y - drag.last.y; drag.last = p;
+    drag.l.a = { x: drag.l.a.x + dx, y: drag.l.a.y + dy };
+    drag.l.b = { x: drag.l.b.x + dx, y: drag.l.b.y + dy }; render();
+  }
+});
+function endPtr(e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  if (drag && drag.creating) {
+    const l = drag.l;
+    if (Math.hypot(l.b.x - l.a.x, l.b.y - l.a.y) < 14 / S) { lines.splice(lines.indexOf(l), 1); select(null); }
+  }
+  if (ptrs.size === 0) drag = null;
+  render();
+}
+stage.addEventListener('pointerup', endPtr);
+stage.addEventListener('pointercancel', endPtr);
+stage.addEventListener('wheel', e => { e.preventDefault(); const c = local(e); zoomAt(c.x, c.y, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+
+// ---------- панель инструментов ----------
+document.querySelectorAll('#tools .b').forEach(b => b.onclick = () => {
+  tool = b.dataset.t;
+  document.querySelectorAll('#tools .b').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+function syncSw() { document.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x.dataset.c === color)); }
+document.querySelectorAll('.sw').forEach(b => b.onclick = () => {
+  color = b.dataset.c; syncSw();
+  const l = lines.find(x => x.id === sel); if (l && l.kind !== 'guide') { l.color = color; render(); }
+});
+$('#ext').onclick = () => { extend = !extend; $('#ext').classList.toggle('on', extend); render(); };
+$('#hide').onclick = () => { hidden = !hidden; $('#hide').classList.toggle('on', hidden); render(); };
+$('#rst').onclick = () => { if (loaded) fitView(); };
+$('#del').onclick = () => { if (sel) { lines = lines.filter(l => l.id !== sel); sel = null; render(); } else toast('Выберите линию, коснувшись её'); };
+$('#clr').onclick = () => { if (lines.length && confirm('Удалить все линии, включая калибровку?')) { lines = []; sel = null; render(); } };
+$('#ext').classList.add('on');
+
+// вердикт
+const VER = [null, { t: 'ОФСАЙД', bg: '#d6291f' }, { t: 'НЕТ ОФСАЙДА', bg: '#1f9d4a' }];
+$('#vbtn').onclick = () => { verdict = (verdict + 1) % 3; showVerdict(); };
+function showVerdict() {
+  const v = $('#verdict'), d = VER[verdict];
+  if (!d) { v.style.display = 'none'; return; }
+  v.textContent = d.t; v.style.background = d.bg; v.style.display = 'block';
+}
+
+// ---------- видео ----------
+const openFile = () => $('#file').click();
+$('#open').onclick = openFile; $('#openBig').onclick = openFile;
+$('#file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (vid.dataset.url) URL.revokeObjectURL(vid.dataset.url);
+  const u = URL.createObjectURL(f); vid.dataset.url = u; vid.src = u;
+  lines = []; sel = null; marks = []; drawMarks(); lastPts = null; fpsLocked = false;
+  e.target.value = '';
+};
+vid.addEventListener('loadedmetadata', () => {
+  vw = vid.videoWidth || 1280; vh = vid.videoHeight || 720;
+  world.style.width = vw + 'px'; world.style.height = vh + 'px';
+  loaded = true; $('#empty').style.display = 'none';
+  fitView(); vid.currentTime = 0.001; trackFrames();
+  toast('Видео загружено · ' + vw + '×' + vh);
+});
+vid.addEventListener('error', () => toast('Не удалось открыть видео — формат не поддерживается'));
+vid.addEventListener('play', () => $('#pl').textContent = '⏸');
+vid.addEventListener('pause', () => $('#pl').textContent = '▶');
+vid.addEventListener('ended', () => $('#pl').textContent = '▶');
+
+$('#pl').onclick = () => { if (!loaded) return toast('Сначала откройте видео'); vid.paused ? vid.play() : vid.pause(); };
+$('#m1').onclick = () => jump(-1); $('#p1').onclick = () => jump(1);
+function jump(s) { if (loaded) vid.currentTime = clamp(vid.currentTime + s, 0, vid.duration || 0); }
+$('#spd').onchange = e => vid.playbackRate = +e.target.value;
+$('#fps').onchange = e => { fps = +e.target.value; fpsLocked = true; };
+
+function step(dir) {
+  if (!loaded) return;
+  vid.pause();
+  const ct = vid.currentTime;
+  const base = (lastPts != null && Math.abs(lastPts - ct) < 1.5 / fps) ? lastPts : ct;
+  vid.currentTime = clamp(base + (dir + 0.25) / fps, 0, vid.duration || 0);
+}
+function holdRepeat(btn, dir) {
+  let t1, t2;
+  const stop = () => { clearTimeout(t1); clearInterval(t2); };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); step(dir); t1 = setTimeout(() => t2 = setInterval(() => step(dir), 110), 450); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => btn.addEventListener(n, stop));
+}
+holdRepeat($('#bk'), -1); holdRepeat($('#fw'), 1);
+
+// точный номер кадра и авто-определение fps
+let fpsLocked = false, lastMt = null, minD = Infinity, samples = 0, tracking = false;
+function trackFrames() {
+  if (tracking || !('requestVideoFrameCallback' in vid)) return;
+  tracking = true;
+  const cb = (_, md) => {
+    lastPts = md.mediaTime;
+    if (!fpsLocked && !vid.paused && lastMt != null) {
+      const d = md.mediaTime - lastMt;
+      if (d > 0.002 && d < 0.2) { minD = Math.min(minD, d); samples++; }
+      if (samples >= 12) {
+        const f = 1 / minD, opts = [...$('#fps').options].map(o => +o.value);
+        const best = opts.reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a);
+        if (Math.abs(best - f) / best < 0.04) { fps = best; $('#fps').value = String(best); }
+        fpsLocked = true; samples = 0; minD = Infinity;
+      }
+    }
+    lastMt = md.mediaTime;
+    vid.requestVideoFrameCallback(cb);
+  };
+  vid.requestVideoFrameCallback(cb);
+}
+
+$('#seek').addEventListener('input', e => { if (loaded && vid.duration) vid.currentTime = e.target.value / 10000 * vid.duration; });
+(function loop() {
+  if (loaded) {
+    const t = vid.currentTime, d = vid.duration || 0;
+    if (document.activeElement !== $('#seek')) $('#seek').value = d ? Math.round(t / d * 10000) : 0;
+    $('#tl').textContent = fmtT(t) + ' · #' + Math.round((lastPts != null && Math.abs(lastPts - t) < 0.1 ? lastPts : t) * fps);
+  }
+  requestAnimationFrame(loop);
+})();
+
+// метки времени
+$('#mk').onclick = () => { if (!loaded) return; marks.push(vid.currentTime); marks.sort((a, b) => a - b); drawMarks(); };
+function drawMarks() {
+  const box = $('#marks'); box.replaceChildren();
+  marks.forEach((t, i) => {
+    const c = document.createElement('span'); c.className = 'chip';
+    const g = document.createElement('button'); g.textContent = '⚑ ' + fmtT(t); g.onclick = () => { vid.pause(); vid.currentTime = t; };
+    const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.onclick = () => { marks.splice(i, 1); drawMarks(); };
+    c.append(g, x); box.appendChild(c);
+  });
+}
+
+// ---------- снимок кадра с линиями ----------
+$('#snap').onclick = () => {
+  if (!loaded) return toast('Сначала откройте видео');
+  vid.pause();
+  const cv = document.createElement('canvas'), k = Math.min(1, 3840 / vw);
+  cv.width = Math.round(vw * k); cv.height = Math.round(vh * k);
+  const g = cv.getContext('2d'); g.scale(k, k);
+  try { g.drawImage(vid, 0, 0, vw, vh); } catch (e) { return toast('Не удалось снять кадр'); }
+  const lw = Math.max(3, vw / 360);
+  g.lineCap = 'round';
+  if (!hidden) for (const l of lines) {
+    if (l.kind === 'guide') continue;
+    const s = seg(l); if (!s) continue;
+    g.beginPath(); g.moveTo(s[0].x, s[0].y); g.lineTo(s[1].x, s[1].y);
+    g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = lw * 2.2; g.stroke();
+    g.strokeStyle = l.color; g.lineWidth = lw; g.stroke();
+  }
+  const d = VER[verdict];
+  if (d) {
+    const fs = Math.round(vh / 12); g.font = `800 ${fs}px sans-serif`;
+    const w = g.measureText(d.t).width + fs, x = (vw - w) / 2, y = fs * 0.4;
+    g.fillStyle = d.bg; g.fillRect(x, y, w, fs * 1.3);
+    g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(d.t, x + fs / 2, y + fs * 0.65);
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = `${Math.round(cv.height / 40)}px sans-serif`;
+  g.fillStyle = 'rgba(255,255,255,.85)'; g.textBaseline = 'bottom';
+  g.fillText('VAR · ' + fmtT(vid.currentTime), cv.width * 0.015, cv.height - cv.height * 0.02);
+  const b64 = cv.toDataURL('image/jpeg', 0.92).split(',')[1];
+  const name = 'VAR_' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14) + '.jpg';
+  if (window.Android && Android.saveImage) {
+    toast(Android.saveImage(b64, name) ? '📷 Сохранено в галерею (Pictures/VAR)' : 'Не удалось сохранить снимок');
+  } else {
+    const a = document.createElement('a'); a.href = 'data:image/jpeg;base64,' + b64; a.download = name; a.click();
+  }
+};
+
+updateGuideInfo();
+// для отладки/тестов
+window.__var = { get lines() { return lines; }, get S() { return S; } };
+})();
+</script>
+</body>
+</html>
