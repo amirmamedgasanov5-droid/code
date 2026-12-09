@@ -56,7 +56,7 @@ public class DialogDuaAddTextQuran extends AppCompatDialogFragment implements Vi
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Добавить Аят");
-        View inflate = layoutInflater.inflate(R.layout.dialog_add_quran_in_user_dua, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_597, viewGroup, false);
         Bundle arguments = getArguments();
         int i = arguments.getInt("nomerSuri", 1);
         int i2 = arguments.getInt("nomerAya", -1);
@@ -64,28 +64,28 @@ public class DialogDuaAddTextQuran extends AppCompatDialogFragment implements Vi
         this.mesto = getResources().getStringArray(R.array.mekka_medinan);
         this.snisPoslan = getResources().getIntArray(R.array.poryadok_snisposlaniya);
         this.rukus = getResources().getIntArray(R.array.kol_ruku_v_sure);
-        this.scroll = (ScrollView) inflate.findViewById(R.id.scrollKaretkaView);
+        this.scroll = (ScrollView) inflate.findViewById(R.id.w_66a);
         this.scroll.post(new Runnable() {
             @Override
             public void run() {
                 DialogDuaAddTextQuran.this.scroll.fullScroll(130);
             }
         });
-        this.tvTextSuraName = (TextSwitcher) inflate.findViewById(R.id.tvSuraNameOnChoosePicker);
+        this.tvTextSuraName = (TextSwitcher) inflate.findViewById(R.id.w_822);
         this.tvTextSuraName.setFactory(this);
         Animation loadAnimation = AnimationUtils.loadAnimation(getActivity(), android.R.anim.slide_in_left);
         Animation loadAnimation2 = AnimationUtils.loadAnimation(getActivity(), android.R.anim.slide_out_right);
         this.tvTextSuraName.setInAnimation(loadAnimation);
         this.tvTextSuraName.setOutAnimation(loadAnimation2);
-        this.npSura = (NumberPicker) inflate.findViewById(R.id.PickerNumberSura);
-        this.npAya = (NumberPicker) inflate.findViewById(R.id.PickerNumberAya);
+        this.npSura = (NumberPicker) inflate.findViewById(R.id.w_636);
+        this.npAya = (NumberPicker) inflate.findViewById(R.id.w_6b6);
         this.npSura.setMinValue(1);
         this.npSura.setMaxValue(114);
         this.npSura.setValue(i);
         this.npSura.setWrapSelectorWheel(true);
         int i3 = i - 1;
         this.tvTextSuraName.setText(Html.fromHtml(getSuraInfo(i3)));
-        this.tvEndAya = (TextView) inflate.findViewById(R.id.tvAyaEnd);
+        this.tvEndAya = (TextView) inflate.findViewById(R.id.w_676);
         setTochVieAyawMax(i3);
         this.npAya.setMinValue(1);
         this.npAya.setWrapSelectorWheel(true);
@@ -98,17 +98,17 @@ public class DialogDuaAddTextQuran extends AppCompatDialogFragment implements Vi
             }
         });
         this.textVer = getTargetRequestCode();
-        Button button = (Button) inflate.findViewById(R.id.btnAdd);
+        Button button = (Button) inflate.findViewById(R.id.w_70e);
         button.setOnClickListener(this);
         button.requestFocus();
-        ((Button) inflate.findViewById(R.id.btnCancel)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.w_59b)).setOnClickListener(this);
         if (i2 != -1) {
             this.npSura.clearFocus();
             this.npAya.clearFocus();
             this.npAya.setValue(i2 + 1);
         }
-        inflate.findViewById(R.id.viewSuraToch).setOnTouchListener(this);
-        inflate.findViewById(R.id.viewAyaToch).setOnTouchListener(this);
+        inflate.findViewById(R.id.w_799).setOnTouchListener(this);
+        inflate.findViewById(R.id.w_673).setOnTouchListener(this);
         return inflate;
     }
 
@@ -118,12 +118,12 @@ public class DialogDuaAddTextQuran extends AppCompatDialogFragment implements Vi
         this.npAya.clearFocus();
         Intent intent = new Intent();
         int id = view.getId();
-        if (id == R.id.btnAdd) {
+        if (id == R.id.w_70e) {
             intent.putExtra("nomerSuri", this.npSura.getValue());
             intent.putExtra("nomerAya", this.npAya.getValue() - 1);
             getTargetFragment().onActivityResult(this.textVer, -1, intent);
             dismiss();
-        } else if (id == R.id.btnCancel) {
+        } else if (id == R.id.w_59b) {
             AppLog.d(BookmarksDb.LOG_TAG, " ОТМЕНА ");
             getTargetFragment().onActivityResult(this.textVer, 0, intent);
             dismiss();
@@ -184,7 +184,7 @@ public class DialogDuaAddTextQuran extends AppCompatDialogFragment implements Vi
 
     @Override
     public boolean onTouch(View view, MotionEvent motionEvent) {
-        NumberPicker numberPicker = view.getId() == R.id.viewSuraToch ? this.npSura : this.npAya;
+        NumberPicker numberPicker = view.getId() == R.id.w_799 ? this.npSura : this.npAya;
         this.scroll.requestDisallowInterceptTouchEvent(true);
         numberPicker.dispatchTouchEvent(motionEvent);
         return true;

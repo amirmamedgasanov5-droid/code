@@ -28,7 +28,7 @@ public class PageMushafChooseRecyclerAdapter extends RecyclerView.Adapter<PageMu
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        return new ViewHolder(this.mInflater.inflate(R.layout.quran_mushaf_choose_item, viewGroup, false));
+        return new ViewHolder(this.mInflater.inflate(R.layout.ui_58f, viewGroup, false));
     }
 
     @Override
@@ -48,8 +48,8 @@ public class PageMushafChooseRecyclerAdapter extends RecyclerView.Adapter<PageMu
 
         ViewHolder(View view) {
             super(view);
-            this.imageView = (ImageView) view.findViewById(R.id.iv_mushaf_item);
-            this.textView = (TextView) view.findViewById(R.id.tv_mushaf_title);
+            this.imageView = (ImageView) view.findViewById(R.id.w_7fb);
+            this.textView = (TextView) view.findViewById(R.id.w_5bb);
             view.setOnClickListener(this);
         }
 

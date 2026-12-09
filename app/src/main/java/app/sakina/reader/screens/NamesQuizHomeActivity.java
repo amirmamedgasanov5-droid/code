@@ -13,13 +13,13 @@ public class NamesQuizHomeActivity extends Activity {
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.home);
-        ((Button) findViewById(R.id.btn_start_quiz)).setOnClickListener(new View.OnClickListener() {
+        setContentView(R.layout.ui_542);
+        ((Button) findViewById(R.id.w_51a)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(NamesQuizHomeActivity.this, (Class<?>) NamesQuizActivity.class);
                 try {
-                    int parseInt = Integer.parseInt(((EditText) NamesQuizHomeActivity.this.findViewById(R.id.input_number_of_questions)).getText().toString());
+                    int parseInt = Integer.parseInt(((EditText) NamesQuizHomeActivity.this.findViewById(R.id.w_701)).getText().toString());
                     if (parseInt < 1) {
                         Toast.makeText(NamesQuizHomeActivity.this.getApplicationContext(), NamesQuizHomeActivity.this.getResources().getString(R.string.invalid_number_of_questions), 1).show();
                     } else {

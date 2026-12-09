@@ -80,7 +80,7 @@ public class DialogGoTo extends AppCompatDialogFragment implements View.OnClickL
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle(PanelLayout.GO_TO);
-        View inflate = layoutInflater.inflate(R.layout.dialog_go_to, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_58d, viewGroup, false);
         Bundle arguments = getArguments();
         int i = arguments.getInt("SuraNumber", 1);
         int i2 = arguments.getInt("AyaNumber", -1);
@@ -90,28 +90,28 @@ public class DialogGoTo extends AppCompatDialogFragment implements View.OnClickL
         this.mesto = getResources().getStringArray(R.array.mekka_medinan);
         this.snisPoslan = getResources().getIntArray(R.array.poryadok_snisposlaniya);
         this.rukus = getResources().getIntArray(R.array.kol_ruku_v_sure);
-        this.scroll = (ScrollView) inflate.findViewById(R.id.scrollKaretkaView);
+        this.scroll = (ScrollView) inflate.findViewById(R.id.w_66a);
         this.scroll.post(new Runnable() {
             @Override
             public void run() {
                 DialogGoTo.this.scroll.fullScroll(130);
             }
         });
-        this.tvTextSuraName = (TextSwitcher) inflate.findViewById(R.id.tvSuraNameOnChoosePicker);
+        this.tvTextSuraName = (TextSwitcher) inflate.findViewById(R.id.w_822);
         this.tvTextSuraName.setFactory(this);
         Animation loadAnimation = AnimationUtils.loadAnimation(getActivity(), android.R.anim.slide_in_left);
         Animation loadAnimation2 = AnimationUtils.loadAnimation(getActivity(), android.R.anim.slide_out_right);
         this.tvTextSuraName.setInAnimation(loadAnimation);
         this.tvTextSuraName.setOutAnimation(loadAnimation2);
-        this.npSura = (NumberPicker) inflate.findViewById(R.id.PickerNumberSura);
-        this.npAya = (NumberPicker) inflate.findViewById(R.id.PickerNumberAya);
+        this.npSura = (NumberPicker) inflate.findViewById(R.id.w_636);
+        this.npAya = (NumberPicker) inflate.findViewById(R.id.w_6b6);
         this.npSura.setMinValue(1);
         this.npSura.setMaxValue(114);
         this.npSura.setValue(i);
         this.npSura.setWrapSelectorWheel(true);
         int i3 = i - 1;
         this.tvTextSuraName.setText(Html.fromHtml(getSuraInfo(i3)));
-        this.tvEndAya = (TextView) inflate.findViewById(R.id.tvAyaEnd);
+        this.tvEndAya = (TextView) inflate.findViewById(R.id.w_676);
         setTochVieAyawMax(i3);
         this.npAya.setMinValue(1);
         this.npAya.setWrapSelectorWheel(true);
@@ -123,10 +123,10 @@ public class DialogGoTo extends AppCompatDialogFragment implements View.OnClickL
                 DialogGoTo.this.setTochVieAyawMax(i6);
             }
         });
-        Button button = (Button) inflate.findViewById(R.id.btnRead);
-        Button button2 = (Button) inflate.findViewById(R.id.btnLearn);
-        Button button3 = (Button) inflate.findViewById(R.id.btnPlay);
-        Button button4 = (Button) inflate.findViewById(R.id.btnPapper);
+        Button button = (Button) inflate.findViewById(R.id.w_7c4);
+        Button button2 = (Button) inflate.findViewById(R.id.w_5da);
+        Button button3 = (Button) inflate.findViewById(R.id.w_65b);
+        Button button4 = (Button) inflate.findViewById(R.id.w_75c);
         button.setOnClickListener(this);
         button2.setOnClickListener(this);
         button3.setOnClickListener(this);
@@ -137,8 +137,8 @@ public class DialogGoTo extends AppCompatDialogFragment implements View.OnClickL
             this.npAya.setValue(i2 + 1);
             button.requestFocus();
         }
-        inflate.findViewById(R.id.viewSuraToch).setOnTouchListener(this);
-        inflate.findViewById(R.id.viewAyaToch).setOnTouchListener(this);
+        inflate.findViewById(R.id.w_799).setOnTouchListener(this);
+        inflate.findViewById(R.id.w_673).setOnTouchListener(this);
         return inflate;
     }
 
@@ -148,25 +148,25 @@ public class DialogGoTo extends AppCompatDialogFragment implements View.OnClickL
         this.npAya.clearFocus();
         Intent intent = new Intent();
         switch (view.getId()) {
-            case R.id.btnLearn /* 2131296367 */:
+            case R.id.w_5da /* 2131296367 */:
                 intent.setClass(getActivity(), MemorizeScreen.class);
                 intent.putExtra("nomerSuri", this.npSura.getValue());
                 intent.putExtra("nomerAya", this.npAya.getValue() - 1);
                 startActivity(intent);
                 break;
-            case R.id.btnPapper /* 2131296372 */:
+            case R.id.w_75c /* 2131296372 */:
                 intent.setClass(getActivity(), MushafPageScreen.class);
                 intent.putExtra("nomerSuri", this.npSura.getValue());
                 intent.putExtra("nomerAya", this.npAya.getValue());
                 startActivity(intent);
                 break;
-            case R.id.btnPlay /* 2131296373 */:
+            case R.id.w_65b /* 2131296373 */:
                 intent.setClass(getActivity(), ImmersiveScreen.class);
                 intent.putExtra("nomerSuri", this.npSura.getValue());
                 intent.putExtra("nomerAya", this.npAya.getValue() - 1);
                 startActivity(intent);
                 break;
-            case R.id.btnRead /* 2131296376 */:
+            case R.id.w_7c4 /* 2131296376 */:
                 KeyEventDispatcher.Component activity = getActivity();
                 if (activity instanceof onSomeEventListener) {
                     AppLog.d(BookmarksDb.LOG_TAG, "onSomeEventListener есть такой интерфейс. аят=" + this.npAya.getValue());
@@ -210,7 +210,7 @@ public class DialogGoTo extends AppCompatDialogFragment implements View.OnClickL
 
     @Override
     public boolean onTouch(View view, MotionEvent motionEvent) {
-        NumberPicker numberPicker = view.getId() == R.id.viewSuraToch ? this.npSura : this.npAya;
+        NumberPicker numberPicker = view.getId() == R.id.w_799 ? this.npSura : this.npAya;
         this.scroll.requestDisallowInterceptTouchEvent(true);
         numberPicker.dispatchTouchEvent(motionEvent);
         return true;

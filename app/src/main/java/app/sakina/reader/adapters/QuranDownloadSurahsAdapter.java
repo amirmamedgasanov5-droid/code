@@ -41,9 +41,9 @@ public class QuranDownloadSurahsAdapter extends ArrayAdapter<SelectableRow> {
     public View getView(int i, View view, ViewGroup viewGroup) {
         ViewHolder viewHolder;
         if (view == null) {
-            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(R.layout.quran_download_audio_sura_item, (ViewGroup) null);
+            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(R.layout.ui_58e, (ViewGroup) null);
             viewHolder = new ViewHolder();
-            viewHolder.cb_name = (CheckBox) view.findViewById(R.id.checkBox1);
+            viewHolder.cb_name = (CheckBox) view.findViewById(R.id.w_6b9);
             view.setTag(viewHolder);
             viewHolder.cb_name.setOnClickListener(this.cb_click_listner);
         } else {

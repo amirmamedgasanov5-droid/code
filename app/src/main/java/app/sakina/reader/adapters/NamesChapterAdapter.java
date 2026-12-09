@@ -50,7 +50,7 @@ public class NamesChapterAdapter extends RecyclerView.Adapter<NamesChapterAdapte
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.names_chapter_item, viewGroup, false);
+        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_58c, viewGroup, false);
         inflate.setBackgroundResource(this.mBackground);
         return new ViewHolder(inflate);
     }
@@ -98,10 +98,10 @@ public class NamesChapterAdapter extends RecyclerView.Adapter<NamesChapterAdapte
                     return true;
                 }
             };
-            this.tvNum = (TextView) view.findViewById(R.id.tvChapNumberName);
-            this.tvRu = (TextView) view.findViewById(R.id.tvChapPerevodName);
-            this.tvArabic = (TextView) view.findViewById(R.id.tvChapArabicName);
-            this.tvTrans = (TextView) view.findViewById(R.id.tvChapTranscripName);
+            this.tvNum = (TextView) view.findViewById(R.id.w_782);
+            this.tvRu = (TextView) view.findViewById(R.id.w_7af);
+            this.tvArabic = (TextView) view.findViewById(R.id.w_857);
+            this.tvTrans = (TextView) view.findViewById(R.id.w_5aa);
             this.tvArabic.setTypeface(NamesChapterAdapter.this.fontAR);
             this.tvNum.setTypeface(NamesChapterAdapter.this.fontNUM);
             this.tvTrans.setTypeface(NamesChapterAdapter.this.fontTRANS);

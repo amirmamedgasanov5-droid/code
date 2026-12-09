@@ -34,7 +34,7 @@ public class DialogGoToAyah extends AppCompatDialogFragment implements View.OnCl
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Перейти на Аят");
-        View inflate = layoutInflater.inflate(R.layout.dialog_go_to_aya, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_535, viewGroup, false);
         this.pos = getArguments().getInt("SuraNumber", 1);
         AppLog.d(BookmarksDb.LOG_TAG, "Диалог переданное значение = " + this.pos);
         this.kolAya = getResources().getIntArray(R.array.kol_ayatov);
@@ -43,27 +43,27 @@ public class DialogGoToAyah extends AppCompatDialogFragment implements View.OnCl
         this.snisPoslan = getResources().getIntArray(R.array.poryadok_snisposlaniya);
         this.rukus = getResources().getIntArray(R.array.kol_ruku_v_sure);
         String str = "<font face=\"sans\"><small>Порядок сниспоcлания - " + this.snisPoslan[this.pos] + "<br/>Темы <i>(руку)</i> - " + this.rukus[this.pos] + "</small></font>";
-        this.tvTextSuraName = (TextView) inflate.findViewById(R.id.tvSuraNameChoose);
-        this.npAya = (NumberPicker) inflate.findViewById(R.id.PickerNumAya);
+        this.tvTextSuraName = (TextView) inflate.findViewById(R.id.w_6f1);
+        this.npAya = (NumberPicker) inflate.findViewById(R.id.w_700);
         this.tvTextSuraName.setText(Html.fromHtml("<b><u>" + stringArray[this.pos] + "</u><br/><i>" + QuranTextProvider.getInstance(getActivity()).getSursTitles_Transliteration()[this.pos] + "</b> - " + QuranTextProvider.getInstance(getActivity()).getSursTitles_Perevod()[this.pos] + "</i><br/>" + str));
         this.npAya.setMinValue(1);
         this.npAya.setMaxValue(this.maxAya);
         this.npAya.setValue(1);
         this.npAya.setWrapSelectorWheel(true);
-        TextView textView = (TextView) inflate.findViewById(R.id.tvAyaEnd);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_676);
         StringBuilder sb = new StringBuilder();
         sb.append("");
         sb.append(this.maxAya);
         textView.setText(sb.toString());
-        Button button = (Button) inflate.findViewById(R.id.btnRead);
-        Button button2 = (Button) inflate.findViewById(R.id.btnPlay);
-        Button button3 = (Button) inflate.findViewById(R.id.btnLearn);
-        Button button4 = (Button) inflate.findViewById(R.id.btnPapper);
+        Button button = (Button) inflate.findViewById(R.id.w_7c4);
+        Button button2 = (Button) inflate.findViewById(R.id.w_65b);
+        Button button3 = (Button) inflate.findViewById(R.id.w_5da);
+        Button button4 = (Button) inflate.findViewById(R.id.w_75c);
         button.setOnClickListener(this);
         button2.setOnClickListener(this);
         button3.setOnClickListener(this);
         button4.setOnClickListener(this);
-        inflate.findViewById(R.id.viewAyaToch).setOnTouchListener(this);
+        inflate.findViewById(R.id.w_673).setOnTouchListener(this);
         return inflate;
     }
 
@@ -71,16 +71,16 @@ public class DialogGoToAyah extends AppCompatDialogFragment implements View.OnCl
     public void onClick(View view) {
         this.npAya.clearFocus();
         switch (view.getId()) {
-            case R.id.btnLearn /* 2131296367 */:
+            case R.id.w_5da /* 2131296367 */:
                 startAct(MemorizeScreen.class, this.pos + 1, this.npAya.getValue() - 1);
                 break;
-            case R.id.btnPapper /* 2131296372 */:
+            case R.id.w_75c /* 2131296372 */:
                 startAct(MushafPageScreen.class, this.pos + 1, this.npAya.getValue());
                 break;
-            case R.id.btnPlay /* 2131296373 */:
+            case R.id.w_65b /* 2131296373 */:
                 startAct(ImmersiveScreen.class, this.pos + 1, this.npAya.getValue() - 1);
                 break;
-            case R.id.btnRead /* 2131296376 */:
+            case R.id.w_7c4 /* 2131296376 */:
                 startAct(SurahListScreen.class, this.pos + 1, this.npAya.getValue() - 1);
                 break;
         }

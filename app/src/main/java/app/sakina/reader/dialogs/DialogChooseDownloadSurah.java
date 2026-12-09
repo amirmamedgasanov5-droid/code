@@ -33,22 +33,22 @@ public class DialogChooseDownloadSurah extends DialogFragment implements View.On
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Выбрать суры");
-        View inflate = layoutInflater.inflate(R.layout.quran_download_sura_choose, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_5ae, viewGroup, false);
         ArrayList arrayList = new ArrayList();
         for (int i = 0; i < 114; i++) {
             arrayList.add(new SelectableRow(i, QuranTextProvider.getInstance(getActivity()).getSursTitles_Transliteration()[i] + " - " + QuranTextProvider.getInstance(getActivity()).getSursTitles_Perevod()[i], false));
         }
-        this.adapter = new QuranDownloadSurahsAdapter(getActivity(), R.layout.quran_download_audio_sura_item, arrayList);
-        ((ListView) inflate.findViewById(R.id.lv_choose_DL_surs)).setAdapter((ListAdapter) this.adapter);
-        ((Button) inflate.findViewById(R.id.bt_Ok_Choosed)).setOnClickListener(this);
-        ((Button) inflate.findViewById(R.id.btChooseNo_All)).setOnClickListener(this);
+        this.adapter = new QuranDownloadSurahsAdapter(getActivity(), R.layout.ui_58e, arrayList);
+        ((ListView) inflate.findViewById(R.id.w_5d0)).setAdapter((ListAdapter) this.adapter);
+        ((Button) inflate.findViewById(R.id.w_671)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.w_696)).setOnClickListener(this);
         return inflate;
     }
 
     @Override
     public void onClick(View view) {
         int id = view.getId();
-        if (id == R.id.btChooseNo_All) {
+        if (id == R.id.w_696) {
             if (this.firstPush) {
                 izmenitCheckBt(true);
                 this.firstPush = false;
@@ -59,7 +59,7 @@ public class DialogChooseDownloadSurah extends DialogFragment implements View.On
             this.adapter.notifyDataSetChanged();
             return;
         }
-        if (id != R.id.bt_Ok_Choosed) {
+        if (id != R.id.w_671) {
             return;
         }
         ArrayList<Integer> arrayList = new ArrayList<>();

@@ -25,7 +25,7 @@ public class SavedContent extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return layoutInflater.inflate(R.layout.zakladki_content_item, viewGroup, false);
+        return layoutInflater.inflate(R.layout.ui_575, viewGroup, false);
     }
 
     @Override
@@ -33,13 +33,13 @@ public class SavedContent extends Fragment {
         super.onViewCreated(view, bundle);
         Bundle arguments = getArguments();
         if (arguments != null) {
-            ((TextView) view.findViewById(R.id.item_title)).setText("Title: " + ((Object) arguments.getCharSequence("title")));
+            ((TextView) view.findViewById(R.id.w_5f6)).setText("Title: " + ((Object) arguments.getCharSequence("title")));
             int i = arguments.getInt(KEY_INDICATOR_COLOR);
-            TextView textView = (TextView) view.findViewById(R.id.item_indicator_color);
+            TextView textView = (TextView) view.findViewById(R.id.w_725);
             textView.setText("Indicator: #" + Integer.toHexString(i));
             textView.setTextColor(i);
             int i2 = arguments.getInt(KEY_DIVIDER_COLOR);
-            TextView textView2 = (TextView) view.findViewById(R.id.item_divider_color);
+            TextView textView2 = (TextView) view.findViewById(R.id.w_75b);
             textView2.setText("Divider: #" + Integer.toHexString(i2));
             textView2.setTextColor(i2);
         }

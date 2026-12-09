@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@android:id/widget_frame" android:paddingLeft="19.5dip" android:paddingTop="6.5dip" android:paddingRight="13.0dip" android:paddingBottom="6.5dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/w_5a2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:layout_alignParentRight="true" />
+    <TextView android:gravity="right" android:id="@id/w_686" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toLeftOf="@id/w_5a2" />
+    <TextView android:id="@id/w_613" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toLeftOf="@id/w_686" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/w_6ee" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/w_5a2" android:layout_alignParentLeft="true">
+        <SeekBar android:id="@id/w_788" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</RelativeLayout>

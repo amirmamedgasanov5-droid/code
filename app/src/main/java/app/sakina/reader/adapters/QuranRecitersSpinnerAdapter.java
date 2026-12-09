@@ -99,10 +99,10 @@ public class QuranRecitersSpinnerAdapter extends ArrayAdapter<ReciterItem> {
     public View getCustomView(int i, View view, ViewGroup viewGroup) {
         ViewHolder viewHolder;
         if (view == null) {
-            view = LayoutInflater.from(this.mContext).inflate(R.layout.spinner_star_item, (ViewGroup) null);
+            view = LayoutInflater.from(this.mContext).inflate(R.layout.ui_519, (ViewGroup) null);
             viewHolder = new ViewHolder();
             viewHolder.mTextView = (TextView) view.findViewById(R.id.text);
-            viewHolder.mCheckBox = (CheckBox) view.findViewById(R.id.checkbox);
+            viewHolder.mCheckBox = (CheckBox) view.findViewById(R.id.w_81f);
             view.setTag(viewHolder);
         } else {
             viewHolder = (ViewHolder) view.getTag();

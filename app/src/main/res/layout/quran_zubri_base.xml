@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout android:id="@id/drawer_layout" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <include layout="@layout/quran_frag_box_zubri" />
-    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="end" android:id="@id/right_drawer_recycle" android:background="@drawable/panel_left_background" android:layout_width="270.0dip" android:layout_height="fill_parent" />
-    <ListView android:layout_gravity="start" android:id="@id/left_drawer" android:background="@drawable/panel_left_background" android:paddingBottom="60.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="240.0dip" android:layout_height="fill_parent" android:divider="@null" android:choiceMode="singleChoice" />
-</androidx.drawerlayout.widget.DrawerLayout>

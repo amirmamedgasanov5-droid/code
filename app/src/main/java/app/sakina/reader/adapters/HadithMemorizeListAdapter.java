@@ -52,14 +52,14 @@ public class HadithMemorizeListAdapter extends BaseAdapter {
     public View getView(int i, View view, ViewGroup viewGroup) {
         ViewHolder viewHolder;
         if (view == null) {
-            view = this.mInflater.inflate(R.layout.hadis_zubri_list_item, (ViewGroup) null);
+            view = this.mInflater.inflate(R.layout.ui_543, (ViewGroup) null);
             viewHolder = new ViewHolder();
-            viewHolder.textCounter = (TextView) view.findViewById(R.id.tvCounter);
-            viewHolder.textNumber = (TextView) view.findViewById(R.id.tvChapNumber);
-            viewHolder.HadiZ_Ar = (TextView) view.findViewById(R.id.tvHadiZ_ar);
+            viewHolder.textCounter = (TextView) view.findViewById(R.id.w_5b2);
+            viewHolder.textNumber = (TextView) view.findViewById(R.id.w_772);
+            viewHolder.HadiZ_Ar = (TextView) view.findViewById(R.id.w_6ea);
             viewHolder.HadiZ_Ar.setTypeface(this.tf);
             viewHolder.HadiZ_Ar.setTextSize(22.0f);
-            viewHolder.HadiZ_Ru = (TextView) view.findViewById(R.id.tvHadiZ_ru);
+            viewHolder.HadiZ_Ru = (TextView) view.findViewById(R.id.w_6a5);
             view.setTag(viewHolder);
         } else {
             viewHolder = (ViewHolder) view.getTag();

@@ -68,9 +68,9 @@ public class QuranJuzExpandableChapterAdapter extends BaseExpandableListAdapter 
     @Override
     public View getGroupView(int i, boolean z, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(R.layout.quran_juze_group_view, (ViewGroup) null);
+            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(R.layout.ui_57d, (ViewGroup) null);
         }
-        TextView textView = (TextView) view.findViewById(R.id.textGroup);
+        TextView textView = (TextView) view.findViewById(R.id.w_5cb);
         textView.setTypeface(this.tfGroup, 1);
         textView.setText((i + 1) + "");
         return view;
@@ -91,10 +91,10 @@ public class QuranJuzExpandableChapterAdapter extends BaseExpandableListAdapter 
         JuzChild juze_Child = (JuzChild) getChild(i, i2);
         LayoutInflater layoutInflater = (LayoutInflater) this.mContext.getSystemService("layout_inflater");
         if (view == null) {
-            view2 = layoutInflater.inflate(R.layout.quran_juze_child_view, (ViewGroup) null);
+            view2 = layoutInflater.inflate(R.layout.ui_560, (ViewGroup) null);
             viewHolder = new ViewHolder();
-            viewHolder.txtTitle = (TextView) view2.findViewById(R.id.tvJuze);
-            viewHolder.imageView = (ImageView) view2.findViewById(R.id.iconJuze);
+            viewHolder.txtTitle = (TextView) view2.findViewById(R.id.w_664);
+            viewHolder.imageView = (ImageView) view2.findViewById(R.id.w_758);
             view2.setTag(viewHolder);
         } else {
             viewHolder = (ViewHolder) view.getTag();

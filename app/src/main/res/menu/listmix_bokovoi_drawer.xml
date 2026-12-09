@@ -3,22 +3,22 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:title="@string/UI">
         <menu>
-            <item android:icon="@drawable/ic_menu_theme_white_24dp" android:id="@id/nav_theme" android:title="@string/menu_item_change_theme" />
-            <item android:icon="@drawable/ic_menu_day_night_white_24dp" android:id="@id/nav_day_night" android:title="@string/menu_item_day_night" />
-            <item android:icon="@drawable/ic_menu_background_white_24dp" android:id="@id/nav_background" android:title="@string/menu_item_change_back" />
+            <item android:icon="@drawable/ic_menu_theme_white_24dp" android:id="@id/w_7e3" android:title="@string/menu_item_change_theme" />
+            <item android:icon="@drawable/ic_menu_day_night_white_24dp" android:id="@id/w_58f" android:title="@string/menu_item_day_night" />
+            <item android:icon="@drawable/ic_menu_background_white_24dp" android:id="@id/w_53d" android:title="@string/menu_item_change_back" />
         </menu>
     </item>
     <item android:title="@string/menu_item_prefer">
         <menu>
-            <item android:icon="@drawable/ic_menu_fast_pref_white_24dp" android:id="@id/nav_fast_settings" android:title="@string/menu_item_pref_fast" />
-            <item android:icon="@drawable/ic_menu_settings_gears_white_24dp" android:id="@id/nav_main_settings" android:title="@string/menu_item_pref_main" />
+            <item android:icon="@drawable/ic_menu_fast_pref_white_24dp" android:id="@id/w_576" android:title="@string/menu_item_pref_fast" />
+            <item android:icon="@drawable/ic_menu_settings_gears_white_24dp" android:id="@id/w_7d7" android:title="@string/menu_item_pref_main" />
         </menu>
     </item>
     <item android:title="@string/menu_item_books">
         <menu>
-            <item android:icon="@drawable/ic_menu_name_white_24dp" android:id="@id/nav_book_imena" android:title="@string/names_of_God" />
-            <item android:icon="@drawable/ic_menu_krepost_white_24dp" android:id="@id/nav_book_krepost" android:title="@string/krepost" />
-            <item android:icon="@drawable/ic_menu_book_white_24dp" android:id="@id/nav_book_navavi" android:title="@string/hadis_navavi" />
+            <item android:icon="@drawable/ic_menu_name_white_24dp" android:id="@id/w_597" android:title="@string/names_of_God" />
+            <item android:icon="@drawable/ic_menu_krepost_white_24dp" android:id="@id/w_512" android:title="@string/krepost" />
+            <item android:icon="@drawable/ic_menu_book_white_24dp" android:id="@id/w_81d" android:title="@string/hadis_navavi" />
         </menu>
     </item>
 </menu>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/w_7e4" android:background="@drawable/show_other_back" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="29.9dip" android:layout_marginBottom="27.3dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <view android:id="@id/w_565" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip" class="app.sakina.reader.widgets.SwipePager" />
+    <ImageView android:layout_gravity="right" android:id="@id/w_7ce" android:clickable="false" android:layout_width="23.0sp" android:layout_height="23.0sp" android:layout_marginTop="5.2dip" android:layout_marginRight="5.2dip" app:srcCompat="@drawable/ic_menu_settings_gears2_show_other_24dp" />
+    <ImageView android:layout_gravity="right" android:id="@id/w_55a" android:layout_width="40.0dip" android:layout_height="35.0dip" />
+    <RelativeLayout android:gravity="center" android:layout_gravity="bottom" android:background="@drawable/show_other_panel_bottom" android:clickable="true" android:layout_width="fill_parent" android:layout_height="40.0dip">
+        <HorizontalScrollView android:id="@id/w_5ef" android:paddingLeft="15.6dip" android:paddingRight="15.6dip" android:layout_width="wrap_content" android:layout_height="fill_parent">
+            <LinearLayout android:id="@id/w_533" android:layout_width="wrap_content" android:layout_height="fill_parent">
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/w_83a" android:background="@drawable/player_states_shapes" android:layout_width="24.0sp" android:layout_height="24.0sp" app:srcCompat="@drawable/ic_menu_play_begin_white_24dp" />
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/w_558" android:background="@drawable/player_states_shapes" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="16.9dip" android:alpha="1.0" app:srcCompat="@drawable/ic_menu_learn_white_24dp" />
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/w_7e5" android:background="@drawable/player_states_shapes" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="16.9dip" app:srcCompat="@drawable/ic_menu_share_white_24dp" />
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/w_860" android:background="@drawable/player_states_shapes" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="16.9dip" app:srcCompat="@drawable/ic_menu_star_white_24dp" />
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/w_617" android:background="@drawable/player_states_shapes" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="16.9dip" app:srcCompat="@drawable/ic_menu_alarm_white_24dp" />
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/w_784" android:background="@drawable/player_states_shapes" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="16.9dip" app:srcCompat="@drawable/ic_menu_visual_player_white_24dp" />
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/w_797" android:background="@drawable/player_states_shapes" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="16.9dip" app:srcCompat="@drawable/ic_menu_papper_white_24dp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </RelativeLayout>
+</FrameLayout>

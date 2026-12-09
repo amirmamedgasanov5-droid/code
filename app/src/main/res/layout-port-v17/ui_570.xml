@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/w_7b9" android:layout_width="fill_parent" android:layout_height="wrap_content" android:isScrollContainer="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/w_650" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="13.0dip" android:layout_marginBottom="13.0dip">
+        <TextView android:textSize="40.0dip" android:id="@id/w_68b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Name" android:layout_centerHorizontal="true" android:textDirection="rtl" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/w_7ec" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <RelativeLayout android:id="@id/w_738" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ListView android:id="@id/w_672" android:padding="2.6dip" android:paddingLeft="2.6dip" android:paddingTop="2.6dip" android:paddingRight="2.6dip" android:paddingBottom="2.6dip" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent" android:textAlignment="center" android:paddingStart="2.6dip" android:paddingEnd="2.6dip" />
+    </RelativeLayout>
+</LinearLayout>

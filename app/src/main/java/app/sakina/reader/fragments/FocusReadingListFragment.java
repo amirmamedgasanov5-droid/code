@@ -34,7 +34,7 @@ public class FocusReadingListFragment extends Fragment implements AdapterClickLi
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.values = getResources().getStringArray(R.array.nice_read_collection);
-        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.common_recycle_list, viewGroup, false);
+        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.ui_553, viewGroup, false);
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
         recyclerView.setAdapter(new FocusReadingListAdapter(getActivity(), this.values, this));
         this.sp_Menu = getActivity().getSharedPreferences("pref_Quran_Visual", 0);
@@ -62,9 +62,9 @@ public class FocusReadingListFragment extends Fragment implements AdapterClickLi
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         new Intent();
         int itemId = menuItem.getItemId();
-        if (itemId == R.id.item_download) {
+        if (itemId == R.id.w_5ff) {
             new ToastBar(getActivity(), "Находится в разработке", 80, ExtraPlayerService.PLAYER_REPEAT_OFF_STATUS);
-        } else if (itemId == R.id.item_warning) {
+        } else if (itemId == R.id.w_5fe) {
             showMessage();
         }
         return super.onOptionsItemSelected(menuItem);

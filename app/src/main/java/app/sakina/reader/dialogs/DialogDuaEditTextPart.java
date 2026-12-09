@@ -46,8 +46,8 @@ public class DialogDuaEditTextPart extends DialogFragment implements View.OnClic
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.dialog_add_one_text, viewGroup, false);
-        this.etText = ((TextInputLayout) inflate.findViewById(R.id.tilDialogAddCommonText)).getEditText();
+        View inflate = layoutInflater.inflate(R.layout.ui_5a9, viewGroup, false);
+        this.etText = ((TextInputLayout) inflate.findViewById(R.id.w_54e)).getEditText();
         EditText editText = this.etText;
         editText.setSelection(editText.length());
         this.etText.setHint(getResources().getString(R.string.add_dua_title));
@@ -59,15 +59,15 @@ public class DialogDuaEditTextPart extends DialogFragment implements View.OnClic
             }
         });
         this.textVer = getTargetRequestCode();
-        Button button = (Button) inflate.findViewById(R.id.bt_add_res);
+        Button button = (Button) inflate.findViewById(R.id.w_513);
         int i = this.textVer;
         if (i == 1 || i == 2) {
             button.setOnClickListener(this);
         } else {
             button.setVisibility(8);
         }
-        Button button2 = (Button) inflate.findViewById(R.id.bt_ok);
-        Button button3 = (Button) inflate.findViewById(R.id.bt_cancel);
+        Button button2 = (Button) inflate.findViewById(R.id.w_62c);
+        Button button3 = (Button) inflate.findViewById(R.id.w_5cf);
         button2.setOnClickListener(this);
         button3.setOnClickListener(this);
         return inflate;
@@ -77,15 +77,15 @@ public class DialogDuaEditTextPart extends DialogFragment implements View.OnClic
     public void onClick(View view) {
         Intent intent = new Intent();
         int id = view.getId();
-        if (id == R.id.bt_add_res) {
+        if (id == R.id.w_513) {
             DialogDuaAddTextQuran newInstance = DialogDuaAddTextQuran.newInstance(this.nSura, this.nAya + 1);
             newInstance.setTargetFragment(this, this.textVer);
             newInstance.show(getFragmentManager(), "DialogDuaAddTextQuran");
-        } else if (id == R.id.bt_cancel) {
+        } else if (id == R.id.w_5cf) {
             getTargetFragment().onActivityResult(this.textVer, 0, intent);
             dismiss();
         } else {
-            if (id != R.id.bt_ok) {
+            if (id != R.id.w_62c) {
                 return;
             }
             intent.putExtra(TXT_CONT_KEY, this.etText.getText().toString());

@@ -59,15 +59,15 @@ public class ReminderWidget extends AppWidgetProvider {
     static void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int i) {
         AppLog.d(BookmarksDb.LOG_TAG, "updateAppWidget -" + i);
         String[] prefsInString = ReminderWidgetSetupActivity.getPrefsInString(context, i);
-        RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.reminder_widget);
-        remoteViews.setInt(R.id.rlBackround, "setBackgroundResource", backArray[prefsInString[1] != null ? Integer.valueOf(prefsInString[1]).intValue() : 6]);
+        RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.ui_51b);
+        remoteViews.setInt(R.id.w_76f, "setBackgroundResource", backArray[prefsInString[1] != null ? Integer.valueOf(prefsInString[1]).intValue() : 6]);
         setList(remoteViews, context, i, prefsInString);
         Intent intent = new Intent(context, (Class<?>) ReminderWidget.class);
         intent.setAction("android.appwidget.action.APPWIDGET_UPDATE");
         intent.putExtra("appWidgetIds", new int[]{i});
-        remoteViews.setOnClickPendingIntent(R.id.ibRefresh, PendingIntent.getBroadcast(context, i, intent, 0));
+        remoteViews.setOnClickPendingIntent(R.id.w_609, PendingIntent.getBroadcast(context, i, intent, 0));
         appWidgetManager.updateAppWidget(i, remoteViews);
-        appWidgetManager.notifyAppWidgetViewDataChanged(i, R.id.lvList);
+        appWidgetManager.notifyAppWidgetViewDataChanged(i, R.id.w_773);
     }
 
     static void setList(RemoteViews remoteViews, Context context, int i, String[] strArr) {
@@ -75,14 +75,14 @@ public class ReminderWidget extends AppWidgetProvider {
         intent.putExtra("appWidgetId", i);
         intent.setData(Uri.parse(intent.toUri(1)));
         intent.putExtra("textMassive", strArr);
-        remoteViews.setRemoteAdapter(R.id.lvList, intent);
+        remoteViews.setRemoteAdapter(R.id.w_773, intent);
         setListClick(remoteViews, context, i, strArr);
     }
 
     static void setListClick(RemoteViews remoteViews, Context context, int i, String[] strArr) {
         Intent intent = new Intent(context, (Class<?>) ReminderWidget.class);
         intent.setAction(ACTION_ON_CLICK);
-        remoteViews.setPendingIntentTemplate(R.id.lvList, PendingIntent.getBroadcast(context, 0, intent, 0));
+        remoteViews.setPendingIntentTemplate(R.id.w_773, PendingIntent.getBroadcast(context, 0, intent, 0));
     }
 
     @Override

@@ -33,14 +33,14 @@ public class AzkarAddDuaActivity extends AppCompatActivity implements DialogDuaA
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.krepost_add_main);
-        this.recyclerView = (RecyclerView) findViewById(R.id.rvCurrentTasks);
-        this.searchView = (SearchView) findViewById(R.id.searchView);
+        setContentView(R.layout.ui_56e);
+        this.recyclerView = (RecyclerView) findViewById(R.id.w_554);
+        this.searchView = (SearchView) findViewById(R.id.w_56e);
         this.layoutManager = new LinearLayoutManager(this);
         this.recyclerView.setLayoutManager(this.layoutManager);
         this.adapter = new AzkarAddDuaAdapter(this);
         this.recyclerView.setAdapter(this.adapter);
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        Toolbar toolbar = (Toolbar) findViewById(R.id.w_831);
         if (toolbar != null) {
             toolbar.setTitleTextColor(getResources().getColor(R.color.white));
             setSupportActionBar(toolbar);
@@ -57,7 +57,7 @@ public class AzkarAddDuaActivity extends AppCompatActivity implements DialogDuaA
                 return false;
             }
         });
-        ((FloatingActionButton) findViewById(R.id.fab)).setOnClickListener(new View.OnClickListener() {
+        ((FloatingActionButton) findViewById(R.id.w_55d)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 DialogDuaAddingOne.newInstance(null).show(AzkarAddDuaActivity.this.getSupportFragmentManager(), "DialogDuaAddingOne");
@@ -74,10 +74,10 @@ public class AzkarAddDuaActivity extends AppCompatActivity implements DialogDuaA
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         int itemId = menuItem.getItemId();
-        if (itemId == R.id.item_export_db) {
+        if (itemId == R.id.w_52a) {
             AppLog.d(AppLog.MY_LOGS, getDatabasePath(UserDuaDb.DATABASE_NAME).toString());
             DbImportExport.exportDB(this, getDatabasePath(UserDuaDb.DATABASE_NAME).getPath());
-        } else if (itemId == R.id.item_import_db) {
+        } else if (itemId == R.id.w_6a6) {
             showAlert_Dialog();
         }
         return super.onOptionsItemSelected(menuItem);

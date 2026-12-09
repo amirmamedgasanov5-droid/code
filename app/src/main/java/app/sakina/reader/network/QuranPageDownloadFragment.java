@@ -63,17 +63,17 @@ public class QuranPageDownloadFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.quran_download_png_page_service, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_54e, viewGroup, false);
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.numMushaf = arguments.getInt(PageImageService.MUSHAF_EXTRA, -1);
         }
-        this.tvStatus = (TextView) inflate.findViewById(R.id.tvStatusPng);
-        this.progBarUnzip = (ProgressBar) inflate.findViewById(R.id.pbDownload);
+        this.tvStatus = (TextView) inflate.findViewById(R.id.w_5d9);
+        this.progBarUnzip = (ProgressBar) inflate.findViewById(R.id.w_628);
         this.progBarUnzip.setMax(604);
-        this.musChoose = (Spinner) inflate.findViewById(R.id.spinner);
+        this.musChoose = (Spinner) inflate.findViewById(R.id.w_7a0);
         this.musChoose.setSelection(this.numMushaf - 1);
-        this.btQuranLoad = (Button) inflate.findViewById(R.id.bt_quranLoad);
+        this.btQuranLoad = (Button) inflate.findViewById(R.id.w_5dd);
         this.btQuranLoad.setOnClickListener(this.dowload_ClickListener);
         this.btQuranLoad.setEnabled(true);
         this.br = new BroadcastReceiver() {

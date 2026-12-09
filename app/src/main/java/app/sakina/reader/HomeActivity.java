@@ -110,10 +110,10 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
         if (Build.VERSION.SDK_INT >= 21) {
             getWindow().setNavigationBarColor(ContextCompat.getColor(this, i));
         }
-        setContentView(R.layout.activity_main_base);
-        this.coordinLay = (CoordinatorLayout) findViewById(R.id.CoordBaseLayout);
-        this.appBarLayout = (AppBarLayout) findViewById(R.id.app_bar);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setContentView(R.layout.ui_530);
+        this.coordinLay = (CoordinatorLayout) findViewById(R.id.w_657);
+        this.appBarLayout = (AppBarLayout) findViewById(R.id.w_7bc);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
         this.toolbar.setTitle(MAIN_PAGE);
         setSupportActionBar(this.toolbar);
         bokovayaPanel();
@@ -124,7 +124,7 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
             this.isMainPage = true;
             this.slide_mainFragment = new HomeTabsFragment();
             FragmentTransaction beginTransaction = this.fragManager.beginTransaction();
-            beginTransaction.replace(R.id.frag_box_view, this.slide_mainFragment, TAG);
+            beginTransaction.replace(R.id.w_67b, this.slide_mainFragment, TAG);
             beginTransaction.commit();
         } else if (fragment instanceof HomeTabsFragment) {
             this.slide_mainFragment = (HomeTabsFragment) fragment;
@@ -157,7 +157,7 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
     }
 
     private void bokovayaPanel() {
-        this.mDrawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+        this.mDrawerLayout = (DrawerLayout) findViewById(R.id.w_590);
         this.toggle = new ActionBarDrawerToggle(this, this.mDrawerLayout, this.toolbar, R.string.drawer_open, R.string.drawer_close) {
             @Override
             public void onDrawerClosed(View view) {
@@ -172,8 +172,8 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
     }
 
     private void leftPanel() {
-        ((TextView) findViewById(R.id.tvDate)).setText(UtilsTime.getNowDateHijraDMY());
-        this.recyclerview = (RecyclerView) findViewById(R.id.left_drawer_recycle);
+        ((TextView) findViewById(R.id.w_7ff)).setText(UtilsTime.getNowDateHijraDMY());
+        this.recyclerview = (RecyclerView) findViewById(R.id.w_7d9);
         this.recyclerview.setLayoutManager(new LinearLayoutManager(this, 1, false));
         ArrayList arrayList = new ArrayList();
         MainLeftPanelRecyclerAdapter.Item item = new MainLeftPanelRecyclerAdapter.Item(0, "Книги");
@@ -365,7 +365,7 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
         edit.apply();
         this.toolbar.setTitle(str);
         FragmentTransaction beginTransaction = this.fragManager.beginTransaction();
-        beginTransaction.replace(R.id.frag_box_view, fragment, TAG);
+        beginTransaction.replace(R.id.w_67b, fragment, TAG);
         beginTransaction.commit();
     }
 
@@ -374,14 +374,14 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
         this.optionsMenu = menu;
         getMenuInflater().inflate(R.menu.main, menu);
         if (menu != null) {
-            int i = R.id.main_mode_read;
+            int i = R.id.w_792;
             String string = this.sp_Menu.getString(StartQuranMode.MAIN_QURAN_MODE_PREF_NAME, "app.sakina.reader_preferences");
             if (string.equals("pref_Quran_Zubri")) {
-                i = R.id.main_mode_memorize;
+                i = R.id.w_82e;
             } else if (string.equals("pref_Quran_Visual")) {
-                i = R.id.main_mode_player;
+                i = R.id.w_75a;
             } else if (string.equals("pref_QuranPapper")) {
-                i = R.id.main_mode_page;
+                i = R.id.w_6c5;
             }
             menu.findItem(i).setIcon(R.drawable.ic_menu_book2_black_24dp);
         }
@@ -391,42 +391,42 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         int itemId = menuItem.getItemId();
-        if (itemId == R.id.item_prefer) {
+        if (itemId == R.id.w_6b3) {
             menuItem.setIntent(new Intent(this, (Class<?>) SettingsMain.class));
-        } else if (itemId != R.id.item_share_prog) {
+        } else if (itemId != R.id.w_706) {
             switch (itemId) {
-                case R.id.item_go_to /* 2131296558 */:
+                case R.id.w_528 /* 2131296558 */:
                     Bundle bundle = new Bundle();
                     bundle.putInt("SuraNumber", 1);
                     this.dlgGoTo.setArguments(bundle);
                     this.dlgGoTo.show(this.fragManager, "dlgGoTo");
                     break;
-                case R.id.item_help /* 2131296559 */:
+                case R.id.w_777 /* 2131296559 */:
                     openHelp();
                     break;
                 default:
                     switch (itemId) {
-                        case R.id.main_mode_memorize /* 2131296697 */:
+                        case R.id.w_82e /* 2131296697 */:
                             setMainQuranMode("pref_Quran_Zubri");
                             menuItem.setIcon(R.drawable.ic_menu_book2_black_24dp);
                             break;
-                        case R.id.main_mode_page /* 2131296698 */:
+                        case R.id.w_6c5 /* 2131296698 */:
                             setMainQuranMode("pref_QuranPapper");
                             menuItem.setIcon(R.drawable.ic_menu_book2_black_24dp);
                             break;
-                        case R.id.main_mode_player /* 2131296699 */:
+                        case R.id.w_75a /* 2131296699 */:
                             setMainQuranMode("pref_Quran_Visual");
                             menuItem.setIcon(R.drawable.ic_menu_book2_black_24dp);
                             break;
-                        case R.id.main_mode_read /* 2131296700 */:
+                        case R.id.w_792 /* 2131296700 */:
                             setMainQuranMode("app.sakina.reader_preferences");
                             menuItem.setIcon(R.drawable.ic_menu_book2_black_24dp);
                             break;
-                        case R.id.main_theme_night /* 2131296701 */:
+                        case R.id.w_585 /* 2131296701 */:
                             this.sp_Menu.edit().putInt(KEY_MAIN_THEME, 2).apply();
                             recreate();
                             break;
-                        case R.id.main_theme_start /* 2131296702 */:
+                        case R.id.w_6ac /* 2131296702 */:
                             this.sp_Menu.edit().putInt(KEY_MAIN_THEME, 1).apply();
                             recreate();
                             break;
@@ -443,10 +443,10 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
         edit.putString(StartQuranMode.MAIN_QURAN_MODE_PREF_NAME, str);
         edit.putInt(QuranFragment.LAST_SURA_QURAN_MODE_KEY, getSharedPreferences(str, 0).getInt("lastSura", 1));
         edit.apply();
-        this.optionsMenu.findItem(R.id.main_mode_read).setIcon(0);
-        this.optionsMenu.findItem(R.id.main_mode_memorize).setIcon(0);
-        this.optionsMenu.findItem(R.id.main_mode_page).setIcon(0);
-        this.optionsMenu.findItem(R.id.main_mode_player).setIcon(0);
+        this.optionsMenu.findItem(R.id.w_792).setIcon(0);
+        this.optionsMenu.findItem(R.id.w_82e).setIcon(0);
+        this.optionsMenu.findItem(R.id.w_6c5).setIcon(0);
+        this.optionsMenu.findItem(R.id.w_75a).setIcon(0);
     }
 
     @Override
@@ -461,7 +461,7 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
         }
         this.isMainPage = true;
         FragmentTransaction beginTransaction = this.fragManager.beginTransaction();
-        beginTransaction.replace(R.id.frag_box_view, this.slide_mainFragment, TAG);
+        beginTransaction.replace(R.id.w_67b, this.slide_mainFragment, TAG);
         beginTransaction.commit();
         this.toolbar.setTitle(MAIN_PAGE);
         setDefaultBookCheckedInNavigationMenu();

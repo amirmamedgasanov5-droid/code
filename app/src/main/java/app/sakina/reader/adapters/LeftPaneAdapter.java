@@ -67,14 +67,14 @@ public class LeftPaneAdapter extends BaseAdapter {
     public View getView(int i, View view, ViewGroup viewGroup) {
         ViewHolder viewHolder;
         if (view == null) {
-            view = this.mInflater.inflate(R.layout.listmix_leftpanel_item, (ViewGroup) null);
+            view = this.mInflater.inflate(R.layout.ui_54c, (ViewGroup) null);
             viewHolder = new ViewHolder();
-            viewHolder.icon = (ImageView) view.findViewById(R.id.iconLMlleftPanel);
-            viewHolder.tv_itemName = (TextView) view.findViewById(R.id.tvLMlleftPanel);
-            viewHolder.group_views = (LinearLayout) view.findViewById(R.id.linGroup);
-            viewHolder.item_views = (RelativeLayout) view.findViewById(R.id.rlAll_Items);
-            viewHolder.tv_GroupName = (TextView) view.findViewById(R.id.tvGroupName);
-            viewHolder.checkBox = (CheckBox) view.findViewById(R.id.cbPanel_LM);
+            viewHolder.icon = (ImageView) view.findViewById(R.id.w_674);
+            viewHolder.tv_itemName = (TextView) view.findViewById(R.id.w_5c6);
+            viewHolder.group_views = (LinearLayout) view.findViewById(R.id.w_536);
+            viewHolder.item_views = (RelativeLayout) view.findViewById(R.id.w_61c);
+            viewHolder.tv_GroupName = (TextView) view.findViewById(R.id.w_6ab);
+            viewHolder.checkBox = (CheckBox) view.findViewById(R.id.w_7bb);
             viewHolder.checkBox.setOnClickListener(this.cb_click_listner);
             view.setTag(viewHolder);
         } else {

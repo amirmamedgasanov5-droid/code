@@ -22,10 +22,10 @@ public class HadithPlayerActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.common_main_pager);
+        setContentView(R.layout.ui_5d0);
         getWindow().setFlags(1024, 1024);
         this.nomerPage = getIntent().getIntExtra("page", 0);
-        this.pager = (ViewPager) findViewById(R.id.common_pager);
+        this.pager = (ViewPager) findViewById(R.id.w_515);
         this.pagerAdapter = new MyFragmentPagerAdapter(getSupportFragmentManager());
         this.pager.setAdapter(this.pagerAdapter);
         this.pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {

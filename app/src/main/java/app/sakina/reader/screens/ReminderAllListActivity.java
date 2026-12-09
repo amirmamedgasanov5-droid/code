@@ -42,11 +42,11 @@ public class ReminderAllListActivity extends AppCompatActivity implements Remind
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.reminder_main);
-        setSupportActionBar((Toolbar) findViewById(R.id.toolbar));
+        setContentView(R.layout.ui_55a);
+        setSupportActionBar((Toolbar) findViewById(R.id.w_831));
         this.db_reminder = new ReminderDb(getApplicationContext());
         this.fragmentManager = getSupportFragmentManager();
-        this.searchView = (SearchView) findViewById(R.id.searchView);
+        this.searchView = (SearchView) findViewById(R.id.w_56e);
         this.sPref = PreferenceManager.getDefaultSharedPreferences(this);
         this.isScreenDetectorON = this.sPref.getBoolean(ScreenStateReceiver.SCREEN_REMINDER_TURN_ON_PREF_KEY, ScreenStateReceiver.SCREEN_REMINDER_TURN_ON_PREF_VALUE);
         setUI();
@@ -55,14 +55,14 @@ public class ReminderAllListActivity extends AppCompatActivity implements Remind
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.reminder, menu);
-        this.menuScreenDetect = menu.findItem(R.id.screen_reminder_ON_OFF);
+        this.menuScreenDetect = menu.findItem(R.id.w_6d3);
         this.menuScreenDetect.setChecked(this.isScreenDetectorON);
         return super.onCreateOptionsMenu(menu);
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
-        if (menuItem.getItemId() == R.id.screen_reminder_ON_OFF) {
+        if (menuItem.getItemId() == R.id.w_6d3) {
             this.isScreenDetectorON = !this.isScreenDetectorON;
             menuItem.setChecked(this.isScreenDetectorON);
             this.sPref.edit().putBoolean(ScreenStateReceiver.SCREEN_REMINDER_TURN_ON_PREF_KEY, this.isScreenDetectorON).apply();
@@ -71,15 +71,15 @@ public class ReminderAllListActivity extends AppCompatActivity implements Remind
     }
 
     private void setUI() {
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        Toolbar toolbar = (Toolbar) findViewById(R.id.w_831);
         if (toolbar != null) {
             toolbar.setTitleTextColor(getResources().getColor(R.color.white));
             setSupportActionBar(toolbar);
         }
-        TabLayout tabLayout = (TabLayout) findViewById(R.id.tab_layout);
+        TabLayout tabLayout = (TabLayout) findViewById(R.id.w_514);
         tabLayout.addTab(tabLayout.newTab().setText(R.string.current_task));
         tabLayout.addTab(tabLayout.newTab().setText(R.string.done_task));
-        final ViewPager viewPager = (ViewPager) findViewById(R.id.pager);
+        final ViewPager viewPager = (ViewPager) findViewById(R.id.w_73f);
         this.tabAdapter = new ReminderTabAdapter(this.fragmentManager, 2);
         viewPager.setAdapter(this.tabAdapter);
         viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
@@ -115,7 +115,7 @@ public class ReminderAllListActivity extends AppCompatActivity implements Remind
         });
         this.currentTaskFragment = (ReminderCurrentTaskFragment) this.tabAdapter.getItem(0);
         this.doneTaskFragment = (ReminderDoneTaskFragment) this.tabAdapter.getItem(1);
-        ((FloatingActionButton) findViewById(R.id.fab)).setOnClickListener(new View.OnClickListener() {
+        ((FloatingActionButton) findViewById(R.id.w_55d)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 new ReminderAddingTaskDialogFragment().show(ReminderAllListActivity.this.fragmentManager, "AddingTaskDialogFragment");

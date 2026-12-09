@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:id="@id/w_6c2" android:background="@drawable/quran_star_header" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="1.3dip" android:layout_marginRight="1.3dip">
+        <ImageView android:id="@id/w_785" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.9dip" android:src="@drawable/iprevious" android:layout_alignParentLeft="true" android:layout_centerVertical="true" />
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="52.0dip" android:layout_centerInParent="true">
+            <TextView android:textSize="12.0sp" android:typeface="monospace" android:textColor="@color/white" android:id="@id/w_5f4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32.5dip" android:layout_marginTop="2.6dip" android:text="Вернуться к последнему Аяту" android:layout_centerHorizontal="true" />
+            <TextView android:typeface="serif" android:textStyle="italic" android:textColor="@color/white" android:gravity="center" android:id="@id/w_731" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32.5dip" android:layout_marginBottom="5.2dip" android:text="Сура:аят" android:layout_below="@id/w_5f4" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </RelativeLayout>
+</FrameLayout>

@@ -70,7 +70,7 @@ public class WidgetListFactory implements RemoteViewsService.RemoteViewsFactory 
 
     @Override
     public RemoteViews getViewAt(int i) {
-        RemoteViews remoteViews = new RemoteViews(this.ctx.getPackageName(), R.layout.reminder_widget_list_item);
+        RemoteViews remoteViews = new RemoteViews(this.ctx.getPackageName(), R.layout.ui_5d8);
         setTextInRow(remoteViews, i, this.textArray[0]);
         return remoteViews;
     }
@@ -104,7 +104,7 @@ public class WidgetListFactory implements RemoteViewsService.RemoteViewsFactory 
     private void setAskars(RemoteViews remoteViews) {
         final int[] starsPagesNums = new PreferenceFavoritesCommon(this.ctx, "pref_Krepost").getStarsPagesNums();
         if (starsPagesNums == null) {
-            remoteViews.setTextViewText(R.id.appwidget_text, Html.fromHtml("<font face=\"sans\" color=\"red\"><big><b>Нет Закладок!</b></big></font> <br/> <font color=\"green\">Создайте Закладки</font>"));
+            remoteViews.setTextViewText(R.id.w_5cc, Html.fromHtml("<font face=\"sans\" color=\"red\"><big><b>Нет Закладок!</b></big></font> <br/> <font color=\"green\">Создайте Закладки</font>"));
             return;
         }
         AppLog.d(BookmarksDb.LOG_TAG, "Устанавливаем Азкар номер " + this.nextAzkarNum);
@@ -136,12 +136,12 @@ public class WidgetListFactory implements RemoteViewsService.RemoteViewsFactory 
             sb.append(str.replace("◢", "").replace("▲", ""));
             sb.append("<br/><br/>");
         }
-        remoteViews.setTextViewText(R.id.appwidget_text, Html.fromHtml(sb.toString()));
+        remoteViews.setTextViewText(R.id.w_5cc, Html.fromHtml(sb.toString()));
         Bundle bundle = new Bundle();
         bundle.putString(ReminderWidget.WG_TYPE, ReminderWidget.WG_AZKAR_STAR);
         bundle.putInt("page", i);
         Intent intent = new Intent();
         intent.putExtras(bundle);
-        remoteViews.setOnClickFillInIntent(R.id.appwidget_text, intent);
+        remoteViews.setOnClickFillInIntent(R.id.w_5cc, intent);
     }
 }

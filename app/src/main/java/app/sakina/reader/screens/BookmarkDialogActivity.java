@@ -60,7 +60,7 @@ public class BookmarkDialogActivity extends FragmentActivity implements View.OnC
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.bookmarks);
+        setContentView(R.layout.ui_556);
         Intent intent = getIntent();
         this.nomerSuriInt = intent.getIntExtra("nomerSuri", 1);
         this.nomerAyaInt = intent.getIntExtra("nomerAya", 0);
@@ -73,22 +73,22 @@ public class BookmarkDialogActivity extends FragmentActivity implements View.OnC
         this.idBookmark = this.bookAdapter.getBookmarkID(this.nomerSuriInt, this.nomerAyaInt);
         AppLog.d(BookmarksDb.LOG_TAG, "idBookmark  =  " + this.idBookmark);
         setSpinner();
-        this.tvComment = (TextView) findViewById(R.id.tv_comment);
-        this.edTextComment = (EditText) findViewById(R.id.et_add_star);
+        this.tvComment = (TextView) findViewById(R.id.w_6aa);
+        this.edTextComment = (EditText) findViewById(R.id.w_6d6);
         this.edTextComment.setText(this.bookAdapter.getBookmarkComment(this.nomerSuriInt, this.nomerAyaInt));
-        Button button = (Button) findViewById(R.id.btnSomeChange);
-        Button button2 = (Button) findViewById(R.id.btnModular);
+        Button button = (Button) findViewById(R.id.w_81c);
+        Button button2 = (Button) findViewById(R.id.w_74e);
         button.setOnClickListener(this);
         button2.setOnClickListener(this);
         this.tvComment.setText("Комментарий к Аяту " + this.nomerAyaInt);
-        this.tvRange = (TextView) findViewById(R.id.tv_range_select);
+        this.tvRange = (TextView) findViewById(R.id.w_722);
         SpannableString spannableString = new SpannableString("Несколько аятов?");
         spannableString.setSpan(new UnderlineSpan(), 0, spannableString.length(), 0);
         this.tvRange.setText(spannableString);
-        this.linLayRange = (LinearLayout) findViewById(R.id.linLayRange);
+        this.linLayRange = (LinearLayout) findViewById(R.id.w_602);
         this.linLayRange.setVisibility(8);
-        this.etBegin = (EditText) findViewById(R.id.et_start);
-        this.etEnd = (EditText) findViewById(R.id.et_end);
+        this.etBegin = (EditText) findViewById(R.id.w_836);
+        this.etEnd = (EditText) findViewById(R.id.w_52e);
         this.etBegin.setText(String.valueOf(this.nomerAyaInt));
         this.etEnd.setText(String.valueOf(this.nomerAyaInt));
         if (this.isBookmarkStation) {
@@ -111,7 +111,7 @@ public class BookmarkDialogActivity extends FragmentActivity implements View.OnC
     }
 
     private void setSpinner() {
-        this.spinner = (Spinner) findViewById(R.id.spinnerTags);
+        this.spinner = (Spinner) findViewById(R.id.w_71c);
         this.adapter = new QuranGroupsSpinnerAdapter(this, 0, makeSpinnerList());
         this.spinner.setAdapter((SpinnerAdapter) this.adapter);
         this.spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -124,7 +124,7 @@ public class BookmarkDialogActivity extends FragmentActivity implements View.OnC
                 RelativeLayout relativeLayout = (RelativeLayout) adapterView.getChildAt(0);
                 if (relativeLayout != null) {
                     TextView textView = (TextView) relativeLayout.findViewById(R.id.text);
-                    CheckBox checkBox = (CheckBox) relativeLayout.findViewById(R.id.checkbox);
+                    CheckBox checkBox = (CheckBox) relativeLayout.findViewById(R.id.w_81f);
                     textView.setText(BookmarkDialogActivity.this.getString(R.string.select_list_groups_stars));
                     textView.setGravity(17);
                     checkBox.setVisibility(4);
@@ -167,8 +167,8 @@ public class BookmarkDialogActivity extends FragmentActivity implements View.OnC
     @Override
     public void onClick(View view) {
         int id = view.getId();
-        if (id != R.id.btnModular) {
-            if (id == R.id.btnSomeChange) {
+        if (id != R.id.w_74e) {
+            if (id == R.id.w_81c) {
                 addBookmarkBottom();
             }
         } else if (this.isBookmarkStation) {

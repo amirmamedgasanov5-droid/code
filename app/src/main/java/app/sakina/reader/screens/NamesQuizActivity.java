@@ -208,11 +208,11 @@ public class NamesQuizActivity extends Activity {
         }
 
         public void displayQuestion(final int i) {
-            NamesQuizActivity.this.setContentView(R.layout.quiz);
-            ((TextView) NamesQuizActivity.this.findViewById(R.id.quiz_topic)).setText(((NamesQuizQuestion) NamesQuizActivity.this.questions.get(i)).getQuestionType());
-            ListView listView = (ListView) NamesQuizActivity.this.findViewById(R.id.quiz_answers);
+            NamesQuizActivity.this.setContentView(R.layout.ui_570);
+            ((TextView) NamesQuizActivity.this.findViewById(R.id.w_68b)).setText(((NamesQuizQuestion) NamesQuizActivity.this.questions.get(i)).getQuestionType());
+            ListView listView = (ListView) NamesQuizActivity.this.findViewById(R.id.w_672);
             NamesQuizActivity namesQuizActivity = NamesQuizActivity.this;
-            listView.setAdapter((ListAdapter) new ArrayAdapter(namesQuizActivity, R.layout.quiz_answer_row, ((NamesQuizQuestion) namesQuizActivity.questions.get(i)).getAnswers().toArray(new String[0])));
+            listView.setAdapter((ListAdapter) new ArrayAdapter(namesQuizActivity, R.layout.ui_525, ((NamesQuizQuestion) namesQuizActivity.questions.get(i)).getAnswers().toArray(new String[0])));
             listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                 @Override
                 public void onItemClick(AdapterView<?> adapterView, View view, int i2, long j) {

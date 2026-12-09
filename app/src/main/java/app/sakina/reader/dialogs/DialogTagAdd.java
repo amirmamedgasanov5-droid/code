@@ -22,15 +22,15 @@ public class DialogTagAdd extends AppCompatDialogFragment implements View.OnClic
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Новая Группа");
-        View inflate = layoutInflater.inflate(R.layout.dialog_tag_add, viewGroup, false);
-        this.edTextComment = (EditText) inflate.findViewById(R.id.et_add_star);
-        ((Button) inflate.findViewById(R.id.btnAddStar)).setOnClickListener(this);
+        View inflate = layoutInflater.inflate(R.layout.ui_551, viewGroup, false);
+        this.edTextComment = (EditText) inflate.findViewById(R.id.w_6d6);
+        ((Button) inflate.findViewById(R.id.w_60f)).setOnClickListener(this);
         return inflate;
     }
 
     @Override
     public void onClick(View view) {
-        if (view.getId() != R.id.btnAddStar) {
+        if (view.getId() != R.id.w_60f) {
             return;
         }
         if (this.edTextComment.getText().toString().equals("")) {

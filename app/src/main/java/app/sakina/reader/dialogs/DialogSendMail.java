@@ -30,14 +30,14 @@ public class DialogSendMail extends DialogFragment {
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Замечание к переводу");
-        View inflate = layoutInflater.inflate(R.layout.dialog_transl_mail_to, viewGroup, false);
-        ((TextView) inflate.findViewById(R.id.tv_mail_transl)).setText(Html.fromHtml(this.attention));
+        View inflate = layoutInflater.inflate(R.layout.ui_58a, viewGroup, false);
+        ((TextView) inflate.findViewById(R.id.w_67c)).setText(Html.fromHtml(this.attention));
         Bundle arguments = getArguments();
         final String string = arguments.getString(MAIL_ADR_KEY);
         final String string2 = arguments.getString(MAIL_CTX_KEY);
         this.sura = arguments.getInt(MAIL_SURA);
         this.aya = arguments.getInt(MAIL_AYA);
-        ((Button) inflate.findViewById(R.id.btnSendMail)).setOnClickListener(new View.OnClickListener() {
+        ((Button) inflate.findViewById(R.id.w_729)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 DialogSendMail.this.sendMail(string, string2);

@@ -29,19 +29,19 @@ public class TickerWidgetSetupActivity extends Activity {
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             TickerWidgetSetupActivity widgetRunLineConfigureActivity = TickerWidgetSetupActivity.this;
             switch (i) {
-                case R.id.radioHair /* 2131296843 */:
+                case R.id.w_813 /* 2131296843 */:
                     TickerWidgetSetupActivity.saveTitlePref(widgetRunLineConfigureActivity, widgetRunLineConfigureActivity.mAppWidgetId, ReminderWidget.WG_QURAN_STARS);
                     break;
-                case R.id.radioHijra /* 2131296844 */:
+                case R.id.w_60b /* 2131296844 */:
                     TickerWidgetSetupActivity.saveTitlePref(widgetRunLineConfigureActivity, widgetRunLineConfigureActivity.mAppWidgetId, ReminderWidget.WG_HIJRA);
                     break;
-                case R.id.radioNames /* 2131296845 */:
+                case R.id.w_6f6 /* 2131296845 */:
                     TickerWidgetSetupActivity.saveTitlePref(widgetRunLineConfigureActivity, widgetRunLineConfigureActivity.mAppWidgetId, ReminderWidget.WG_NAMES);
                     break;
-                case R.id.radioTranslate /* 2131296850 */:
+                case R.id.w_535 /* 2131296850 */:
                     TickerWidgetSetupActivity.saveTitlePref(widgetRunLineConfigureActivity, widgetRunLineConfigureActivity.mAppWidgetId, ReminderWidget.WG_QURAN);
                     break;
-                case R.id.radioUlama /* 2131296851 */:
+                case R.id.w_610 /* 2131296851 */:
                     TickerWidgetSetupActivity.saveTitlePref(widgetRunLineConfigureActivity, widgetRunLineConfigureActivity.mAppWidgetId, ReminderWidget.WG_ULYAMA);
                     break;
             }
@@ -69,9 +69,9 @@ public class TickerWidgetSetupActivity extends Activity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setResult(0);
-        setContentView(R.layout.reminder_widget_run_line_configure);
-        findViewById(R.id.add_button).setOnClickListener(this.mOnClickListener);
-        ((RadioGroup) findViewById(R.id.rgWidget_choose)).setOnCheckedChangeListener(this.radioGroupListner);
+        setContentView(R.layout.ui_5c0);
+        findViewById(R.id.w_704).setOnClickListener(this.mOnClickListener);
+        ((RadioGroup) findViewById(R.id.w_648)).setOnCheckedChangeListener(this.radioGroupListner);
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             this.mAppWidgetId = extras.getInt("appWidgetId", 0);

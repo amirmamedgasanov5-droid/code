@@ -53,11 +53,11 @@ public class QuranAyahDownloadFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.quran_download_png_aya_service, viewGroup, false);
-        this.tvStatus = (TextView) inflate.findViewById(R.id.tvStatusPng);
-        this.progBarDownload = (ProgressBar) inflate.findViewById(R.id.pbDownload);
-        this.progBarUnzip = (ProgressBar) inflate.findViewById(R.id.pbUnzip);
-        this.btQuranLoad = (Button) inflate.findViewById(R.id.bt_quranLoad);
+        View inflate = layoutInflater.inflate(R.layout.ui_524, viewGroup, false);
+        this.tvStatus = (TextView) inflate.findViewById(R.id.w_5d9);
+        this.progBarDownload = (ProgressBar) inflate.findViewById(R.id.w_628);
+        this.progBarUnzip = (ProgressBar) inflate.findViewById(R.id.w_5ca);
+        this.btQuranLoad = (Button) inflate.findViewById(R.id.w_5dd);
         this.btQuranLoad.setOnClickListener(this.dowload_ClickListener);
         this.btQuranLoad.setEnabled(true);
         this.br = new BroadcastReceiver() {

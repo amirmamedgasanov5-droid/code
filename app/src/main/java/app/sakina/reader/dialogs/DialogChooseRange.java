@@ -51,13 +51,13 @@ public class DialogChooseRange extends BottomSheetDialogFragment implements View
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Выберите диапазон");
-        View inflate = layoutInflater.inflate(R.layout.quran_zubri_range, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_52e, viewGroup, false);
         this.sPref = PreferenceManager.getDefaultSharedPreferences(getActivity());
-        Button button = (Button) inflate.findViewById(R.id.bt_ok);
-        Button button2 = (Button) inflate.findViewById(R.id.bt_cancel);
-        this.etBegin = (EditText) inflate.findViewById(R.id.et_start);
-        this.etEnd = (EditText) inflate.findViewById(R.id.et_end);
-        this.multiSlider = (MultiSlider) inflate.findViewById(R.id.range_slider5);
+        Button button = (Button) inflate.findViewById(R.id.w_62c);
+        Button button2 = (Button) inflate.findViewById(R.id.w_5cf);
+        this.etBegin = (EditText) inflate.findViewById(R.id.w_836);
+        this.etEnd = (EditText) inflate.findViewById(R.id.w_52e);
+        this.multiSlider = (MultiSlider) inflate.findViewById(R.id.w_75f);
         this.multiSlider.setMin(1);
         this.isMultiSliderToch = true;
         this.multiSlider.setOnThumbValueChangeListener(new MultiSlider.OnThumbValueChangeListener() {
@@ -142,10 +142,10 @@ public class DialogChooseRange extends BottomSheetDialogFragment implements View
     @Override
     public void onClick(View view) {
         int id = view.getId();
-        if (id == R.id.bt_cancel) {
+        if (id == R.id.w_5cf) {
             dismiss();
         } else {
-            if (id != R.id.bt_ok) {
+            if (id != R.id.w_62c) {
                 return;
             }
             returnRangeToActivity();

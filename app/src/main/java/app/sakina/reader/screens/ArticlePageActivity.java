@@ -56,13 +56,13 @@ public class ArticlePageActivity extends AppCompatActivity implements SharedPref
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.fab_1 /* 2131296487 */:
+            case R.id.w_63a /* 2131296487 */:
                 shareApp();
                 break;
-            case R.id.fab_2 /* 2131296488 */:
+            case R.id.w_615 /* 2131296488 */:
                 this.fonts_thems.dayNightSwitch();
                 break;
-            case R.id.fab_3 /* 2131296489 */:
+            case R.id.w_577 /* 2131296489 */:
                 this.tts.speech(getText(), 0);
                 break;
         }
@@ -95,13 +95,13 @@ public class ArticlePageActivity extends AppCompatActivity implements SharedPref
             View childAt = viewGroup.getChildAt(i);
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
-                if (textView.getId() != R.id.tvArabicAyaName) {
-                    if (textView.getId() == R.id.zagolovok) {
+                if (textView.getId() != R.id.w_7df) {
+                    if (textView.getId() == R.id.w_5e4) {
                         String charSequence = textView.getText().toString();
                         if (charSequence.indexOf(":") != -1) {
                             this.textFromPage.append(("Сура," + charSequence + ". .").replace(":", " аят ").replace(" - ", "."));
                         }
-                    } else if (textView.getId() != R.id.tvAyaNum) {
+                    } else if (textView.getId() != R.id.w_7b1) {
                         this.textFromPage.append(textView.getText().toString() + "\n \n");
                     }
                 }
@@ -116,10 +116,10 @@ public class ArticlePageActivity extends AppCompatActivity implements SharedPref
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
-        setContentView(R.layout.common_main_pager_appcombat);
-        this.collapsingToolbarLayout = (CollapsingToolbarLayout) findViewById(R.id.collapsing_toolbar);
-        this.coordinatorLayout = (CoordinatorLayout) findViewById(R.id.coordinator_layout);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setContentView(R.layout.ui_5cd);
+        this.collapsingToolbarLayout = (CollapsingToolbarLayout) findViewById(R.id.w_5ed);
+        this.coordinatorLayout = (CoordinatorLayout) findViewById(R.id.w_68c);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
         setSupportActionBar(this.toolbar);
         this.fabs = new FabController(this);
         this.fonts_thems = new ThemeFontsConfig(this, COMMON);
@@ -130,7 +130,7 @@ public class ArticlePageActivity extends AppCompatActivity implements SharedPref
         Intent intent = getIntent();
         int intExtra = intent.getIntExtra("page", 0);
         this.pageAdapter = new CommonPageObjectAdapter(this, getResources().getStringArray(intent.getIntExtra("id_res_names", 0)));
-        this.mViewPager = (ViewPager) findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) findViewById(R.id.w_515);
         this.mViewPager.setAdapter(this.pageAdapter);
         this.mViewPager.setCurrentItem(intExtra);
         this.imenaSytanic = getResources().getStringArray(intent.getIntExtra("glavi", 0));
@@ -169,16 +169,16 @@ public class ArticlePageActivity extends AppCompatActivity implements SharedPref
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         switch (menuItem.getItemId()) {
-            case R.id.item_day_night /* 2131296548 */:
+            case R.id.w_7ae /* 2131296548 */:
                 this.fonts_thems.dayNightSwitch();
                 break;
-            case R.id.item_prefer_back /* 2131296575 */:
+            case R.id.w_716 /* 2131296575 */:
                 Intent intent = new Intent();
                 intent.setClass(this, QuickBackgroundActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, COMMON);
                 startActivity(intent);
                 break;
-            case R.id.item_prefer_text /* 2131296577 */:
+            case R.id.w_54d /* 2131296577 */:
                 Intent intent2 = new Intent();
                 intent2.setClass(this, QuickFontsActivity.class);
                 intent2.putExtra(StartQuranMode.WHAT_QURAN_KEY, COMMON);
@@ -186,10 +186,10 @@ public class ArticlePageActivity extends AppCompatActivity implements SharedPref
                 intent2.putExtra(QuickFontsActivity.TITLES_FULL, imenaFULL);
                 startActivity(intent2);
                 break;
-            case R.id.item_sec_tts /* 2131296581 */:
+            case R.id.w_5e5 /* 2131296581 */:
                 this.tts.switch_TTS();
                 break;
-            case R.id.item_share_prog /* 2131296584 */:
+            case R.id.w_706 /* 2131296584 */:
                 shareApp();
                 break;
         }

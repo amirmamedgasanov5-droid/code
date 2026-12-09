@@ -24,8 +24,8 @@ public class ReminderArchiveTaskAdapter extends ReminderTaskAdapter {
 
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.reminder_model_task, viewGroup, false);
-        return new ReminderTaskAdapter.TaskViewHolder(inflate, (TextView) inflate.findViewById(R.id.tvTaskTitle), (TextView) inflate.findViewById(R.id.tvTaskDate), (ImageView) inflate.findViewById(R.id.cvTaskPriority));
+        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_532, viewGroup, false);
+        return new ReminderTaskAdapter.TaskViewHolder(inflate, (TextView) inflate.findViewById(R.id.w_685), (TextView) inflate.findViewById(R.id.w_562), (ImageView) inflate.findViewById(R.id.w_541));
     }
 
     @Override

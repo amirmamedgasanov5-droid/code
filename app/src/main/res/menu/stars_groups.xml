@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:icon="@android:drawable/ic_menu_add" android:id="@id/item_add_tag" android:title="@string/menu_item_prefer_text" app:showAsAction="always" />
-    <item android:icon="@android:drawable/ic_menu_sort_by_size" android:id="@id/action_sorting" android:title="@string/menu_item_sorting" app:showAsAction="ifRoom">
+    <item android:icon="@android:drawable/ic_menu_add" android:id="@id/w_540" android:title="@string/menu_item_prefer_text" app:showAsAction="always" />
+    <item android:icon="@android:drawable/ic_menu_sort_by_size" android:id="@id/w_7b2" android:title="@string/menu_item_sorting" app:showAsAction="ifRoom">
         <menu>
             <group android:checkableBehavior="single">
-                <item android:id="@id/item_sorting_alphabet" android:title="@string/menu_item_sorting_alphabet" />
-                <item android:id="@id/item_sorting_date" android:title="@string/menu_item_sorting_date" />
-                <item android:id="@id/item_sorting_comment" android:title="@string/menu_item_sorting_comment" />
+                <item android:id="@id/w_561" android:title="@string/menu_item_sorting_alphabet" />
+                <item android:id="@id/w_6c4" android:title="@string/menu_item_sorting_date" />
+                <item android:id="@id/w_51c" android:title="@string/menu_item_sorting_comment" />
             </group>
         </menu>
     </item>
-    <item android:id="@id/item_export_db" android:title="@string/menu_item_base_save" app:showAsAction="never" />
-    <item android:id="@id/item_import_db" android:title="@string/menu_item_base_restore" app:showAsAction="never" />
-    <item android:id="@id/item_add_rukia_db" android:title="@string/menu_item_base_add_rukia" app:showAsAction="never" />
-    <item android:id="@id/item_add_dua_db" android:title="@string/menu_item_base_add_dua" app:showAsAction="never" />
+    <item android:id="@id/w_52a" android:title="@string/menu_item_base_save" app:showAsAction="never" />
+    <item android:id="@id/w_6a6" android:title="@string/menu_item_base_restore" app:showAsAction="never" />
+    <item android:id="@id/w_56f" android:title="@string/menu_item_base_add_rukia" app:showAsAction="never" />
+    <item android:id="@id/w_57d" android:title="@string/menu_item_base_add_dua" app:showAsAction="never" />
 </menu>

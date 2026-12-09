@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@color/gray_50" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:background="?android:selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="16.0sp" android:textColor="@color/primary_text_default_material_light" android:id="@id/w_685" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="93.6dip" android:layout_marginTop="20.8dip" android:layout_marginBottom="20.8dip" android:layout_toLeftOf="@id/w_562" android:layout_toRightOf="@id/w_562" android:layout_alignParentLeft="true" android:layout_toStartOf="@id/w_562" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/secondary_text_default_material_light" android:gravity="right" android:id="@id/w_562" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="20.8dip" android:layout_alignParentRight="true" />
+        <ImageView android:id="@id/w_541" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginLeft="20.8dip" android:layout_marginTop="10.4dip" android:layout_marginBottom="10.4dip" android:src="@color/colorPrimary" />
+    </RelativeLayout>
+</RelativeLayout>

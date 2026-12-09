@@ -46,11 +46,11 @@ public class CommonListChaptersEffectAdapter extends BaseAdapter {
     public View getView(int i, View view, ViewGroup viewGroup) {
         ViewHolder viewHolder;
         if (view == null) {
-            view = this.mInflater.inflate(R.layout.common_list_item_chapter, (ViewGroup) null);
+            view = this.mInflater.inflate(R.layout.ui_5ac, (ViewGroup) null);
             viewHolder = new ViewHolder();
-            viewHolder.textNumber = (TextView) view.findViewById(R.id.tvChapNumber);
+            viewHolder.textNumber = (TextView) view.findViewById(R.id.w_772);
             viewHolder.textNumber.setTypeface(Typeface.createFromAsset(this.ctx.getAssets(), SettingsFonts.RU_FONT_7));
-            viewHolder.textChapShort = (TextView) view.findViewById(R.id.tvChapShort);
+            viewHolder.textChapShort = (TextView) view.findViewById(R.id.w_6ec);
             viewHolder.textChapShort.setTypeface(Typeface.createFromAsset(this.ctx.getAssets(), SettingsFonts.RU_FONT_14));
             view.setTag(viewHolder);
         } else {

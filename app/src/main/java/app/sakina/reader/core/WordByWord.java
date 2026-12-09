@@ -131,7 +131,7 @@ public class WordByWord {
 
     private void findTextView(RelativeLayout relativeLayout) {
         this.ar = (TextView) relativeLayout.getChildAt(0);
-        if (this.ar.getId() == R.id.tv_ar_cent) {
+        if (this.ar.getId() == R.id.w_805) {
             this.ru = (TextView) relativeLayout.getChildAt(1);
         } else {
             this.ru = this.ar;
@@ -152,7 +152,7 @@ public class WordByWord {
         for (int i4 = 0; i4 < stringArray.length; i4++) {
             final int wordIndex = i4;
             final int ayaNumber = i;
-            RelativeLayout relativeLayout = (RelativeLayout) this.mInflater.inflate(R.layout.poslovnii_gravity_cent, (ViewGroup) null);
+            RelativeLayout relativeLayout = (RelativeLayout) this.mInflater.inflate(R.layout.ui_545, (ViewGroup) null);
             setTextViewParams(relativeLayout);
             this.ar.setText(Html.fromHtml(stringArray[i4]));
             String str = this.allWords != null ? this.allWords.get(i2 + "_" + i + "_" + (i4 + 1)) : null;
@@ -229,9 +229,9 @@ public class WordByWord {
                 String str9 = this.allWords.get(i6 + "_" + i + "_" + i9);
                 this.allWords.get(i6 + "_" + i + "_" + (i7 + 2));
                 Bitmap decodeStream = BitmapFactory.decodeStream(this.ctx.getResources().openRawResource(this.ctx.getResources().getIdentifier(sb3, "raw", "app.sakina.reader")));
-                RelativeLayout relativeLayout = (RelativeLayout) this.mInflater.inflate(R.layout.poslovnii_gravity_picz_cent, (ViewGroup) null);
-                ImageView imageView3 = (ImageView) relativeLayout.findViewById(R.id.tv_ar_cent);
-                TextView textView3 = (TextView) relativeLayout.findViewById(R.id.tv_trans_cent);
+                RelativeLayout relativeLayout = (RelativeLayout) this.mInflater.inflate(R.layout.ui_5a1, (ViewGroup) null);
+                ImageView imageView3 = (ImageView) relativeLayout.findViewById(R.id.w_805);
+                TextView textView3 = (TextView) relativeLayout.findViewById(R.id.w_7a2);
                 String str10 = str8;
                 textView3.setTextColor(this.colorPerevod);
                 textView3.setTextSize(this.rzmPerevod);
@@ -308,9 +308,9 @@ public class WordByWord {
             RelativeLayout relativeLayout2 = (RelativeLayout) linearLayout3.getChildAt(i13);
             int i18 = i13 + 1;
             if (relativeLayout2 == null) {
-                relativeLayout2 = (RelativeLayout) this.mInflater.inflate(R.layout.poslovnii_gravity_picz_cent, (ViewGroup) null);
-                imageView = (ImageView) relativeLayout2.findViewById(R.id.tv_ar_cent);
-                textView = (TextView) relativeLayout2.findViewById(R.id.tv_trans_cent);
+                relativeLayout2 = (RelativeLayout) this.mInflater.inflate(R.layout.ui_5a1, (ViewGroup) null);
+                imageView = (ImageView) relativeLayout2.findViewById(R.id.w_805);
+                textView = (TextView) relativeLayout2.findViewById(R.id.w_7a2);
                 str = str4;
                 StringBuilder sb6 = new StringBuilder();
                 str2 = str7;
@@ -327,8 +327,8 @@ public class WordByWord {
                 str2 = str7;
                 str3 = str11;
                 relativeLayout2.setVisibility(0);
-                imageView = (ImageView) relativeLayout2.findViewById(R.id.tv_ar_cent);
-                textView = (TextView) relativeLayout2.findViewById(R.id.tv_trans_cent);
+                imageView = (ImageView) relativeLayout2.findViewById(R.id.w_805);
+                textView = (TextView) relativeLayout2.findViewById(R.id.w_7a2);
             }
             StringBuilder sb7 = new StringBuilder();
             LinearLayout linearLayout5 = linearLayout3;
@@ -381,9 +381,9 @@ public class WordByWord {
                 }
                 relativeLayout2 = (RelativeLayout) linearLayout6.getChildAt(i5);
                 if (relativeLayout2 == null) {
-                    RelativeLayout relativeLayout3 = (RelativeLayout) this.mInflater.inflate(R.layout.poslovnii_gravity_picz_cent, (ViewGroup) null);
-                    imageView2 = (ImageView) relativeLayout3.findViewById(R.id.tv_ar_cent);
-                    TextView textView6 = (TextView) relativeLayout3.findViewById(R.id.tv_trans_cent);
+                    RelativeLayout relativeLayout3 = (RelativeLayout) this.mInflater.inflate(R.layout.ui_5a1, (ViewGroup) null);
+                    imageView2 = (ImageView) relativeLayout3.findViewById(R.id.w_805);
+                    TextView textView6 = (TextView) relativeLayout3.findViewById(R.id.w_7a2);
                     AppLog.d(str3, " ***************** СОЗДАЛ НОВЫЙ БОКС " + i12);
                     textView6.setTextColor(this.colorPerevod);
                     textView6.setTextSize((float) this.rzmPerevod);
@@ -393,8 +393,8 @@ public class WordByWord {
                     relativeLayout2 = relativeLayout3;
                 } else {
                     relativeLayout2.setVisibility(0);
-                    imageView2 = (ImageView) relativeLayout2.findViewById(R.id.tv_ar_cent);
-                    textView2 = (TextView) relativeLayout2.findViewById(R.id.tv_trans_cent);
+                    imageView2 = (ImageView) relativeLayout2.findViewById(R.id.w_805);
+                    textView2 = (TextView) relativeLayout2.findViewById(R.id.w_7a2);
                 }
                 AppLog.d(str3, " коробка " + i12);
                 if (this.isClickWord) {

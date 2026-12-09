@@ -24,8 +24,8 @@ public class ReminderCurrentTaskFragment extends ReminderTaskFragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.reminder_fragment_current_task, viewGroup, false);
-        this.recyclerView = (RecyclerView) inflate.findViewById(R.id.rvCurrentTasks);
+        View inflate = layoutInflater.inflate(R.layout.ui_5cc, viewGroup, false);
+        this.recyclerView = (RecyclerView) inflate.findViewById(R.id.w_554);
         this.layoutManager = new LinearLayoutManager(getActivity());
         this.recyclerView.setLayoutManager(this.layoutManager);
         this.adapter = new ReminderCurrentTasksAdapter(this);

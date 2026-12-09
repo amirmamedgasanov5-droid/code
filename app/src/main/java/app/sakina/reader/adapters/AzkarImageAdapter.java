@@ -43,9 +43,9 @@ public class AzkarImageAdapter extends BaseAdapter {
         ViewHolder viewHolder;
         if (view == null) {
             viewHolder = new ViewHolder();
-            view2 = this.mInflater.inflate(R.layout.krepost_grid_item, (ViewGroup) null);
-            viewHolder.imageView = (ImageView) view2.findViewById(R.id.iv_krepost_item);
-            viewHolder.textView = (TextView) view2.findViewById(R.id.tv_krepost_item);
+            view2 = this.mInflater.inflate(R.layout.ui_512, (ViewGroup) null);
+            viewHolder.imageView = (ImageView) view2.findViewById(R.id.w_84b);
+            viewHolder.textView = (TextView) view2.findViewById(R.id.w_82d);
             view2.setTag(viewHolder);
         } else {
             view2 = view;

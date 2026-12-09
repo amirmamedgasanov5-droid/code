@@ -88,13 +88,13 @@ public class ImmersivePlayer {
         public void onClick(View view) {
             AppLog.d(BookmarksDb.LOG_TAG, "Состояние проигрывателя " + ImmersivePlayer.this.mediaPlayerState);
             switch (view.getId()) {
-                case R.id.mp_back /* 2131296724 */:
+                case R.id.w_7de /* 2131296724 */:
                     ImmersivePlayer.this.setPlayerNewState(5);
                     break;
-                case R.id.mp_next /* 2131296734 */:
+                case R.id.w_816 /* 2131296734 */:
                     ImmersivePlayer.this.setPlayerNewState(4);
                     break;
-                case R.id.mp_play_pause /* 2131296736 */:
+                case R.id.w_785 /* 2131296736 */:
                     if (ImmersivePlayer.this.mediaPlayerState != 0) {
                         ImmersivePlayer.this.setPlayerNewState(7);
                         break;
@@ -107,7 +107,7 @@ public class ImmersivePlayer {
                         playQuran_Visual.playAyaNow(playQuran_Visual.posAya);
                         break;
                     }
-                case R.id.mp_record /* 2131296742 */:
+                case R.id.w_7d0 /* 2131296742 */:
                     if (ImmersivePlayer.this.recordService.isRunning()) {
                         ImmersivePlayer.this.recordService.stopRecord();
                         ImmersivePlayer.this.btRecord.setImageResource(R.drawable.ic_mp_record_white_24dp);
@@ -129,13 +129,13 @@ public class ImmersivePlayer {
                         }).setIcon(android.R.drawable.ic_dialog_alert).show();
                         break;
                     }
-                case R.id.mp_setting /* 2131296744 */:
+                case R.id.w_587 /* 2131296744 */:
                     Intent intent = new Intent();
                     intent.setClass(ImmersivePlayer.this.ctx, AudioDialogActivity.class);
                     intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, ImmersivePlayer.QURAN_VISUAL_PLAYER_PREF);
                     ImmersivePlayer.this.ctx.startActivity(intent);
                     break;
-                case R.id.mp_stop /* 2131296747 */:
+                case R.id.w_7b5 /* 2131296747 */:
                     ImmersivePlayer.this.setPlayerNewState(6);
                     if (ImmersivePlayer.this.recordService.isRunning()) {
                         ImmersivePlayer.this.recordService.stopRecord();
@@ -144,7 +144,7 @@ public class ImmersivePlayer {
                         break;
                     }
                     break;
-                case R.id.text_switcher /* 2131297045 */:
+                case R.id.w_6e5 /* 2131297045 */:
                     SharedPreferences sharedPreferences = ImmersivePlayer.this.ctx.getSharedPreferences("pref_Quran_Visual", 0);
                     SharedPreferences.Editor edit = sharedPreferences.edit();
                     if (sharedPreferences.getString("lastFontPrefChoose", SettingsFonts.FONT_KEY_PEREVOD).equals(SettingsFonts.FONT_KEY_PEREVOD)) {
@@ -367,18 +367,18 @@ public class ImmersivePlayer {
     }
 
     private void layouts() {
-        this.player_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.linLay_player_panel);
+        this.player_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.w_53f);
         this.player_panel.setVisibility(0);
     }
 
     private void Bottoms_Inint() {
-        this.btPlayPause = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_play_pause);
-        this.btStop = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_stop);
-        this.btNext = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_next);
-        this.btBack = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_back);
-        this.btRecord = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_record);
-        this.btSettings = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_setting);
-        ((ImageView) ((Activity) this.ctx).findViewById(R.id.text_switcher)).setOnClickListener(this.onPlayerPanelClickListener);
+        this.btPlayPause = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_785);
+        this.btStop = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_7b5);
+        this.btNext = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_816);
+        this.btBack = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_7de);
+        this.btRecord = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_7d0);
+        this.btSettings = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_587);
+        ((ImageView) ((Activity) this.ctx).findViewById(R.id.w_6e5)).setOnClickListener(this.onPlayerPanelClickListener);
         this.btPlayPause.setOnClickListener(this.onPlayerPanelClickListener);
         this.btStop.setOnClickListener(this.onPlayerPanelClickListener);
         this.btNext.setOnClickListener(this.onPlayerPanelClickListener);
@@ -393,20 +393,20 @@ public class ImmersivePlayer {
 
     public void downloawdingInProcess() {
         if (this.loading_panel == null) {
-            this.loading_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.linLay_loading_panel);
+            this.loading_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.w_61d);
             this.loading_panel.setVisibility(0);
-            this.myProgressBar = (ProgressBar) ((Activity) this.ctx).findViewById(R.id.progressBarLoading);
+            this.myProgressBar = (ProgressBar) ((Activity) this.ctx).findViewById(R.id.w_70f);
             this.myProgressBar.setMax(100);
-            this.tvStatus = (TextView) ((Activity) this.ctx).findViewById(R.id.tv_statusLoading);
+            this.tvStatus = (TextView) ((Activity) this.ctx).findViewById(R.id.w_56d);
             this.tvStatus.setText("Загрузка продолжается");
         }
     }
 
     void loadingPanelInit(String str) {
         if (this.loading_panel == null) {
-            this.loading_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.linLay_loading_panel);
-            this.myProgressBar = (ProgressBar) ((Activity) this.ctx).findViewById(R.id.progressBarLoading);
-            this.tvStatus = (TextView) ((Activity) this.ctx).findViewById(R.id.tv_statusLoading);
+            this.loading_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.w_61d);
+            this.myProgressBar = (ProgressBar) ((Activity) this.ctx).findViewById(R.id.w_70f);
+            this.tvStatus = (TextView) ((Activity) this.ctx).findViewById(R.id.w_56d);
         }
         this.loading_panel.setVisibility(0);
         this.tvStatus.setText(str);

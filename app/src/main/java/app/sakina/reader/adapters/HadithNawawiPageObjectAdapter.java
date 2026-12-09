@@ -81,7 +81,7 @@ public class HadithNawawiPageObjectAdapter extends PagerAdapter {
         this.sPref = context.getSharedPreferences(NawawiHadithActivity.HADISI, 0);
         this.res = QuranTextProvider.getInstance(this.ctx);
         zagruz();
-        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_515);
         this.fontChaptr = Typeface.createFromAsset(this.ctx.getAssets(), SettingsFonts.RU_FONT_15);
     }
 
@@ -114,12 +114,12 @@ public class HadithNawawiPageObjectAdapter extends PagerAdapter {
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.hadisi_text_sobirai_main, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_5af, viewGroup, false);
         inflate.setTag(TAG_NAME_START + i);
-        this.llMain = (LinearLayout) inflate.findViewById(R.id.HadiSobiratelLinLay);
+        this.llMain = (LinearLayout) inflate.findViewById(R.id.w_7f6);
         setLinLayMargins(this.txtOtstup);
-        this.chapter = (TextView) inflate.findViewById(R.id.tv_hadis_chapter);
-        ((FrameLayout) inflate.findViewById(R.id.FrameLayBackground)).setBackgroundResource(this.idBackground);
+        this.chapter = (TextView) inflate.findViewById(R.id.w_712);
+        ((FrameLayout) inflate.findViewById(R.id.w_76e)).setBackgroundResource(this.idBackground);
         dobavit(i);
         ViewPager viewPager = (ViewPager) viewGroup;
         viewPager.setBackgroundResource(this.idBackground);
@@ -188,9 +188,9 @@ public class HadithNawawiPageObjectAdapter extends PagerAdapter {
     }
 
     private void dobavitPerevodDua(String str) {
-        View inflate = this.mInflater.inflate(R.layout.common_pager_text_perevod, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_5bb, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_discr_txt_ru);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_830);
         textView.setTextColor(this.colorPerevod);
         textView.setTextSize(this.rzmPerevod);
         textView.setTypeface(this.shriftPerevod);
@@ -201,9 +201,9 @@ public class HadithNawawiPageObjectAdapter extends PagerAdapter {
     }
 
     private void dobavitArabicDua(String str, int i) {
-        View inflate = this.mInflater.inflate(R.layout.common_pager_text_arabic, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_56a, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_discr_txt_ar);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_783);
         textView.setTextColor(this.colorArabic);
         textView.setTextSize(this.rzmArabic);
         textView.setTypeface(this.shriftArabic);
@@ -222,11 +222,11 @@ public class HadithNawawiPageObjectAdapter extends PagerAdapter {
     }
 
     private void divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider_star, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_5ad, (ViewGroup) null));
     }
 
     private void BOLD_divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_585, (ViewGroup) null));
     }
 
     public String makeZogolovok(int[] iArr) {
@@ -328,13 +328,13 @@ public class HadithNawawiPageObjectAdapter extends PagerAdapter {
             } else if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 switch (textView.getId()) {
-                    case R.id.tvArabicAyaName /* 2131297080 */:
-                    case R.id.tv_common_discr_txt_ar /* 2131297153 */:
+                    case R.id.w_7df /* 2131297080 */:
+                    case R.id.w_783 /* 2131297153 */:
                         i = this.rzmArabic;
                         break;
-                    case R.id.tvPerevodAyaName /* 2131297119 */:
-                    case R.id.tv_common_discr_txt_ru /* 2131297154 */:
-                    case R.id.tv_name_discr_txt_cont /* 2131297165 */:
+                    case R.id.w_780 /* 2131297119 */:
+                    case R.id.w_830 /* 2131297154 */:
+                    case R.id.w_687 /* 2131297165 */:
                         i = this.rzmPerevod;
                         break;
                     default:

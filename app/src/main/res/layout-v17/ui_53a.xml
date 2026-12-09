@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TabHost android:id="@android:id/tabhost" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TabWidget android:id="@android:id/tabs" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <FrameLayout android:id="@android:id/tabcontent" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:orientation="vertical" android:id="@id/w_789" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <Spinner android:layout_gravity="right" android:id="@id/w_60d" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:id="@id/w_730" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="замедление (больше - медленнее)" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_6a1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="19.5dip" android:layout_marginRight="19.5dip" android:layout_marginBottom="26.0dip" android:max="50" android:progress="0" />
+                    <Switch android:layout_gravity="center_horizontal" android:id="@id/w_7cc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="-15.0dip" android:text="@string/on_off" />
+                    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <app.sakina.reader.widgets.VerticalSeekBar android:id="@id/w_6af" android:layout_width="wrap_content" android:layout_height="200.0dip" android:max="200" android:progress="0" />
+                        <app.sakina.reader.widgets.VerticalSeekBar android:id="@id/w_618" android:layout_width="wrap_content" android:layout_height="200.0dip" android:layout_marginLeft="39.0dip" android:layout_marginRight="39.0dip" android:max="200" android:progress="0" />
+                        <app.sakina.reader.widgets.VerticalSeekBar android:id="@id/w_85d" android:layout_width="wrap_content" android:layout_height="200.0dip" android:max="200" android:progress="0" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/w_6f4" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <Switch android:layout_gravity="right" android:id="@id/w_820" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="19.5dip" android:text="@string/on_off" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_inputGainDb" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_6c3" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="48" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_outputGainDb" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_7b8" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="48" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_wet" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_65e" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_attackSec" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_623" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="29" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_releaseSec" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_62d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="159" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_ratio" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_7a6" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="5" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_thresholdDb" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_56b" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="40" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_hpCutOffHz" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_7b7" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="9999" android:progress="0" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/w_5a0" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <Switch android:layout_gravity="right" android:id="@id/w_749" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="19.5dip" android:text="@string/on_off" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Реверберация" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_6d8" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Width" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_843" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Damp" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_710" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="размер помещения" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_638" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/w_5c0" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <Switch android:layout_gravity="right" android:id="@id/w_54f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="19.5dip" android:text="@string/on_off" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_dry" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_5c9" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_wet" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_538" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_bpm" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_594" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="180" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_beats" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_6c0" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="200" android:progress="0" />
+                    <TextView android:textSize="16.0sp" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pwr_decay" android:textAlignment="center" />
+                    <SeekBar android:id="@id/w_624" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" android:progress="0" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </TabHost>
+</LinearLayout>

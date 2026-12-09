@@ -88,15 +88,15 @@ public class AzkarChooser extends Fragment implements View.OnClickListener {
         this.fragGrid = new AzkarGridFragment();
         this.fragList = new AzkarAllListFragment();
         this.fragRabbana = CommonListExtendedFragment.newInstance(R.array.dua_shirk_exList_res_names);
-        View inflate = layoutInflater.inflate(R.layout.krepost_box, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_595, viewGroup, false);
         this.tf = Typeface.createFromAsset(getActivity().getAssets(), SettingsFonts.RU_FONT_15);
-        this.btKrepAll = (Button) inflate.findViewById(R.id.btnKrepAll);
+        this.btKrepAll = (Button) inflate.findViewById(R.id.w_689);
         setButtomData(this.btKrepAll);
-        this.btKrepGroup = (Button) inflate.findViewById(R.id.btnKrepGroup);
+        this.btKrepGroup = (Button) inflate.findViewById(R.id.w_794);
         setButtomData(this.btKrepGroup);
-        this.btKrepPicz = (Button) inflate.findViewById(R.id.btnKrepPicz);
+        this.btKrepPicz = (Button) inflate.findViewById(R.id.w_7db);
         setButtomData(this.btKrepPicz);
-        this.btKrepRabbana = (ImageButton) inflate.findViewById(R.id.btnKrepRabbana);
+        this.btKrepRabbana = (ImageButton) inflate.findViewById(R.id.w_581);
         this.btKrepRabbana.setOnClickListener(this);
         this.normalStateBackStyle = themeAttributeToColor(R.attr.themeBoxFragChooserBackDraw_normal, getActivity(), R.drawable.krepost_groups_bottom_states);
         this.pressedStateBackStyle = themeAttributeToColor(R.attr.themeBoxFragChooserBackDraw_pressed, getActivity(), R.drawable.krepost_groups_text_bottom_state_pressed);
@@ -119,16 +119,16 @@ public class AzkarChooser extends Fragment implements View.OnClickListener {
         int i = this.sPref.getInt("krepostLastMenuType", 2);
         if (i == 1) {
             allStyle();
-            this.fTrans.replace(R.id.frgmCont, this.fragList);
+            this.fTrans.replace(R.id.w_6b0, this.fragList);
         } else if (i == 2) {
-            this.fTrans.replace(R.id.frgmCont, this.fragExList);
+            this.fTrans.replace(R.id.w_6b0, this.fragExList);
             groupStyle();
         } else if (i == 3) {
             piczStyle();
-            this.fTrans.replace(R.id.frgmCont, this.fragGrid);
+            this.fTrans.replace(R.id.w_6b0, this.fragGrid);
         } else if (i == 5) {
             fromQuranStyle();
-            this.fTrans.replace(R.id.frgmCont, this.fragRabbana);
+            this.fTrans.replace(R.id.w_6b0, this.fragRabbana);
         }
         this.fTrans.commit();
     }
@@ -138,25 +138,25 @@ public class AzkarChooser extends Fragment implements View.OnClickListener {
         this.fTrans = getChildFragmentManager().beginTransaction();
         SharedPreferences.Editor edit = this.sPref.edit();
         switch (view.getId()) {
-            case R.id.btnKrepAll /* 2131296363 */:
+            case R.id.w_689 /* 2131296363 */:
                 allStyle();
-                this.fTrans.replace(R.id.frgmCont, this.fragList);
+                this.fTrans.replace(R.id.w_6b0, this.fragList);
                 edit.putInt("krepostLastMenuType", 1);
                 break;
-            case R.id.btnKrepGroup /* 2131296364 */:
+            case R.id.w_794 /* 2131296364 */:
                 groupStyle();
-                this.fTrans.replace(R.id.frgmCont, this.fragExList);
+                this.fTrans.replace(R.id.w_6b0, this.fragExList);
                 edit.putInt("krepostLastMenuType", 2);
                 break;
-            case R.id.btnKrepPicz /* 2131296365 */:
+            case R.id.w_7db /* 2131296365 */:
                 piczStyle();
-                this.fTrans.replace(R.id.frgmCont, this.fragGrid);
+                this.fTrans.replace(R.id.w_6b0, this.fragGrid);
                 edit.putInt("krepostLastMenuType", 3);
                 break;
-            case R.id.btnKrepRabbana /* 2131296366 */:
+            case R.id.w_581 /* 2131296366 */:
                 showToast("Ду'а", 200);
                 fromQuranStyle();
-                this.fTrans.replace(R.id.frgmCont, this.fragRabbana);
+                this.fTrans.replace(R.id.w_6b0, this.fragRabbana);
                 edit.putInt("krepostLastMenuType", 5);
                 break;
         }
@@ -200,7 +200,7 @@ public class AzkarChooser extends Fragment implements View.OnClickListener {
     @Override
     public void onPrepareOptionsMenu(Menu menu) {
         super.onPrepareOptionsMenu(menu);
-        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.action_search));
+        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.w_693));
         searchView.setSuggestionsAdapter(this.mAdapter);
         searchView.setIconifiedByDefault(false);
         searchView.setOnSuggestionListener(new SearchView.OnSuggestionListener() {
@@ -259,7 +259,7 @@ public class AzkarChooser extends Fragment implements View.OnClickListener {
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         int itemId = menuItem.getItemId();
-        if (itemId == R.id.item_add_dua) {
+        if (itemId == R.id.w_5f2) {
             FragmentActivity activity = getActivity();
             getActivity();
             if (activity.getSharedPreferences("app.sakina.reader_preferences", 0).getBoolean("isUserAddDuaEnable", false)) {
@@ -267,13 +267,13 @@ public class AzkarChooser extends Fragment implements View.OnClickListener {
             } else {
                 showToast("Находится в разработке", ExtraPlayerService.PLAYER_REPEAT_OFF_STATUS);
             }
-        } else if (itemId == R.id.item_continue) {
+        } else if (itemId == R.id.w_69a) {
             int i = this.sPref.getInt("start_page_pos", 0);
             Intent intent = new Intent();
             intent.setClass(getActivity(), AzkarActivity.class);
             intent.putExtra("page", i);
             startActivity(intent);
-        } else if (itemId == R.id.item_stars && (getActivity() instanceof FragmentMenuActions)) {
+        } else if (itemId == R.id.w_761 && (getActivity() instanceof FragmentMenuActions)) {
             FragmentActivity activity2 = getActivity();
             getActivity();
             SharedPreferences.Editor edit = activity2.getSharedPreferences(ArticlePageActivity.COMMON, 0).edit();

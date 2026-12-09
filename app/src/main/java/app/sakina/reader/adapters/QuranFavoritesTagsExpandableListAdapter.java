@@ -61,9 +61,9 @@ public class QuranFavoritesTagsExpandableListAdapter extends BaseExpandableListA
     public View getChildView(int i, int i2, boolean z, View view, ViewGroup viewGroup) {
         FavoriteChild stars_Child = (FavoriteChild) getChild(i, i2);
         if (view == null) {
-            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.stars_quran_tags_child_item, (ViewGroup) null);
+            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.ui_599, (ViewGroup) null);
         }
-        TextView textView = (TextView) view.findViewById(R.id.tvPerevodStar);
+        TextView textView = (TextView) view.findViewById(R.id.w_78f);
         textView.setTypeface(this.tfChd);
         textView.setText(Html.fromHtml(stars_Child.getPerevod().toString()));
         return view;
@@ -88,9 +88,9 @@ public class QuranFavoritesTagsExpandableListAdapter extends BaseExpandableListA
     public View getGroupView(int i, boolean z, View view, ViewGroup viewGroup) {
         FavoriteGroup stars_Group = (FavoriteGroup) getGroup(i);
         if (view == null) {
-            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.stars_quran_group_item, (ViewGroup) null);
+            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.ui_5a5, (ViewGroup) null);
         }
-        TextView textView = (TextView) view.findViewById(R.id.tv_stars_group_name);
+        TextView textView = (TextView) view.findViewById(R.id.w_7d8);
         textView.setTypeface(this.tf, 1);
         textView.setText(Html.fromHtml(Html.fromHtml(stars_Group.getName()).toString()));
         return view;

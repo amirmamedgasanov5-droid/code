@@ -3,23 +3,23 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape>
-            <corners android:radius="5.0dip" />
+            <corners android:radius="16dip" />
             <gradient android:startColor="#ff9d9e9d" android:endColor="#ff747674" android:angle="270.0" android:centerY="0.75" android:centerColor="#ff5a5d5a" />
         </shape>
     </item>
     <item android:id="@android:id/secondaryProgress">
         <clip>
             <shape>
-                <corners android:radius="5.0dip" />
-                <gradient android:startColor="#80ffd300" android:endColor="#a0ffcb00" android:angle="270.0" android:centerY="0.75" android:centerColor="#80ffb600" />
+                <corners android:radius="16dip" />
+                <gradient android:startColor="#800da3f2" android:endColor="#a00daaf2" android:angle="270.0" android:centerY="0.75" android:centerColor="#800dbdf2" />
             </shape>
         </clip>
     </item>
     <item android:id="@android:id/progress">
         <clip>
             <shape>
-                <corners android:radius="5.0dip" />
-                <gradient android:startColor="#ff92b347" android:endColor="#ff79ad00" android:angle="0.0" />
+                <corners android:radius="16dip" />
+                <gradient android:startColor="#ff4c5dae" android:endColor="#ff0925a4" android:angle="0.0" />
             </shape>
         </clip>
     </item>

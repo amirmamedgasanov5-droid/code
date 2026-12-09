@@ -46,7 +46,7 @@ public class DialogChooseTextAndDownload extends Fragment implements DownloadTex
                 this.findInTextSet = this.sp_Menu.getStringSet(QuranSearchAll.FIND_IN_TEXTS_KEY, new HashSet(Arrays.asList(QuranSearchAll.SET_DEF_VALUES)));
             }
         }
-        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.common_recycle_list, viewGroup, false);
+        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.ui_553, viewGroup, false);
         this.vaiQURANdir = AppFolders.getPath_vaiQuran(getActivity());
         File file = new File(this.vaiQURANdir + DialogMushaf.DB_TXT_FOLDER);
         if (!file.exists()) {

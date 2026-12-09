@@ -61,11 +61,11 @@ public class QuranFavoritesExpandableListAdapter extends BaseExpandableListAdapt
     public View getChildView(int i, int i2, boolean z, View view, ViewGroup viewGroup) {
         FavoriteChild stars_Child = (FavoriteChild) getChild(i, i2);
         if (view == null) {
-            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.stars_quran_child_item, (ViewGroup) null);
+            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.ui_51e, (ViewGroup) null);
         }
-        TextView textView = (TextView) view.findViewById(R.id.tvArabicStar);
-        TextView textView2 = (TextView) view.findViewById(R.id.tvPerevodStar);
-        TextView textView3 = (TextView) view.findViewById(R.id.tvTafsirStar);
+        TextView textView = (TextView) view.findViewById(R.id.w_741);
+        TextView textView2 = (TextView) view.findViewById(R.id.w_78f);
+        TextView textView3 = (TextView) view.findViewById(R.id.w_5f1);
         textView.setTypeface(Typeface.createFromAsset(this.context.getAssets(), "fonts/Quran_1.ttf"));
         textView.setText(stars_Child.getAya());
         textView2.setText(Html.fromHtml(stars_Child.getPerevod()));
@@ -119,9 +119,9 @@ public class QuranFavoritesExpandableListAdapter extends BaseExpandableListAdapt
     public View getGroupView(int i, boolean z, View view, ViewGroup viewGroup) {
         FavoriteGroup stars_Group = (FavoriteGroup) getGroup(i);
         if (view == null) {
-            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.stars_quran_group_item, (ViewGroup) null);
+            view = ((LayoutInflater) this.context.getSystemService("layout_inflater")).inflate(R.layout.ui_5a5, (ViewGroup) null);
         }
-        TextView textView = (TextView) view.findViewById(R.id.tv_stars_group_name);
+        TextView textView = (TextView) view.findViewById(R.id.w_7d8);
         textView.setTypeface(Typeface.createFromAsset(this.context.getAssets(), SettingsFonts.RU_FONT_13), 1);
         textView.setText(Html.fromHtml(Html.fromHtml(stars_Group.getName()).toString()));
         return view;

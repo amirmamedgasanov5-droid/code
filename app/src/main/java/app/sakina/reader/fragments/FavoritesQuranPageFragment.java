@@ -73,8 +73,8 @@ public class FavoritesQuranPageFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.stars_quran_list_expandable, viewGroup, false);
-        this.ExpandList = (ExpandableListView) inflate.findViewById(R.id.Stars_exp_list);
+        View inflate = layoutInflater.inflate(R.layout.ui_528, viewGroup, false);
+        this.ExpandList = (ExpandableListView) inflate.findViewById(R.id.w_7ed);
         HeaderForELV(layoutInflater);
         this.ExpListItems = sozdaemGrupj();
         this.ExpAdapter = new QuranFavoritesExpandableListAdapter(getActivity(), this.ExpListItems);
@@ -85,8 +85,8 @@ public class FavoritesQuranPageFragment extends Fragment {
     }
 
     private void HeaderForELV(LayoutInflater layoutInflater) {
-        View inflate = layoutInflater.inflate(R.layout.stars_quran_header_item, (ViewGroup) null);
-        this.head_tv = (TextView) inflate.findViewById(R.id.tv_lastpos_Names);
+        View inflate = layoutInflater.inflate(R.layout.ui_56d, (ViewGroup) null);
+        this.head_tv = (TextView) inflate.findViewById(R.id.w_731);
         inflate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -156,7 +156,7 @@ public class FavoritesQuranPageFragment extends Fragment {
         AppLog.d(BookmarksDb.LOG_TAG, "Позиция группы = " + packedPositionGroup);
         AppLog.d(BookmarksDb.LOG_TAG, "Позиция дитя = " + packedPositionChild);
         this.ExpListItems.get(packedPositionGroup).getSpisokChildov().get(0);
-        if (menuItem.getItemId() == R.id.cntx_menu_stars_delete) {
+        if (menuItem.getItemId() == R.id.w_68d) {
             this.editbleArrayStars.remove(packedPositionGroup);
             zapis();
             this.ExpListItems.remove(packedPositionGroup);

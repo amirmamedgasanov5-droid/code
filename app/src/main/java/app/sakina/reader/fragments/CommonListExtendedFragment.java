@@ -56,12 +56,12 @@ public class CommonListExtendedFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.common_list_expandable, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_531, viewGroup, false);
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.resExListResID = arguments.getInt(EXlist_RES_Names);
             this.res_names = getActivity().getResources().getStringArray(this.resExListResID);
-            ExpandableListView expandableListView = (ExpandableListView) inflate.findViewById(R.id.listExpan_Krepost);
+            ExpandableListView expandableListView = (ExpandableListView) inflate.findViewById(R.id.w_60a);
             this.adapter = new CommontListExpandableAdapter(getActivity(), this.res_names);
             expandableListView.setAdapter(this.adapter);
             expandableListView.setOnGroupClickListener(this.groupClick);

@@ -132,10 +132,10 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
         getWindow().setFlags(1024, 1024);
         getWindow().addFlags(128);
         this.vibrator = (Vibrator) getSystemService("vibrator");
-        setContentView(R.layout.krepost_base);
-        this.coordinLay = (CoordinatorLayout) findViewById(R.id.CoordBaseLayout);
-        this.appBarLayout = (AppBarLayout) findViewById(R.id.app_bar);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setContentView(R.layout.ui_5c1);
+        this.coordinLay = (CoordinatorLayout) findViewById(R.id.w_657);
+        this.appBarLayout = (AppBarLayout) findViewById(R.id.w_7bc);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
         setSupportActionBar(this.toolbar);
         if (bundle != null) {
             if (bundle.containsKey("OnlyStars")) {
@@ -182,13 +182,13 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
     }
 
     private void salhashButtonInit() {
-        this.bt_Salhash = (Button) findViewById(R.id.bt_salhash);
+        this.bt_Salhash = (Button) findViewById(R.id.w_6a8);
         this.bt_Salhash.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 int action = motionEvent.getAction();
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
-                if (view.getId() != R.id.bt_salhash) {
+                if (view.getId() != R.id.w_6a8) {
                     return false;
                 }
                 if (action == 0) {
@@ -239,15 +239,15 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
     }
 
     private void playerPanel() {
-        this.playerPanel = (RelativeLayout) findViewById(R.id.player_panel);
+        this.playerPanel = (RelativeLayout) findViewById(R.id.w_7c8);
         this.playerPanel.setVisibility(8);
-        this.loadingPanel = (LinearLayout) findViewById(R.id.linLay_loading_panel);
-        this.progressDownloadBar = (ProgressBar) findViewById(R.id.progressBarLoading);
-        this.playerSeekBar = (SeekBar) findViewById(R.id.seekBar);
+        this.loadingPanel = (LinearLayout) findViewById(R.id.w_61d);
+        this.progressDownloadBar = (ProgressBar) findViewById(R.id.w_70f);
+        this.playerSeekBar = (SeekBar) findViewById(R.id.w_570);
         this.playerSeekBar.setOnSeekBarChangeListener(this);
-        this.ivPlay = (ImageView) findViewById(R.id.ivPlay);
-        this.ivRepeat = (ImageView) findViewById(R.id.ivRepeat);
-        this.ivPlayerKill = (ImageView) findViewById(R.id.ivKill);
+        this.ivPlay = (ImageView) findViewById(R.id.w_52f);
+        this.ivRepeat = (ImageView) findViewById(R.id.w_516);
+        this.ivPlayerKill = (ImageView) findViewById(R.id.w_542);
         this.ivPlayerKill.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -281,7 +281,7 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
 
     private void setupStandartPager() {
         this.krepostAdapter = new AzkarPageObjectAdapter(this, this.isShowOnlyFavorite);
-        this.mViewPager = (ViewPager) findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) findViewById(R.id.w_515);
         this.mViewPager.setAdapter(this.krepostAdapter);
         this.mViewPager.setCurrentItem(this.curentPagePos);
         this.mViewPager.setPageTransformer(true, new RotateUpTransformer());
@@ -340,12 +340,12 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.krepost, menu);
-        MenuItem findItem = menu.findItem(R.id.item_prefer_show_only_stars);
+        MenuItem findItem = menu.findItem(R.id.w_75d);
         findItem.setChecked(this.isShowOnlyFavorite);
-        this.menuSalhash = menu.findItem(R.id.item_on_of_salhash);
+        this.menuSalhash = menu.findItem(R.id.w_7a1);
         this.menuSalhash.setChecked(this.isSalhashON);
-        menu.findItem(R.id.item_on_of_player_panel).setChecked(this.isShowPlayerPanel);
-        menu.findItem(R.id.item_on_of_audio).setChecked(this.isAudioOn);
+        menu.findItem(R.id.w_698).setChecked(this.isShowPlayerPanel);
+        menu.findItem(R.id.w_647).setChecked(this.isAudioOn);
         if (this.isShowOnlyFavorite) {
             findItem.setIcon(R.drawable.ic_showed_favorite);
         }
@@ -356,7 +356,7 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         switch (menuItem.getItemId()) {
-            case R.id.item_change_audio_pack /* 2131296545 */:
+            case R.id.w_662 /* 2131296545 */:
                 if (this.bound) {
                     AppLog.d(BookmarksDb.LOG_TAG, "Krepost_Activity  bound service item_change_audio_pack!!");
                     startService(new Intent(this, (Class<?>) ExtraPlayerService.class).putExtra(ExtraPlayerService.PLAYER_ACTION, "stop"));
@@ -369,25 +369,25 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
                 this.krepostAdapter.zagruz();
                 new ToastBar(this, "Чтец " + i, 80, ExtraPlayerService.PLAYER_REPEAT_OFF_STATUS);
                 break;
-            case R.id.item_download_all_pack /* 2131296553 */:
+            case R.id.w_621 /* 2131296553 */:
                 Intent intent = new Intent();
                 intent.setClass(this, DownloadBoxFragment.class);
                 intent.putExtra("openFrag", 4);
                 intent.putExtra("version", this.sPref.getInt("AudioPackNum", 1));
                 startActivity(intent);
                 break;
-            case R.id.item_on_of_audio /* 2131296568 */:
+            case R.id.w_647 /* 2131296568 */:
                 this.isAudioOn = !this.sPref.getBoolean("audioON", true);
                 menuItem.setChecked(this.isAudioOn);
                 this.sPref.edit().putBoolean("audioON", this.isAudioOn).commit();
                 break;
-            case R.id.item_on_of_player_panel /* 2131296569 */:
+            case R.id.w_698 /* 2131296569 */:
                 this.isShowPlayerPanel = !this.sPref.getBoolean("mediaPanelON", true);
                 menuItem.setChecked(this.isShowPlayerPanel);
                 this.sPref.edit().putBoolean("mediaPanelON", this.isShowPlayerPanel).commit();
                 this.playerPanel.setVisibility(this.isShowPlayerPanel ? 4 : 8);
                 break;
-            case R.id.item_on_of_salhash /* 2131296570 */:
+            case R.id.w_7a1 /* 2131296570 */:
                 this.isSalhashON = !this.sPref.getBoolean("salhashON", false);
                 menuItem.setChecked(this.isSalhashON);
                 this.sPref.edit().putBoolean("salhashON", this.isSalhashON).commit();
@@ -395,7 +395,7 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
                 this.isChetkiVisible = false;
                 salhashLogic(this.curentPagePos);
                 break;
-            case R.id.item_prefer_back /* 2131296575 */:
+            case R.id.w_716 /* 2131296575 */:
                 if (this.sPref.getBoolean(ThemeFontsConfig.KEY_NIGHT_MODE, false)) {
                     this.fonts_thems.dayNightSwitch();
                 }
@@ -404,7 +404,7 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
                 intent2.putExtra(StartQuranMode.WHAT_QURAN_KEY, "pref_Krepost");
                 startActivity(intent2);
                 break;
-            case R.id.item_prefer_show_only_stars /* 2131296576 */:
+            case R.id.w_75d /* 2131296576 */:
                 if (!this.isShowOnlyFavorite) {
                     savePagerPosition(this.mViewPager.getCurrentItem());
                 }
@@ -424,7 +424,7 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
                 menuItem.setChecked(this.isShowOnlyFavorite);
                 refreshAdapterData();
                 break;
-            case R.id.item_prefer_text /* 2131296577 */:
+            case R.id.w_54d /* 2131296577 */:
                 Intent intent3 = new Intent();
                 intent3.setClass(this, QuickFontsActivity.class);
                 intent3.putExtra(StartQuranMode.WHAT_QURAN_KEY, "pref_Krepost");
@@ -432,14 +432,14 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
                 intent3.putExtra(QuickFontsActivity.TITLES_FULL, imenaFULL);
                 startActivity(intent3);
                 break;
-            case R.id.item_reminder /* 2131296580 */:
+            case R.id.w_7fe /* 2131296580 */:
                 Intent intent4 = new Intent(this, (Class<?>) ReminderAddOneActivity.class);
                 intent4.putExtra("title", this.krepostAdapter.makeTitle(this.mViewPager.getCurrentItem()));
                 intent4.putExtra(ReminderAddingTaskDialogFragment.TYPE_KEY, 1);
                 intent4.putExtra("link", this.mViewPager.getCurrentItem() + "");
                 startActivity(intent4);
                 break;
-            case R.id.item_share_prog /* 2131296584 */:
+            case R.id.w_706 /* 2131296584 */:
                 SharingCommon.shareAPP(this);
                 break;
         }
@@ -467,7 +467,7 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
             View childAt = viewGroup.getChildAt(i);
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
-                if (textView.getId() == R.id.zagolovok) {
+                if (textView.getId() == R.id.w_5e4) {
                     if (textView.getVisibility() == 0) {
                         this.shareAzkarBuild.append(textView.getText().toString().toUpperCase() + "\n \n");
                     }
@@ -561,7 +561,7 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
     public void onClick(View view) {
         int i;
         switch (view.getId()) {
-            case R.id.fab_1 /* 2131296487 */:
+            case R.id.w_63a /* 2131296487 */:
                 int currentItem = this.mViewPager.getCurrentItem();
                 if (this.isShowOnlyFavorite) {
                     i = this.starsConf.getStarCorrectedNum(currentItem);
@@ -581,10 +581,10 @@ public class AzkarActivity extends AppCompatActivity implements SharedPreference
                     break;
                 }
                 break;
-            case R.id.fab_2 /* 2131296488 */:
+            case R.id.w_615 /* 2131296488 */:
                 this.fonts_thems.dayNightSwitch();
                 break;
-            case R.id.fab_3 /* 2131296489 */:
+            case R.id.w_577 /* 2131296489 */:
                 shareAskar();
                 break;
         }

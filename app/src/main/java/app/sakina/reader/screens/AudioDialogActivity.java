@@ -108,27 +108,27 @@ public class AudioDialogActivity extends AppCompatActivity implements View.OnCli
         this.dlgVolume = new DialogSoundVolume();
         this.dlgFX = new DialogSoundEffects();
         this.dlgTransDictor = new DialogSelectAudioTranslate();
-        setContentView(R.layout.chtec_listview_star_main);
-        FrameLayout frameLayout = (FrameLayout) findViewById(R.id.FL_back);
+        setContentView(R.layout.ui_57a);
+        FrameLayout frameLayout = (FrameLayout) findViewById(R.id.w_742);
         this.prishol_Ot = getIntent().getStringExtra("otKogoPrishel");
         AppLog.d(BookmarksDb.LOG_TAG, "AudioDlg_Activity prishol_Ot " + this.prishol_Ot);
         this.sPref = getSharedPreferences(this.prishol_Ot, 0);
         loadSpref();
-        this.btInterval = (ImageView) findViewById(R.id.mp_Interval);
+        this.btInterval = (ImageView) findViewById(R.id.w_651);
         this.btInterval.setOnClickListener(this);
-        this.btMpTranslate = (ImageView) findViewById(R.id.mp_chooseTranslates);
+        this.btMpTranslate = (ImageView) findViewById(R.id.w_659);
         this.btMpTranslate.setOnClickListener(this);
         this.btMpTranslate.setVisibility(8);
-        this.btSort = (ImageView) findViewById(R.id.mp_Sort);
+        this.btSort = (ImageView) findViewById(R.id.w_616);
         this.btSort.setOnClickListener(this);
-        this.btMpChtechMode = (ImageView) findViewById(R.id.mp_randomStars);
+        this.btMpChtechMode = (ImageView) findViewById(R.id.w_55f);
         this.btMpChtechMode.setOnClickListener(this);
-        this.btSettings = (ImageView) findViewById(R.id.mp_settings);
+        this.btSettings = (ImageView) findViewById(R.id.w_652);
         this.btSettings.setOnClickListener(this);
-        this.btVolume = (ImageView) findViewById(R.id.mp_volume);
+        this.btVolume = (ImageView) findViewById(R.id.w_80a);
         this.btVolume.setOnClickListener(this);
         this.btVolume.setVisibility(8);
-        this.btEffects = (ImageView) findViewById(R.id.mp_fx);
+        this.btEffects = (ImageView) findViewById(R.id.w_841);
         this.btEffects.setOnClickListener(this);
         this.btEffects.setVisibility(8);
         String str = this.prishol_Ot;
@@ -145,7 +145,7 @@ public class AudioDialogActivity extends AppCompatActivity implements View.OnCli
                 this.isMushafWords = true;
                 this.wordsChteciIndx = createWordsChteciList();
                 this.btMpChtechMode.setVisibility(8);
-                findViewById(R.id.tvMpWBW).setVisibility(0);
+                findViewById(R.id.w_58a).setVisibility(0);
             }
         }
         if (this.isBez_interval) {
@@ -164,7 +164,7 @@ public class AudioDialogActivity extends AppCompatActivity implements View.OnCli
         if (this.mpPlayerChtecMode == 3) {
             this.btMpChtechMode.setImageResource(R.drawable.ic_menu_mp_chtec_play_robot_white_24dp);
         }
-        this.lvMain = (ListView) findViewById(R.id.lv_Chteci);
+        this.lvMain = (ListView) findViewById(R.id.w_5f7);
         this.lvMain.setChoiceMode(1);
         ArrayList<ReciterItem> makeChteciSpisok = makeChteciSpisok(this.isShowOnlyStar);
         if (this.isShowOnlyStar && makeChteciSpisok.size() == 1) {
@@ -398,16 +398,16 @@ public class AudioDialogActivity extends AppCompatActivity implements View.OnCli
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.mp_Interval /* 2131296720 */:
+            case R.id.w_651 /* 2131296720 */:
                 interval();
                 break;
-            case R.id.mp_Sort /* 2131296721 */:
+            case R.id.w_616 /* 2131296721 */:
                 showStars();
                 break;
-            case R.id.mp_chooseTranslates /* 2131296725 */:
+            case R.id.w_659 /* 2131296725 */:
                 showDialogTranslateVer();
                 break;
-            case R.id.mp_fx /* 2131296727 */:
+            case R.id.w_841 /* 2131296727 */:
                 if (this.prishol_Ot.equals("pref_Quran_Zubri") | this.prishol_Ot.equals(AyahGroupsActivity.QURAN_GROUPS)) {
                     openPowerFXdialog();
                     break;
@@ -415,13 +415,13 @@ public class AudioDialogActivity extends AppCompatActivity implements View.OnCli
                     showFXdialogAfterPermission();
                     break;
                 }
-            case R.id.mp_randomStars /* 2131296739 */:
+            case R.id.w_55f /* 2131296739 */:
                 shuffle();
                 break;
-            case R.id.mp_settings /* 2131296745 */:
+            case R.id.w_652 /* 2131296745 */:
                 settings();
                 break;
-            case R.id.mp_volume /* 2131296749 */:
+            case R.id.w_80a /* 2131296749 */:
                 Bundle bundle = new Bundle();
                 bundle.putString("otKogoPrishel", this.prishol_Ot);
                 this.dlgVolume.setArguments(bundle);

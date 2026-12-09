@@ -35,7 +35,7 @@ public class QuranSearchAdapterRecycler extends RecyclerView.Adapter<QuranSearch
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.search_list_item, viewGroup, false));
+        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_5d3, viewGroup, false));
     }
 
     @Override

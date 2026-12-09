@@ -50,7 +50,7 @@ public class ThemeListActivity extends FragmentActivity {
         attributes.gravity = GravityCompat.START;
         getWindow().setAttributes(attributes);
         setFinishOnTouchOutside(true);
-        setContentView(R.layout.choose_ui_data_list);
+        setContentView(R.layout.ui_563);
         this.prishol_Ot = getIntent().getStringExtra(StartQuranMode.WHAT_QURAN_KEY);
         this.sp_Menu = getSharedPreferences(this.prishol_Ot, 0);
         String str = this.prishol_Ot;
@@ -59,8 +59,8 @@ public class ThemeListActivity extends FragmentActivity {
         } else {
             this.fontsConf = new ThemeFontsConfig(this);
         }
-        ((TextView) findViewById(R.id.tvNameUIpref)).setText("Тема");
-        ListView listView = (ListView) findViewById(R.id.lv_Check);
+        ((TextView) findViewById(R.id.w_7b4)).setText("Тема");
+        ListView listView = (ListView) findViewById(R.id.w_745);
         listView.setChoiceMode(1);
         listView.setAdapter((ListAdapter) ArrayAdapter.createFromResource(this, R.array.theme_choose_title, android.R.layout.simple_list_item_single_choice));
         listView.setItemChecked(this.sp_Menu.getInt("number_theme", 0), true);

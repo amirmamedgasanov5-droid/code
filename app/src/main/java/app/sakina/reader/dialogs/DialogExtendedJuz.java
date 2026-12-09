@@ -55,8 +55,8 @@ public class DialogExtendedJuz extends DialogFragment {
         getDialog().setTitle("Хизб");
         int i = 1;
         AppLog.d(BookmarksDb.LOG_TAG, "Диалог переданное значение = " + getArguments().getInt("SuraNumber", 1));
-        View inflate = layoutInflater.inflate(R.layout.juze_list_expandable, viewGroup, false);
-        this.listView = (ExpandableListView) inflate.findViewById(R.id.listExpan_Juze);
+        View inflate = layoutInflater.inflate(R.layout.ui_52b, viewGroup, false);
+        this.listView = (ExpandableListView) inflate.findViewById(R.id.w_6cb);
         String[] strArr = {null, " - Первая часть    (Рубʻ аль-хизб)", " - Вторая часть    (Рубʻ аль-хизб)", " - Третья часть    (Рубʻ аль-хизб)", " - Четвертая часть (Рубʻ аль-хизб)", null, " - Первая часть    (Рубʻ аль-хизб)", " - Вторая часть    (Рубʻ аль-хизб)", " - Третья часть    (Рубʻ аль-хизб)", " - Четвертая часть (Рубʻ аль-хизб)"};
         int[] iArr = {R.drawable.hisb_0, R.drawable.hisb_bold, R.drawable.hisb_bold, R.drawable.hisb_bold, R.drawable.hisb_bold, R.drawable.hisb_0, R.drawable.hisb_bold, R.drawable.hisb_bold, R.drawable.hisb_bold, R.drawable.hisb_bold};
         ArrayList arrayList = new ArrayList();

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/w_5ba" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <View android:id="@id/w_804" android:background="@drawable/visual_help_polos_color" android:layout_width="fill_parent" android:layout_height="4.0dip" android:layout_marginLeft="13.0dip" android:layout_marginRight="13.0dip" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
+            <ImageView android:id="@id/w_793" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="130.0dip" android:src="@drawable/visual_swipe_right" android:layout_alignParentLeft="true" android:layout_centerVertical="true" />
+            <TextView android:textSize="16.0sp" android:typeface="serif" android:textColor="@color/white" android:id="@id/w_6e2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2.6dip" android:text="Цвет" android:layout_alignBottom="@id/w_804" android:layout_centerHorizontal="true" style="@style/visual_help_textSyle" />
+        </RelativeLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/w_7ca" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="0.75">
+        <RelativeLayout android:background="@drawable/visual_help_display_bootoms2" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="17.0sp" android:textColor="@color/white" android:id="@id/w_5ab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="←   Пред. Аят" android:layout_weight="1.0" android:layout_centerInParent="true" style="@style/visual_help_textSyle" />
+        </RelativeLayout>
+        <RelativeLayout android:background="@drawable/visual_help_display_bootoms" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="39.0dip" android:layout_marginRight="39.0dip" android:layout_weight="0.75">
+            <TextView android:textSize="20.0sp" android:textColor="@color/white" android:id="@id/w_821" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Меню" android:layout_centerInParent="true" style="@style/visual_help_textSyle" />
+            <ImageView android:id="@id/w_71e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/visual_single_tap" android:layout_toRightOf="@id/w_821" android:layout_centerVertical="true" />
+        </RelativeLayout>
+        <RelativeLayout android:background="@drawable/visual_help_display_bootoms2" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="17.0sp" android:textColor="@color/white" android:id="@id/w_6e7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="След. Аят   →" android:layout_centerInParent="true" style="@style/visual_help_textSyle" />
+        </RelativeLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <View android:id="@id/w_829" android:background="@drawable/visual_help_polos_bright" android:layout_width="fill_parent" android:layout_height="4.0dip" android:layout_marginLeft="13.0dip" android:layout_marginRight="13.0dip" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
+            <TextView android:textSize="16.0sp" android:typeface="sans" android:textColor="@color/white" android:id="@id/w_728" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.6dip" android:text="Интенсивность" android:layout_alignTop="@id/w_829" android:layout_centerHorizontal="true" style="@style/visual_help_textSyle" />
+            <ImageView android:id="@id/w_544" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="130.0dip" android:src="@drawable/visual_swipe_right" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

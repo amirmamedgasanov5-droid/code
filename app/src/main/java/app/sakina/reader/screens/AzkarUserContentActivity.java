@@ -69,11 +69,11 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
         getWindow().setFlags(1024, 1024);
         getWindow().addFlags(128);
         this.vibrator = (Vibrator) getSystemService("vibrator");
-        setContentView(R.layout.krepost_base);
-        this.coordinLay = (CoordinatorLayout) findViewById(R.id.CoordBaseLayout);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setContentView(R.layout.ui_5c1);
+        this.coordinLay = (CoordinatorLayout) findViewById(R.id.w_657);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
         setSupportActionBar(this.toolbar);
-        this.playerPanel = (RelativeLayout) findViewById(R.id.player_panel);
+        this.playerPanel = (RelativeLayout) findViewById(R.id.w_7c8);
         this.playerPanel.setVisibility(8);
         if (bundle != null && bundle.containsKey("OnlyStars")) {
             this.isShowOnlyStars = bundle.getBoolean("OnlyStars");
@@ -81,7 +81,7 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
         this.fabs = new FabController(this);
         this.fonts_thems = new ThemeFontsConfig(this, PREF_ADD_DUA);
         this.sPref = getSharedPreferences(PREF_ADD_DUA, 0);
-        ((Button) findViewById(R.id.bt_salhash)).setVisibility(8);
+        ((Button) findViewById(R.id.w_6a8)).setVisibility(8);
         this.coordinLay.setBackgroundResource(getResources().getIdentifier(this.sPref.getString(QuickBackgroundActivity.KEY_FON, "back_24"), "drawable", "app.sakina.reader"));
         this.curentPagePos = getIntent().getIntExtra("page", 0);
         this.starsConf = new PreferenceFavoritesCommon(this, PREF_ADD_DUA);
@@ -95,7 +95,7 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
 
     private void setupStandartPager() {
         this.krepostAdapter = new AzkarUserPageObjectAdapter(this, this.isShowOnlyStars);
-        this.mViewPager = (ViewPager) findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) findViewById(R.id.w_515);
         this.mViewPager.setAdapter(this.krepostAdapter);
         this.mViewPager.setCurrentItem(this.curentPagePos);
         this.mViewPager.setPageTransformer(true, new RotateUpTransformer());
@@ -118,7 +118,7 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.krepost_user, menu);
-        MenuItem findItem = menu.findItem(R.id.item_prefer_show_only_stars);
+        MenuItem findItem = menu.findItem(R.id.w_75d);
         findItem.setChecked(this.isShowOnlyStars);
         if (this.isShowOnlyStars) {
             findItem.setIcon(17301620);
@@ -130,13 +130,13 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         int itemId = menuItem.getItemId();
-        if (itemId == R.id.item_reminder) {
+        if (itemId == R.id.w_7fe) {
             startActivity(new Intent(this, (Class<?>) ReminderAllListActivity.class));
-        } else if (itemId == R.id.item_share_prog) {
+        } else if (itemId == R.id.w_706) {
             shareApp();
         } else {
             switch (itemId) {
-                case R.id.item_prefer_back /* 2131296575 */:
+                case R.id.w_716 /* 2131296575 */:
                     if (this.sPref.getBoolean(ThemeFontsConfig.KEY_NIGHT_MODE, false)) {
                         this.fonts_thems.dayNightSwitch();
                     }
@@ -145,7 +145,7 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
                     intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, PREF_ADD_DUA);
                     startActivity(intent);
                     break;
-                case R.id.item_prefer_show_only_stars /* 2131296576 */:
+                case R.id.w_75d /* 2131296576 */:
                     if (!this.isShowOnlyStars) {
                         savePagerPosition(this.mViewPager.getCurrentItem());
                     }
@@ -165,7 +165,7 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
                     menuItem.setChecked(this.isShowOnlyStars);
                     refreshAdapterData();
                     break;
-                case R.id.item_prefer_text /* 2131296577 */:
+                case R.id.w_54d /* 2131296577 */:
                     Intent intent2 = new Intent();
                     intent2.setClass(this, QuickFontsActivity.class);
                     intent2.putExtra(StartQuranMode.WHAT_QURAN_KEY, PREF_ADD_DUA);
@@ -210,7 +210,7 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
             View childAt = viewGroup.getChildAt(i);
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
-                if (textView.getId() == R.id.zagolovok) {
+                if (textView.getId() == R.id.w_5e4) {
                     if (textView.getVisibility() == 0) {
                         this.shareAzkarBuild.append(textView.getText().toString().toUpperCase() + "\n \n");
                     }
@@ -305,7 +305,7 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
     public void onClick(View view) {
         int i;
         switch (view.getId()) {
-            case R.id.fab_1 /* 2131296487 */:
+            case R.id.w_63a /* 2131296487 */:
                 int currentItem = this.mViewPager.getCurrentItem();
                 if (this.isShowOnlyStars) {
                     i = this.starsConf.getStarCorrectedNum(currentItem);
@@ -325,10 +325,10 @@ public class AzkarUserContentActivity extends AppCompatActivity implements Share
                     break;
                 }
                 break;
-            case R.id.fab_2 /* 2131296488 */:
+            case R.id.w_615 /* 2131296488 */:
                 this.fonts_thems.dayNightSwitch();
                 break;
-            case R.id.fab_3 /* 2131296489 */:
+            case R.id.w_577 /* 2131296489 */:
                 shareAskar();
                 break;
         }

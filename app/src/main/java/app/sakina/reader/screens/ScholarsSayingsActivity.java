@@ -51,13 +51,13 @@ public class ScholarsSayingsActivity extends AppCompatActivity implements View.O
         super.onCreate(bundle);
         activityWindowParams();
         this.inxTxt = getIntent().getIntExtra(TXT_INX_EXTRA, 1);
-        setContentView(R.layout.ulyama);
-        this.root = (RelativeLayout) findViewById(R.id.rlUlyamaRoot);
+        setContentView(R.layout.ui_5b6);
+        this.root = (RelativeLayout) findViewById(R.id.w_6e0);
         this.arrPhrase = getResources().getStringArray(R.array.kalama_ulyama);
-        this.tvUlyama = (TextView) findViewById(R.id.tvMessage);
+        this.tvUlyama = (TextView) findViewById(R.id.w_7e8);
         this.tvUlyama.setTypeface(Typeface.createFromAsset(getAssets(), SettingsFonts.RU_FONT_15));
         this.tvUlyama.setMovementMethod(LinkMovementMethod.getInstance());
-        final ImageView imageView = (ImageView) findViewById(R.id.ivRefresh);
+        final ImageView imageView = (ImageView) findViewById(R.id.w_781);
         imageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

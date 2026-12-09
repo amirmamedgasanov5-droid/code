@@ -37,19 +37,19 @@ public class ColorChooserActivity extends AppCompatActivity implements View.OnTo
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.choose_color);
+        setContentView(R.layout.ui_590);
         setFinishOnTouchOutside(true);
         Intent intent = getIntent();
         String stringExtra = intent.getStringExtra(StartQuranMode.WHAT_QURAN_KEY);
         this.keyColor = intent.getStringExtra(KEY_COLOR_CHANGE);
         this.sPref = getSharedPreferences(stringExtra, 0);
-        this.colorPreview = findViewById(R.id.v_color_result);
-        this.saturationView = findViewById(R.id.v_saturation);
+        this.colorPreview = findViewById(R.id.w_6fb);
+        this.saturationView = findViewById(R.id.w_6f5);
         this.saturationView.setOnTouchListener(this);
         this.nowColor = this.sPref.getInt(this.keyColor, ViewCompat.MEASURED_STATE_MASK);
         setPreviewColorUI(this.nowColor);
         setSaturationGradientUI(this.nowColor);
-        findViewById(R.id.v_big_bottom).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.w_64f).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 ColorChooserActivity.this.finish();

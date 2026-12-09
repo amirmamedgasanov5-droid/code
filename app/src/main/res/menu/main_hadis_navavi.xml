@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:icon="@drawable/ic_action_previous_item" android:id="@id/item_continue" android:title="@string/menu_item_continue" app:showAsAction="ifRoom" />
-    <item android:icon="@drawable/ic_action_search" android:id="@id/action_search" android:title="@string/search_title" app:actionViewClass="androidx.appcompat.widget.SearchView" app:showAsAction="collapseActionView|ifRoom" />
-    <item android:icon="@drawable/ic_action_no_star" android:id="@id/item_stars" android:title="@string/menu_item_bookmarks" app:showAsAction="ifRoom" />
-    <item android:id="@id/item_download_all_audio" android:title="@string/menu_item_download_all_audio_pack" app:showAsAction="never" />
-    <item android:id="@id/item_mode_memorize" android:title="@string/quran_mode_memorizing" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_action_previous_item" android:id="@id/w_69a" android:title="@string/menu_item_continue" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_action_search" android:id="@id/w_693" android:title="@string/search_title" app:actionViewClass="androidx.appcompat.widget.SearchView" app:showAsAction="collapseActionView|ifRoom" />
+    <item android:icon="@drawable/ic_action_no_star" android:id="@id/w_761" android:title="@string/menu_item_bookmarks" app:showAsAction="ifRoom" />
+    <item android:id="@id/w_7ee" android:title="@string/menu_item_download_all_audio_pack" app:showAsAction="never" />
+    <item android:id="@id/w_7c6" android:title="@string/quran_mode_memorizing" app:showAsAction="never" />
 </menu>

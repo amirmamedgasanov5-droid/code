@@ -90,13 +90,13 @@ public class QuranFragmentLegacy extends Fragment {
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.dlgExtendedJuze = new DialogExtendedJuz();
-        View inflate = layoutInflater.inflate(R.layout.quran_chapter_two_listview_expand_old, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_582, viewGroup, false);
         juzeContent(inflate);
         return inflate;
     }
 
     private void juzeContent(View view) {
-        this.explvJuzeChapter = (ExpandableListView) view.findViewById(R.id.juzeChapter_exp_list);
+        this.explvJuzeChapter = (ExpandableListView) view.findViewById(R.id.w_84e);
         int i = 10;
         String[] strArr = {null, ReminderWidget.WG_QURAN, ReminderWidget.WG_QURAN_STARS, ReminderWidget.WG_ULYAMA, ReminderWidget.WG_AZKAR_STAR, null, ReminderWidget.WG_QURAN, ReminderWidget.WG_QURAN_STARS, ReminderWidget.WG_ULYAMA, ReminderWidget.WG_AZKAR_STAR};
         int[] iArr = {R.drawable.hisb_0, R.drawable.hisb_1, R.drawable.hisb_2, R.drawable.hisb_3, R.drawable.hisb_4, R.drawable.hisb_5, R.drawable.hisb_6, R.drawable.hisb_7, R.drawable.hisb_8, R.drawable.hisb_9};

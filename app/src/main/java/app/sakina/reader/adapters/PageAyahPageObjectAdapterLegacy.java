@@ -60,7 +60,7 @@ public class PageAyahPageObjectAdapterLegacy extends PagerAdapter {
         AppLog.d(BookmarksDb.LOG_TAG, "Papper Aya Page Object Adapter Создан");
         this.sPref = context.getSharedPreferences(NawawiHadithActivity.HADISI, 0);
         this.res = QuranTextProvider.getInstance(this.ctx);
-        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_515);
         vaiPNGdir = AppFolders.getPath_vaiQuran(this.ctx) + "png";
         File file = new File(vaiPNGdir);
         if (!file.exists()) {
@@ -98,11 +98,11 @@ public class PageAyahPageObjectAdapterLegacy extends PagerAdapter {
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.quran_papper_main, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_5d5, viewGroup, false);
         inflate.setTag("myQuranPage" + i);
-        this.ivStranica = (ImageView) inflate.findViewById(R.id.ivPapperStr);
-        this.downloadWork = (ProgressBar) inflate.findViewById(R.id.pbDownloading);
-        ((FrameLayout) inflate.findViewById(R.id.FrameLayBackground)).setBackgroundResource(this.ctx.getResources().getIdentifier(this.sPref.getString(QuickBackgroundActivity.KEY_FON, HadithNawawiPageObjectAdapter.DEF_BACKGROUND), "drawable", "app.sakina.reader"));
+        this.ivStranica = (ImageView) inflate.findViewById(R.id.w_6e8);
+        this.downloadWork = (ProgressBar) inflate.findViewById(R.id.w_5b8);
+        ((FrameLayout) inflate.findViewById(R.id.w_76e)).setBackgroundResource(this.ctx.getResources().getIdentifier(this.sPref.getString(QuickBackgroundActivity.KEY_FON, HadithNawawiPageObjectAdapter.DEF_BACKGROUND), "drawable", "app.sakina.reader"));
         dobavit(i);
         ((ViewPager) viewGroup).addView(inflate);
         return inflate;

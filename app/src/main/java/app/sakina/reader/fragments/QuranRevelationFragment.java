@@ -45,15 +45,15 @@ public class QuranRevelationFragment extends Fragment implements View.OnClickLis
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.quran_nisposlan, viewGroup, false);
-        this.btChronos = (Button) inflate.findViewById(R.id.btnChronologic);
+        View inflate = layoutInflater.inflate(R.layout.ui_5bf, viewGroup, false);
+        this.btChronos = (Button) inflate.findViewById(R.id.w_5ac);
         setButtomData(this.btChronos);
-        this.btMekka = (Button) inflate.findViewById(R.id.btnMekka);
+        this.btMekka = (Button) inflate.findViewById(R.id.w_637);
         setButtomData(this.btMekka);
-        this.btMedin = (Button) inflate.findViewById(R.id.btnMedina);
+        this.btMedin = (Button) inflate.findViewById(R.id.w_6e3);
         setButtomData(this.btMedin);
         this.quranSortingObject = new SortedSurahs();
-        this.lvMainChapter = (RecyclerView) inflate.findViewById(R.id.quran_nisposlan_Chapter);
+        this.lvMainChapter = (RecyclerView) inflate.findViewById(R.id.w_534);
         RecyclerView recyclerView = this.lvMainChapter;
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
         this.adapter = new QuranChapterAdapter(getActivity(), this.quranSortingObject, this);
@@ -71,7 +71,7 @@ public class QuranRevelationFragment extends Fragment implements View.OnClickLis
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.btnChronologic /* 2131296362 */:
+            case R.id.w_5ac /* 2131296362 */:
                 if (!this.quranSortingObject.isSortChrono()) {
                     this.quranSortingObject.setSortChrono();
                     this.btChronos.setBackgroundResource(this.pushedBtColor);
@@ -84,7 +84,7 @@ public class QuranRevelationFragment extends Fragment implements View.OnClickLis
                 styleRESET(this.btMedin);
                 refreshAdapter();
                 break;
-            case R.id.btnMedina /* 2131296368 */:
+            case R.id.w_6e3 /* 2131296368 */:
                 if (!this.quranSortingObject.isPlaceMedina()) {
                     this.quranSortingObject.setPlaceMedina();
                     this.btMedin.setBackgroundResource(this.pushedBtColor);
@@ -97,7 +97,7 @@ public class QuranRevelationFragment extends Fragment implements View.OnClickLis
                 styleRESET(this.btChronos);
                 refreshAdapter();
                 break;
-            case R.id.btnMekka /* 2131296369 */:
+            case R.id.w_637 /* 2131296369 */:
                 if (!this.quranSortingObject.isPlaceMekka()) {
                     this.quranSortingObject.setPlaceMekka();
                     this.btMekka.setBackgroundResource(this.pushedBtColor);

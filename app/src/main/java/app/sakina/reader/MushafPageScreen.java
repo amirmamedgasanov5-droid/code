@@ -284,13 +284,13 @@ public class MushafPageScreen extends FragmentActivity implements LoaderManager.
         if (Build.VERSION.SDK_INT >= 21) {
             getWindow().setNavigationBarColor(ContextCompat.getColor(this, R.color.black_trsprnt_50));
         }
-        setContentView(R.layout.quran_papper_content_main);
+        setContentView(R.layout.ui_59c);
         this.actionBar = getActionBar();
         this.actionBar.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#80000000")));
-        this.frameTitle = (FrameLayout) findViewById(R.id.frame_title);
+        this.frameTitle = (FrameLayout) findViewById(R.id.w_5cd);
         this.titleLeft = (TextView) findViewById(R.id.title);
-        this.titleRight = (TextView) findViewById(R.id.titleRight);
-        this.mViewPager = (Content) findViewById(R.id.content);
+        this.titleRight = (TextView) findViewById(R.id.w_5e9);
+        this.mViewPager = (Content) findViewById(R.id.w_78b);
         this.mViewPager.setPageTransformer(true, new StackTransformer());
         this.mViewPager.init(this.frameTitle);
         this.res = getResources();
@@ -496,19 +496,19 @@ public class MushafPageScreen extends FragmentActivity implements LoaderManager.
         int i = this.sPref.getInt(PAPPER_QURAN_MUSHAF_KEY, 1);
         getMenuInflater().inflate(R.menu.paper, menu);
         AppLog.d(BookmarksDb.LOG_TAG, " ИНИАЦИАЛИЗАЦИЯ МЕНЮ");
-        this.menuItemStar = menu.findItem(R.id.item_bookmark);
+        this.menuItemStar = menu.findItem(R.id.w_6e9);
         setStarIcon(this.openFirstPage);
-        this.menuItemPlay = menu.findItem(R.id.item_play);
+        this.menuItemPlay = menu.findItem(R.id.w_6a9);
         if (i == 1 || i == 6) {
-            menu.findItem(R.id.item_play).setVisible(true).setShowAsAction(2);
-            menu.findItem(R.id.item_play_prev).setVisible(true).setShowAsAction(2);
-            menu.findItem(R.id.item_play_next).setVisible(true).setShowAsAction(2);
+            menu.findItem(R.id.w_6a9).setVisible(true).setShowAsAction(2);
+            menu.findItem(R.id.w_5bd).setVisible(true).setShowAsAction(2);
+            menu.findItem(R.id.w_5db).setVisible(true).setShowAsAction(2);
         } else {
-            menu.findItem(R.id.item_play).setVisible(false);
-            menu.findItem(R.id.item_play_prev).setVisible(false);
-            menu.findItem(R.id.item_play_next).setVisible(false);
+            menu.findItem(R.id.w_6a9).setVisible(false);
+            menu.findItem(R.id.w_5bd).setVisible(false);
+            menu.findItem(R.id.w_5db).setVisible(false);
         }
-        menu.findItem(R.id.item_night_mode).setChecked(this.sPref.getBoolean("night_mode", false));
+        menu.findItem(R.id.w_678).setChecked(this.sPref.getBoolean("night_mode", false));
         super.onCreateOptionsMenu(menu);
         return true;
     }
@@ -589,32 +589,32 @@ public class MushafPageScreen extends FragmentActivity implements LoaderManager.
         int i = this.sPref.getInt(PAPPER_QURAN_MUSHAF_KEY, 1);
         Intent intent = new Intent();
         switch (menuItem.getItemId()) {
-            case R.id.item_add_star /* 2131296542 */:
+            case R.id.w_5d5 /* 2131296542 */:
                 Bundle bundle = new Bundle();
                 bundle.putInt("QuranPageNumber", this.mViewPager.getCurrentItem());
                 this.dlgSaveStar.setArguments(bundle);
                 this.dlgSaveStar.show(getFragmentManager(), "dlgSaveStar");
                 break;
-            case R.id.item_bookmark /* 2131296544 */:
+            case R.id.w_6e9 /* 2131296544 */:
                 switchStars(String.valueOf(this.mViewPager.getCurrentItem()));
                 break;
-            case R.id.item_change_mushaf /* 2131296546 */:
+            case R.id.w_6a0 /* 2131296546 */:
                 this.dialogMushafSelect.show(this.fragManager, "dialogMushafSelect");
                 refreshPageAdapter();
                 break;
-            case R.id.item_download_all_mushaf /* 2131296552 */:
+            case R.id.w_6c8 /* 2131296552 */:
                 intent.setClass(this, DownloadBoxFragment.class);
                 intent.putExtra("openFrag", 3);
                 intent.putExtra(PageImageService.MUSHAF_EXTRA, i);
                 startActivity(intent);
                 break;
-            case R.id.item_night_mode /* 2131296567 */:
+            case R.id.w_678 /* 2131296567 */:
                 boolean z = !this.sPref.getBoolean("night_mode", false);
                 this.sPref.edit().putBoolean("night_mode", z).apply();
                 menuItem.setChecked(z);
                 refreshPageAdapter();
                 break;
-            case R.id.item_play /* 2131296571 */:
+            case R.id.w_6a9 /* 2131296571 */:
                 if ((604 - this.mViewPager.getCurrentItem()) - 1 != this.page) {
                     getRectAndPlay();
                     break;
@@ -625,13 +625,13 @@ public class MushafPageScreen extends FragmentActivity implements LoaderManager.
                     getRectAndPlay();
                     break;
                 }
-            case R.id.item_play_next /* 2131296572 */:
+            case R.id.w_5db /* 2131296572 */:
                 setPlayerNewState(4);
                 break;
-            case R.id.item_play_prev /* 2131296573 */:
+            case R.id.w_5bd /* 2131296573 */:
                 setPlayerNewState(5);
                 break;
-            case R.id.item_prefer_back /* 2131296575 */:
+            case R.id.w_716 /* 2131296575 */:
                 if ((i == 2) | (i == 4) | (i == 6)) {
                     showToast("Фон не для этого Мусхафа");
                     break;
@@ -641,16 +641,16 @@ public class MushafPageScreen extends FragmentActivity implements LoaderManager.
                     startActivity(intent);
                     break;
                 }
-            case R.id.item_share_prog /* 2131296584 */:
+            case R.id.w_706 /* 2131296584 */:
                 SharingCommon.shareAPP(this);
                 break;
-            case R.id.item_show_translate /* 2131296587 */:
+            case R.id.w_6ae /* 2131296587 */:
                 intent.setClass(this, TextPageActivity.class);
                 intent.putExtra("page", this.mViewPager.getCurrentItem());
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, "pref_QuranPapper");
                 startActivity(intent);
                 break;
-            case R.id.item_stars_page /* 2131296601 */:
+            case R.id.w_6b7 /* 2131296601 */:
                 intent.setClass(this, SingleBoxFragment.class);
                 intent.putExtra("fragShow", "oldStarsModelFrag");
                 startActivity(intent);

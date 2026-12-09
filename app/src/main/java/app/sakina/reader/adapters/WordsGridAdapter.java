@@ -52,9 +52,9 @@ public class WordsGridAdapter extends BaseAdapter {
         ViewHolder viewHolder;
         if (view == null) {
             viewHolder = new ViewHolder();
-            view2 = this.mInflater.inflate(R.layout.poslovnii_gravity_cent, (ViewGroup) null);
-            viewHolder.ar = (TextView) view2.findViewById(R.id.tv_ar_cent);
-            viewHolder.ru = (TextView) view2.findViewById(R.id.tv_trans_cent);
+            view2 = this.mInflater.inflate(R.layout.ui_545, (ViewGroup) null);
+            viewHolder.ar = (TextView) view2.findViewById(R.id.w_805);
+            viewHolder.ru = (TextView) view2.findViewById(R.id.w_7a2);
             view2.setTag(viewHolder);
         } else {
             view2 = view;

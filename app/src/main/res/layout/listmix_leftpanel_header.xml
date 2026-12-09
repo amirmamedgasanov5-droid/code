@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:orientation="vertical" android:id="@id/show_other_pager_container" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/ivHeader" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@drawable/listmix_leftdr_night" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" />
-    <TextView android:textStyle="bold" android:textColor="#ff0d2153" android:gravity="center_horizontal" android:id="@id/tvHeaderTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="5.0dip" android:layout_marginBottom="40.0dip" android:text="Хвала Аллаху, Господу миров!" android:shadowColor="@color/white" android:shadowDx="1.0" android:shadowDy="1.0" android:shadowRadius="3.0" android:layout_alignBottom="@id/ivHeader" android:layout_alignParentLeft="true" />
-</RelativeLayout>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@id/cntx_menu_stars_share" android:title="Поделиться" />
-    <item android:id="@id/cntx_menu_stars_copy" android:title="Копировать" />
-    <item android:id="@id/cntx_menu_stars_delete" android:title="Удалить" />
+    <item android:id="@id/w_572" android:title="Поделиться" />
+    <item android:id="@id/w_63d" android:title="Копировать" />
+    <item android:id="@id/w_68d" android:title="Удалить" />
 </menu>

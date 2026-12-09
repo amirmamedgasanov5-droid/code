@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/w_762" android:background="#00ffffff" android:clickable="true" android:layout_width="fill_parent" android:layout_height="230.0dip" android:layout_marginLeft="6.5dip" android:layout_marginRight="6.5dip" app:behavior_hideable="true" app:behavior_peekHeight="110.0dip" app:layout_behavior="@string/bottom_sheet_behavior"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="0.0dip" android:layout_alignParentBottom="true">
+        <SeekBar android:id="@id/w_5ae" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="13.0dip" android:layout_marginBottom="13.0dip" />
+    </LinearLayout>
+    <RelativeLayout android:gravity="center" android:layout_gravity="bottom" android:background="@drawable/zubri_palyer_panel_back" android:clickable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="13.0dip" android:layout_alignParentBottom="false">
+        <LinearLayout android:gravity="center" android:id="@id/w_533" android:paddingBottom="6.5dip" android:clickable="true" android:layout_width="fill_parent" android:layout_height="60.0dip" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/w_785" android:background="@drawable/player_states_shapes" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginLeft="52.0dip" android:layout_weight="1.0" app:srcCompat="@drawable/ic_mp_play2_white_24dp" />
+            <ImageView android:id="@id/w_7b5" android:background="@drawable/zubri_player_states_shapes" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginRight="52.0dip" android:layout_weight="1.0" app:srcCompat="@drawable/ic_mp_stop2_white_24dp" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:id="@id/w_6de" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/w_533" android:layout_centerHorizontal="true">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingBottom="6.5dip" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="50.0dip" android:layout_margin="6.5dip">
+                    <ImageView android:id="@id/w_78e" android:padding="3.9dip" android:layout_width="35.0dip" android:layout_height="35.0dip" android:layout_marginLeft="26.0dip" android:layout_marginRight="19.5dip" app:srcCompat="@drawable/ic_menu_mp_zubri_mode_sequence4_white_24dp" />
+                    <ImageView android:id="@id/w_5a1" android:padding="3.9dip" android:layout_width="35.0dip" android:layout_height="35.0dip" android:layout_marginLeft="19.5dip" android:layout_marginRight="19.5dip" app:srcCompat="@drawable/ic_menu_mp_zubri_mode_cycle4_white_24dp" />
+                    <ImageView android:id="@id/w_771" android:padding="3.9dip" android:layout_width="35.0dip" android:layout_height="35.0dip" android:layout_marginLeft="19.5dip" android:layout_marginRight="19.5dip" app:srcCompat="@drawable/ic_menu_mp_zubri_mode_toch3_white_24dp" />
+                    <Spinner android:textSize="30.0sp" android:gravity="center_horizontal" android:id="@id/w_7a3" android:background="@drawable/mp_zubri_mode_back" android:paddingBottom="2.6dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="50.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:background="@drawable/zubri_shadow20" android:layout_width="wrap_content" android:layout_height="50.0dip">
+                    <ImageView android:id="@id/w_85c" android:background="@drawable/player_states_shapes" android:layout_width="28.0dip" android:layout_height="28.0dip" android:layout_marginLeft="32.5dip" android:layout_marginRight="19.5dip" app:srcCompat="@drawable/ic_menu_books3_white_24dp" />
+                    <ImageView android:id="@id/w_690" android:background="@drawable/player_states_shapes" android:layout_width="28.0dip" android:layout_height="28.0dip" android:layout_marginLeft="19.5dip" android:layout_marginRight="19.5dip" app:srcCompat="@drawable/ic_menu_select2_white_24dp" />
+                    <ImageView android:layout_gravity="center_vertical" android:id="@id/w_6b8" android:background="@drawable/player_states_shapes" android:paddingBottom="7.8dip" android:layout_width="39.0dip" android:layout_height="39.0dip" android:layout_marginLeft="13.0dip" android:layout_marginRight="13.0dip" app:srcCompat="@drawable/ic_menu_chtec_white_24dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:id="@id/w_6f8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_alignParentBottom="true" android:alpha="0.5" app:srcCompat="@drawable/ic_direction_right_white_24dp" />
+        <ImageView android:id="@id/w_64c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13.0dip" android:layout_alignParentRight="true" android:alpha="0.5" app:srcCompat="@drawable/ic_direction_down_white_24dp" />
+        <ImageView android:id="@id/w_841" android:background="@drawable/zubri_player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="13.0dip" android:alpha="0.5" app:srcCompat="@drawable/ic_menu_mp_fx_white" />
+    </RelativeLayout>
+</LinearLayout>

@@ -85,7 +85,7 @@ public class CommonPageObjectAdapter extends PagerAdapter {
         this.sPref = context.getSharedPreferences(ArticlePageActivity.COMMON, 0);
         this.res = QuranTextProvider.getInstance(this.ctx);
         zagruz();
-        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_515);
     }
 
     @Override
@@ -123,11 +123,11 @@ public class CommonPageObjectAdapter extends PagerAdapter {
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.common_text_sobirai_main, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_5ca, viewGroup, false);
         inflate.setTag(TAG_NAME_START + i);
-        this.llMain = (LinearLayout) inflate.findViewById(R.id.CommonSobiratelLinLay);
+        this.llMain = (LinearLayout) inflate.findViewById(R.id.w_803);
         setLinLayMargins(this.txtOtstup);
-        ((LinearLayout) inflate.findViewById(R.id.LinLayBackground)).setBackgroundResource(this.id_background);
+        ((LinearLayout) inflate.findViewById(R.id.w_593)).setBackgroundResource(this.id_background);
         dobavit(i);
         this.mViewPager.setBackgroundResource(this.id_background);
         ((ViewPager) viewGroup).addView(inflate);
@@ -160,11 +160,11 @@ public class CommonPageObjectAdapter extends PagerAdapter {
     }
 
     private void dobavitKoran(String str, int i) {
-        View inflate = this.mInflater.inflate(R.layout.common_quran_one_aya_item, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_529, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
         this.res.str_numSURA_z_numAYA(str);
-        TextView textView = (TextView) inflate.findViewById(R.id.zagolovok);
-        TextView textView2 = (TextView) inflate.findViewById(R.id.tvAyaNum);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_5e4);
+        TextView textView2 = (TextView) inflate.findViewById(R.id.w_7b1);
         AppLog.d(BookmarksDb.LOG_TAG, "lastSuraPos -  " + this.lastSuraPos + " res.getSuraPos -  " + this.res.getSuraPos());
         if ((this.lastSuraPos != this.res.getSuraPos()) | (this.nextAyaPos != this.res.getAyaIndex())) {
             View view = this.divider;
@@ -182,13 +182,13 @@ public class CommonPageObjectAdapter extends PagerAdapter {
         this.lastPagePos = i;
         this.lastSuraPos = this.res.getSuraPos();
         this.nextAyaPos = this.res.getAyaNum();
-        TLabel tLabel = (TLabel) inflate.findViewById(R.id.tvArabicAyaName);
+        TLabel tLabel = (TLabel) inflate.findViewById(R.id.w_7df);
         tLabel.setTextColor(this.colorArabic);
         tLabel.setTextSize(this.rzmArabicQuran);
         tLabel.setTypeface(TypefaceManager.getTypeface(Integer.valueOf(this.idFontTL)));
         tLabel.setLineHeightMultiplier(this.intervalArabic);
         tLabel.setSpanned(Html.fromHtml(this.res.getStringARABIC(this.isAlifLong)));
-        TextView textView3 = (TextView) inflate.findViewById(R.id.tvPerevodAyaName);
+        TextView textView3 = (TextView) inflate.findViewById(R.id.w_780);
         textView3.setTextColor(this.colorPerevod);
         textView3.setTextSize(this.rzmPerevod);
         textView3.setTypeface(this.shriftPerevod, 1);
@@ -234,9 +234,9 @@ public class CommonPageObjectAdapter extends PagerAdapter {
     }
 
     private void dobavitOpisanieRU(String str) {
-        View inflate = this.mInflater.inflate(R.layout.common_pager_text_perevod, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_5bb, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_discr_txt_ru);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_830);
         textView.setTextColor(this.colorPerevod);
         textView.setTextSize(this.rzmPerevod);
         textView.setTypeface(this.shriftPerevod);
@@ -247,9 +247,9 @@ public class CommonPageObjectAdapter extends PagerAdapter {
     }
 
     private void dobavitArabicDua(String str, int i, int i2) {
-        View inflate = this.mInflater.inflate(R.layout.common_pager_text_arabic, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_56a, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_discr_txt_ar);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_783);
         textView.setTextColor(this.colorArabic);
         textView.setTextSize(this.rzmArabic);
         textView.setTypeface(this.shriftArabic);
@@ -265,9 +265,9 @@ public class CommonPageObjectAdapter extends PagerAdapter {
     }
 
     private void dobavitTranscriptDua(String str, int i, int i2) {
-        View inflate = this.mInflater.inflate(R.layout.common_pager_text_transcript, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_577, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_discr_txt_transcr);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_79b);
         textView.setTextColor(this.colorTranscript);
         textView.setTextSize(this.rzmTranscript);
         textView.setTypeface(this.shriftTranscript);
@@ -280,7 +280,7 @@ public class CommonPageObjectAdapter extends PagerAdapter {
     }
 
     private void divider() {
-        this.divider = this.mInflater.inflate(R.layout.divider_base, (ViewGroup) null);
+        this.divider = this.mInflater.inflate(R.layout.ui_55f, (ViewGroup) null);
         this.divider.setAlpha(0.7f);
         this.llMain.addView(this.divider);
     }
@@ -395,13 +395,13 @@ public class CommonPageObjectAdapter extends PagerAdapter {
             } else if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 switch (textView.getId()) {
-                    case R.id.tvArabicAyaName /* 2131297080 */:
-                    case R.id.tv_common_discr_txt_ar /* 2131297153 */:
+                    case R.id.w_7df /* 2131297080 */:
+                    case R.id.w_783 /* 2131297153 */:
                         i = this.rzmArabic;
                         break;
-                    case R.id.tvPerevodAyaName /* 2131297119 */:
-                    case R.id.tv_common_discr_txt_ru /* 2131297154 */:
-                    case R.id.tv_name_discr_txt_cont /* 2131297165 */:
+                    case R.id.w_780 /* 2131297119 */:
+                    case R.id.w_830 /* 2131297154 */:
+                    case R.id.w_687 /* 2131297165 */:
                         i = this.rzmPerevod;
                         break;
                     default:

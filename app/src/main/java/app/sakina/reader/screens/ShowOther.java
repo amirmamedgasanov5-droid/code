@@ -88,7 +88,7 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         activityWindowParams();
-        setContentView(R.layout.show_other_pager);
+        setContentView(R.layout.ui_5a0);
         Intent intent = getIntent();
         this.nomerSuri = intent.getIntExtra("nomerSuri", 1);
         this.nomerAya = intent.getIntExtra("nomerAya", 0);
@@ -99,27 +99,27 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
         this.sPref = getSharedPreferences(ExtraPrefsActivity.PREF_SHOW_OTHER, 0);
         perviiPuskCheck();
         this.pageAdapter = new ShowOtherPageObjectAdapter(this, this.nomerSuri);
-        this.flBaseBack = (FrameLayout) findViewById(R.id.flBack);
+        this.flBaseBack = (FrameLayout) findViewById(R.id.w_7e4);
         setGradientBack(this.sPref.getInt(QuickBackgroundActivity.KEY_FON, QuickBackgroundActivity.NIGHT_BACK_COLOR));
         this.sPref.registerOnSharedPreferenceChangeListener(this);
-        this.mViewPager = (SwipePager) findViewById(R.id.saPager);
+        this.mViewPager = (SwipePager) findViewById(R.id.w_565);
         this.mViewPager.setAdapter(this.pageAdapter);
         this.mViewPager.setCurrentItem(this.nomerAya);
         this.mViewPager.setPageTransformer(true, new BackgroundToForegroundTransformer());
         this.mViewPager.addOnPageChangeListener(this.pageListner);
         if ((getApplication() instanceof ReaderApp) && ((ReaderApp) getApplication()).listMiX == null) {
-            ((ImageView) findViewById(R.id.mp_play)).setVisibility(8);
-            ((ImageView) findViewById(R.id.share)).setVisibility(8);
+            ((ImageView) findViewById(R.id.w_83a)).setVisibility(8);
+            ((ImageView) findViewById(R.id.w_7e5)).setVisibility(8);
         } else {
-            ((ImageView) findViewById(R.id.mp_play)).setOnClickListener(this);
-            ((ImageView) findViewById(R.id.share)).setOnClickListener(this);
+            ((ImageView) findViewById(R.id.w_83a)).setOnClickListener(this);
+            ((ImageView) findViewById(R.id.w_7e5)).setOnClickListener(this);
         }
-        ((ImageView) findViewById(R.id.alarm)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.dg_star)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.zubri)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.visual)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.papper)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.shother_settings_click)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_617)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_860)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_558)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_784)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_797)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_55a)).setOnClickListener(this);
     }
 
     void play(int i) {
@@ -162,37 +162,37 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
     public void onClick(View view) {
         this.pageNum = this.mViewPager.getCurrentItem();
         switch (view.getId()) {
-            case R.id.alarm /* 2131296320 */:
+            case R.id.w_617 /* 2131296320 */:
                 QuranTextProvider koranResInst = QuranTextProvider.getInstance(this);
                 koranResInst.setAyaIndex(this.pageNum);
                 int i = this.nomerSuri;
                 SurahListScreen.showAddReminder(this, i, this.pageNum, koranResInst.getSurTitleOne_Perevod(i - 1));
                 break;
-            case R.id.dg_star /* 2131296468 */:
+            case R.id.w_860 /* 2131296468 */:
                 showBookmark();
                 finish();
                 break;
-            case R.id.mp_play /* 2131296735 */:
+            case R.id.w_83a /* 2131296735 */:
                 checkPermissonsAndPlay(this.pageNum);
                 break;
-            case R.id.papper /* 2131296784 */:
+            case R.id.w_797 /* 2131296784 */:
                 int[] iArr = new int[2];
                 view.getLocationInWindow(iArr);
                 showQuranPagePopup(this, iArr);
                 break;
-            case R.id.share /* 2131296954 */:
+            case R.id.w_7e5 /* 2131296954 */:
                 int[] iArr2 = new int[2];
                 view.getLocationInWindow(iArr2);
                 showSharePopup(this, iArr2);
                 break;
-            case R.id.shother_settings_click /* 2131296957 */:
+            case R.id.w_55a /* 2131296957 */:
                 showPrefSettings();
                 break;
-            case R.id.visual /* 2131297215 */:
+            case R.id.w_784 /* 2131297215 */:
                 SurahListScreen.showVisualAya(this, this.nomerSuri, this.pageNum);
                 finish();
                 break;
-            case R.id.zubri /* 2131297220 */:
+            case R.id.w_558 /* 2131297220 */:
                 SurahListScreen.showRememberAya(this, this.nomerSuri, this.pageNum);
                 finish();
                 break;
@@ -259,7 +259,7 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
         double d;
         double d2;
         setFinishOnTouchOutside(true);
-        setContentView(R.layout.show_other_pager);
+        setContentView(R.layout.ui_5a0);
         DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
         if (isLandScape()) {
             d = displayMetrics.widthPixels;
@@ -270,7 +270,7 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
             d2 = 0.9d;
             Double.isNaN(d);
         }
-        setContentView(R.layout.show_other_pager);
+        setContentView(R.layout.ui_5a0);
         getWindow().setLayout((int) (d * d2), -2);
     }
 
@@ -308,7 +308,7 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
     }
 
     private void showQuranPagePopup(Activity activity, int[] iArr) {
-        View inflate = ((LayoutInflater) activity.getSystemService("layout_inflater")).inflate(R.layout.popup_go_to_page, (ViewGroup) null);
+        View inflate = ((LayoutInflater) activity.getSystemService("layout_inflater")).inflate(R.layout.ui_5cf, (ViewGroup) null);
         final PopupWindow popupWindow = new PopupWindow(activity);
         popupWindow.setContentView(inflate);
         popupWindow.setWidth(-2);
@@ -321,16 +321,16 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
                 ShowOther.this.lambda$showQuranPagePopup$0$ShowOther(popupWindow, view);
             }
         };
-        ((ImageView) inflate.findViewById(R.id.ivPicPage)).setOnClickListener(onClickListener);
-        ((ImageView) inflate.findViewById(R.id.ivTxtPage)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_608)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_55b)).setOnClickListener(onClickListener);
     }
 
     public /* synthetic */ void lambda$showQuranPagePopup$0$ShowOther(PopupWindow popupWindow, View view) {
         this.pageNum = this.mViewPager.getCurrentItem();
         int id = view.getId();
-        if (id == R.id.ivPicPage) {
+        if (id == R.id.w_608) {
             SurahListScreen.showPapperPage(this, this.nomerSuri, this.pageNum);
-        } else if (id == R.id.ivTxtPage) {
+        } else if (id == R.id.w_55b) {
             UtilsQuranPage utilsQPage = new UtilsQuranPage(this);
             int reverseNumPager = utilsQPage.reverseNumPager(utilsQPage.getPageNumBySuraAya(this.nomerSuri, this.nomerAya));
             Intent intent = new Intent();
@@ -344,7 +344,7 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
     }
 
     private void showSharePopup(Activity activity, int[] iArr) {
-        View inflate = ((LayoutInflater) activity.getSystemService("layout_inflater")).inflate(R.layout.popup_other_share, (ViewGroup) null);
+        View inflate = ((LayoutInflater) activity.getSystemService("layout_inflater")).inflate(R.layout.ui_565, (ViewGroup) null);
         final PopupWindow popupWindow = new PopupWindow(activity);
         popupWindow.setContentView(inflate);
         popupWindow.setWidth(-2);
@@ -358,21 +358,21 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
                 ShowOther.this.lambda$showSharePopup$1$ShowOther(popupWindow, view);
             }
         };
-        ((ImageView) inflate.findViewById(R.id.ivShare)).setOnClickListener(onClickListener);
-        ((ImageView) inflate.findViewById(R.id.ivCopy)).setOnClickListener(onClickListener);
-        ((ImageView) inflate.findViewById(R.id.ivScreenshot)).setOnClickListener(onClickListener);
-        ((ImageView) inflate.findViewById(R.id.ivShareMain)).setOnClickListener(onClickListener);
-        ((ImageView) inflate.findViewById(R.id.ivCopyMain)).setOnClickListener(onClickListener);
-        ((ImageView) inflate.findViewById(R.id.ivScreenshotMain)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_64e)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_779)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_692)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_6c1)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_7a7)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_632)).setOnClickListener(onClickListener);
     }
 
     public /* synthetic */ void lambda$showSharePopup$1$ShowOther(PopupWindow popupWindow, View view) {
         int id = view.getId();
         switch (id) {
-            case R.id.ivCopy /* 2131296626 */:
+            case R.id.w_779 /* 2131296626 */:
                 SharingCommon.copy(this, "Сакина", getTextFromAdapter());
                 break;
-            case R.id.ivCopyMain /* 2131296627 */:
+            case R.id.w_7a7 /* 2131296627 */:
                 if (this.prishol_Ot.equals("app.sakina.reader_preferences")) {
                     ((ReaderApp) getApplication()).listMiX.showDialogShareRange(this.pageNum + 1, 2);
                 }
@@ -380,19 +380,19 @@ public class ShowOther extends AppCompatActivity implements View.OnClickListener
                 break;
             default:
                 switch (id) {
-                    case R.id.ivScreenshot /* 2131296637 */:
+                    case R.id.w_692 /* 2131296637 */:
                         sharePagePic();
                         break;
-                    case R.id.ivScreenshotMain /* 2131296638 */:
+                    case R.id.w_632 /* 2131296638 */:
                         if (this.prishol_Ot.equals("app.sakina.reader_preferences")) {
                             ((ReaderApp) getApplication()).listMiX.showDialogShareRange(this.pageNum + 1, 3);
                         }
                         finish();
                         break;
-                    case R.id.ivShare /* 2131296639 */:
+                    case R.id.w_64e /* 2131296639 */:
                         SharingCommon.share(this, "tema", getTextFromAdapter(), PanelLayout.TEXT_SHARE);
                         break;
-                    case R.id.ivShareMain /* 2131296640 */:
+                    case R.id.w_6c1 /* 2131296640 */:
                         if (this.prishol_Ot.equals("app.sakina.reader_preferences")) {
                             ((ReaderApp) getApplication()).listMiX.showDialogShareRange(this.pageNum + 1, 1);
                         }

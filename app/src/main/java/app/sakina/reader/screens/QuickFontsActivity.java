@@ -109,7 +109,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.dialog_fonts_spin_ext);
+        setContentView(R.layout.ui_5a7);
         Intent intent = getIntent();
         this.prishol_Ot = intent.getStringExtra("otKogoPrishel");
         this.razdel = intent.getStringArrayExtra(TITLES_SHORT);
@@ -119,18 +119,18 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
         this.verPerevod = this.sPref.getString("Choose_Perevod", DialogMushaf.Mushaf.P_KULIEV_OLD.key);
         this.verTafsir = this.sPref.getString("Choose_Tafsir", DialogMushaf.Mushaf.T_SAADI_RU.key);
         loadAllPref();
-        this.prefer_panel = (LinearLayout) findViewById(R.id.Layout_If_Visibility);
+        this.prefer_panel = (LinearLayout) findViewById(R.id.w_532);
         this.prefer_panel.setVisibility(4);
-        this.radioArabic = (RadioButton) findViewById(R.id.radioArabic);
+        this.radioArabic = (RadioButton) findViewById(R.id.w_78a);
         this.arabicIsEnable = textShortNameTextEnanble(this.radioArabic, this.razdel[0]);
-        this.radioPerevod = (RadioButton) findViewById(R.id.radioPerevod);
+        this.radioPerevod = (RadioButton) findViewById(R.id.w_5d2);
         this.perevodIsEnable = textShortNameTextEnanble(this.radioPerevod, this.razdel[1]);
-        this.radioTrans = (RadioButton) findViewById(R.id.radioTrans);
+        this.radioTrans = (RadioButton) findViewById(R.id.w_51f);
         this.transIsEnable = textShortNameTextEnanble(this.radioTrans, this.razdel[2]);
-        this.switch_Visibil = (Switch) findViewById(R.id.switchVisibility);
+        this.switch_Visibil = (Switch) findViewById(R.id.w_58b);
         this.valueFontInterval = (int) this.intervalPerevod;
-        this.seekBarLineSpace = (SeekBar) findViewById(R.id.seekLineSpace);
-        this.tvTextLineSpace = (TextView) findViewById(R.id.tvTextLineSpace);
+        this.seekBarLineSpace = (SeekBar) findViewById(R.id.w_856);
+        this.tvTextLineSpace = (TextView) findViewById(R.id.w_7f4);
         mejStrochInterval(this.intervalPerevod);
         this.seekBarLineSpace.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -167,8 +167,8 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
                 edit.commit();
             }
         });
-        this.seekBarTextSize = (SeekBar) findViewById(R.id.sbTextSize);
-        this.tvTextSize = (TextView) findViewById(R.id.tvTextSize);
+        this.seekBarTextSize = (SeekBar) findViewById(R.id.w_663);
+        this.tvTextSize = (TextView) findViewById(R.id.w_6d9);
         razmerTexta(this.rzmPerevod);
         this.valueFontSize = this.rzmPerevod;
         this.seekBarTextSize.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -197,8 +197,8 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
                 edit.commit();
             }
         });
-        this.tvTextIndent = (TextView) findViewById(R.id.tvTextIndent);
-        this.seekBarTextIndent = (SeekBar) findViewById(R.id.sbTextIndent);
+        this.tvTextIndent = (TextView) findViewById(R.id.w_675);
+        this.seekBarTextIndent = (SeekBar) findViewById(R.id.w_7c2);
         this.seekBarTextIndent.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
@@ -269,8 +269,8 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
     }
 
     private void setSpinnerColorsUI() {
-        this.spinColors = (Spinner) findViewById(R.id.spinnerColor);
-        this.spinerColorAdapter = new ArrayAdapter<String>(this, R.layout.spinner_dropdown_font_color_item, getResources().getStringArray(R.array.color_title)) {
+        this.spinColors = (Spinner) findViewById(R.id.w_732);
+        this.spinerColorAdapter = new ArrayAdapter<String>(this, R.layout.ui_521, getResources().getStringArray(R.array.color_title)) {
             @Override
             public View getDropDownView(int i, View view, ViewGroup viewGroup) {
                 View dropDownView = super.getDropDownView(i, view, viewGroup);
@@ -293,7 +293,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
                 return dropDownView;
             }
         };
-        this.spinerColorAdapter.setDropDownViewResource(R.layout.spinner_dropdown_font_color_item);
+        this.spinerColorAdapter.setDropDownViewResource(R.layout.ui_521);
         this.spinColors.setAdapter((SpinnerAdapter) this.spinerColorAdapter);
         this.spinColors.setSelection(5);
         this.spinColors.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -323,7 +323,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
     }
 
     private void setSpinnerFontsUI() {
-        this.spinFonts = (Spinner) findViewById(R.id.spinnerFonts);
+        this.spinFonts = (Spinner) findViewById(R.id.w_718);
         pervayaUstanovkaDlyaUI();
         this.spinFonts.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -359,7 +359,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
         } else {
             stringArray = getResources().getStringArray(R.array.fonts_names_cyrillic);
         }
-        this.spinnerFontsAdapter = new ArrayAdapter<String>(this, R.layout.spinner_dropdown_font_typeface_item, stringArray) {
+        this.spinnerFontsAdapter = new ArrayAdapter<String>(this, R.layout.ui_57b, stringArray) {
             @Override
             public View getDropDownView(int i2, View view, ViewGroup viewGroup) {
                 View dropDownView = super.getDropDownView(i2, view, viewGroup);
@@ -376,7 +376,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
                 return dropDownView;
             }
         };
-        this.spinnerFontsAdapter.setDropDownViewResource(R.layout.spinner_dropdown_font_typeface_item);
+        this.spinnerFontsAdapter.setDropDownViewResource(R.layout.ui_57b);
         this.spinFonts.setAdapter((SpinnerAdapter) this.spinnerFontsAdapter);
     }
 
@@ -443,7 +443,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
         AppLog.d(BookmarksDb.LOG_TAG, "сработал онКлик");
         SharedPreferences.Editor edit = this.sPref.edit();
         int id = view.getId();
-        if (id == R.id.radioArabic) {
+        if (id == R.id.w_78a) {
             loadAllPref();
             this.keyFont = SettingsFonts.FONT_KEY_ARAB;
             this.colorKey = SettingsFonts.COLOR_KEY_ARAB;
@@ -457,7 +457,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
             } else {
                 this.prefer_panel.setVisibility(4);
             }
-        } else if (id == R.id.radioPerevod) {
+        } else if (id == R.id.w_5d2) {
             loadAllPref();
             this.keyFont = SettingsFonts.FONT_KEY_PEREVOD;
             this.colorKey = SettingsFonts.COLOR_KEY_PEREVOD;
@@ -471,7 +471,7 @@ public class QuickFontsActivity extends FragmentActivity implements View.OnClick
             } else {
                 this.prefer_panel.setVisibility(4);
             }
-        } else if (id == R.id.radioTrans) {
+        } else if (id == R.id.w_51f) {
             loadAllPref();
             this.keyFont = SettingsFonts.FONT_KEY_TAFSIR;
             this.colorKey = SettingsFonts.COLOR_KEY_TAFSIR;

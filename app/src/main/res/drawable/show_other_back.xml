@@ -4,8 +4,8 @@
     <item>
         <shape>
             <gradient android:startColor="#ff343434" android:endColor="#ff171717" android:angle="270.0" />
-            <stroke android:width="1.0dip" android:color="#ff000360" />
-            <corners android:radius="20.0dip" />
+            <stroke android:width="1.0dip" android:color="#ff5b2f05" />
+            <corners android:radius="24.0dip" />
         </shape>
     </item>
 </selector>

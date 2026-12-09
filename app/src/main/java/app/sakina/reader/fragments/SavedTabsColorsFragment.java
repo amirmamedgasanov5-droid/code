@@ -42,14 +42,14 @@ public class SavedTabsColorsFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return layoutInflater.inflate(R.layout.zakladki_main_color_fragment, viewGroup, false);
+        return layoutInflater.inflate(R.layout.ui_536, viewGroup, false);
     }
 
     @Override
     public void onViewCreated(View view, Bundle bundle) {
-        this.mViewPager = (ViewPager) view.findViewById(R.id.viewpager);
+        this.mViewPager = (ViewPager) view.findViewById(R.id.w_5a8);
         this.mViewPager.setAdapter(new SampleFragmentPagerAdapter(getChildFragmentManager()));
-        this.mSlidingTabLayoutMyMiX = (SlidingTabLayoutMiX) view.findViewById(R.id.sliding_tabs);
+        this.mSlidingTabLayoutMyMiX = (SlidingTabLayoutMiX) view.findViewById(R.id.w_6d4);
         this.mSlidingTabLayoutMyMiX.setViewPager(this.mViewPager);
         this.mSlidingTabLayoutMyMiX.setCustomTabColorizer(new SlidingTabLayoutMiX.TabColorizer() {
             @Override

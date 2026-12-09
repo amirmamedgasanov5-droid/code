@@ -50,9 +50,9 @@ public class JuzDetailsActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.juze_list_expandable);
+        setContentView(R.layout.ui_52b);
         int intExtra = getIntent().getIntExtra("pos", 0);
-        this.listView = (ExpandableListView) findViewById(R.id.listExpan_Juze);
+        this.listView = (ExpandableListView) findViewById(R.id.w_6cb);
         int i = 10;
         int i2 = 1;
         String[] strArr = {null, " - Первая часть    (Рубʻ аль-хизб)", " - Вторая часть    (Рубʻ аль-хизб)", " - Третья часть    (Рубʻ аль-хизб)", " - Четвертая часть (Рубʻ аль-хизб)", null, " - Первая часть    (Рубʻ аль-хизб)", " - Вторая часть    (Рубʻ аль-хизб)", " - Третья часть    (Рубʻ аль-хизб)", " - Четвертая часть (Рубʻ аль-хизб)"};

@@ -159,11 +159,11 @@ public class QuranRecitersListChooseAdapter extends BaseAdapter {
     public View getView(int i, View view, ViewGroup viewGroup) {
         ViewHolder viewHolder;
         if (view == null) {
-            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(R.layout.chtec_star_item, (ViewGroup) null);
+            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(R.layout.ui_58b, (ViewGroup) null);
             viewHolder = new ViewHolder();
             viewHolder.mTextView = (TextView) view.findViewById(R.id.text);
-            viewHolder.mCheckBox = (CheckBox) view.findViewById(R.id.checkbox);
-            viewHolder.mImage = (ImageView) view.findViewById(R.id.ivDownload);
+            viewHolder.mCheckBox = (CheckBox) view.findViewById(R.id.w_81f);
+            viewHolder.mImage = (ImageView) view.findViewById(R.id.w_858);
             view.setTag(viewHolder);
         } else {
             viewHolder = (ViewHolder) view.getTag();

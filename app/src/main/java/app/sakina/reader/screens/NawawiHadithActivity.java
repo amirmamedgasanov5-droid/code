@@ -87,13 +87,13 @@ public class NawawiHadithActivity extends AppCompatActivity implements SharedPre
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.fab_1 /* 2131296487 */:
+            case R.id.w_63a /* 2131296487 */:
                 this.starsConf.addOrRemoveStar(this.mViewPager.getCurrentItem());
                 break;
-            case R.id.fab_2 /* 2131296488 */:
+            case R.id.w_615 /* 2131296488 */:
                 this.fonts_thems.dayNightSwitch();
                 break;
-            case R.id.fab_3 /* 2131296489 */:
+            case R.id.w_577 /* 2131296489 */:
                 this.pageAdapter.playNewPos(new int[]{this.mViewPager.getCurrentItem() + 1});
                 break;
         }
@@ -117,8 +117,8 @@ public class NawawiHadithActivity extends AppCompatActivity implements SharedPre
         if (Build.VERSION.SDK_INT >= 21) {
             getWindow().setStatusBarColor(0);
         }
-        setContentView(R.layout.hadis_main_pager);
-        this.rl_main = (RelativeLayout) findViewById(R.id.rl_main);
+        setContentView(R.layout.ui_533);
+        this.rl_main = (RelativeLayout) findViewById(R.id.w_61e);
         this.sPref = getSharedPreferences(HADISI, 0);
         perviiPuskCheck();
         this.starsConf = new PreferenceFavoritesCommon(this, HADISI);
@@ -126,7 +126,7 @@ public class NawawiHadithActivity extends AppCompatActivity implements SharedPre
         this.fabs = new FabController(this);
         this.curentPagePos = getIntent().getIntExtra("page", 0);
         this.pageAdapter = new HadithNawawiPageObjectAdapter(this, this.adr40HadisovContent);
-        this.mViewPager = (ViewPager) findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) findViewById(R.id.w_515);
         this.mViewPager.setAdapter(this.pageAdapter);
         this.mViewPager.setCurrentItem(this.curentPagePos);
         this.mViewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
@@ -152,15 +152,15 @@ public class NawawiHadithActivity extends AppCompatActivity implements SharedPre
     }
 
     private void playetPanel() {
-        this.playerPanel = (RelativeLayout) findViewById(R.id.player_panel);
+        this.playerPanel = (RelativeLayout) findViewById(R.id.w_7c8);
         this.playerPanel.setVisibility(8);
-        this.loadingPanel = (LinearLayout) findViewById(R.id.linLay_loading_panel);
-        this.progressDownloadBar = (ProgressBar) findViewById(R.id.progressBarLoading);
-        this.playerSeekBar = (SeekBar) findViewById(R.id.seekBar);
+        this.loadingPanel = (LinearLayout) findViewById(R.id.w_61d);
+        this.progressDownloadBar = (ProgressBar) findViewById(R.id.w_70f);
+        this.playerSeekBar = (SeekBar) findViewById(R.id.w_570);
         this.playerSeekBar.setOnSeekBarChangeListener(this);
-        this.ivPlay = (ImageView) findViewById(R.id.ivPlay);
-        this.ivRepeat = (ImageView) findViewById(R.id.ivRepeat);
-        this.ivPlayerKill = (ImageView) findViewById(R.id.ivKill);
+        this.ivPlay = (ImageView) findViewById(R.id.w_52f);
+        this.ivRepeat = (ImageView) findViewById(R.id.w_516);
+        this.ivPlayerKill = (ImageView) findViewById(R.id.w_542);
         this.ivPlayerKill.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -190,19 +190,19 @@ public class NawawiHadithActivity extends AppCompatActivity implements SharedPre
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         switch (menuItem.getItemId()) {
-            case R.id.item_add_reminder /* 2131296540 */:
+            case R.id.w_769 /* 2131296540 */:
                 sddReminder(this.mViewPager.getCurrentItem());
                 break;
-            case R.id.item_add_star /* 2131296542 */:
+            case R.id.w_5d5 /* 2131296542 */:
                 this.starsConf.addOrRemoveStar(this.mViewPager.getCurrentItem());
                 break;
-            case R.id.item_prefer_back /* 2131296575 */:
+            case R.id.w_716 /* 2131296575 */:
                 Intent intent = new Intent();
                 intent.setClass(this, QuickBackgroundActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, HADISI);
                 startActivity(intent);
                 break;
-            case R.id.item_prefer_text /* 2131296577 */:
+            case R.id.w_54d /* 2131296577 */:
                 Intent intent2 = new Intent();
                 intent2.setClass(this, QuickFontsActivity.class);
                 intent2.putExtra(StartQuranMode.WHAT_QURAN_KEY, HADISI);
@@ -210,14 +210,14 @@ public class NawawiHadithActivity extends AppCompatActivity implements SharedPre
                 intent2.putExtra(QuickFontsActivity.TITLES_FULL, imenaFULL);
                 startActivity(intent2);
                 break;
-            case R.id.item_share_content /* 2131296583 */:
+            case R.id.w_7ea /* 2131296583 */:
                 ViewGroup viewGroup = (ViewGroup) this.mViewPager.findViewWithTag("myPage" + this.mViewPager.getCurrentItem());
                 this.shareHadisBuild = new StringBuilder();
                 String replace = getTextFromPager(viewGroup).replace("◢", "").replace("▲", "");
                 SharingCommon.share(this, "40 Хадисов Ан-Навави", replace, "Хадис");
                 AppLog.d(BookmarksDb.LOG_TAG, replace);
                 break;
-            case R.id.item_share_prog /* 2131296584 */:
+            case R.id.w_706 /* 2131296584 */:
                 SharingCommon.shareAPP(this);
                 break;
         }

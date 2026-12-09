@@ -171,19 +171,19 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         AppLog.d(BookmarksDb.LOG_TAG, "onCreate");
-        setContentView(R.layout.quran_zubri_base);
+        setContentView(R.layout.ui_52a);
         this.fragManager = getSupportFragmentManager();
         this.snamePix = QuranChapterRecyclerAdapter.SNAME_WHITE_ADR;
-        this.baclLayout = findViewById(R.id.FlBackZubri);
-        this.custAppBat = (RelativeLayout) findViewById(R.id.customAppBar);
+        this.baclLayout = findViewById(R.id.w_67f);
+        this.custAppBat = (RelativeLayout) findViewById(R.id.w_82f);
         this.custAppBat.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 MemorizeScreen.this.hideCustAppBar();
             }
         });
-        this.tvTitle = (TextView) findViewById(R.id.tvAppTitle);
-        this.ivTitle = (ImageView) findViewById(R.id.ivTitle);
+        this.tvTitle = (TextView) findViewById(R.id.w_525);
+        this.ivTitle = (ImageView) findViewById(R.id.w_5b9);
         getWindow().setFlags(1024, 1024);
         this.sPref = getSharedPreferences("pref_Quran_Zubri", 0);
         if (this.sPref.getBoolean("ScreenOnAlways", false)) {
@@ -208,7 +208,7 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
         this.dlgRange = new DialogChooseRange();
         this.dlgMushaf = new DialogMushaf();
         createCounterList();
-        this.lvMain = (ListView) findViewById(R.id.lvMain);
+        this.lvMain = (ListView) findViewById(R.id.w_529);
         setListMargins(this.txtOtstup);
         lvDividerStyle();
         AppLog.d(BookmarksDb.LOG_TAG, "adapter");
@@ -311,8 +311,8 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
     }
 
     private void playerPanelInit() {
-        this.secPanel = (RelativeLayout) findViewById(R.id.secondPanel);
-        this.bottomSheetLayout = (LinearLayout) findViewById(R.id.bottomSheet);
+        this.secPanel = (RelativeLayout) findViewById(R.id.w_6a7);
+        this.bottomSheetLayout = (LinearLayout) findViewById(R.id.w_762);
         this.mBottomSheetBehavior = BottomSheetBehavior.from(this.bottomSheetLayout);
         boolean z = this.sPref.getBoolean(SECOND_MPANEL, false);
         this.bottomSheetLayout.setVisibility(z ? 8 : 0);
@@ -320,13 +320,13 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
     }
 
     private void bokovayaPanel() {
-        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.w_590);
         leftPanel();
         rightPanel();
     }
 
     private void leftPanel() {
-        this.letList = (ListView) findViewById(R.id.left_drawer);
+        this.letList = (ListView) findViewById(R.id.w_855);
         this.letList.setAdapter((ListAdapter) new LeftPaneAdapter(this));
         this.letList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -337,7 +337,7 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
     }
 
     private void rightPanel() {
-        this.recyclerview = (RecyclerView) findViewById(R.id.right_drawer_recycle);
+        this.recyclerview = (RecyclerView) findViewById(R.id.w_5de);
         this.recyclerview.setLayoutManager(new LinearLayoutManager(this, 1, false));
         ArrayList arrayList = new ArrayList();
         RightPanelRecyclerAdapter.Item item = new RightPanelRecyclerAdapter.Item(0, "Суры");
@@ -375,7 +375,7 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
     public void leftListItemSelected(View view, int i) {
         Intent intent;
         SharedPreferences.Editor edit;
-        String charSequence = ((TextView) view.findViewById(R.id.tvLMlleftPanel)).getText().toString();
+        String charSequence = ((TextView) view.findViewById(R.id.w_5c6)).getText().toString();
         if (charSequence.equals("NE_ZAKRIVAI")) {
             return;
         }
@@ -826,10 +826,10 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
         }
         View childAt = this.lvMain.getChildAt(firstVisiblePosition);
         if (spannableStringBuilder != null) {
-            ((TLabel) childAt.findViewById(R.id.tvArabicTL)).setSpanned(spannableStringBuilder);
+            ((TLabel) childAt.findViewById(R.id.w_5af)).setSpanned(spannableStringBuilder);
             return;
         }
-        FlowLayout flowLayout = (FlowLayout) childAt.findViewById(R.id.linlay_words_frame);
+        FlowLayout flowLayout = (FlowLayout) childAt.findViewById(R.id.w_6e6);
         RelativeLayout relativeLayout = this.wordBoxOld;
         if (relativeLayout != null) {
             relativeLayout.setBackgroundResource(0);
@@ -895,7 +895,7 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
                         View childAt = MemorizeScreen.this.lvMain.getChildAt(i3);
                         childAt.setBackgroundColor(MemorizeScreen.NONE_SELECTED);
                         if (spannableStringBuilder != null) {
-                            ((TLabel) childAt.findViewById(R.id.tvArabicTL)).setSpanned(spannableStringBuilder);
+                            ((TLabel) childAt.findViewById(R.id.w_5af)).setSpanned(spannableStringBuilder);
                             return;
                         }
                         return;
@@ -917,7 +917,7 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
                 if (firstVisiblePosition < 0 || firstVisiblePosition >= childCount) {
                     AppLog.w(BookmarksDb.LOG_TAG, "Нужная позиция (Visual), вне видимости экрана.");
                 } else {
-                    MemorizeScreen.this.setCounterInTextView((TextView) MemorizeScreen.this.lvMain.getChildAt(firstVisiblePosition).findViewById(R.id.tvCounter), i);
+                    MemorizeScreen.this.setCounterInTextView((TextView) MemorizeScreen.this.lvMain.getChildAt(firstVisiblePosition).findViewById(R.id.w_5b2), i);
                 }
             }
         });
@@ -939,7 +939,7 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
                 int firstVisiblePosition = MemorizeScreen.this.lvMain.getFirstVisiblePosition();
                 int childCount = MemorizeScreen.this.lvMain.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    MemorizeScreen.this.setCounterInTextView((TextView) MemorizeScreen.this.lvMain.getChildAt(i).findViewById(R.id.tvCounter), firstVisiblePosition + i);
+                    MemorizeScreen.this.setCounterInTextView((TextView) MemorizeScreen.this.lvMain.getChildAt(i).findViewById(R.id.w_5b2), firstVisiblePosition + i);
                 }
             }
         });

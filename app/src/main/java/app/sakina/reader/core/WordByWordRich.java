@@ -139,7 +139,7 @@ public class WordByWordRich {
     }
 
     private RelativeLayout createWordBox(FlowLayout flowLayout) {
-        RelativeLayout relativeLayout = (RelativeLayout) this.mInflater.inflate(R.layout.poslovnii_tahrir_gravity_cent, (ViewGroup) null);
+        RelativeLayout relativeLayout = (RelativeLayout) this.mInflater.inflate(R.layout.ui_5b8, (ViewGroup) null);
         findTextViewAndSetParams(relativeLayout);
         flowLayout.addView(relativeLayout);
         return relativeLayout;
@@ -157,7 +157,7 @@ public class WordByWordRich {
 
     private void findTextViews(RelativeLayout relativeLayout) {
         View childAt = relativeLayout.getChildAt(0);
-        if (childAt.getId() == R.id.tv_ar_cent) {
+        if (childAt.getId() == R.id.w_805) {
             this.ar = (TLabel) childAt;
             this.ru = (TextView) relativeLayout.getChildAt(1);
         } else {

@@ -135,7 +135,7 @@ public class PageAyahPageObjectAdapter extends PagerAdapter {
         AppLog.d(BookmarksDb.LOG_TAG, "Papper Aya Page Object Adapter Создан");
         this.sPref = context.getSharedPreferences("pref_QuranPapper", 0);
         this.res = QuranTextProvider.getInstance(this.ctx);
-        this.mViewPager = (MushafPageScreen.Content) ((Activity) this.ctx).findViewById(R.id.content);
+        this.mViewPager = (MushafPageScreen.Content) ((Activity) this.ctx).findViewById(R.id.w_78b);
         fileModel();
         isNightMode = this.sPref.getBoolean("night_mode", false);
         Display defaultDisplay = ((Activity) this.ctx).getWindowManager().getDefaultDisplay();
@@ -187,15 +187,15 @@ public class PageAyahPageObjectAdapter extends PagerAdapter {
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.quran_papper_main, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_5d5, viewGroup, false);
         inflate.setTag("myQuranPage" + i);
-        this.frameLayBack = (FrameLayout) inflate.findViewById(R.id.FrameLayBackground);
-        this.leftPage = inflate.findViewById(R.id.leftPage);
-        this.rightPage = inflate.findViewById(R.id.rightPage);
-        this.tvNum = (TextView) inflate.findViewById(R.id.tvPageNum);
+        this.frameLayBack = (FrameLayout) inflate.findViewById(R.id.w_76e);
+        this.leftPage = inflate.findViewById(R.id.w_65c);
+        this.rightPage = inflate.findViewById(R.id.w_850);
+        this.tvNum = (TextView) inflate.findViewById(R.id.w_7ac);
         setPageSide(i);
         this.frameLayBack.setTag("framePage" + i);
-        this.ivStranica = (ImageView) inflate.findViewById(R.id.ivPapperStr);
+        this.ivStranica = (ImageView) inflate.findViewById(R.id.w_6e8);
         this.ivStranica.setTag("ivPage" + i);
         AppLog.d(BookmarksDb.LOG_TAG, "ivPage Tag = " + i);
         this.ivStranica.setOnClickListener(new View.OnClickListener() {
@@ -205,7 +205,7 @@ public class PageAyahPageObjectAdapter extends PagerAdapter {
                 PageAyahPageObjectAdapter.this.mViewPager.myClick();
             }
         });
-        this.downloadWork = (ProgressBar) inflate.findViewById(R.id.pbDownloading);
+        this.downloadWork = (ProgressBar) inflate.findViewById(R.id.w_5b8);
         this.downloadWork.setTag("progressPage" + i);
         if (isNightMode) {
             this.frameLayBack.setBackgroundResource(R.drawable.back_41);

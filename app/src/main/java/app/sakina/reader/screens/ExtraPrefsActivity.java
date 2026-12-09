@@ -36,7 +36,7 @@ public class ExtraPrefsActivity extends AppCompatActivity {
             Intent intent = new Intent();
             ExtraPrefsActivity.this.isPrefChanges = true;
             switch (view.getId()) {
-                case R.id.bt_background_pref /* 2131296343 */:
+                case R.id.w_63f /* 2131296343 */:
                     intent.setClass(ExtraPrefsActivity.this, ColorChooserActivity.class);
                     intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, ExtraPrefsActivity.PREF_SHOW_OTHER);
                     intent.putExtra("newColorView", QuickBackgroundActivity.KEY_FON);
@@ -44,19 +44,19 @@ public class ExtraPrefsActivity extends AppCompatActivity {
                     ExtraPrefsActivity.this.isPrefChanges = false;
                     ExtraPrefsActivity.this.finish();
                     break;
-                case R.id.bt_choose_ar /* 2131296345 */:
+                case R.id.w_564 /* 2131296345 */:
                     ExtraPrefsActivity.this.showDialogMushaf("Choose_Quran_text");
                     break;
-                case R.id.bt_choose_tfs /* 2131296348 */:
+                case R.id.w_752 /* 2131296348 */:
                     ExtraPrefsActivity.this.showDialogMushaf("Choose_Tafsir");
                     break;
-                case R.id.bt_choose_trans /* 2131296349 */:
+                case R.id.w_705 /* 2131296349 */:
                     ExtraPrefsActivity.this.showDialogMushaf("Choose_Perevod");
                     break;
-                case R.id.bt_day_night /* 2131296351 */:
+                case R.id.w_5c4 /* 2131296351 */:
                     ExtraPrefsActivity.this.fonts_thems.dayNightSwitch(false);
                     break;
-                case R.id.bt_fonts_pref /* 2131296352 */:
+                case R.id.w_7ab /* 2131296352 */:
                     intent.setClass(ExtraPrefsActivity.this, QuickFontsActivity.class);
                     intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, ExtraPrefsActivity.PREF_SHOW_OTHER);
                     intent.putExtra(QuickFontsActivity.TITLES_SHORT, ExtraPrefsActivity.imenaSHORT);
@@ -65,7 +65,7 @@ public class ExtraPrefsActivity extends AppCompatActivity {
                     ExtraPrefsActivity.this.isPrefChanges = false;
                     ExtraPrefsActivity.this.finish();
                     break;
-                case R.id.bt_reset_prefs /* 2131296355 */:
+                case R.id.w_791 /* 2131296355 */:
                     SharedPreferences.Editor edit = ExtraPrefsActivity.this.sPref.edit();
                     edit.clear().commit();
                     ShowOther.setDefaultPrefsValue(edit);
@@ -78,20 +78,20 @@ public class ExtraPrefsActivity extends AppCompatActivity {
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         requestWindowFeature(1);
-        setContentView(R.layout.show_other_pref);
+        setContentView(R.layout.ui_51f);
         this.sPref = getSharedPreferences(PREF_SHOW_OTHER, 0);
         sPrefLoad();
         this.fonts_thems = new ThemeFontsConfig(this, PREF_SHOW_OTHER);
-        this.linLayBt = (LinearLayout) findViewById(R.id.linAllTextsButtoms);
-        ImageView imageView = (ImageView) findViewById(R.id.bt_choose_ar);
+        this.linLayBt = (LinearLayout) findViewById(R.id.w_683);
+        ImageView imageView = (ImageView) findViewById(R.id.w_564);
         imageView.setOnClickListener(this.bottomClickListener);
         imageView.setVisibility(8);
-        ((ImageView) findViewById(R.id.bt_choose_trans)).setOnClickListener(this.bottomClickListener);
-        ((ImageView) findViewById(R.id.bt_choose_tfs)).setOnClickListener(this.bottomClickListener);
-        ((ImageView) findViewById(R.id.bt_fonts_pref)).setOnClickListener(this.bottomClickListener);
-        ((ImageView) findViewById(R.id.bt_background_pref)).setOnClickListener(this.bottomClickListener);
-        ((ImageView) findViewById(R.id.bt_day_night)).setOnClickListener(this.bottomClickListener);
-        ((ImageView) findViewById(R.id.bt_reset_prefs)).setOnClickListener(this.bottomClickListener);
+        ((ImageView) findViewById(R.id.w_705)).setOnClickListener(this.bottomClickListener);
+        ((ImageView) findViewById(R.id.w_752)).setOnClickListener(this.bottomClickListener);
+        ((ImageView) findViewById(R.id.w_7ab)).setOnClickListener(this.bottomClickListener);
+        ((ImageView) findViewById(R.id.w_63f)).setOnClickListener(this.bottomClickListener);
+        ((ImageView) findViewById(R.id.w_5c4)).setOnClickListener(this.bottomClickListener);
+        ((ImageView) findViewById(R.id.w_791)).setOnClickListener(this.bottomClickListener);
         this.dlgMushaf = new DialogMushaf();
     }
 

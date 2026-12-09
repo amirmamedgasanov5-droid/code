@@ -311,21 +311,21 @@ public class NativeRecitationController implements SeekBar.OnSeekBarChangeListen
         @Override
         public void onClick(View view) {
             switch (view.getId()) {
-                case R.id.mp_mode_cycle /* 2131296728 */:
-                case R.id.mp_mode_cycleSEC /* 2131296729 */:
+                case R.id.w_5a1 /* 2131296728 */:
+                case R.id.w_55c /* 2131296729 */:
                     NativeRecitationController.this.stopAction();
                     NativeRecitationController.this.setZubriModeCycle();
                     NativeRecitationController playQuran_Zubri_Native = NativeRecitationController.this;
                     playQuran_Zubri_Native.showToast(playQuran_Zubri_Native.modeTitle[1]);
                     break;
-                case R.id.mp_mode_sequence /* 2131296730 */:
-                case R.id.mp_mode_sequenceSEC /* 2131296731 */:
+                case R.id.w_78e /* 2131296730 */:
+                case R.id.w_680 /* 2131296731 */:
                     NativeRecitationController.this.setZubriModeSequence();
                     NativeRecitationController playQuran_Zubri_Native2 = NativeRecitationController.this;
                     playQuran_Zubri_Native2.showToast(playQuran_Zubri_Native2.modeTitle[0]);
                     break;
-                case R.id.mp_mode_toch /* 2131296732 */:
-                case R.id.mp_mode_tochSEC /* 2131296733 */:
+                case R.id.w_771 /* 2131296732 */:
+                case R.id.w_697 /* 2131296733 */:
                     NativeRecitationController.this.setZubriModeToch();
                     NativeRecitationController playQuran_Zubri_Native3 = NativeRecitationController.this;
                     playQuran_Zubri_Native3.showToast(playQuran_Zubri_Native3.modeTitle[2]);
@@ -815,9 +815,9 @@ public class NativeRecitationController implements SeekBar.OnSeekBarChangeListen
 
     void loadingPanelInit(String str) {
         if (this.loading_panel == null) {
-            this.loading_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.linLay_loading_panel);
-            this.myProgressBar = (ProgressBar) ((Activity) this.ctx).findViewById(R.id.progressBarLoading);
-            this.tvStatus = (TextView) ((Activity) this.ctx).findViewById(R.id.tv_statusLoading);
+            this.loading_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.w_61d);
+            this.myProgressBar = (ProgressBar) ((Activity) this.ctx).findViewById(R.id.w_70f);
+            this.tvStatus = (TextView) ((Activity) this.ctx).findViewById(R.id.w_56d);
         }
         this.loading_panel.setVisibility(0);
         this.tvStatus.setText(str);
@@ -1013,38 +1013,38 @@ public class NativeRecitationController implements SeekBar.OnSeekBarChangeListen
 
     @Override
     public void setSecondPlayer() {
-        this.rFull = R.id.mp_size_panel;
-        this.rPlayPause = R.id.mp_play_pauseSEC;
-        this.rStop = R.id.mp_stopSEC;
-        this.rRange = R.id.mp_rangeSEC;
-        this.rSettings = R.id.mp_audio_settingSEC;
-        this.rMushaf = R.id.iv_mushafSEC;
-        this.rSequence = R.id.mp_mode_sequenceSEC;
-        this.rCycle = R.id.mp_mode_cycleSEC;
-        this.rToch = R.id.mp_mode_tochSEC;
-        this.rQuantity = R.id.spinnerQuantitySEC;
-        this.rSeek = R.id.seekBarZubri;
-        this.rPanClose = R.id.mp_close_panel;
-        this.rRightPanel = R.id.mp_right_panel;
+        this.rFull = R.id.w_7bd;
+        this.rPlayPause = R.id.w_67e;
+        this.rStop = R.id.w_736;
+        this.rRange = R.id.w_739;
+        this.rSettings = R.id.w_526;
+        this.rMushaf = R.id.w_7c0;
+        this.rSequence = R.id.w_680;
+        this.rCycle = R.id.w_55c;
+        this.rToch = R.id.w_697;
+        this.rQuantity = R.id.w_7fa;
+        this.rSeek = R.id.w_5ae;
+        this.rPanClose = R.id.w_64c;
+        this.rRightPanel = R.id.w_6f8;
         Bottoms();
         setZubriModeSequence();
     }
 
     @Override
     public void setFirstPlayer() {
-        this.rSeek = R.id.seekBarZubri;
-        this.rPlayPause = R.id.mp_play_pause;
-        this.rStop = R.id.mp_stop;
-        this.rRange = R.id.mp_range;
-        this.rSettings = R.id.mp_audio_setting;
-        this.rMushaf = R.id.iv_mushaf;
-        this.rSequence = R.id.mp_mode_sequence;
-        this.rCycle = R.id.mp_mode_cycle;
-        this.rToch = R.id.mp_mode_toch;
-        this.rQuantity = R.id.spinnerQuantity;
-        this.rFull = R.id.mp_size_panel;
-        this.rPanClose = R.id.mp_close_panel;
-        this.rRightPanel = R.id.mp_right_panel;
+        this.rSeek = R.id.w_5ae;
+        this.rPlayPause = R.id.w_785;
+        this.rStop = R.id.w_7b5;
+        this.rRange = R.id.w_690;
+        this.rSettings = R.id.w_6b8;
+        this.rMushaf = R.id.w_85c;
+        this.rSequence = R.id.w_78e;
+        this.rCycle = R.id.w_5a1;
+        this.rToch = R.id.w_771;
+        this.rQuantity = R.id.w_7a3;
+        this.rFull = R.id.w_7bd;
+        this.rPanClose = R.id.w_64c;
+        this.rRightPanel = R.id.w_6f8;
         Bottoms();
         setZubriModeSequence();
     }
@@ -1072,7 +1072,7 @@ public class NativeRecitationController implements SeekBar.OnSeekBarChangeListen
                 NativeRecitationController.this.ctx.startActivity(intent);
             }
         });
-        final RelativeLayout relativeLayout = (RelativeLayout) ((Activity) this.ctx).findViewById(R.id.sec_panel_other_part);
+        final RelativeLayout relativeLayout = (RelativeLayout) ((Activity) this.ctx).findViewById(R.id.w_702);
         ((ImageView) ((Activity) this.ctx).findViewById(this.rFull)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -1097,7 +1097,7 @@ public class NativeRecitationController implements SeekBar.OnSeekBarChangeListen
                 NativeRecitationController.this.zzFace.showRightPanel();
             }
         });
-        ((ImageView) ((Activity) this.ctx).findViewById(R.id.mp_fx)).setVisibility(8);
+        ((ImageView) ((Activity) this.ctx).findViewById(R.id.w_841)).setVisibility(8);
         this.btMode_Sequence = (ImageView) ((Activity) this.ctx).findViewById(this.rSequence);
         this.btMode_Sequence.setOnClickListener(this.oneMP_Mode_Change_ClickListener);
         this.btMode_Sequence.setBackgroundResource(this.btModeBackResID);
@@ -1107,12 +1107,12 @@ public class NativeRecitationController implements SeekBar.OnSeekBarChangeListen
         this.btMode_Toch.setOnClickListener(this.oneMP_Mode_Change_ClickListener);
         this.spinQuantity = (Spinner) ((Activity) this.ctx).findViewById(this.rQuantity);
         Context context = this.ctx;
-        ArrayAdapter arrayAdapter = new ArrayAdapter(context, R.layout.spinner_style, context.getResources().getStringArray(R.array.zubri_quantity_title));
+        ArrayAdapter arrayAdapter = new ArrayAdapter(context, R.layout.ui_546, context.getResources().getStringArray(R.array.zubri_quantity_title));
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         this.spinQuantity.setAdapter((SpinnerAdapter) arrayAdapter);
         this.spinQuantity.setSelection(5);
         this.spinQuantity.setOnItemSelectedListener(this.spinQuantityListner);
-        ((SeekBar) ((Activity) this.ctx).findViewById(R.id.sbTempo)).setVisibility(8);
+        ((SeekBar) ((Activity) this.ctx).findViewById(R.id.w_63e)).setVisibility(8);
     }
 
     @Override
@@ -1123,7 +1123,7 @@ public class NativeRecitationController implements SeekBar.OnSeekBarChangeListen
         playerSyncUiFace.restoreCounter(this.allZakladkiPagesRepeat);
         this.adapter = playerSyncUiFace;
         this.restoredNow = true;
-        this.lvFrag = (ListView) ((Activity) context).findViewById(R.id.lvMain);
+        this.lvFrag = (ListView) ((Activity) context).findViewById(R.id.w_529);
         Bottoms();
         if (isPlayingNow()) {
             statePlay();

@@ -118,7 +118,7 @@ public class QuranGBookmarksRecyclerAdapter extends RecyclerView.Adapter<QuranGB
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.quran_groups_item_quran, viewGroup, false);
+        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_584, viewGroup, false);
         inflate.setBackgroundResource(backDrawId);
         return new ViewHolder(inflate);
     }
@@ -228,13 +228,13 @@ public class QuranGBookmarksRecyclerAdapter extends RecyclerView.Adapter<QuranGB
                     return true;
                 }
             };
-            this.textCounter = (TextView) view.findViewById(R.id.tvCounter);
-            this.textArabic = (TLabel) view.findViewById(R.id.tvArabic);
-            this.textNumber = (TextView) view.findViewById(R.id.tvNumber);
-            this.textPerevod = (TextView) view.findViewById(R.id.tvPerevod);
-            this.textTafsir = (TextView) view.findViewById(R.id.tvTafsir);
-            this.textComment = (TextView) view.findViewById(R.id.tvComment);
-            this.ivMenu = (ImageView) view.findViewById(R.id.iv_menu);
+            this.textCounter = (TextView) view.findViewById(R.id.w_5b2);
+            this.textArabic = (TLabel) view.findViewById(R.id.w_596);
+            this.textNumber = (TextView) view.findViewById(R.id.w_839);
+            this.textPerevod = (TextView) view.findViewById(R.id.w_511);
+            this.textTafsir = (TextView) view.findViewById(R.id.w_84d);
+            this.textComment = (TextView) view.findViewById(R.id.w_592);
+            this.ivMenu = (ImageView) view.findViewById(R.id.w_6b4);
             setArabic_TVpref();
             setPerevod_TVpref();
             setTafsir_TVpref();

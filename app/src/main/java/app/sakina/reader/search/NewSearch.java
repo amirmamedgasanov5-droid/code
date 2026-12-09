@@ -27,16 +27,16 @@ public class NewSearch extends AppCompatActivity implements SearchView.OnQueryTe
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.search_main);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setContentView(R.layout.ui_5b0);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
         setSupportActionBar(this.toolbar);
-        this.mStatusTextView = (TextView) findViewById(R.id.textView);
+        this.mStatusTextView = (TextView) findViewById(R.id.w_71a);
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_search, menu);
-        MenuItem findItem = menu.findItem(R.id.action_search);
+        MenuItem findItem = menu.findItem(R.id.w_693);
         this.mSearchView = (SearchView) MenuItemCompat.getActionView(findItem);
         setupSearchView(findItem);
         return true;
@@ -70,7 +70,7 @@ public class NewSearch extends AppCompatActivity implements SearchView.OnQueryTe
 
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
-        if (menuItem.getItemId() == R.id.action_settings) {
+        if (menuItem.getItemId() == R.id.w_5bc) {
             return true;
         }
         return super.onOptionsItemSelected(menuItem);

@@ -20,7 +20,7 @@ public class HintScreen extends AppCompatActivity {
         super.onCreate(bundle);
         requestWindowFeature(1);
         getWindow().setFlags(1024, 1024);
-        setContentView(R.layout.hint_lv);
+        setContentView(R.layout.ui_583);
         Intent intent = getIntent();
         try {
             this.nomerSuriInt = Integer.parseInt(intent.getData().getQueryParameter("sura"));
@@ -29,7 +29,7 @@ public class HintScreen extends AppCompatActivity {
             e.printStackTrace();
             AppLog.d("myTags", "Ошибка: getQueryParameter  - NullPointerException " + e.getMessage());
         }
-        ListView listView = (ListView) findViewById(R.id.lv_hint);
+        ListView listView = (ListView) findViewById(R.id.w_545);
         int i2 = this.nomerAyaInt;
         int i3 = 4;
         if (i2 > 4) {

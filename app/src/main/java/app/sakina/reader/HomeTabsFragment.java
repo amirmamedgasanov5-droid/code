@@ -21,14 +21,14 @@ public class HomeTabsFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return layoutInflater.inflate(R.layout.activitymain_sliding_tabs_layout, viewGroup, false);
+        return layoutInflater.inflate(R.layout.ui_5db, viewGroup, false);
     }
 
     @Override
     public void onViewCreated(View view, Bundle bundle) {
         this.sp_Menu = PreferenceManager.getDefaultSharedPreferences(getActivity());
         this.curentPagePos = this.sp_Menu.getInt("start_page_pos", 0);
-        this.mViewPager = (ViewPager) view.findViewById(R.id.viewpager);
+        this.mViewPager = (ViewPager) view.findViewById(R.id.w_5a8);
         ViewPager viewPager = this.mViewPager;
         if (viewPager != null) {
             viewPager.setAdapter(new TabsPagerAdapter(getChildFragmentManager()));
@@ -42,7 +42,7 @@ public class HomeTabsFragment extends Fragment {
     }
 
     private void mySlidingTabs(View view, ViewPager viewPager) {
-        this.mSlidingTabLayout = (SlidingTabLayout) view.findViewById(R.id.sliding_tabs);
+        this.mSlidingTabLayout = (SlidingTabLayout) view.findViewById(R.id.w_6d4);
         this.mSlidingTabLayout.setDistributeEvenly(true);
         this.mSlidingTabLayout.setViewPager(viewPager);
     }

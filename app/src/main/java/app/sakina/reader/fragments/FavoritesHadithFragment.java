@@ -56,7 +56,7 @@ public class FavoritesHadithFragment extends Fragment implements AdapterClickLis
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.common_recycle_list, viewGroup, false);
+        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.ui_553, viewGroup, false);
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
         this.adapter = new CommonListChaptersRecyclerAdapter(getActivity(), this.gotovieImenaDlyaAdaptera, this);
         recyclerView.setAdapter(this.adapter);

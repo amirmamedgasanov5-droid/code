@@ -141,7 +141,7 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
         } else if (str.equals("app.sakina.reader_preferences")) {
             this.isListMode = false;
         }
-        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_515);
     }
 
     @Override
@@ -175,11 +175,11 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.common_text_sobirai_main, viewGroup, false);
-        this.llMain = (LinearLayout) inflate.findViewById(R.id.CommonSobiratelLinLay);
+        View inflate = this.mInflater.inflate(R.layout.ui_5ca, viewGroup, false);
+        this.llMain = (LinearLayout) inflate.findViewById(R.id.w_803);
         this.llMain.setTag(PAGE_TAG + i);
         setLinLayMargins(this.txtOtstup);
-        ((LinearLayout) inflate.findViewById(R.id.LinLayBackground)).setBackgroundResource(this.idBackground);
+        ((LinearLayout) inflate.findViewById(R.id.w_593)).setBackgroundResource(this.idBackground);
         addQuran(i);
         this.mViewPager.setBackgroundResource(this.idBackground);
         ((ViewPager) viewGroup).addView(inflate);
@@ -343,9 +343,9 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
     }
 
     private void addNewView(int i, StringBuilder sb) {
-        View inflate = this.mInflater.inflate(R.layout.quran_one_page_item, (ViewGroup) null);
-        ((TextView) inflate.findViewById(R.id.zagolovok)).setText(Html.fromHtml(createTitle(this.firstSuraTitle - 1, this.firstAyaTitle - 1)));
-        TLabel tLabel = (TLabel) inflate.findViewById(R.id.tvPageSura);
+        View inflate = this.mInflater.inflate(R.layout.ui_5c5, (ViewGroup) null);
+        ((TextView) inflate.findViewById(R.id.w_5e4)).setText(Html.fromHtml(createTitle(this.firstSuraTitle - 1, this.firstAyaTitle - 1)));
+        TLabel tLabel = (TLabel) inflate.findViewById(R.id.w_848);
         tLabel.setTag(TL_TAG + i);
         tLabel.setOnTouchListener(this.ssilkaTochTL);
         AppLog.d(BookmarksDb.LOG_TAG, "set Tag : TL_Sura_" + i);
@@ -397,11 +397,11 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
     private void modeList(String[] strArr, int i) {
         for (int i2 = 1; i2 < strArr.length; i2++) {
             String str = strArr[i2];
-            View inflate = this.mInflater.inflate(R.layout.common_quran_one_aya_item, (ViewGroup) null);
+            View inflate = this.mInflater.inflate(R.layout.ui_529, (ViewGroup) null);
             ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
             this.res.str_numSURA_z_numAYA(str);
-            TextView textView = (TextView) inflate.findViewById(R.id.zagolovok);
-            TextView textView2 = (TextView) inflate.findViewById(R.id.tvAyaNum);
+            TextView textView = (TextView) inflate.findViewById(R.id.w_5e4);
+            TextView textView2 = (TextView) inflate.findViewById(R.id.w_7b1);
             if ((this.lastSuraPos != this.res.getSuraPos()) | (this.nextAyaPos != this.res.getAyaIndex())) {
                 View view = this.divider;
                 if (view != null) {
@@ -418,13 +418,13 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
             this.lastPagePos = i;
             this.lastSuraPos = this.res.getSuraPos();
             this.nextAyaPos = this.res.getAyaNum();
-            TLabel tLabel = (TLabel) inflate.findViewById(R.id.tvArabicAyaName);
+            TLabel tLabel = (TLabel) inflate.findViewById(R.id.w_7df);
             tLabel.setTextColor(this.colorArabic);
             tLabel.setTextSize(this.rzmArabic);
             tLabel.setTypeface(TypefaceManager.getTypeface(Integer.valueOf(this.idFontTL)));
             tLabel.setLineHeightMultiplier(this.intervalArabic);
             tLabel.setSpanned(Html.fromHtml(this.res.getStringARABIC(this.isAlifLong)));
-            TextView textView3 = (TextView) inflate.findViewById(R.id.tvPerevodAyaName);
+            TextView textView3 = (TextView) inflate.findViewById(R.id.w_780);
             textView3.setTextColor(this.colorPerevod);
             textView3.setTextSize(this.rzmPerevod);
             textView3.setTypeface(this.shriftPerevod, 1);
@@ -459,7 +459,7 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
     }
 
     public void showPopup(Activity activity, int[] iArr, final String str) {
-        View inflate = ((LayoutInflater) activity.getSystemService("layout_inflater")).inflate(R.layout.popup_txt_pager, (LinearLayout) activity.findViewById(R.id.llSortChangePopup));
+        View inflate = ((LayoutInflater) activity.getSystemService("layout_inflater")).inflate(R.layout.ui_515, (LinearLayout) activity.findViewById(R.id.w_851));
         final PopupWindow popupWindow = new PopupWindow(activity);
         popupWindow.setContentView(inflate);
         popupWindow.setFocusable(true);
@@ -471,17 +471,17 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
                 QuranTextPageObjectAdapter.this.lambda$showPopup$0$QTxtPageObjectAdapter(str, popupWindow, view);
             }
         };
-        ((ImageView) inflate.findViewById(R.id.ivPlay)).setOnClickListener(onClickListener);
-        ((ImageView) inflate.findViewById(R.id.ivShowOther)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_52f)).setOnClickListener(onClickListener);
+        ((ImageView) inflate.findViewById(R.id.w_79a)).setOnClickListener(onClickListener);
     }
 
     public /* synthetic */ void lambda$showPopup$0$QTxtPageObjectAdapter(String str, PopupWindow popupWindow, View view) {
         int[] string_SurAya_toArrInt = UtilsQuranPage.string_SurAya_toArrInt(str);
         int id = view.getId();
-        if (id == R.id.ivPlay) {
+        if (id == R.id.w_52f) {
             this.audioPlayer.resumePlayerSD(string_SurAya_toArrInt[0], string_SurAya_toArrInt[1]);
             this.audioPlayer.playAyaNow(string_SurAya_toArrInt[1]);
-        } else if (id == R.id.ivShowOther) {
+        } else if (id == R.id.w_79a) {
             showOther(this.ctx, string_SurAya_toArrInt[0], string_SurAya_toArrInt[1]);
         }
         popupWindow.dismiss();
@@ -586,10 +586,10 @@ public class QuranTextPageObjectAdapter extends PagerAdapter {
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 int id = textView.getId();
-                if (id == R.id.tvPerevodAyaName) {
+                if (id == R.id.w_780) {
                     i = this.rzmPerevod;
                 } else {
-                    i = id != R.id.tv_common_content_transcript ? 15 : this.rzmTranscript;
+                    i = id != R.id.w_83c ? 15 : this.rzmTranscript;
                 }
                 if (i != 15) {
                     textView.setTextSize(i);

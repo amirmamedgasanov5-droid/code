@@ -91,14 +91,14 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         builder.setTitle(R.string.dialog_title);
-        View inflate = getActivity().getLayoutInflater().inflate(R.layout.dialog_add_reminder, (ViewGroup) null);
-        final TextInputLayout textInputLayout = (TextInputLayout) inflate.findViewById(R.id.tilDialogTaskTitle);
+        View inflate = getActivity().getLayoutInflater().inflate(R.layout.ui_5c9, (ViewGroup) null);
+        final TextInputLayout textInputLayout = (TextInputLayout) inflate.findViewById(R.id.w_606);
         final EditText editText = textInputLayout.getEditText();
         editText.setText(str2);
-        this.tilDate = (TextInputLayout) inflate.findViewById(R.id.tilDialogTaskDate);
+        this.tilDate = (TextInputLayout) inflate.findViewById(R.id.w_65d);
         this.etDate = this.tilDate.getEditText();
         this.tilDate.setVisibility(4);
-        final TextInputLayout textInputLayout2 = (TextInputLayout) inflate.findViewById(R.id.tilDialogTaskTime);
+        final TextInputLayout textInputLayout2 = (TextInputLayout) inflate.findViewById(R.id.w_768);
         this.etTime = textInputLayout2.getEditText();
         textInputLayout.setHint(getResources().getString(R.string.task_title));
         this.tilDate.setHint(getResources().getString(R.string.task_date));
@@ -243,7 +243,7 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
     }
 
     private void uiSpinnerColor(View view) {
-        Spinner spinner = (Spinner) view.findViewById(R.id.spDialogTaskColor);
+        Spinner spinner = (Spinner) view.findViewById(R.id.w_59c);
         spinner.setAdapter((SpinnerAdapter) new ArrayAdapter(getActivity(), android.R.layout.simple_spinner_dropdown_item, ModelTask.COLOR_BOX));
         spinner.setSelection(this.task.getPriority());
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -264,7 +264,7 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
 
     private void uiOtherPreferences(View view) {
         AppLog.d(AppLog.MY_LOGS, " Настройки из базы " + this.task.getPreferences());
-        Switch r0 = (Switch) view.findViewById(R.id.swVibration);
+        Switch r0 = (Switch) view.findViewById(R.id.w_72f);
         r0.setChecked(NotificationLoader.getBitInPos(this.task.getPreferences(), 7));
         r0.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -272,7 +272,7 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
                 ReminderAddingTaskDialogFragment.this.lambda$uiOtherPreferences$2$ReminderAddingTaskDialogFragment(compoundButton, z);
             }
         });
-        Switch r02 = (Switch) view.findViewById(R.id.swLights);
+        Switch r02 = (Switch) view.findViewById(R.id.w_748);
         r02.setChecked(NotificationLoader.getBitInPos(this.task.getPreferences(), 8));
         r02.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -280,7 +280,7 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
                 ReminderAddingTaskDialogFragment.this.lambda$uiOtherPreferences$3$ReminderAddingTaskDialogFragment(compoundButton, z);
             }
         });
-        Spinner spinner = (Spinner) view.findViewById(R.id.spDialogTaskImportance);
+        Spinner spinner = (Spinner) view.findViewById(R.id.w_6da);
         spinner.setAdapter((SpinnerAdapter) new ArrayAdapter(getActivity(), android.R.layout.simple_spinner_dropdown_item, ModelTask.IMPORTANCE_LEVELS));
         spinner.setSelection(NotificationLoader.getTrueBitPosInRange(this.task.getPreferences(), 0, 5));
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -304,8 +304,8 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
     }
 
     private void uiSpinnerRepeat(View view) {
-        Spinner spinner = (Spinner) view.findViewById(R.id.spDialogRepeat);
-        this.tvHijra = (TextView) view.findViewById(R.id.tvHijra);
+        Spinner spinner = (Spinner) view.findViewById(R.id.w_6ba);
+        this.tvHijra = (TextView) view.findViewById(R.id.w_568);
         this.tvHijra.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view2) {
@@ -362,8 +362,8 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
     }
 
     private void uiSpinnerType(View view) {
-        final RelativeLayout relativeLayout = (RelativeLayout) view.findViewById(R.id.rlMorePrefer);
-        ((TextView) view.findViewById(R.id.tvMorePref)).setOnClickListener(new View.OnClickListener() {
+        final RelativeLayout relativeLayout = (RelativeLayout) view.findViewById(R.id.w_6bb);
+        ((TextView) view.findViewById(R.id.w_69d)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view2) {
                 if (relativeLayout.getVisibility() == 8) {
@@ -373,8 +373,8 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
                 }
             }
         });
-        ((TextView) view.findViewById(R.id.tvLink)).setText("ссылка");
-        Spinner spinner = (Spinner) view.findViewById(R.id.spDialogTypeReminder);
+        ((TextView) view.findViewById(R.id.w_6f9)).setText("ссылка");
+        Spinner spinner = (Spinner) view.findViewById(R.id.w_74c);
         spinner.setAdapter((SpinnerAdapter) new ArrayAdapter(getActivity(), android.R.layout.simple_spinner_dropdown_item, ModelTask.REMINDER_TYPS));
         spinner.setSelection(this.task.getType());
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -408,54 +408,54 @@ public class ReminderAddingTaskDialogFragment extends DialogFragment {
         AppLog.d(AppLog.MY_LOGS, this.task.getIntDaysWeek() + " Перед открытием недели которые загрузили " + Arrays.toString(boolArrWeekDays));
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         builder.setTitle("Выберите дни");
-        View inflate = getLayoutInflater().inflate(R.layout.dialog_select_day_of_week, (ViewGroup) null);
+        View inflate = getLayoutInflater().inflate(R.layout.ui_510, (ViewGroup) null);
         CompoundButton.OnCheckedChangeListener onCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                 switch (compoundButton.getId()) {
-                    case R.id.cb1 /* 2131296391 */:
+                    case R.id.w_7e6 /* 2131296391 */:
                         boolArrWeekDays[1] = z;
                         break;
-                    case R.id.cb2 /* 2131296392 */:
+                    case R.id.w_763 /* 2131296392 */:
                         boolArrWeekDays[2] = z;
                         break;
-                    case R.id.cb3 /* 2131296393 */:
+                    case R.id.w_7fd /* 2131296393 */:
                         boolArrWeekDays[3] = z;
                         break;
-                    case R.id.cb4 /* 2131296394 */:
+                    case R.id.w_5d1 /* 2131296394 */:
                         boolArrWeekDays[4] = z;
                         break;
-                    case R.id.cb5 /* 2131296395 */:
+                    case R.id.w_6e1 /* 2131296395 */:
                         boolArrWeekDays[5] = z;
                         break;
-                    case R.id.cb6 /* 2131296396 */:
+                    case R.id.w_808 /* 2131296396 */:
                         boolArrWeekDays[6] = z;
                         break;
-                    case R.id.cb7 /* 2131296397 */:
+                    case R.id.w_5ee /* 2131296397 */:
                         boolArrWeekDays[0] = z;
                         break;
                 }
             }
         };
-        CheckBox checkBox = (CheckBox) inflate.findViewById(R.id.cb1);
+        CheckBox checkBox = (CheckBox) inflate.findViewById(R.id.w_7e6);
         checkBox.setChecked(boolArrWeekDays[1]);
         checkBox.setOnCheckedChangeListener(onCheckedChangeListener);
-        CheckBox checkBox2 = (CheckBox) inflate.findViewById(R.id.cb2);
+        CheckBox checkBox2 = (CheckBox) inflate.findViewById(R.id.w_763);
         checkBox2.setChecked(boolArrWeekDays[2]);
         checkBox2.setOnCheckedChangeListener(onCheckedChangeListener);
-        CheckBox checkBox3 = (CheckBox) inflate.findViewById(R.id.cb3);
+        CheckBox checkBox3 = (CheckBox) inflate.findViewById(R.id.w_7fd);
         checkBox3.setChecked(boolArrWeekDays[3]);
         checkBox3.setOnCheckedChangeListener(onCheckedChangeListener);
-        CheckBox checkBox4 = (CheckBox) inflate.findViewById(R.id.cb4);
+        CheckBox checkBox4 = (CheckBox) inflate.findViewById(R.id.w_5d1);
         checkBox4.setChecked(boolArrWeekDays[4]);
         checkBox4.setOnCheckedChangeListener(onCheckedChangeListener);
-        CheckBox checkBox5 = (CheckBox) inflate.findViewById(R.id.cb5);
+        CheckBox checkBox5 = (CheckBox) inflate.findViewById(R.id.w_6e1);
         checkBox5.setChecked(boolArrWeekDays[5]);
         checkBox5.setOnCheckedChangeListener(onCheckedChangeListener);
-        CheckBox checkBox6 = (CheckBox) inflate.findViewById(R.id.cb6);
+        CheckBox checkBox6 = (CheckBox) inflate.findViewById(R.id.w_808);
         checkBox6.setChecked(boolArrWeekDays[6]);
         checkBox6.setOnCheckedChangeListener(onCheckedChangeListener);
-        CheckBox checkBox7 = (CheckBox) inflate.findViewById(R.id.cb7);
+        CheckBox checkBox7 = (CheckBox) inflate.findViewById(R.id.w_5ee);
         checkBox7.setChecked(boolArrWeekDays[0]);
         checkBox7.setOnCheckedChangeListener(onCheckedChangeListener);
         builder.setView(inflate);

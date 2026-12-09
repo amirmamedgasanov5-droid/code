@@ -80,7 +80,7 @@ public class NamesPageObjectAdapter extends PagerAdapter {
         this.tfAR = Typeface.createFromAsset(this.ctx.getAssets(), "fonts/Quran_3.ttf");
         this.tfRU = Typeface.createFromAsset(this.ctx.getAssets(), "fonts/RLight.ttf");
         this.tfTRANS = Typeface.createFromAsset(this.ctx.getAssets(), "fonts/RBold.ttf");
-        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_515);
     }
 
     @Override
@@ -101,12 +101,12 @@ public class NamesPageObjectAdapter extends PagerAdapter {
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.names_discr_sobiratel, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_580, viewGroup, false);
         inflate.setTag(this.TAG_NAME_START + i);
-        this.linLay_shapka = (LinearLayout) inflate.findViewById(R.id.namesLinLayShapka);
-        this.linLayContent = (LinearLayout) inflate.findViewById(R.id.namesSobiratelLinLay);
+        this.linLay_shapka = (LinearLayout) inflate.findViewById(R.id.w_63c);
+        this.linLayContent = (LinearLayout) inflate.findViewById(R.id.w_795);
         setLinLayMargins(this.txtOtstup);
-        ((LinearLayout) inflate.findViewById(R.id.namesLinLayBackground)).setBackgroundResource(this.idBackground);
+        ((LinearLayout) inflate.findViewById(R.id.w_7dc)).setBackgroundResource(this.idBackground);
         dobavitImena(i);
         dobavitOpisanie(i);
         ((ViewPager) viewGroup).addView(inflate);
@@ -122,22 +122,22 @@ public class NamesPageObjectAdapter extends PagerAdapter {
     private void dobavitOpisanie(int i) {
         for (String str : this.ctx.getResources().getStringArray(this.ctx.getResources().getIdentifier("names_content" + (i + 1), "array", "app.sakina.reader"))) {
             if (str.length() <= 7) {
-                View inflate = this.mInflater.inflate(R.layout.names_discr_quran_item, (ViewGroup) null);
+                View inflate = this.mInflater.inflate(R.layout.ui_578, (ViewGroup) null);
                 ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
                 this.res.str_numSURA_z_numAYA(str);
-                TLabel tLabel = (TLabel) inflate.findViewById(R.id.tvArabicAyaName);
+                TLabel tLabel = (TLabel) inflate.findViewById(R.id.w_7df);
                 tLabel.setTextColor(this.colorArabic);
                 tLabel.setTextSize(this.rzmArabicQuran);
                 tLabel.setTypeface(TypefaceManager.getTypeface(Integer.valueOf(this.idFontTL)));
                 tLabel.setLineHeightMultiplier(this.intervalArabic);
                 tLabel.setSpanned(Html.fromHtml(this.res.getStringARABIC(this.isAlifLong)));
-                TextView textView = (TextView) inflate.findViewById(R.id.tvPerevodAyaName);
+                TextView textView = (TextView) inflate.findViewById(R.id.w_780);
                 textView.setTextColor(this.colorPerevod);
                 textView.setTextSize(this.rzmPerevod);
                 textView.setTypeface(this.shriftPerevod, 1);
                 textView.setLineSpacing(0.0f, this.intervalPerevod);
                 textView.setText(Html.fromHtml(this.res.getStringPEREVOD()));
-                ((TextView) inflate.findViewById(R.id.zagolovok)).setText(this.res.get_Sura_Aya_ChapterNames());
+                ((TextView) inflate.findViewById(R.id.w_5e4)).setText(this.res.get_Sura_Aya_ChapterNames());
                 inflate.setTag(this.res.getSuraPos() + "," + this.res.getAyaIndex());
                 inflate.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -149,9 +149,9 @@ public class NamesPageObjectAdapter extends PagerAdapter {
                 });
                 this.linLayContent.addView(inflate, layoutParams);
             } else {
-                View inflate2 = this.mInflater.inflate(R.layout.names_discr_text, (ViewGroup) null);
+                View inflate2 = this.mInflater.inflate(R.layout.ui_5bc, (ViewGroup) null);
                 ViewGroup.LayoutParams layoutParams2 = new ViewGroup.LayoutParams(-1, -2);
-                TextView textView2 = (TextView) inflate2.findViewById(R.id.tv_name_discr_txt_cont);
+                TextView textView2 = (TextView) inflate2.findViewById(R.id.w_687);
                 textView2.setTextColor(this.colorPerevod);
                 textView2.setTextSize(this.rzmPerevod);
                 textView2.setTypeface(this.shriftPerevod);
@@ -181,19 +181,19 @@ public class NamesPageObjectAdapter extends PagerAdapter {
             if (i2 > 0) {
                 dividerComment();
             }
-            View inflate = this.mInflater.inflate(R.layout.names_discr_names, (ViewGroup) null);
+            View inflate = this.mInflater.inflate(R.layout.ui_538, (ViewGroup) null);
             ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
             int i3 = intArray[i2] - 1;
             String str = this.arabNames[i3];
             String str2 = this.ruNames[i3];
             String str3 = this.transcNames[i3];
-            TextView textView = (TextView) inflate.findViewById(R.id.tv_ArabicName);
+            TextView textView = (TextView) inflate.findViewById(R.id.w_7d5);
             textView.setTypeface(this.tfAR);
             textView.setText(str);
-            TextView textView2 = (TextView) inflate.findViewById(R.id.tv_TranscripName);
+            TextView textView2 = (TextView) inflate.findViewById(R.id.w_5f8);
             textView2.setTypeface(this.tfTRANS, 1);
             textView2.setText(Html.fromHtml(str3));
-            TextView textView3 = (TextView) inflate.findViewById(R.id.tv_PerevodName);
+            TextView textView3 = (TextView) inflate.findViewById(R.id.w_5d6);
             textView3.setTypeface(this.tfRU, 0);
             textView3.setText(str2);
             inflate.setTag(Integer.valueOf(intArray[i2]));
@@ -300,13 +300,13 @@ public class NamesPageObjectAdapter extends PagerAdapter {
             } else if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 switch (textView.getId()) {
-                    case R.id.tvArabicAyaName /* 2131297080 */:
-                    case R.id.tv_common_discr_txt_ar /* 2131297153 */:
+                    case R.id.w_7df /* 2131297080 */:
+                    case R.id.w_783 /* 2131297153 */:
                         i = this.rzmArabic;
                         break;
-                    case R.id.tvPerevodAyaName /* 2131297119 */:
-                    case R.id.tv_common_discr_txt_ru /* 2131297154 */:
-                    case R.id.tv_name_discr_txt_cont /* 2131297165 */:
+                    case R.id.w_780 /* 2131297119 */:
+                    case R.id.w_830 /* 2131297154 */:
+                    case R.id.w_687 /* 2131297165 */:
                         i = this.rzmPerevod;
                         break;
                     default:

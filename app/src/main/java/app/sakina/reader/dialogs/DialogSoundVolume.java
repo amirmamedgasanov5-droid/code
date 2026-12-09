@@ -42,20 +42,20 @@ public class DialogSoundVolume extends AppCompatDialogFragment implements View.O
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Микшер");
-        View inflate = layoutInflater.inflate(R.layout.dialog_sound_volume, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_589, viewGroup, false);
         this.prishol_Ot = getArguments().getString(StartQuranMode.WHAT_QURAN_KEY);
         this.sPref = getActivity().getSharedPreferences(this.prishol_Ot, 0);
-        this.sbQuran = (SeekBar) inflate.findViewById(R.id.sbQuran);
+        this.sbQuran = (SeekBar) inflate.findViewById(R.id.w_849);
         this.sbQuran.setEnabled(this.sPref.getBoolean(QURAN_ON_AUDIO, true));
-        this.sbTranslate = (SeekBar) inflate.findViewById(R.id.sbTranslate);
+        this.sbTranslate = (SeekBar) inflate.findViewById(R.id.w_699);
         this.sbTranslate.setEnabled(this.sPref.getBoolean(TRANSLATE_ON_AUDIO, true));
-        this.sbTafsir = (SeekBar) inflate.findViewById(R.id.sbTafsir);
+        this.sbTafsir = (SeekBar) inflate.findViewById(R.id.w_796);
         this.sbTafsir.setEnabled(this.sPref.getBoolean(TAFSIR_ON_AUDIO, true));
-        this.cbQuaran = (CheckBox) inflate.findViewById(R.id.cbAudioQuran);
+        this.cbQuaran = (CheckBox) inflate.findViewById(R.id.w_790);
         this.cbQuaran.setChecked(this.sPref.getBoolean(QURAN_ON_AUDIO, true));
-        this.cbTranslate = (CheckBox) inflate.findViewById(R.id.cbAudioTranslate);
+        this.cbTranslate = (CheckBox) inflate.findViewById(R.id.w_853);
         this.cbTranslate.setChecked(this.sPref.getBoolean(TRANSLATE_ON_AUDIO, true));
-        this.cbTafsir = (CheckBox) inflate.findViewById(R.id.cbAudioTafsir);
+        this.cbTafsir = (CheckBox) inflate.findViewById(R.id.w_801);
         this.cbTafsir.setChecked(this.sPref.getBoolean(TAFSIR_ON_AUDIO, true));
         if (this.prishol_Ot.equals(ImmersivePlayer.QURAN_VISUAL_PLAYER_PREF)) {
             this.cbTafsir.setEnabled(false);
@@ -93,7 +93,7 @@ public class DialogSoundVolume extends AppCompatDialogFragment implements View.O
                 edit.commit();
             }
         });
-        ((Button) inflate.findViewById(R.id.btnUpdate)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.w_573)).setOnClickListener(this);
         this.fQuran = this.sPref.getFloat(QURAN_VOLUME, 1.0f);
         this.fTrans = this.sPref.getFloat(TAFSIR_VOLUME, 0.6f);
         this.fPerevod = this.sPref.getFloat(TRANSLATE_VOLUME, 1.0f);

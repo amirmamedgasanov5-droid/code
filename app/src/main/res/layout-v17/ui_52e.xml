@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:gravity="center" android:id="@id/w_721" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/dialog_choose_range" />
+    <io.apptik.widget.MultiSlider android:id="@id/w_75f" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="32.5dip" android:layout_marginTop="19.5dip" android:layout_marginRight="32.5dip" android:layout_marginStart="19.5dip" app:drawThumbsApart="true" app:stepsThumbsApart="0" app:thumbNumber="2" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="19.5dip">
+        <EditText android:gravity="center" android:id="@id/w_836" android:layout_width="50.0dip" android:layout_height="wrap_content" android:minWidth="20.0dip" android:hint="1" android:ems="10" android:inputType="number" />
+        <TextView android:textAppearance="?android:textAppearanceLarge" android:textSize="28.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" - " />
+        <EditText android:gravity="center" android:id="@id/w_52e" android:layout_width="50.0dip" android:layout_height="wrap_content" android:minWidth="20.0dip" android:hint="3" android:ems="10" android:inputType="number" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="19.5dip">
+        <Button android:typeface="sans" android:textStyle="bold" android:id="@id/w_5cf" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Отмена" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="35.0dip" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip" />
+        <Button android:typeface="sans" android:textStyle="bold" android:id="@id/w_62c" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Выбрать" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+    </LinearLayout>
+</LinearLayout>

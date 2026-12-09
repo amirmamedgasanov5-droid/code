@@ -124,7 +124,7 @@ public class ShowOtherWords extends AppCompatActivity implements View.OnClickLis
         super.onCreate(bundle);
         requestWindowFeature(1);
         activityWindowParams();
-        setContentView(R.layout.show_other_zubri_pager);
+        setContentView(R.layout.ui_59d);
         Intent intent = getIntent();
         this.nomerSuri = intent.getIntExtra("nomerSuri", 1);
         this.nomerAya = intent.getIntExtra("nomerAya", 1);
@@ -138,19 +138,19 @@ public class ShowOtherWords extends AppCompatActivity implements View.OnClickLis
         }
         AppLog.d(BookmarksDb.LOG_TAG, "nomerSuri " + this.nomerSuri + " nomerAya  " + this.nomerAya + " nomerSlova " + this.nomerSlova);
         openDB();
-        this.titleScroll = (HorizontalScrollView) findViewById(R.id.hscrollUP);
-        this.tv_arab_all = (TextView) findViewById(R.id.tv_Q_aya_all);
+        this.titleScroll = (HorizontalScrollView) findViewById(R.id.w_6ef);
+        this.tv_arab_all = (TextView) findViewById(R.id.w_619);
         this.tv_arab_all.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/Quran_1.ttf"));
         this.tv_arab_all.setMovementMethod(LinkMovementMethod.getInstance());
         this.res = getResources();
-        this.mViewPager = (SwipePager) findViewById(R.id.saPager);
+        this.mViewPager = (SwipePager) findViewById(R.id.w_565);
         setContentWords();
         this.mViewPager.setPageTransformer(true, new BackgroundToForegroundTransformer());
         this.mViewPager.addOnPageChangeListener(this.pageListner);
-        ((ImageView) findViewById(R.id.mp_play)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.aya_previous)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.aya_next)).setOnClickListener(this);
-        ImageView imageView = (ImageView) findViewById(R.id.mp_play_ver2);
+        ((ImageView) findViewById(R.id.w_83a)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_6db)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_726)).setOnClickListener(this);
+        ImageView imageView = (ImageView) findViewById(R.id.w_660);
         if (((this.nomerSuri >= 103) | (this.nomerSuri == 1) | (this.nomerSuri == 94) | (this.nomerSuri == 95) | (this.nomerSuri == 97)) && this.nomerSuri != 104) {
             imageView.setOnClickListener(this);
         } else {
@@ -252,17 +252,17 @@ public class ShowOtherWords extends AppCompatActivity implements View.OnClickLis
     public void onClick(View view) {
         this.page = this.mViewPager.getCurrentItem();
         switch (view.getId()) {
-            case R.id.aya_next /* 2131296331 */:
+            case R.id.w_726 /* 2131296331 */:
                 setAyaNum(this.nomerAya + 1);
                 break;
-            case R.id.aya_previous /* 2131296332 */:
+            case R.id.w_6db /* 2131296332 */:
                 setAyaNum(this.nomerAya - 1);
                 break;
-            case R.id.mp_play /* 2131296735 */:
+            case R.id.w_83a /* 2131296735 */:
                 this.isSecondVer = false;
                 startMediaPlayer();
                 break;
-            case R.id.mp_play_ver2 /* 2131296738 */:
+            case R.id.w_660 /* 2131296738 */:
                 this.isSecondVer = true;
                 startMediaPlayer();
                 break;

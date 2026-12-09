@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@id/cntx_menu_learn" android:title="Выучить" />
-    <item android:id="@id/cntx_menu_Player" android:title="Плеер" />
-    <item android:id="@id/cntx_menu_copy" android:title="Копировать" />
-    <item android:id="@id/cntx_menu_share" android:title="Поделиться" />
-    <item android:id="@id/cntx_menu_play" android:title="Воспроизвести" />
-    <item android:id="@id/cntx_menu_fast_pref" android:title="Быстрые настройки" />
-    <item android:id="@id/cntx_menu_add_reminder" android:title="@string/menu_item_add_reminder" />
-    <item android:id="@id/cntx_menu_star" android:title="Добавить закладку" />
+    <item android:id="@id/w_755" android:title="Выучить" />
+    <item android:id="@id/w_56c" android:title="Плеер" />
+    <item android:id="@id/w_631" android:title="Копировать" />
+    <item android:id="@id/w_774" android:title="Поделиться" />
+    <item android:id="@id/w_555" android:title="Воспроизвести" />
+    <item android:id="@id/w_80e" android:title="Быстрые настройки" />
+    <item android:id="@id/w_7c3" android:title="@string/menu_item_add_reminder" />
+    <item android:id="@id/w_69e" android:title="Добавить закладку" />
 </menu>

@@ -62,8 +62,8 @@ public class AzkarExListFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.krepost_list_expandable, viewGroup, false);
-        this.listView = (ExpandableListView) inflate.findViewById(R.id.listExpan_Krepost);
+        View inflate = layoutInflater.inflate(R.layout.ui_5ab, viewGroup, false);
+        this.listView = (ExpandableListView) inflate.findViewById(R.id.w_60a);
         String[] stringArray = getResources().getStringArray(R.array.krepost_exList_groups);
         ArrayList arrayList = new ArrayList();
         new ArrayList();

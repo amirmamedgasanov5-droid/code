@@ -43,7 +43,15 @@
     <style name="MyActionBarThemeListMix" parent="@style/AppBaseTheme">
         <item name="android:actionBarStyle">@style/Widget.ActionBarListMix</item>
     </style>
+    <style name="PillButton" parent="@style/Widget.AppCompat.Button">
+        <item name="android:background">@drawable/pill_button</item>
+        <item name="android:textColor">#ffffffff</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+    </style>
     <style name="MyMaterialTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+        <item name="buttonStyle">@style/PillButton</item>
         <item name="android:textColor">#ff000000</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorPrimary">@color/colorPrimary</item>

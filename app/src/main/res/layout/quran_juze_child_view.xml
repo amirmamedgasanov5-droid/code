@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:background="@drawable/juze_states_shapes" android:paddingTop="5.0dip" android:paddingBottom="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/iconJuze" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/hisb_bold_main" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:layout_alignParentRight="true" android:layout_alignParentBottom="false" android:layout_centerVertical="true" />
-    <TextView android:textSize="14.0sp" android:typeface="serif" android:textColor="?themeQuranFragJuzeExChild" android:gravity="center" android:id="@id/tvJuze" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TextView" android:includeFontPadding="false" android:layout_centerInParent="true" style="?themeMainTextStyle" />
-</RelativeLayout>

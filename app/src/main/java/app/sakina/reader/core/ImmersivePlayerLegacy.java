@@ -715,16 +715,16 @@ public class ImmersivePlayerLegacy {
     }
 
     private void layouts() {
-        this.player_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.linLay_player_panel);
+        this.player_panel = (LinearLayout) ((Activity) this.ctx).findViewById(R.id.w_53f);
         this.player_panel.setVisibility(0);
     }
 
     private void Bottoms() {
-        this.btStop = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_stop);
-        this.btNext = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_next);
-        this.btBack = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_back);
-        this.btSettings = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_setting);
-        this.btPlayPause = (ImageView) ((Activity) this.ctx).findViewById(R.id.mp_play_pause);
+        this.btStop = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_7b5);
+        this.btNext = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_816);
+        this.btBack = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_7de);
+        this.btSettings = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_587);
+        this.btPlayPause = (ImageView) ((Activity) this.ctx).findViewById(R.id.w_785);
         this.btPlayPause.setOnClickListener(this.onPlayPauseClickListener);
         this.btStop.setOnClickListener(this.onStopClickListener);
         this.btNext.setOnClickListener(this.onNextClickListener);
@@ -738,7 +738,7 @@ public class ImmersivePlayerLegacy {
                 ImmersivePlayerLegacy.this.ctx.startActivity(intent);
             }
         });
-        ((ImageView) ((Activity) this.ctx).findViewById(R.id.text_switcher)).setOnClickListener(new View.OnClickListener() {
+        ((ImageView) ((Activity) this.ctx).findViewById(R.id.w_6e5)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 SharedPreferences.Editor edit = ImmersivePlayerLegacy.this.sPref.edit();

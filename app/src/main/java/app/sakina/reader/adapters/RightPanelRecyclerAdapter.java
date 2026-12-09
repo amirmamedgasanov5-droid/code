@@ -46,12 +46,12 @@ public class RightPanelRecyclerAdapter extends RecyclerView.Adapter<RecyclerView
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         viewGroup.getContext();
         if (i == 0) {
-            return new ListGroupViewHolder(((LayoutInflater) viewGroup.getContext().getSystemService("layout_inflater")).inflate(R.layout.listmix_rightpanel_group, viewGroup, false));
+            return new ListGroupViewHolder(((LayoutInflater) viewGroup.getContext().getSystemService("layout_inflater")).inflate(R.layout.ui_576, viewGroup, false));
         }
         if (i != 1) {
             return null;
         }
-        return new ListChildViewHolder(((LayoutInflater) viewGroup.getContext().getSystemService("layout_inflater")).inflate(R.layout.listmix_rightpanel_child, viewGroup, false));
+        return new ListChildViewHolder(((LayoutInflater) viewGroup.getContext().getSystemService("layout_inflater")).inflate(R.layout.ui_54a, viewGroup, false));
     }
 
     @Override
@@ -272,8 +272,8 @@ public class RightPanelRecyclerAdapter extends RecyclerView.Adapter<RecyclerView
 
         public ListGroupViewHolder(View view) {
             super(view);
-            this.header_title = (TextView) view.findViewById(R.id.header_title);
-            this.btn_expand_toggle = (ImageView) view.findViewById(R.id.btn_expand_toggle);
+            this.header_title = (TextView) view.findViewById(R.id.w_57a);
+            this.btn_expand_toggle = (ImageView) view.findViewById(R.id.w_556);
         }
     }
 
@@ -283,8 +283,8 @@ public class RightPanelRecyclerAdapter extends RecyclerView.Adapter<RecyclerView
 
         public ListChildViewHolder(View view) {
             super(view);
-            this.child_title = (TextView) view.findViewById(R.id.child_title);
-            this.iv_child = (ImageView) view.findViewById(R.id.child_icon);
+            this.child_title = (TextView) view.findViewById(R.id.w_6a4);
+            this.iv_child = (ImageView) view.findViewById(R.id.w_547);
         }
     }
 

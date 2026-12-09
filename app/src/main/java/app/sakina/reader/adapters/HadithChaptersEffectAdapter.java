@@ -32,7 +32,7 @@ public class HadithChaptersEffectAdapter extends RecyclerView.Adapter<HadithChap
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.hadis_list_item_chapter, viewGroup, false);
+        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_5cb, viewGroup, false);
         inflate.setBackgroundResource(this.mBackground);
         return new ViewHolder(inflate);
     }
@@ -75,9 +75,9 @@ public class HadithChaptersEffectAdapter extends RecyclerView.Adapter<HadithChap
                     return true;
                 }
             };
-            this.textNumber = (TextView) view.findViewById(R.id.tvChapNumber);
+            this.textNumber = (TextView) view.findViewById(R.id.w_772);
             this.textNumber.setTypeface(HadithChaptersEffectAdapter.this.tf);
-            this.textChapShort = (TextView) view.findViewById(R.id.tvChapShort);
+            this.textChapShort = (TextView) view.findViewById(R.id.w_6ec);
             this.textChapShort.setTypeface(HadithChaptersEffectAdapter.this.tf);
             view.setOnLongClickListener(this.longClickListener);
             view.setOnClickListener(this.clickListener);

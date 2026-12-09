@@ -69,7 +69,7 @@ public class HadithNawawiFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.common_recycle_list, viewGroup, false);
+        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.ui_553, viewGroup, false);
         this.nomerGlaviRus = getResources().getStringArray(R.array.hadis_rus_counter);
         this.nomerGlaviArab = getResources().getStringArray(R.array.hadis_arabic_counter);
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
@@ -87,25 +87,25 @@ public class HadithNawawiFragment extends Fragment {
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         switch (menuItem.getItemId()) {
-            case R.id.item_continue /* 2131296547 */:
+            case R.id.w_69a /* 2131296547 */:
                 FragmentActivity activity = getActivity();
                 getActivity();
                 startHadisAct(Integer.valueOf(activity.getSharedPreferences(NawawiHadithActivity.HADISI, 0).getInt("start_page_pos", 0)));
                 break;
-            case R.id.item_download_all_audio /* 2131296551 */:
+            case R.id.w_7ee /* 2131296551 */:
                 Intent intent = new Intent();
                 intent.setClass(getActivity(), DownloadBoxFragment.class);
                 intent.putExtra("openFrag", 4);
                 intent.putExtra("version", 4);
                 startActivity(intent);
                 break;
-            case R.id.item_mode_memorize /* 2131296565 */:
+            case R.id.w_7c6 /* 2131296565 */:
                 Intent intent2 = new Intent();
                 intent2.setClass(getActivity(), HadithPlayerActivity.class);
                 intent2.putExtra("page", 1);
                 getActivity().startActivity(intent2);
                 break;
-            case R.id.item_stars /* 2131296600 */:
+            case R.id.w_761 /* 2131296600 */:
                 if (getActivity() instanceof FragmentMenuActions) {
                     FragmentActivity activity2 = getActivity();
                     getActivity();
@@ -123,7 +123,7 @@ public class HadithNawawiFragment extends Fragment {
     @Override
     public void onPrepareOptionsMenu(Menu menu) {
         super.onPrepareOptionsMenu(menu);
-        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.action_search));
+        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.w_693));
         searchView.setSuggestionsAdapter(this.mAdapter);
         searchView.setIconifiedByDefault(false);
         searchView.setOnSuggestionListener(new SearchView.OnSuggestionListener() {

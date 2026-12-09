@@ -18,14 +18,14 @@ public class BasicTabsFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return layoutInflater.inflate(R.layout.zakladki_sliding_tabs_layout, viewGroup, false);
+        return layoutInflater.inflate(R.layout.ui_562, viewGroup, false);
     }
 
     @Override
     public void onViewCreated(View view, Bundle bundle) {
-        this.mViewPager = (ViewPager) view.findViewById(R.id.viewpager);
+        this.mViewPager = (ViewPager) view.findViewById(R.id.w_5a8);
         this.mViewPager.setAdapter(new SamplePagerAdapter());
-        this.mSlidingTabLayout = (SlidingTabLayout) view.findViewById(R.id.sliding_tabs);
+        this.mSlidingTabLayout = (SlidingTabLayout) view.findViewById(R.id.w_6d4);
         this.mSlidingTabLayout.setViewPager(this.mViewPager);
     }
 
@@ -50,9 +50,9 @@ public class BasicTabsFragment extends Fragment {
 
         @Override
         public Object instantiateItem(ViewGroup viewGroup, int i) {
-            View inflate = BasicTabsFragment.this.getActivity().getLayoutInflater().inflate(R.layout.krepost_main_text_sobirai, viewGroup, false);
+            View inflate = BasicTabsFragment.this.getActivity().getLayoutInflater().inflate(R.layout.ui_5c3, viewGroup, false);
             viewGroup.addView(inflate);
-            ((TextView) inflate.findViewById(R.id.tv_krrepost_chapter)).setText(String.valueOf(i + 1));
+            ((TextView) inflate.findViewById(R.id.w_73a)).setText(String.valueOf(i + 1));
             AppLog.i(BasicTabsFragment.LOG_TAG, "instantiateItem() [position: " + i + "]");
             return inflate;
         }

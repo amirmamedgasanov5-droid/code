@@ -35,7 +35,7 @@ public class AzkarImageRecyclerAdapter2 extends RecyclerView.Adapter<AzkarImageR
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.krepost_grid_item, viewGroup, false);
+        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_512, viewGroup, false);
         inflate.setBackgroundResource(this.mBackground);
         return new ViewHolder(inflate);
     }
@@ -57,8 +57,8 @@ public class AzkarImageRecyclerAdapter2 extends RecyclerView.Adapter<AzkarImageR
 
         public ViewHolder(View view) {
             super(view);
-            this.imageView = (ImageView) view.findViewById(R.id.iv_krepost_item);
-            this.textView = (TextView) view.findViewById(R.id.tv_krepost_item);
+            this.imageView = (ImageView) view.findViewById(R.id.w_84b);
+            this.textView = (TextView) view.findViewById(R.id.w_82d);
         }
     }
 }

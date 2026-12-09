@@ -76,17 +76,17 @@ public class HintAdapterList extends BaseAdapter {
     @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = this.lInflater.inflate(R.layout.hint_item_quran, viewGroup, false);
+            view = this.lInflater.inflate(R.layout.ui_55d, viewGroup, false);
         }
         final int i2 = this.ayaNum + i;
-        ((TextView) view.findViewById(R.id.tvNumber)).setText(this.suraNum + ":" + (i2 + 1));
-        ((ImageView) view.findViewById(R.id.ic_share)).setOnClickListener(new View.OnClickListener() {
+        ((TextView) view.findViewById(R.id.w_839)).setText(this.suraNum + ":" + (i2 + 1));
+        ((ImageView) view.findViewById(R.id.w_750)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view2) {
                 new SharingCopyQuran(HintAdapterList.this.ctx, new ModelShareQuran(HintAdapterList.this.suraNum, i2, HintAdapterList.this.suraKey, HintAdapterList.this.Arabic[i2], HintAdapterList.this.perevodKey, HintAdapterList.this.RUS[i2], HintAdapterList.this.tafsirKey, HintAdapterList.this.Tafsir[i2])).shareNow();
             }
         });
-        ((ImageView) view.findViewById(R.id.ic_bookmark)).setOnClickListener(new View.OnClickListener() {
+        ((ImageView) view.findViewById(R.id.w_5b4)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view2) {
                 Intent intent = new Intent();
@@ -96,24 +96,24 @@ public class HintAdapterList extends BaseAdapter {
                 HintAdapterList.this.ctx.startActivity(intent);
             }
         });
-        TextView textView = (TextView) view.findViewById(R.id.tvArabic);
+        TextView textView = (TextView) view.findViewById(R.id.w_596);
         textView.setText(Html.fromHtml(this.Arabic[i2]));
         textView.setTypeface(this.tfAr);
-        ((TextView) view.findViewById(R.id.tvPerevod)).setText(Html.fromHtml(this.RUS[i2]));
-        TextView textView2 = (TextView) view.findViewById(R.id.tvPerevod_2);
+        ((TextView) view.findViewById(R.id.w_511)).setText(Html.fromHtml(this.RUS[i2]));
+        TextView textView2 = (TextView) view.findViewById(R.id.w_6fe);
         textView2.setText(Html.fromHtml(this.RUS_2[i2]));
         textView2.setMovementMethod(LinkMovementMethod.getInstance());
-        RelativeLayout relativeLayout = (RelativeLayout) view.findViewById(R.id.rlDivider_2);
+        RelativeLayout relativeLayout = (RelativeLayout) view.findViewById(R.id.w_79e);
         if (this.Tafsir[i2].length() > 1) {
             relativeLayout.setVisibility(0);
-            TextView textView3 = (TextView) view.findViewById(R.id.tvTafsir);
+            TextView textView3 = (TextView) view.findViewById(R.id.w_84d);
             textView3.setText(Html.fromHtml(this.Tafsir[i2]));
             textView3.setMovementMethod(LinkMovementMethod.getInstance());
             textView3.setTypeface(this.tfTFS);
             textView3.setTextSize(23.0f);
         } else {
             relativeLayout.setVisibility(8);
-            ((TextView) view.findViewById(R.id.tvTafsir)).setText("");
+            ((TextView) view.findViewById(R.id.w_84d)).setText("");
         }
         return view;
     }

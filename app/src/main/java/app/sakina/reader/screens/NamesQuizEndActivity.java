@@ -27,10 +27,10 @@ public class NamesQuizEndActivity extends Activity {
             this.correctAnswers = 0;
             this.incorrectAnswers = 0;
         }
-        setContentView(R.layout.quiz_end_summary);
-        ((TextView) findViewById(R.id.quiz_end_correct_number)).setText(String.valueOf(this.correctAnswers));
-        ((TextView) findViewById(R.id.quiz_end_incorrect_number)).setText(String.valueOf(this.incorrectAnswers));
-        ((Button) findViewById(R.id.quiz_end_accept_button)).setOnClickListener(new View.OnClickListener() {
+        setContentView(R.layout.ui_5b5);
+        ((TextView) findViewById(R.id.w_859)).setText(String.valueOf(this.correctAnswers));
+        ((TextView) findViewById(R.id.w_7c1)).setText(String.valueOf(this.incorrectAnswers));
+        ((Button) findViewById(R.id.w_642)).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 NamesQuizEndActivity.this.finish();

@@ -47,11 +47,11 @@ public class MessageScreen extends FragmentActivity {
         String helloMsg;
         super.onCreate(bundle);
         activityWindowParams();
-        setContentView(R.layout.message);
+        setContentView(R.layout.ui_596);
         String stringExtra = getIntent().getStringExtra(RecitationService.CHTEC_NONE_NAME);
         boolean booleanExtra = getIntent().getBooleanExtra(FocusReadingListFragment.NICE_READ_FRAG, false);
         this.sPref = getSharedPreferences(MESSAGE, 0);
-        this.poslanie = (TextView) findViewById(R.id.tvMessage);
+        this.poslanie = (TextView) findViewById(R.id.w_7e8);
         this.poslanie.setTypeface(Typeface.createFromAsset(getAssets(), SettingsFonts.RU_FONT_15));
         this.poslanie.setMovementMethod(LinkMovementMethod.getInstance());
         if (booleanExtra) {

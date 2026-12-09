@@ -82,8 +82,8 @@ public class FavoritesQuranGroupsChapFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.stars_quran_list_expandable, viewGroup, false);
-        this.expandList = (ExpandableListView) inflate.findViewById(R.id.Stars_exp_list);
+        View inflate = layoutInflater.inflate(R.layout.ui_528, viewGroup, false);
+        this.expandList = (ExpandableListView) inflate.findViewById(R.id.w_7ed);
         HeaderForELV(layoutInflater);
         if (Build.VERSION.SDK_INT >= 21) {
             this.expandList.setNestedScrollingEnabled(true);
@@ -97,8 +97,8 @@ public class FavoritesQuranGroupsChapFragment extends Fragment {
     }
 
     private void HeaderForELV(LayoutInflater layoutInflater) {
-        View inflate = layoutInflater.inflate(R.layout.stars_quran_header_item, (ViewGroup) null);
-        this.head_tv = (TextView) inflate.findViewById(R.id.tv_lastpos_Names);
+        View inflate = layoutInflater.inflate(R.layout.ui_56d, (ViewGroup) null);
+        this.head_tv = (TextView) inflate.findViewById(R.id.w_731);
         inflate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -125,14 +125,14 @@ public class FavoritesQuranGroupsChapFragment extends Fragment {
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
         menuInflater.inflate(R.menu.stars_groups, menu);
-        menu.findItem(R.id.item_sorting_alphabet).setChecked(true);
+        menu.findItem(R.id.w_561).setChecked(true);
         super.onCreateOptionsMenu(menu, menuInflater);
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         switch (menuItem.getItemId()) {
-            case R.id.item_add_dua_db /* 2131296539 */:
+            case R.id.w_57d /* 2131296539 */:
                 if (this.bookmarksAdapter.get_Group_ID_by_name(BookmarksDb.TagsTable.ADD_DUA_TAG) != -1) {
                     new ToastBar(getActivity(), "Группа добавлена ранее");
                     return super.onOptionsItemSelected(menuItem);
@@ -157,7 +157,7 @@ public class FavoritesQuranGroupsChapFragment extends Fragment {
                     }
                 }).start();
                 break;
-            case R.id.item_add_rukia_db /* 2131296541 */:
+            case R.id.w_56f /* 2131296541 */:
                 if (this.bookmarksAdapter.get_Group_ID_by_name(BookmarksDb.TagsTable.ADD_RUKIA_TAG) != -1) {
                     new ToastBar(getActivity(), "Группа добавлена ранее");
                     return super.onOptionsItemSelected(menuItem);
@@ -182,13 +182,13 @@ public class FavoritesQuranGroupsChapFragment extends Fragment {
                     }
                 }).start();
                 break;
-            case R.id.item_add_tag /* 2131296543 */:
+            case R.id.w_540 /* 2131296543 */:
                 zhdemOtvetOfDialoga();
                 break;
-            case R.id.item_export_db /* 2131296556 */:
+            case R.id.w_52a /* 2131296556 */:
                 DbImportExport.exportDB(getActivity(), getActivity().getDatabasePath(BookmarksDb.DB_NAME).toString());
                 break;
-            case R.id.item_help /* 2131296559 */:
+            case R.id.w_777 /* 2131296559 */:
                 try {
                     startActivity(new Intent("android.intent.action.VIEW", Uri.parse("vnd.youtube://Nht0uK_c_rQ")));
                     break;
@@ -197,22 +197,22 @@ public class FavoritesQuranGroupsChapFragment extends Fragment {
                     startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://youtu.be/Nht0uK_c_rQ")));
                     break;
                 }
-            case R.id.item_import_db /* 2131296560 */:
+            case R.id.w_6a6 /* 2131296560 */:
                 showAlert_Dialog(null);
                 break;
-            case R.id.item_sorting_alphabet /* 2131296588 */:
+            case R.id.w_561 /* 2131296588 */:
                 menuItem.setChecked(true);
                 this.sorting_type = 2;
                 colapseAllGroups();
                 restartAdapter();
                 break;
-            case R.id.item_sorting_comment /* 2131296589 */:
+            case R.id.w_51c /* 2131296589 */:
                 menuItem.setChecked(true);
                 this.sorting_type = 4;
                 colapseAllGroups();
                 restartAdapter();
                 break;
-            case R.id.item_sorting_date /* 2131296590 */:
+            case R.id.w_6c4 /* 2131296590 */:
                 menuItem.setChecked(true);
                 this.sorting_type = 0;
                 colapseAllGroups();
@@ -264,8 +264,8 @@ public class FavoritesQuranGroupsChapFragment extends Fragment {
         FavoriteGroup stars_Group = this.fromDB_Data.get(packedPositionGroup);
         List<FavoriteChild> spisokChildov = stars_Group.getSpisokChildov();
         int itemId = menuItem.getItemId();
-        if (itemId != R.id.cntx_menu_group_update) {
-            if (itemId != R.id.cntx_menu_stars_delete) {
+        if (itemId != R.id.w_694) {
+            if (itemId != R.id.w_68d) {
                 return super.onContextItemSelected(menuItem);
             }
             if (packedPositionChild == -1) {

@@ -198,13 +198,13 @@ public class QuranMemorizeListAdapter extends BaseAdapter {
         ViewHolder viewHolder;
         Bitmap decodeFile;
         if (view == null) {
-            view = this.mInflater.inflate(R.layout.quran_zubri_list_item, (ViewGroup) null);
+            view = this.mInflater.inflate(R.layout.ui_59f, (ViewGroup) null);
             viewHolder = new ViewHolder();
-            viewHolder.Aya_Counter = (TextView) view.findViewById(R.id.tvCounter);
-            viewHolder.Aya_Number = (TextView) view.findViewById(R.id.tvChapNumber);
-            viewHolder.Aya_pic = (ImageView) view.findViewById(R.id.ivZubri);
-            viewHolder.Aya_Ar_TL = (TLabel) view.findViewById(R.id.tvArabicTL);
-            viewHolder.wordFrame = (FlowLayout) view.findViewById(R.id.linlay_words_frame);
+            viewHolder.Aya_Counter = (TextView) view.findViewById(R.id.w_5b2);
+            viewHolder.Aya_Number = (TextView) view.findViewById(R.id.w_772);
+            viewHolder.Aya_pic = (ImageView) view.findViewById(R.id.w_643);
+            viewHolder.Aya_Ar_TL = (TLabel) view.findViewById(R.id.w_5af);
+            viewHolder.wordFrame = (FlowLayout) view.findViewById(R.id.w_6e6);
             if (this.arabInCentre == 1) {
                 viewHolder.wordFrame.setChildSpacing(-65536);
                 RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) viewHolder.Aya_Ar_TL.getLayoutParams();
@@ -218,12 +218,12 @@ public class QuranMemorizeListAdapter extends BaseAdapter {
             viewHolder.Aya_Ar_TL.setTypeface(TypefaceManager.getTypeface(this.tFontID));
             viewHolder.Aya_Ar_TL.setExtraLineSpacing(this.intervalArabic);
             viewHolder.Aya_Ar_TL.setOnTouchListener(ssilkaTochTL);
-            viewHolder.Aya_Trans = (TextView) view.findViewById(R.id.tvTransliteration);
+            viewHolder.Aya_Trans = (TextView) view.findViewById(R.id.w_670);
             viewHolder.Aya_Trans.setTextColor(this.colorTrans);
             viewHolder.Aya_Trans.setTextSize(this.rzmTrans);
             viewHolder.Aya_Trans.setTypeface(this.shriftTrans);
             viewHolder.Aya_Trans.setLineSpacing(0.0f, this.intervalTrans);
-            viewHolder.Aya_Ru = (TextView) view.findViewById(R.id.tvPerevod);
+            viewHolder.Aya_Ru = (TextView) view.findViewById(R.id.w_511);
             viewHolder.Aya_Ru.setTextColor(this.colorPerevod);
             viewHolder.Aya_Ru.setTextSize(this.rzmPerevod);
             viewHolder.Aya_Ru.setTypeface(this.shriftPerevod);

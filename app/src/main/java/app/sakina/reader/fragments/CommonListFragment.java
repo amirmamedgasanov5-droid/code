@@ -55,7 +55,7 @@ public class CommonListFragment extends Fragment implements AdapterClickListener
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return layoutInflater.inflate(R.layout.common_recycle_list, viewGroup, false);
+        return layoutInflater.inflate(R.layout.ui_553, viewGroup, false);
     }
 
     @Override

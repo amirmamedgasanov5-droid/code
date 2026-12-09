@@ -49,7 +49,7 @@ public class HadithMemorizeListFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return layoutInflater.inflate(R.layout.hadis_zubri_main, viewGroup, false);
+        return layoutInflater.inflate(R.layout.ui_5c7, viewGroup, false);
     }
 
     @Override
@@ -65,9 +65,9 @@ public class HadithMemorizeListFragment extends Fragment {
             for (int i = 0; i < this.hadis.length / 3; i++) {
                 this.hadisLIST.add(new CounterItem());
             }
-            ListView listView = (ListView) view.findViewById(R.id.lvMain);
+            ListView listView = (ListView) view.findViewById(R.id.w_529);
             AppLog.d(BookmarksDb.LOG_TAG, "StarsNamesFragment дал адрес - " + getTag());
-            AppLog.d(BookmarksDb.LOG_TAG, "StarsNamesFragment дал адрес - " + getTag() + " Pager " + R.id.common_pager);
+            AppLog.d(BookmarksDb.LOG_TAG, "StarsNamesFragment дал адрес - " + getTag() + " Pager " + R.id.w_515);
             HadithMemorizeListAdapter hadisNaizustListAdapter = new HadithMemorizeListAdapter(getActivity(), this.hadis, this.hadisLIST);
             this.play = new HadithPlayer(getActivity(), view, hadisNaizustListAdapter, this.pageNum, this.hadisLIST);
             listView.setAdapter((ListAdapter) hadisNaizustListAdapter);

@@ -28,14 +28,14 @@ public class SingleBoxFragment extends AppCompatActivity {
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.frag_one_box);
+        setContentView(R.layout.ui_5be);
         getWindow().setFlags(1024, 1024);
         Intent intent = getIntent();
         String stringExtra = intent.getStringExtra("fragShow");
         this.otKogoPrishol = intent.getStringExtra(StartQuranMode.WHAT_QURAN_KEY);
-        this.coordinLay = (CoordinatorLayout) findViewById(R.id.CoordBaseLayout);
-        this.appBarLayout = (AppBarLayout) findViewById(R.id.app_bar);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
+        this.coordinLay = (CoordinatorLayout) findViewById(R.id.w_657);
+        this.appBarLayout = (AppBarLayout) findViewById(R.id.w_7bc);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
         this.toolbar.setTitle("Группы");
         setSupportActionBar(this.toolbar);
         if (bundle == null) {
@@ -56,35 +56,35 @@ public class SingleBoxFragment extends AppCompatActivity {
         DialogChooseTextAndDownload dialogChooseTextAndDownload = new DialogChooseTextAndDownload();
         dialogChooseTextAndDownload.setArguments(bundle);
         this.fTrans = getSupportFragmentManager().beginTransaction();
-        this.fTrans.add(R.id.frgmBox, dialogChooseTextAndDownload);
+        this.fTrans.add(R.id.w_759, dialogChooseTextAndDownload);
         this.fTrans.commit();
     }
 
     private void showFrag_1() {
         SavedTabsColorsFragment zakladkiTabsColorsFragment = new SavedTabsColorsFragment();
         this.fTrans = getSupportFragmentManager().beginTransaction();
-        this.fTrans.add(R.id.frgmBox, zakladkiTabsColorsFragment);
+        this.fTrans.add(R.id.w_759, zakladkiTabsColorsFragment);
         this.fTrans.commit();
     }
 
     private void showFrag_2() {
         FavoritesQuranGroupsChapFragment starsQuranGroupsChapFragment = new FavoritesQuranGroupsChapFragment();
         this.fTrans = getSupportFragmentManager().beginTransaction();
-        this.fTrans.add(R.id.frgmBox, starsQuranGroupsChapFragment);
+        this.fTrans.add(R.id.w_759, starsQuranGroupsChapFragment);
         this.fTrans.commit();
     }
 
     private void showFrag_OldStars() {
         FavoritesQuranPageFragment starsQuranPageFragment = new FavoritesQuranPageFragment();
         this.fTrans = getSupportFragmentManager().beginTransaction();
-        this.fTrans.add(R.id.frgmBox, starsQuranPageFragment);
+        this.fTrans.add(R.id.w_759, starsQuranPageFragment);
         this.fTrans.commit();
     }
 
     private void showFrag_Find() {
         FindFragment findFrag = new FindFragment();
         this.fTrans = getSupportFragmentManager().beginTransaction();
-        this.fTrans.add(R.id.frgmBox, findFrag);
+        this.fTrans.add(R.id.w_759, findFrag);
         this.fTrans.commit();
     }
 }

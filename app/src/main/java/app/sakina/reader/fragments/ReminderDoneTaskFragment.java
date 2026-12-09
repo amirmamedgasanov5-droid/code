@@ -34,8 +34,8 @@ public class ReminderDoneTaskFragment extends ReminderTaskFragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.reminder_done_task, viewGroup, false);
-        this.recyclerView = (RecyclerView) inflate.findViewById(R.id.rvDoneTasks);
+        View inflate = layoutInflater.inflate(R.layout.ui_59a, viewGroup, false);
+        this.recyclerView = (RecyclerView) inflate.findViewById(R.id.w_5f3);
         this.layoutManager = new LinearLayoutManager(getActivity());
         this.recyclerView.setLayoutManager(this.layoutManager);
         this.adapter = new ReminderArchiveTaskAdapter(this);

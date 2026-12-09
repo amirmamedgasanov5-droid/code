@@ -70,9 +70,9 @@ public class JuzExpandableListAdapter extends BaseExpandableListAdapter {
     @Override
     public View getGroupView(int i, boolean z, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(R.layout.juze_group_view, (ViewGroup) null);
+            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(R.layout.ui_566, (ViewGroup) null);
         }
-        ((TextView) view.findViewById(R.id.textGroup)).setText("Джуз " + (i + 1));
+        ((TextView) view.findViewById(R.id.w_5cb)).setText("Джуз " + (i + 1));
         return view;
     }
 
@@ -91,11 +91,11 @@ public class JuzExpandableListAdapter extends BaseExpandableListAdapter {
         JuzChild juze_Child = (JuzChild) getChild(i, i2);
         LayoutInflater layoutInflater = (LayoutInflater) this.mContext.getSystemService("layout_inflater");
         if (view == null) {
-            view = layoutInflater.inflate(R.layout.juze_child_view, (ViewGroup) null);
+            view = layoutInflater.inflate(R.layout.ui_5a6, (ViewGroup) null);
             viewHolder = new ViewHolder();
-            viewHolder.txtTitle = (TextView) view.findViewById(R.id.tvJuze);
-            viewHolder.txtName = (TextView) view.findViewById(R.id.tvJuzeName);
-            viewHolder.imageView = (ImageView) view.findViewById(R.id.iconJuze);
+            viewHolder.txtTitle = (TextView) view.findViewById(R.id.w_664);
+            viewHolder.txtName = (TextView) view.findViewById(R.id.w_82a);
+            viewHolder.imageView = (ImageView) view.findViewById(R.id.w_758);
             view.setTag(viewHolder);
         } else {
             viewHolder = (ViewHolder) view.getTag();

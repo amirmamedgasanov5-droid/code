@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:id="@id/frgmBox" android:background="@drawable/back_15" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="23.0dip" android:layout_marginBottom="21.0dip"
-  xmlns:android="http://schemas.android.com/apk/res/android" />

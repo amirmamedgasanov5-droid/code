@@ -21,11 +21,11 @@ public class BoxPagerActivity extends FragmentActivity {
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.common_main_pager);
+        setContentView(R.layout.ui_5d0);
         getWindow().setFlags(1024, 1024);
         int intExtra = getIntent().getIntExtra("openFragment", 0);
         this.mAdapter = new MyAdapter(getSupportFragmentManager());
-        this.mPager = (ViewPager) findViewById(R.id.common_pager);
+        this.mPager = (ViewPager) findViewById(R.id.w_515);
         this.mPager.setAdapter(this.mAdapter);
         this.mPager.setCurrentItem(intExtra);
     }

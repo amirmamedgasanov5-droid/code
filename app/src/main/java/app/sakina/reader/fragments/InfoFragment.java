@@ -18,7 +18,7 @@ public class InfoFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.infa_one_fragment, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_5c4, viewGroup, false);
         Bundle arguments = getArguments();
         if (arguments != null) {
             displayValues(inflate, arguments.getString(ZAGOLOVOK), arguments.getString("descriptions"), arguments.getInt("top image"));
@@ -27,9 +27,9 @@ public class InfoFragment extends Fragment {
     }
 
     private void displayValues(View view, String str, String str2, int i) {
-        TextView textView = (TextView) view.findViewById(R.id.infaTitle);
-        TextView textView2 = (TextView) view.findViewById(R.id.infaDescription);
-        ImageView imageView = (ImageView) view.findViewById(R.id.infaTopImage);
+        TextView textView = (TextView) view.findViewById(R.id.w_740);
+        TextView textView2 = (TextView) view.findViewById(R.id.w_7e9);
+        ImageView imageView = (ImageView) view.findViewById(R.id.w_719);
         textView.setText(str);
         textView2.setText(Html.fromHtml(str2));
         textView2.setMovementMethod(LinkMovementMethod.getInstance());

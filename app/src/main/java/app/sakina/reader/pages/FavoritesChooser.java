@@ -47,24 +47,24 @@ public class FavoritesChooser extends Fragment {
             starsChooser.fTrans = starsChooser.getChildFragmentManager().beginTransaction();
             SharedPreferences.Editor edit = FavoritesChooser.this.sPref.edit();
             switch (view.getId()) {
-                case R.id.btnStarHadisi /* 2131296379 */:
+                case R.id.w_520 /* 2131296379 */:
                     FavoritesChooser.this.uiHadisi();
-                    FavoritesChooser.this.fTrans.replace(R.id.frgmCont, FavoritesChooser.this.fragStarsHadisi);
+                    FavoritesChooser.this.fTrans.replace(R.id.w_6b0, FavoritesChooser.this.fragStarsHadisi);
                     edit.putInt("starsLastMenuInBox", 4);
                     break;
-                case R.id.btnStarImena /* 2131296380 */:
+                case R.id.w_69c /* 2131296380 */:
                     FavoritesChooser.this.uiImena();
-                    FavoritesChooser.this.fTrans.replace(R.id.frgmCont, FavoritesChooser.this.fragStarsNames);
+                    FavoritesChooser.this.fTrans.replace(R.id.w_6b0, FavoritesChooser.this.fragStarsNames);
                     edit.putInt("starsLastMenuInBox", 3);
                     break;
-                case R.id.btnStarKrepost /* 2131296381 */:
+                case R.id.w_649 /* 2131296381 */:
                     FavoritesChooser.this.uiKrepost();
-                    FavoritesChooser.this.fTrans.replace(R.id.frgmCont, FavoritesChooser.this.fragStrarsKrepost);
+                    FavoritesChooser.this.fTrans.replace(R.id.w_6b0, FavoritesChooser.this.fragStrarsKrepost);
                     edit.putInt("starsLastMenuInBox", 2);
                     break;
-                case R.id.btnStarQuran /* 2131296382 */:
+                case R.id.w_598 /* 2131296382 */:
                     FavoritesChooser.this.uiQuran();
-                    FavoritesChooser.this.fTrans.replace(R.id.frgmCont, FavoritesChooser.this.fragStarsQGroups);
+                    FavoritesChooser.this.fTrans.replace(R.id.w_6b0, FavoritesChooser.this.fragStarsQGroups);
                     edit.putInt("starsLastMenuInBox", 1);
                     break;
             }
@@ -87,7 +87,7 @@ public class FavoritesChooser extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.stars_box, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_591, viewGroup, false);
         FragmentActivity activity = getActivity();
         getActivity();
         this.sPref = activity.getSharedPreferences(ArticlePageActivity.COMMON, 0);
@@ -97,10 +97,10 @@ public class FavoritesChooser extends Fragment {
         this.fragStarsNames = new FavoritesNamesFragment();
         this.fragStarsHadisi = new FavoritesHadithFragment();
         this.tf = Typeface.createFromAsset(getActivity().getAssets(), SettingsFonts.RU_FONT_15);
-        this.btQuran = (Button) inflate.findViewById(R.id.btnStarQuran);
-        this.btKrepost = (Button) inflate.findViewById(R.id.btnStarKrepost);
-        this.btImena = (Button) inflate.findViewById(R.id.btnStarImena);
-        this.btHadisi = (Button) inflate.findViewById(R.id.btnStarHadisi);
+        this.btQuran = (Button) inflate.findViewById(R.id.w_598);
+        this.btKrepost = (Button) inflate.findViewById(R.id.w_649);
+        this.btImena = (Button) inflate.findViewById(R.id.w_69c);
+        this.btHadisi = (Button) inflate.findViewById(R.id.w_520);
         this.normalStateBackStyle = AzkarChooser.themeAttributeToColor(R.attr.themeBoxFragChooserBackDraw_normal, getActivity(), R.drawable.krepost_groups_bottom_states);
         this.pressedStateBackStyle = AzkarChooser.themeAttributeToColor(R.attr.themeBoxFragChooserBackDraw_pressed, getActivity(), R.drawable.krepost_groups_text_bottom_state_pressed);
         setButtomData(this.btQuran);
@@ -122,16 +122,16 @@ public class FavoritesChooser extends Fragment {
         int i = this.sPref.getInt("starsLastMenuInBox", 1);
         if (i == 1) {
             uiQuran();
-            this.fTrans.replace(R.id.frgmCont, this.fragStarsQGroups);
+            this.fTrans.replace(R.id.w_6b0, this.fragStarsQGroups);
         } else if (i == 2) {
-            this.fTrans.replace(R.id.frgmCont, this.fragStrarsKrepost);
+            this.fTrans.replace(R.id.w_6b0, this.fragStrarsKrepost);
             uiKrepost();
         } else if (i == 3) {
             uiImena();
-            this.fTrans.replace(R.id.frgmCont, this.fragStarsNames);
+            this.fTrans.replace(R.id.w_6b0, this.fragStarsNames);
         } else if (i == 4) {
             uiHadisi();
-            this.fTrans.replace(R.id.frgmCont, this.fragStarsHadisi);
+            this.fTrans.replace(R.id.w_6b0, this.fragStarsHadisi);
         }
         this.fTrans.commit();
     }

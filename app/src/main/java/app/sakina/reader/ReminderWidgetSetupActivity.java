@@ -34,22 +34,22 @@ public class ReminderWidgetSetupActivity extends Activity {
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             ReminderWidgetSetupActivity widgetConfigureActivity = ReminderWidgetSetupActivity.this;
             switch (i) {
-                case R.id.radioAskarStars /* 2131296828 */:
+                case R.id.w_557 /* 2131296828 */:
                     ReminderWidgetSetupActivity.saveTextVerPref(widgetConfigureActivity, widgetConfigureActivity.mAppWidgetId, ReminderWidget.WG_AZKAR_STAR);
                     break;
-                case R.id.radioHijra /* 2131296844 */:
+                case R.id.w_60b /* 2131296844 */:
                     ReminderWidgetSetupActivity.saveTextVerPref(widgetConfigureActivity, widgetConfigureActivity.mAppWidgetId, ReminderWidget.WG_HIJRA);
                     break;
-                case R.id.radioNames /* 2131296845 */:
+                case R.id.w_6f6 /* 2131296845 */:
                     ReminderWidgetSetupActivity.saveTextVerPref(widgetConfigureActivity, widgetConfigureActivity.mAppWidgetId, ReminderWidget.WG_NAMES);
                     break;
-                case R.id.radioStars /* 2131296847 */:
+                case R.id.w_798 /* 2131296847 */:
                     ReminderWidgetSetupActivity.saveTextVerPref(widgetConfigureActivity, widgetConfigureActivity.mAppWidgetId, ReminderWidget.WG_QURAN_STARS);
                     break;
-                case R.id.radioTranslate /* 2131296850 */:
+                case R.id.w_535 /* 2131296850 */:
                     ReminderWidgetSetupActivity.saveTextVerPref(widgetConfigureActivity, widgetConfigureActivity.mAppWidgetId, ReminderWidget.WG_QURAN);
                     break;
-                case R.id.radioUlama /* 2131296851 */:
+                case R.id.w_610 /* 2131296851 */:
                     ReminderWidgetSetupActivity.saveTextVerPref(widgetConfigureActivity, widgetConfigureActivity.mAppWidgetId, ReminderWidget.WG_ULYAMA);
                     break;
             }
@@ -72,11 +72,11 @@ public class ReminderWidgetSetupActivity extends Activity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setResult(0);
-        setContentView(R.layout.reminder_widget_configure);
-        findViewById(R.id.add_button).setOnClickListener(this.addWidgetClick);
-        this.rb = (RadioGroup) findViewById(R.id.rgWidget_choose);
+        setContentView(R.layout.ui_548);
+        findViewById(R.id.w_704).setOnClickListener(this.addWidgetClick);
+        this.rb = (RadioGroup) findViewById(R.id.w_648);
         this.rb.setOnCheckedChangeListener(this.radioGroupListner);
-        this.spinBack = (Spinner) findViewById(R.id.spinnerWidBack);
+        this.spinBack = (Spinner) findViewById(R.id.w_77c);
         this.spinBack.setOnItemSelectedListener(this.spinBackClick);
         Bundle extras = getIntent().getExtras();
         if (extras != null) {

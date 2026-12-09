@@ -55,7 +55,7 @@ public class QuranGroupsListFragment extends Fragment implements AdapterClickLis
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return layoutInflater.inflate(R.layout.quran_groups_recycle_content, viewGroup, false);
+        return layoutInflater.inflate(R.layout.ui_587, viewGroup, false);
     }
 
     @Override
@@ -73,7 +73,7 @@ public class QuranGroupsListFragment extends Fragment implements AdapterClickLis
             if (this.deti.size() > 0) {
                 AppLog.d(BookmarksDb.LOG_TAG, "Tag, Сура:Аят= " + this.deti.get(0).getSuraNum() + UtilsTime.PROBEL + this.deti.get(0).getAyaNum());
             }
-            this.rvList = (RecyclerView) view.findViewById(R.id.recyclerView);
+            this.rvList = (RecyclerView) view.findViewById(R.id.w_625);
             setupRecyclerView(this.rvList);
         }
     }
@@ -116,7 +116,7 @@ public class QuranGroupsListFragment extends Fragment implements AdapterClickLis
 
     @Override
     public void simpleClick(int i, View view) {
-        if (view.getId() == R.id.iv_menu) {
+        if (view.getId() == R.id.w_6b4) {
             ((BookmarksTransDataInterface) getActivity()).editDBaction(i);
         } else {
             ((BookmarksTransDataInterface) getActivity()).simleToch(this.pageNum, i);

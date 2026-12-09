@@ -27,12 +27,12 @@ public class DialogShareRange extends BottomSheetDialogFragment implements View.
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Выберите аяты");
-        View inflate = layoutInflater.inflate(R.layout.dialog_range_share, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_558, viewGroup, false);
         Bundle arguments = getArguments();
         int i = arguments.getInt(SURA_NUM, 1);
         int i2 = arguments.getInt(AYA_NUM, 1);
         int[] kol_aya_v_surah = QuranTextProvider.getInstance(getActivity()).getKol_aya_v_surah();
-        MultiSlider multiSlider = (MultiSlider) inflate.findViewById(R.id.range_slider5);
+        MultiSlider multiSlider = (MultiSlider) inflate.findViewById(R.id.w_75f);
         multiSlider.setMax(kol_aya_v_surah[i - 1]);
         multiSlider.getThumb(0).setValue(i2);
         multiSlider.getThumb(1).setValue(i2);

@@ -117,10 +117,10 @@ public class NamesActivity extends AppCompatActivity implements View.OnClickList
         if (Build.VERSION.SDK_INT >= 21) {
             getWindow().setNavigationBarColor(ContextCompat.getColor(this, R.color.aslan_theme_color));
         }
-        setContentView(R.layout.names_base);
-        this.drawer_layout = (DrawerLayout) findViewById(R.id.drawer_layout);
-        this.appBarLayout = (AppBarLayout) findViewById(R.id.app_bar);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
+        setContentView(R.layout.ui_568);
+        this.drawer_layout = (DrawerLayout) findViewById(R.id.w_590);
+        this.appBarLayout = (AppBarLayout) findViewById(R.id.w_7bc);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
         setSupportActionBar(this.toolbar);
         this.sPref = getSharedPreferences(NAMES, 0);
         perviiPuskCheck();
@@ -132,21 +132,21 @@ public class NamesActivity extends AppCompatActivity implements View.OnClickList
         this.namesRussia = resources.getStringArray(R.array.namesofGod_rus);
         this.namesTrascript = resources.getStringArray(R.array.namesofGod_transcript);
         this.namesAdapter = new NamesPageObjectAdapter(this, this.namesInOnePage_resid, this.namesArabic, this.namesRussia, this.namesTrascript);
-        this.mViewPager = (ViewPager) findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) findViewById(R.id.w_515);
         this.mViewPager.setAdapter(this.namesAdapter);
         this.mViewPager.setCurrentItem(this.curentPagePos);
         slushaemPager(this.mViewPager);
         this.sPref.registerOnSharedPreferenceChangeListener(this);
         savePagerPosition(this.curentPagePos);
-        this.playerPanel = (RelativeLayout) findViewById(R.id.player_panel);
+        this.playerPanel = (RelativeLayout) findViewById(R.id.w_7c8);
         this.playerPanel.setVisibility(8);
-        this.loadingPanel = (LinearLayout) findViewById(R.id.linLay_loading_panel);
-        this.progressDownloadBar = (ProgressBar) findViewById(R.id.progressBarLoading);
-        this.playerSeekBar = (SeekBar) findViewById(R.id.seekBar);
+        this.loadingPanel = (LinearLayout) findViewById(R.id.w_61d);
+        this.progressDownloadBar = (ProgressBar) findViewById(R.id.w_70f);
+        this.playerSeekBar = (SeekBar) findViewById(R.id.w_570);
         this.playerSeekBar.setOnSeekBarChangeListener(this);
-        this.ivPlay = (ImageView) findViewById(R.id.ivPlay);
-        this.ivRepeat = (ImageView) findViewById(R.id.ivRepeat);
-        this.ivPlayerKill = (ImageView) findViewById(R.id.ivKill);
+        this.ivPlay = (ImageView) findViewById(R.id.w_52f);
+        this.ivRepeat = (ImageView) findViewById(R.id.w_516);
+        this.ivPlayerKill = (ImageView) findViewById(R.id.w_542);
         this.ivPlayerKill.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -171,7 +171,7 @@ public class NamesActivity extends AppCompatActivity implements View.OnClickList
     }
 
     private void bokovayaPanel() {
-        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.w_590);
         this.toggle = new ActionBarDrawerToggle(this, this.mBokovoiLayout, this.toolbar, R.string.drawer_open, R.string.drawer_close) {
             @Override
             public void onDrawerClosed(View view) {
@@ -211,35 +211,35 @@ public class NamesActivity extends AppCompatActivity implements View.OnClickList
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         Intent intent = new Intent();
         switch (menuItem.getItemId()) {
-            case R.id.item_add_reminder /* 2131296540 */:
+            case R.id.w_769 /* 2131296540 */:
                 sddReminder(this.mViewPager.getCurrentItem());
                 break;
-            case R.id.item_download_all_audio /* 2131296551 */:
+            case R.id.w_7ee /* 2131296551 */:
                 intent.setClass(this, DownloadBoxFragment.class);
                 intent.putExtra("openFrag", 4);
                 intent.putExtra("version", 3);
                 startActivity(intent);
                 break;
-            case R.id.item_names_from_assaadi /* 2131296566 */:
+            case R.id.w_5ce /* 2131296566 */:
                 intent.setClass(this, ArticlePageActivity.class);
                 intent.putExtra("page", 0);
                 intent.putExtra("glavi", R.array.tolkovanie_names_chap);
                 intent.putExtra("id_res_names", R.array.tolkovanie_names_res_cont_names);
                 startActivity(intent);
                 break;
-            case R.id.item_prefer_back /* 2131296575 */:
+            case R.id.w_716 /* 2131296575 */:
                 intent.setClass(this, QuickBackgroundActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, NAMES);
                 startActivity(intent);
                 break;
-            case R.id.item_prefer_text /* 2131296577 */:
+            case R.id.w_54d /* 2131296577 */:
                 intent.setClass(this, QuickFontsActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, NAMES);
                 intent.putExtra(QuickFontsActivity.TITLES_SHORT, imenaSHORT);
                 intent.putExtra(QuickFontsActivity.TITLES_FULL, imenaFULL);
                 startActivity(intent);
                 break;
-            case R.id.item_share_prog /* 2131296584 */:
+            case R.id.w_706 /* 2131296584 */:
                 SharingCommon.shareAPP(this);
                 break;
         }
@@ -418,13 +418,13 @@ public class NamesActivity extends AppCompatActivity implements View.OnClickList
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.fab_1 /* 2131296487 */:
+            case R.id.w_63a /* 2131296487 */:
                 this.starsConf.addOrRemoveStar(this.mViewPager.getCurrentItem());
                 break;
-            case R.id.fab_2 /* 2131296488 */:
+            case R.id.w_615 /* 2131296488 */:
                 this.fonts_thems.dayNightSwitch();
                 break;
-            case R.id.fab_3 /* 2131296489 */:
+            case R.id.w_577 /* 2131296489 */:
                 actionPlayButtom();
                 break;
         }

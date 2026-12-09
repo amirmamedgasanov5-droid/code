@@ -121,22 +121,22 @@ public class DialogSoundEffects extends AppCompatDialogFragment implements View.
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("FX - Аудио эффекты");
-        View inflate = layoutInflater.inflate(R.layout.dialog_sound_effects, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_53f, viewGroup, false);
         this.prishol_Ot = getArguments().getString(StartQuranMode.WHAT_QURAN_KEY, ListRecitationController.PREF_AUDIO_LISTMiX);
         this.sPref = getActivity().getSharedPreferences(this.prishol_Ot, 0);
         if (!this.sPref.getBoolean("isFX_MorePref", false)) {
-            ((ScrollView) inflate.findViewById(R.id.morePref)).setVisibility(8);
+            ((ScrollView) inflate.findViewById(R.id.w_5eb)).setVisibility(8);
         }
-        this.linlayEqualizer = (LinearLayout) inflate.findViewById(R.id.llEqualizer);
-        this.linLayReverQuran = (LinearLayout) inflate.findViewById(R.id.llreverQuran);
+        this.linlayEqualizer = (LinearLayout) inflate.findViewById(R.id.w_66c);
+        this.linLayReverQuran = (LinearLayout) inflate.findViewById(R.id.w_519);
         this.isReverbQuranAll = this.sPref.getBoolean(FX_QURAN_REVERB_ON_OFF_ALL, false);
         this.isReverbQuranEnd = this.sPref.getBoolean(FX_QURAN_REVERB_ON_OFF_END, false);
         this.isReverbBindSession = this.sPref.getBoolean(FX_REVERB_BIND_SESSION, false);
         this.isVirtualization = this.sPref.getBoolean(FX_VIRTUALIZER_ON_OFF_QUARN, false);
         this.isEqualazing = this.sPref.getBoolean(FX_EQUALIZER_ON_OFF_QURAN, false);
-        this.radioArabic = (RadioButton) inflate.findViewById(R.id.radioArabic);
-        this.radioPerevod = (RadioButton) inflate.findViewById(R.id.radioPerevod);
-        this.radioTrans = (RadioButton) inflate.findViewById(R.id.radioTrans);
+        this.radioArabic = (RadioButton) inflate.findViewById(R.id.w_78a);
+        this.radioPerevod = (RadioButton) inflate.findViewById(R.id.w_5d2);
+        this.radioTrans = (RadioButton) inflate.findViewById(R.id.w_51f);
         setupEqualizerFxAndUI();
         this.radioArabic.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -178,7 +178,7 @@ public class DialogSoundEffects extends AppCompatDialogFragment implements View.
                 }
             }
         });
-        this.cbRvrbAll = (CheckBox) inflate.findViewById(R.id.cbReverbationALL);
+        this.cbRvrbAll = (CheckBox) inflate.findViewById(R.id.w_78d);
         this.cbRvrbAll.setChecked(this.isReverbQuranAll);
         this.cbRvrbAll.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -196,7 +196,7 @@ public class DialogSoundEffects extends AppCompatDialogFragment implements View.
                 edit.apply();
             }
         });
-        this.cbRvrbEnd = (CheckBox) inflate.findViewById(R.id.cbReverbationEND);
+        this.cbRvrbEnd = (CheckBox) inflate.findViewById(R.id.w_78c);
         this.cbRvrbEnd.setChecked(this.isReverbQuranEnd);
         this.cbRvrbEnd.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -212,7 +212,7 @@ public class DialogSoundEffects extends AppCompatDialogFragment implements View.
                 edit.apply();
             }
         });
-        this.cbEqualizerCommon = (CheckBox) inflate.findViewById(R.id.cbEqualizer);
+        this.cbEqualizerCommon = (CheckBox) inflate.findViewById(R.id.w_5ea);
         this.cbEqualizerCommon.setChecked(this.isEqualazing);
         this.cbEqualizerCommon.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -223,7 +223,7 @@ public class DialogSoundEffects extends AppCompatDialogFragment implements View.
                 edit.apply();
             }
         });
-        this.cbVirtuCommon = (CheckBox) inflate.findViewById(R.id.cbVirtual);
+        this.cbVirtuCommon = (CheckBox) inflate.findViewById(R.id.w_582);
         this.cbVirtuCommon.setChecked(this.isVirtualization);
         this.cbVirtuCommon.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -234,7 +234,7 @@ public class DialogSoundEffects extends AppCompatDialogFragment implements View.
                 edit.apply();
             }
         });
-        this.cbBindSessionId = (CheckBox) inflate.findViewById(R.id.cbMpSessionId);
+        this.cbBindSessionId = (CheckBox) inflate.findViewById(R.id.w_589);
         this.cbBindSessionId.setChecked(this.isReverbBindSession);
         this.cbBindSessionId.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -244,21 +244,21 @@ public class DialogSoundEffects extends AppCompatDialogFragment implements View.
                 edit.apply();
             }
         });
-        this.sbVirtuStrength = (SeekBar) inflate.findViewById(R.id.sbVirtu);
-        this.sbFX_AUX_Volume = (SeekBar) inflate.findViewById(R.id.sbAuxValue);
-        this.sbHiFiltr = (SeekBar) inflate.findViewById(R.id.sbHiFiltr);
-        this.sbDecayTime = (SeekBar) inflate.findViewById(R.id.sbDecayTime);
-        this.sbDensity = (SeekBar) inflate.findViewById(R.id.sbDensity);
-        this.sbRoom = (SeekBar) inflate.findViewById(R.id.sbRoom);
-        this.sbDiffusion = (SeekBar) inflate.findViewById(R.id.sbDiffusion);
-        this.sbReflectionsLevel = (SeekBar) inflate.findViewById(R.id.sbReflectionsLevel);
-        this.sbReflectionsDelay = (SeekBar) inflate.findViewById(R.id.sbReflectionsDelay);
-        this.sbReverLevel = (SeekBar) inflate.findViewById(R.id.sbReverLevel);
-        this.sbReverDelay = (SeekBar) inflate.findViewById(R.id.sbReverDelay);
+        this.sbVirtuStrength = (SeekBar) inflate.findViewById(R.id.w_522);
+        this.sbFX_AUX_Volume = (SeekBar) inflate.findViewById(R.id.w_521);
+        this.sbHiFiltr = (SeekBar) inflate.findViewById(R.id.w_626);
+        this.sbDecayTime = (SeekBar) inflate.findViewById(R.id.w_70a);
+        this.sbDensity = (SeekBar) inflate.findViewById(R.id.w_76d);
+        this.sbRoom = (SeekBar) inflate.findViewById(R.id.w_551);
+        this.sbDiffusion = (SeekBar) inflate.findViewById(R.id.w_735);
+        this.sbReflectionsLevel = (SeekBar) inflate.findViewById(R.id.w_57b);
+        this.sbReflectionsDelay = (SeekBar) inflate.findViewById(R.id.w_7ef);
+        this.sbReverLevel = (SeekBar) inflate.findViewById(R.id.w_583);
+        this.sbReverDelay = (SeekBar) inflate.findViewById(R.id.w_5fa);
         this.sbRoom.setEnabled(this.isReverbQuranAll);
         this.sbFX_AUX_Volume.setEnabled(this.isReverbQuranAll);
         this.sbVirtuStrength.setEnabled(this.isVirtualization);
-        ((Button) inflate.findViewById(R.id.btnUpdate)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.w_573)).setOnClickListener(this);
         this.virtu_strength = this.sPref.getInt(this.fx_virtualizer_strength_univers, VRTL_DEF_VALUES[0]);
         this.fx_Aux_Level = this.sPref.getFloat(FX_AUX_FX_LEVEL, RVB_DEF_VALUES[0]);
         this.hi_filtr = this.sPref.getInt(FX_HI_FILTR, RVB_DEF_VALUES[1]);

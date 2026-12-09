@@ -108,12 +108,12 @@ public class TextPageActivity extends AppCompatActivity implements SharedPrefere
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
-        setContentView(R.layout.quran_main_pager_appcombat);
-        this.appBar = (AppBarLayout) findViewById(R.id.app_bar);
-        this.collapsingToolbarLayout = (CollapsingToolbarLayout) findViewById(R.id.collapsing_toolbar);
-        this.coordinLay = (CoordinatorLayout) findViewById(R.id.CoordBaseLayout);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
-        this.mTitle = (TextView) this.toolbar.findViewById(R.id.toolbar_title);
+        setContentView(R.layout.ui_598);
+        this.appBar = (AppBarLayout) findViewById(R.id.w_7bc);
+        this.collapsingToolbarLayout = (CollapsingToolbarLayout) findViewById(R.id.w_5ed);
+        this.coordinLay = (CoordinatorLayout) findViewById(R.id.w_657);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
+        this.mTitle = (TextView) this.toolbar.findViewById(R.id.w_59e);
         setSupportActionBar(this.toolbar);
         this.mTitle.setTypeface(Typeface.createFromAsset(getAssets(), SettingsFonts.RU_FONT_13), 1);
         this.sPref = getSharedPreferences(PREF_TXT_PAGE, 0);
@@ -141,7 +141,7 @@ public class TextPageActivity extends AppCompatActivity implements SharedPrefere
         AppLog.d(BookmarksDb.LOG_TAG, " OnCreate nomerSuri = " + this.nomerSuri + " nomerAya = " + this.nomerAya);
         this.playerHelper = new ListRecitationController(this, this.nomerSuri, this.nomerAya, this);
         this.pageAdapter = new QuranTextPageObjectAdapter(this, this.playerHelper, this.prishol_Ot);
-        this.mViewPager = (ViewPager) findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) findViewById(R.id.w_515);
         this.mViewPager.setAdapter(this.pageAdapter);
         this.mViewPager.setCurrentItem(getPagePos_OPEN(intExtra));
         this.coordinLay.setBackgroundResource(getResources().getIdentifier(this.sPref.getString(QuickBackgroundActivity.KEY_FON, "back_24"), "drawable", "app.sakina.reader"));
@@ -180,21 +180,21 @@ public class TextPageActivity extends AppCompatActivity implements SharedPrefere
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.quran_txt_page, menu);
-        menu.findItem(R.id.item_quran_direction).setChecked(this.isQuranDirection);
-        menu.findItem(R.id.item_text_mode).setChecked(this.isTxtListMode);
+        menu.findItem(R.id.w_68e).setChecked(this.isQuranDirection);
+        menu.findItem(R.id.w_640).setChecked(this.isTxtListMode);
         return super.onCreateOptionsMenu(menu);
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         switch (menuItem.getItemId()) {
-            case R.id.item_prefer_back /* 2131296575 */:
+            case R.id.w_716 /* 2131296575 */:
                 Intent intent = new Intent();
                 intent.setClass(this, QuickBackgroundActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, PREF_TXT_PAGE);
                 startActivity(intent);
                 break;
-            case R.id.item_prefer_text /* 2131296577 */:
+            case R.id.w_54d /* 2131296577 */:
                 Intent intent2 = new Intent();
                 intent2.setClass(this, QuickFontsActivity.class);
                 intent2.putExtra(StartQuranMode.WHAT_QURAN_KEY, PREF_TXT_PAGE);
@@ -202,7 +202,7 @@ public class TextPageActivity extends AppCompatActivity implements SharedPrefere
                 intent2.putExtra(QuickFontsActivity.TITLES_FULL, imenaFULL);
                 startActivity(intent2);
                 break;
-            case R.id.item_quran_direction /* 2131296579 */:
+            case R.id.w_68e /* 2131296579 */:
                 this.isQuranDirection = !this.sPref.getBoolean(DIRECTION_TXT_PAGE, true);
                 menuItem.setChecked(this.isQuranDirection);
                 this.sPref.edit().putBoolean(DIRECTION_TXT_PAGE, this.isQuranDirection).apply();
@@ -214,10 +214,10 @@ public class TextPageActivity extends AppCompatActivity implements SharedPrefere
                 }
                 refreshAdapterData(reverseNumPager);
                 break;
-            case R.id.item_share_prog /* 2131296584 */:
+            case R.id.w_706 /* 2131296584 */:
                 SharingCommon.shareAPP(this);
                 break;
-            case R.id.item_text_mode /* 2131296606 */:
+            case R.id.w_640 /* 2131296606 */:
                 this.isTxtListMode = !this.isTxtListMode;
                 menuItem.setChecked(this.isTxtListMode);
                 refreshAdapterLite();

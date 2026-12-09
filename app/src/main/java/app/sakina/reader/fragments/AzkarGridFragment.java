@@ -40,10 +40,10 @@ public class AzkarGridFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.krepost_grid, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_54b, viewGroup, false);
         this.pageOpenCorector = getResources().getIntArray(R.array.krepost_pages_corrector);
         this.glaviFullName = getResources().getStringArray(R.array.krepost_chapters);
-        this.gridview = (GridView) inflate.findViewById(R.id.grid_Krepost);
+        this.gridview = (GridView) inflate.findViewById(R.id.w_627);
         this.gridview.setAdapter((ListAdapter) new AzkarImageAdapter(getActivity()));
         this.gridview.setOnItemLongClickListener(this.longClick);
         this.gridview.setOnItemClickListener(this.itemListener);

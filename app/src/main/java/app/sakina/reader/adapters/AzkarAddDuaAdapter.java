@@ -50,14 +50,14 @@ public class AzkarAddDuaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         if (i == 0) {
-            View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.reminder_model_task, viewGroup, false);
-            return new DuaViewHolder(inflate, (TextView) inflate.findViewById(R.id.tvTaskTitle), (TextView) inflate.findViewById(R.id.tvTaskDate), (ImageView) inflate.findViewById(R.id.cvTaskPriority));
+            View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_532, viewGroup, false);
+            return new DuaViewHolder(inflate, (TextView) inflate.findViewById(R.id.w_685), (TextView) inflate.findViewById(R.id.w_562), (ImageView) inflate.findViewById(R.id.w_541));
         }
         if (i != 1) {
             return null;
         }
-        View inflate2 = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.reminder_separator, viewGroup, false);
-        return new SeparatorViewHolder(inflate2, (TextView) inflate2.findViewById(R.id.tvSeparatorName));
+        View inflate2 = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_59e, viewGroup, false);
+        return new SeparatorViewHolder(inflate2, (TextView) inflate2.findViewById(R.id.w_669));
     }
 
     @Override
@@ -146,7 +146,7 @@ public class AzkarAddDuaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 public void onClick(DialogInterface dialogInterface, int i2) {
                     AzkarAddDuaAdapter.this.removeItem(i);
                     zArr[0] = true;
-                    Snackbar make = Snackbar.make(((Activity) AzkarAddDuaAdapter.this.ctx).findViewById(R.id.coordinator), R.string.dialog_removed, 0);
+                    Snackbar make = Snackbar.make(((Activity) AzkarAddDuaAdapter.this.ctx).findViewById(R.id.w_607), R.string.dialog_removed, 0);
                     make.setAction(R.string.dialog_cancel, new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {

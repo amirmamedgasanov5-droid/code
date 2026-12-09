@@ -93,21 +93,21 @@ public class ShowWordsPageItemAdapter extends PagerAdapter {
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.show_in_zubri_other, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_52f, viewGroup, false);
         inflate.setTag(SwipePager.TAG_FIND_PAGE + i);
-        this.tv_SO_arab_all = (TextView) inflate.findViewById(R.id.tv_SO_arab_all);
+        this.tv_SO_arab_all = (TextView) inflate.findViewById(R.id.w_62e);
         this.tv_SO_arab_all.setTypeface(this.tfAr);
         this.tv_SO_arab_all.setVisibility(8);
-        this.tv_SO_trans_all = (TextView) inflate.findViewById(R.id.tv_SO_trans_all);
+        this.tv_SO_trans_all = (TextView) inflate.findViewById(R.id.w_835);
         this.tv_SO_trans_all.setVisibility(8);
-        this.tv_SO_arab = (TextView) inflate.findViewById(R.id.tv_SO_arab);
+        this.tv_SO_arab = (TextView) inflate.findViewById(R.id.w_6f3);
         this.tv_SO_arab.setTypeface(this.tfAr);
-        this.tv_SO_trans_Word = (TextView) inflate.findViewById(R.id.tv_SO_trans_word);
-        this.et_find_txt = (EditText) inflate.findViewById(R.id.ed_find_arab_word);
-        this.tv_infa = (TextView) inflate.findViewById(R.id.tv_SO_infa);
-        this.tv_slovar = (TextView) inflate.findViewById(R.id.tv_SO_slovar);
+        this.tv_SO_trans_Word = (TextView) inflate.findViewById(R.id.w_5dc);
+        this.et_find_txt = (EditText) inflate.findViewById(R.id.w_68f);
+        this.tv_infa = (TextView) inflate.findViewById(R.id.w_832);
+        this.tv_slovar = (TextView) inflate.findViewById(R.id.w_708);
         this.tv_slovar.setTag(TAG_TV_ON_PAGE);
-        this.tv_end = (TextView) inflate.findViewById(R.id.tv_SO_end);
+        this.tv_end = (TextView) inflate.findViewById(R.id.w_52d);
         this.tv_end.setVisibility(8);
         try {
             dobavit(i);
@@ -185,7 +185,7 @@ public class ShowWordsPageItemAdapter extends PagerAdapter {
             public void afterTextChanged(Editable editable) {
                 String replace2 = ShowWordsPageItemAdapter.this.db_slovar.getWordDicTrans(editable.toString(), "word").replace(";", "<br>");
                 if (ShowWordsPageItemAdapter.this.mCurrentView != null) {
-                    TextView textView = (TextView) ShowWordsPageItemAdapter.this.mCurrentView.findViewById(R.id.tv_SO_slovar);
+                    TextView textView = (TextView) ShowWordsPageItemAdapter.this.mCurrentView.findViewById(R.id.w_708);
                     textView.setVisibility(0);
                     if (replace2.length() > 1) {
                         textView.setText(Html.fromHtml(str2 + replace2));

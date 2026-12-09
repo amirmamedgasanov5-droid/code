@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="20.8dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.4dip" android:text="@string/configure" />
+    <RadioGroup android:id="@id/w_648" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RadioButton android:id="@id/w_535" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Смысловой перевод" />
+        <RadioButton android:id="@id/w_798" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ваши Закладки (Коран)" />
+        <RadioButton android:id="@id/w_610" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Слова ученных" />
+        <RadioButton android:id="@id/w_557" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Азкары (Закладки)" />
+        <RadioButton android:id="@id/w_6f6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Имена Аллаха" />
+        <RadioButton android:id="@id/w_60b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Дата по Хиджре" />
+    </RadioGroup>
+    <Spinner android:entries="@array/widget_style" android:layout_gravity="center_horizontal" android:id="@id/w_77c" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="26.0dip" android:layout_marginBottom="26.0dip" />
+    <Button android:layout_gravity="center_horizontal" android:id="@id/w_704" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.4dip" android:text="@string/add_widget" />
+</LinearLayout>

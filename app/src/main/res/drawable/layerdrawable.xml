@@ -3,13 +3,13 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape>
-            <gradient android:startColor="#ffffffd2" android:endColor="#ffdfffbd" android:angle="-90.0" />
-            <corners android:radius="10.0dip" />
+            <gradient android:startColor="#ffd4e8fd" android:endColor="#ffc1c0fc" android:angle="-90.0" />
+            <corners android:radius="16dip" />
         </shape>
     </item>
     <item android:bottom="20.0dip">
         <shape>
-            <solid android:color="#0300f099" />
+            <solid android:color="#03e40cc2" />
             <corners android:topLeftRadius="10.0dip" android:topRightRadius="10.0dip" android:bottomLeftRadius="0.100000024dip" android:bottomRightRadius="0.100000024dip" />
         </shape>
     </item>

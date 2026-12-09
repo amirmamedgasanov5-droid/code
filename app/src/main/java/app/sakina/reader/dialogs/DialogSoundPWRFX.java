@@ -149,22 +149,22 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
                 AppLog.d(BookmarksDb.LOG_TAG, "switchListener");
                 SharedPreferences.Editor edit = DialogSoundPWRFX.this.sPref.edit();
                 switch (compoundButton.getId()) {
-                    case R.id.switchComp /* 2131297013 */:
+                    case R.id.w_820 /* 2131297013 */:
                         edit.putBoolean(DialogSoundPWRFX.compOnKey, z);
                         DialogSoundPWRFX.pwrCompressor(DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compInputGainDbKey, DialogSoundPWRFX.DEF_COMPRES[0]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compOutputGainDbKey, DialogSoundPWRFX.DEF_COMPRES[1]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compWetKey, DialogSoundPWRFX.DEF_COMPRES[2]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compAttackSecKey, DialogSoundPWRFX.DEF_COMPRES[3]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compReleaseSecKey, DialogSoundPWRFX.DEF_COMPRES[4]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compRatioKey, DialogSoundPWRFX.DEF_COMPRES[5]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compThresholdKey, DialogSoundPWRFX.DEF_COMPRES[6]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.compHpCutOffHzKey, DialogSoundPWRFX.DEF_COMPRES[7]), z);
                         DialogSoundPWRFX.this.isCompOn = z;
                         break;
-                    case R.id.switchEQ /* 2131297014 */:
+                    case R.id.w_7cc /* 2131297014 */:
                         edit.putBoolean(DialogSoundPWRFX.EQ3_OnKey, z);
                         DialogSoundPWRFX.pwrPlayerEQ(DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.eqLowKey, 1.0f), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.eqMidKey, 1.0f), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.eqHighKey, 1.0f), z);
                         DialogSoundPWRFX.this.isEQ3On = z;
                         break;
-                    case R.id.switchEcho /* 2131297015 */:
+                    case R.id.w_54f /* 2131297015 */:
                         edit.putBoolean(DialogSoundPWRFX.echoOnKey, z);
                         DialogSoundPWRFX.pwrPlayerEcho(DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.echoDryKey, DialogSoundPWRFX.DEF_ECHO[0]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.echoWetKey, DialogSoundPWRFX.DEF_ECHO[1]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.echoBmpKey, DialogSoundPWRFX.DEF_ECHO[2]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.echoBeatsKey, DialogSoundPWRFX.DEF_ECHO[3]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.echoDecayKey, DialogSoundPWRFX.DEF_ECHO[4]), z);
                         DialogSoundPWRFX.this.isEchoOn = z;
                         break;
-                    case R.id.switchRever /* 2131297016 */:
+                    case R.id.w_749 /* 2131297016 */:
                         edit.putBoolean(DialogSoundPWRFX.reverOnKey, z);
                         DialogSoundPWRFX.pwrPlayerReverb(DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.reverbMixKey, DialogSoundPWRFX.DEF_REVERB[0]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.reverbWidthKey, DialogSoundPWRFX.DEF_REVERB[1]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.reverbDampKey, DialogSoundPWRFX.DEF_REVERB[2]), DialogSoundPWRFX.this.sPref.getFloat(DialogSoundPWRFX.reverbRoomSizeKey, DialogSoundPWRFX.DEF_REVERB[3]), z);
                         DialogSoundPWRFX.this.isReverOn = z;
@@ -192,9 +192,9 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
     }
 
     private View inflateTabTitle(String str, int i) {
-        View inflate = getLayoutInflater().inflate(R.layout.tab_header, (ViewGroup) null);
-        ImageView imageView = (ImageView) inflate.findViewById(R.id.tab_icon);
-        TextView textView = (TextView) inflate.findViewById(R.id.tab_name);
+        View inflate = getLayoutInflater().inflate(R.layout.ui_522, (ViewGroup) null);
+        ImageView imageView = (ImageView) inflate.findViewById(R.id.w_5a9);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_77f);
         imageView.setImageResource(i);
         textView.setText(str);
         return inflate;
@@ -212,7 +212,7 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.dialog_sound_effects_pwr);
+        setContentView(R.layout.ui_53a);
         this.isFirstStart = true;
         this.prishol_Ot = getIntent().getStringExtra(StartQuranMode.WHAT_QURAN_KEY);
         if (this.prishol_Ot == null) {
@@ -224,24 +224,24 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
         tabHost.setup();
         TabHost.TabSpec newTabSpec = tabHost.newTabSpec("tag1");
         newTabSpec.setIndicator("Main");
-        newTabSpec.setContent(R.id.tab1);
+        newTabSpec.setContent(R.id.w_789);
         tabHost.addTab(newTabSpec);
         if (!PreferenceManager.getDefaultSharedPreferences(this).getBoolean("isFX_MorePref", false)) {
             TabHost.TabSpec newTabSpec2 = tabHost.newTabSpec("tag2");
             newTabSpec2.setIndicator("Comp");
-            newTabSpec2.setContent(R.id.tab2);
+            newTabSpec2.setContent(R.id.w_6f4);
             tabHost.addTab(newTabSpec2);
             TabHost.TabSpec newTabSpec3 = tabHost.newTabSpec("tag3");
             newTabSpec3.setIndicator("Rever");
-            newTabSpec3.setContent(R.id.tab3);
+            newTabSpec3.setContent(R.id.w_5a0);
             tabHost.addTab(newTabSpec3);
             TabHost.TabSpec newTabSpec4 = tabHost.newTabSpec("tag4");
             newTabSpec4.setIndicator("Echo");
-            newTabSpec4.setContent(R.id.tab4);
+            newTabSpec4.setContent(R.id.w_5c0);
             tabHost.addTab(newTabSpec4);
         }
         tabHost.setCurrentTabByTag("tag1");
-        this.spinner = (Spinner) findViewById(R.id.spinPwrPresets);
+        this.spinner = (Spinner) findViewById(R.id.w_60d);
         ArrayAdapter<CharSequence> createFromResource = ArrayAdapter.createFromResource(this, R.array.pwr_fx_presets, android.R.layout.simple_spinner_item);
         createFromResource.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         this.spinner.setAdapter((SpinnerAdapter) createFromResource);
@@ -344,88 +344,88 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
     }
 
     private void iniChildsTab_One() {
-        SeekBar seekBar = (SeekBar) findViewById(R.id.slowdownTempo);
+        SeekBar seekBar = (SeekBar) findViewById(R.id.w_6a1);
         seekBar.setProgress((int) (100.0f - (this.slowdownTempo * 100.0f)));
         seekBar.setOnSeekBarChangeListener(this);
-        Switch r0 = (Switch) findViewById(R.id.switchEQ);
+        Switch r0 = (Switch) findViewById(R.id.w_7cc);
         r0.setChecked(this.isEQ3On);
         r0.setOnCheckedChangeListener(this.switchListener);
-        SeekBar seekBar2 = (SeekBar) findViewById(R.id.sbEQlow);
+        SeekBar seekBar2 = (SeekBar) findViewById(R.id.w_6af);
         seekBar2.setProgress((int) (this.eqLow * 100.0f));
         seekBar2.setOnSeekBarChangeListener(this);
-        SeekBar seekBar3 = (SeekBar) findViewById(R.id.sbEQmid);
+        SeekBar seekBar3 = (SeekBar) findViewById(R.id.w_618);
         seekBar3.setProgress((int) (this.eqMid * 100.0f));
         seekBar3.setOnSeekBarChangeListener(this);
-        SeekBar seekBar4 = (SeekBar) findViewById(R.id.sbEQhigh);
+        SeekBar seekBar4 = (SeekBar) findViewById(R.id.w_85d);
         seekBar4.setProgress((int) (this.eqHigh * 100.0f));
         seekBar4.setOnSeekBarChangeListener(this);
     }
 
     private void iniChildsTab_Two() {
-        Switch r0 = (Switch) findViewById(R.id.switchComp);
+        Switch r0 = (Switch) findViewById(R.id.w_820);
         r0.setChecked(this.isCompOn);
         r0.setOnCheckedChangeListener(this.switchListener);
-        SeekBar seekBar = (SeekBar) findViewById(R.id.sbCompInputGainDb);
+        SeekBar seekBar = (SeekBar) findViewById(R.id.w_6c3);
         seekBar.setProgress((int) (this.compInputGainDb + 24.0f));
         seekBar.setOnSeekBarChangeListener(this);
-        SeekBar seekBar2 = (SeekBar) findViewById(R.id.sbCompOutputGainDb);
+        SeekBar seekBar2 = (SeekBar) findViewById(R.id.w_7b8);
         seekBar2.setProgress((int) (this.compOutputGainDb + 24.0f));
         seekBar2.setOnSeekBarChangeListener(this);
-        SeekBar seekBar3 = (SeekBar) findViewById(R.id.sbCompWet);
+        SeekBar seekBar3 = (SeekBar) findViewById(R.id.w_65e);
         seekBar3.setProgress((int) (this.compWet * 100.0f));
         seekBar3.setOnSeekBarChangeListener(this);
-        SeekBar seekBar4 = (SeekBar) findViewById(R.id.sbCompAttackSec);
+        SeekBar seekBar4 = (SeekBar) findViewById(R.id.w_623);
         seekBar4.setProgress(((int) (this.compAttackSec / 1.0E-4f)) - 1);
         seekBar4.setOnSeekBarChangeListener(this);
-        SeekBar seekBar5 = (SeekBar) findViewById(R.id.sbCompReleaseSec);
+        SeekBar seekBar5 = (SeekBar) findViewById(R.id.w_62d);
         seekBar5.setProgress(((int) (this.compReleaseSec * 100.0f)) - 1);
         seekBar5.setOnSeekBarChangeListener(this);
-        SeekBar seekBar6 = (SeekBar) findViewById(R.id.sbCompRatio);
+        SeekBar seekBar6 = (SeekBar) findViewById(R.id.w_7a6);
         seekBar6.setProgress((int) this.compRatio);
         seekBar6.setOnSeekBarChangeListener(this);
-        SeekBar seekBar7 = (SeekBar) findViewById(R.id.sbCompThresholdDb);
+        SeekBar seekBar7 = (SeekBar) findViewById(R.id.w_56b);
         seekBar7.setProgress((int) (this.compThreshold * (-1.0f)));
         seekBar7.setOnSeekBarChangeListener(this);
-        SeekBar seekBar8 = (SeekBar) findViewById(R.id.sbCompHpCutOffHz);
+        SeekBar seekBar8 = (SeekBar) findViewById(R.id.w_7b7);
         seekBar8.setProgress((int) this.compHpCutOffHz);
         seekBar8.setOnSeekBarChangeListener(this);
     }
 
     private void iniChildsTab_Three() {
-        Switch r0 = (Switch) findViewById(R.id.switchRever);
+        Switch r0 = (Switch) findViewById(R.id.w_749);
         r0.setChecked(this.isReverOn);
         r0.setOnCheckedChangeListener(this.switchListener);
-        SeekBar seekBar = (SeekBar) findViewById(R.id.reverbMix);
+        SeekBar seekBar = (SeekBar) findViewById(R.id.w_6d8);
         seekBar.setProgress((int) (this.reverbMix * 100.0f));
         seekBar.setOnSeekBarChangeListener(this);
-        SeekBar seekBar2 = (SeekBar) findViewById(R.id.reverbWidth);
+        SeekBar seekBar2 = (SeekBar) findViewById(R.id.w_843);
         seekBar2.setProgress((int) (this.reverbWidth * 100.0f));
         seekBar2.setOnSeekBarChangeListener(this);
-        SeekBar seekBar3 = (SeekBar) findViewById(R.id.reverbDamp);
+        SeekBar seekBar3 = (SeekBar) findViewById(R.id.w_710);
         seekBar3.setProgress((int) (this.reverbDamp * 100.0f));
         seekBar3.setOnSeekBarChangeListener(this);
-        SeekBar seekBar4 = (SeekBar) findViewById(R.id.reverbRoomSize);
+        SeekBar seekBar4 = (SeekBar) findViewById(R.id.w_638);
         seekBar4.setProgress((int) (this.reverbRoomSize * 100.0f));
         seekBar4.setOnSeekBarChangeListener(this);
     }
 
     private void iniChildsTab_Four() {
-        Switch r0 = (Switch) findViewById(R.id.switchEcho);
+        Switch r0 = (Switch) findViewById(R.id.w_54f);
         r0.setChecked(this.isEchoOn);
         r0.setOnCheckedChangeListener(this.switchListener);
-        SeekBar seekBar = (SeekBar) findViewById(R.id.sbEchoDry);
+        SeekBar seekBar = (SeekBar) findViewById(R.id.w_5c9);
         seekBar.setProgress((int) (this.echoDry * 100.0f));
         seekBar.setOnSeekBarChangeListener(this);
-        SeekBar seekBar2 = (SeekBar) findViewById(R.id.sbEchoWet);
+        SeekBar seekBar2 = (SeekBar) findViewById(R.id.w_538);
         seekBar2.setProgress((int) (this.echoWet * 100.0f));
         seekBar2.setOnSeekBarChangeListener(this);
-        SeekBar seekBar3 = (SeekBar) findViewById(R.id.sbEchoBpm);
+        SeekBar seekBar3 = (SeekBar) findViewById(R.id.w_594);
         seekBar3.setProgress((int) (this.echoBmp - 60.0f));
         seekBar3.setOnSeekBarChangeListener(this);
-        SeekBar seekBar4 = (SeekBar) findViewById(R.id.sbEchoBeats);
+        SeekBar seekBar4 = (SeekBar) findViewById(R.id.w_6c0);
         seekBar4.setProgress((int) (this.echoBeats * 100.0f));
         seekBar4.setOnSeekBarChangeListener(this);
-        SeekBar seekBar5 = (SeekBar) findViewById(R.id.sbEchoDecay);
+        SeekBar seekBar5 = (SeekBar) findViewById(R.id.w_624);
         seekBar5.setProgress((int) (this.echoDecay * 100.0f));
         seekBar5.setOnSeekBarChangeListener(this);
     }
@@ -461,60 +461,60 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
     @Override
     public void onProgressChanged(SeekBar seekBar, int i, boolean z) {
         int id = seekBar.getId();
-        if (id != R.id.slowdownTempo) {
+        if (id != R.id.w_6a1) {
             setSpinnerUserPref();
         }
         AppLog.d(BookmarksDb.LOG_TAG, "onProgressChanged");
         SharedPreferences.Editor edit = this.sPref.edit();
-        if (id == R.id.slowdownTempo) {
+        if (id == R.id.w_6a1) {
             float f = 1.0f - (i * 0.01f);
             edit.putFloat(KEY_TEMPO, f);
             pwrPlayerSetTempo(f);
         } else {
             switch (id) {
-                case R.id.reverbDamp /* 2131296856 */:
+                case R.id.w_710 /* 2131296856 */:
                     float f2 = i * 0.01f;
                     edit.putFloat(reverbDampKey, f2);
                     pwrPlayerReverb(this.sPref.getFloat(reverbMixKey, DEF_REVERB[0]), this.sPref.getFloat(reverbWidthKey, DEF_REVERB[1]), f2, this.sPref.getFloat(reverbRoomSizeKey, DEF_REVERB[3]), this.isReverOn);
                     break;
-                case R.id.reverbMix /* 2131296857 */:
+                case R.id.w_6d8 /* 2131296857 */:
                     float f3 = i * 0.01f;
                     edit.putFloat(reverbMixKey, f3);
                     pwrPlayerReverb(f3, this.sPref.getFloat(reverbWidthKey, DEF_REVERB[1]), this.sPref.getFloat(reverbDampKey, DEF_REVERB[2]), this.sPref.getFloat(reverbRoomSizeKey, DEF_REVERB[3]), this.isReverOn);
                     break;
-                case R.id.reverbRoomSize /* 2131296858 */:
+                case R.id.w_638 /* 2131296858 */:
                     float f4 = i * 0.01f;
                     edit.putFloat(reverbRoomSizeKey, f4);
                     pwrPlayerReverb(this.sPref.getFloat(reverbMixKey, DEF_REVERB[0]), this.sPref.getFloat(reverbWidthKey, DEF_REVERB[1]), this.sPref.getFloat(reverbDampKey, DEF_REVERB[2]), f4, this.isReverOn);
                     break;
-                case R.id.reverbWidth /* 2131296859 */:
+                case R.id.w_843 /* 2131296859 */:
                     float f5 = i * 0.01f;
                     edit.putFloat(reverbWidthKey, f5);
                     pwrPlayerReverb(this.sPref.getFloat(reverbMixKey, DEF_REVERB[0]), f5, this.sPref.getFloat(reverbDampKey, DEF_REVERB[2]), this.sPref.getFloat(reverbRoomSizeKey, DEF_REVERB[3]), this.isReverOn);
                     break;
                 default:
                     switch (id) {
-                        case R.id.sbCompAttackSec /* 2131296887 */:
+                        case R.id.w_623 /* 2131296887 */:
                             float f6 = (i + 1) * 1.0E-4f;
                             edit.putFloat(compAttackSecKey, f6);
                             pwrCompressor(this.sPref.getFloat(compInputGainDbKey, DEF_COMPRES[0]), this.sPref.getFloat(compOutputGainDbKey, DEF_COMPRES[1]), this.sPref.getFloat(compWetKey, DEF_COMPRES[2]), f6, this.sPref.getFloat(compReleaseSecKey, DEF_COMPRES[4]), this.sPref.getFloat(compRatioKey, DEF_COMPRES[5]), this.sPref.getFloat(compThresholdKey, DEF_COMPRES[6]), this.sPref.getFloat(compHpCutOffHzKey, DEF_COMPRES[7]), this.isCompOn);
                             break;
-                        case R.id.sbCompHpCutOffHz /* 2131296888 */:
+                        case R.id.w_7b7 /* 2131296888 */:
                             float f7 = i + 1.0f;
                             edit.putFloat(compHpCutOffHzKey, f7);
                             pwrCompressor(this.sPref.getFloat(compInputGainDbKey, DEF_COMPRES[0]), this.sPref.getFloat(compOutputGainDbKey, DEF_COMPRES[1]), this.sPref.getFloat(compWetKey, DEF_COMPRES[2]), this.sPref.getFloat(compAttackSecKey, DEF_COMPRES[3]), this.sPref.getFloat(compReleaseSecKey, DEF_COMPRES[4]), this.sPref.getFloat(compRatioKey, DEF_COMPRES[5]), this.sPref.getFloat(compThresholdKey, DEF_COMPRES[6]), f7, this.isCompOn);
                             break;
-                        case R.id.sbCompInputGainDb /* 2131296889 */:
+                        case R.id.w_6c3 /* 2131296889 */:
                             float f8 = i - 24;
                             edit.putFloat(compInputGainDbKey, f8);
                             pwrCompressor(f8, this.sPref.getFloat(compOutputGainDbKey, DEF_COMPRES[1]), this.sPref.getFloat(compWetKey, DEF_COMPRES[2]), this.sPref.getFloat(compAttackSecKey, DEF_COMPRES[3]), this.sPref.getFloat(compReleaseSecKey, DEF_COMPRES[4]), this.sPref.getFloat(compRatioKey, DEF_COMPRES[5]), this.sPref.getFloat(compThresholdKey, DEF_COMPRES[6]), this.sPref.getFloat(compHpCutOffHzKey, DEF_COMPRES[7]), this.isCompOn);
                             break;
-                        case R.id.sbCompOutputGainDb /* 2131296890 */:
+                        case R.id.w_7b8 /* 2131296890 */:
                             float f9 = i - 24;
                             edit.putFloat(compOutputGainDbKey, f9);
                             pwrCompressor(this.sPref.getFloat(compInputGainDbKey, DEF_COMPRES[0]), f9, this.sPref.getFloat(compWetKey, DEF_COMPRES[2]), this.sPref.getFloat(compAttackSecKey, DEF_COMPRES[3]), this.sPref.getFloat(compReleaseSecKey, DEF_COMPRES[4]), this.sPref.getFloat(compRatioKey, DEF_COMPRES[5]), this.sPref.getFloat(compThresholdKey, DEF_COMPRES[6]), this.sPref.getFloat(compHpCutOffHzKey, DEF_COMPRES[7]), this.isCompOn);
                             break;
-                        case R.id.sbCompRatio /* 2131296891 */:
+                        case R.id.w_7a6 /* 2131296891 */:
                             int i2 = i + 1;
                             float f10 = i2;
                             if (i2 < 2) {
@@ -525,39 +525,39 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
                             edit.putFloat(compRatioKey, f10);
                             pwrCompressor(this.sPref.getFloat(compInputGainDbKey, DEF_COMPRES[0]), this.sPref.getFloat(compOutputGainDbKey, DEF_COMPRES[1]), this.sPref.getFloat(compWetKey, DEF_COMPRES[2]), this.sPref.getFloat(compAttackSecKey, DEF_COMPRES[3]), this.sPref.getFloat(compReleaseSecKey, DEF_COMPRES[4]), f10, this.sPref.getFloat(compThresholdKey, DEF_COMPRES[6]), this.sPref.getFloat(compHpCutOffHzKey, DEF_COMPRES[7]), this.isCompOn);
                             break;
-                        case R.id.sbCompReleaseSec /* 2131296892 */:
+                        case R.id.w_62d /* 2131296892 */:
                             float f11 = (i + 1) * 0.01f;
                             edit.putFloat(compReleaseSecKey, f11);
                             pwrCompressor(this.sPref.getFloat(compInputGainDbKey, DEF_COMPRES[0]), this.sPref.getFloat(compOutputGainDbKey, DEF_COMPRES[1]), this.sPref.getFloat(compWetKey, DEF_COMPRES[2]), this.sPref.getFloat(compAttackSecKey, DEF_COMPRES[3]), f11, this.sPref.getFloat(compRatioKey, DEF_COMPRES[5]), this.sPref.getFloat(compThresholdKey, DEF_COMPRES[6]), this.sPref.getFloat(compHpCutOffHzKey, DEF_COMPRES[7]), this.isCompOn);
                             break;
-                        case R.id.sbCompThresholdDb /* 2131296893 */:
+                        case R.id.w_56b /* 2131296893 */:
                             float f12 = i * (-1.0f);
                             edit.putFloat(compThresholdKey, f12);
                             pwrCompressor(this.sPref.getFloat(compInputGainDbKey, DEF_COMPRES[0]), this.sPref.getFloat(compOutputGainDbKey, DEF_COMPRES[1]), this.sPref.getFloat(compWetKey, DEF_COMPRES[2]), this.sPref.getFloat(compAttackSecKey, DEF_COMPRES[3]), this.sPref.getFloat(compReleaseSecKey, DEF_COMPRES[4]), this.sPref.getFloat(compRatioKey, DEF_COMPRES[5]), f12, this.sPref.getFloat(compHpCutOffHzKey, DEF_COMPRES[7]), this.isCompOn);
                             break;
-                        case R.id.sbCompWet /* 2131296894 */:
+                        case R.id.w_65e /* 2131296894 */:
                             float f13 = i * 0.01f;
                             edit.putFloat(compWetKey, f13);
                             pwrCompressor(this.sPref.getFloat(compInputGainDbKey, DEF_COMPRES[0]), this.sPref.getFloat(compOutputGainDbKey, DEF_COMPRES[1]), f13, this.sPref.getFloat(compAttackSecKey, DEF_COMPRES[3]), this.sPref.getFloat(compReleaseSecKey, DEF_COMPRES[4]), this.sPref.getFloat(compRatioKey, DEF_COMPRES[5]), this.sPref.getFloat(compThresholdKey, DEF_COMPRES[6]), this.sPref.getFloat(compHpCutOffHzKey, DEF_COMPRES[7]), this.isCompOn);
                             break;
                         default:
                             switch (id) {
-                                case R.id.sbEQhigh /* 2131296898 */:
+                                case R.id.w_85d /* 2131296898 */:
                                     float f14 = i * 0.01f;
                                     edit.putFloat(eqHighKey, f14);
                                     pwrPlayerEQ(this.sPref.getFloat(eqLowKey, 1.0f), this.sPref.getFloat(eqMidKey, 1.0f), f14, this.isEQ3On);
                                     break;
-                                case R.id.sbEQlow /* 2131296899 */:
+                                case R.id.w_6af /* 2131296899 */:
                                     float f15 = i * 0.01f;
                                     edit.putFloat(eqLowKey, f15);
                                     pwrPlayerEQ(f15, this.sPref.getFloat(eqMidKey, 1.0f), this.sPref.getFloat(eqHighKey, 1.0f), this.isEQ3On);
                                     break;
-                                case R.id.sbEQmid /* 2131296900 */:
+                                case R.id.w_618 /* 2131296900 */:
                                     float f16 = i * 0.01f;
                                     edit.putFloat(eqMidKey, f16);
                                     pwrPlayerEQ(this.sPref.getFloat(eqLowKey, 1.0f), f16, this.sPref.getFloat(eqHighKey, 1.0f), this.isEQ3On);
                                     break;
-                                case R.id.sbEchoBeats /* 2131296901 */:
+                                case R.id.w_6c0 /* 2131296901 */:
                                     float f17 = i * 0.01f;
                                     if (f17 < 0.125f) {
                                         f17 = 0.125f;
@@ -565,22 +565,22 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
                                     edit.putFloat(echoBeatsKey, f17);
                                     pwrPlayerEcho(this.sPref.getFloat(echoDryKey, DEF_ECHO[0]), this.sPref.getFloat(echoWetKey, DEF_ECHO[1]), this.sPref.getFloat(echoBmpKey, DEF_ECHO[2]), f17, this.sPref.getFloat(echoDecayKey, DEF_ECHO[4]), this.isEchoOn);
                                     break;
-                                case R.id.sbEchoBpm /* 2131296902 */:
+                                case R.id.w_594 /* 2131296902 */:
                                     float f18 = i + 60.0f;
                                     edit.putFloat(echoBmpKey, f18);
                                     pwrPlayerEcho(this.sPref.getFloat(echoDryKey, DEF_ECHO[0]), this.sPref.getFloat(echoWetKey, DEF_ECHO[1]), f18, this.sPref.getFloat(echoBeatsKey, DEF_ECHO[3]), this.sPref.getFloat(echoDecayKey, DEF_ECHO[4]), this.isEchoOn);
                                     break;
-                                case R.id.sbEchoDecay /* 2131296903 */:
+                                case R.id.w_624 /* 2131296903 */:
                                     float f19 = i * 0.01f;
                                     edit.putFloat(echoDecayKey, f19);
                                     pwrPlayerEcho(this.sPref.getFloat(echoDryKey, DEF_ECHO[0]), this.sPref.getFloat(echoWetKey, DEF_ECHO[1]), this.sPref.getFloat(echoBmpKey, DEF_ECHO[2]), this.sPref.getFloat(echoBeatsKey, DEF_ECHO[3]), f19, this.isEchoOn);
                                     break;
-                                case R.id.sbEchoDry /* 2131296904 */:
+                                case R.id.w_5c9 /* 2131296904 */:
                                     float f20 = i * 0.01f;
                                     edit.putFloat(echoDryKey, f20);
                                     pwrPlayerEcho(f20, this.sPref.getFloat(echoWetKey, DEF_ECHO[1]), this.sPref.getFloat(echoBmpKey, DEF_ECHO[2]), this.sPref.getFloat(echoBeatsKey, DEF_ECHO[3]), this.sPref.getFloat(echoDecayKey, DEF_ECHO[4]), this.isEchoOn);
                                     break;
-                                case R.id.sbEchoWet /* 2131296905 */:
+                                case R.id.w_538 /* 2131296905 */:
                                     float f21 = i * 0.01f;
                                     edit.putFloat(echoWetKey, f21);
                                     pwrPlayerEcho(this.sPref.getFloat(echoDryKey, DEF_ECHO[0]), f21, this.sPref.getFloat(echoBmpKey, DEF_ECHO[2]), this.sPref.getFloat(echoBeatsKey, DEF_ECHO[3]), this.sPref.getFloat(echoDecayKey, DEF_ECHO[4]), this.isEchoOn);

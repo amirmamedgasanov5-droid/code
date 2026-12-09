@@ -271,7 +271,7 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
         this.actionBar = getSupportActionBar();
         this.actionBar.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#80000000")));
         this.actionBar.setDisplayHomeAsUpEnabled(true);
-        setContentView(R.layout.quran_visual_base);
+        setContentView(R.layout.ui_5a4);
         this.cResolver = getContentResolver();
         this.window = getWindow();
         Display defaultDisplay = getWindowManager().getDefaultDisplay();
@@ -297,11 +297,11 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
         getSuraFromResourcesToString();
         kakoiTextVibran_RU_AR();
         checkPermissonsForPlay();
-        LinearLayout linearLayout = (LinearLayout) findViewById(R.id.linLay_management_panel);
-        SeekBar seekBar = (SeekBar) findViewById(R.id.seekbar);
-        TextView textView = (TextView) findViewById(R.id.tvSeekNum);
-        LinearLayout linearLayout2 = (LinearLayout) findViewById(R.id.linLay_player_panel);
-        this.mContent = (Content) findViewById(R.id.content);
+        LinearLayout linearLayout = (LinearLayout) findViewById(R.id.w_82b);
+        SeekBar seekBar = (SeekBar) findViewById(R.id.w_646);
+        TextView textView = (TextView) findViewById(R.id.w_5e1);
+        LinearLayout linearLayout2 = (LinearLayout) findViewById(R.id.w_53f);
+        this.mContent = (Content) findViewById(R.id.w_78b);
         this.mContent.init(linearLayout, seekBar, textView, intExtra != -1);
         bokovayaPanel();
         if (this.playerSD == null) {
@@ -336,12 +336,12 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
     }
 
     private void bokovayaPanel() {
-        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.w_590);
         leftPanel();
     }
 
     private void leftPanel() {
-        this.recyclerview = (RecyclerView) findViewById(R.id.right_drawer_recycle);
+        this.recyclerview = (RecyclerView) findViewById(R.id.w_5de);
         int i = 0;
         this.recyclerview.setLayoutManager(new LinearLayoutManager(this, 1, false));
         ArrayList arrayList = new ArrayList();
@@ -442,7 +442,7 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
         if ((i == this.CHOOSE_FILE_REQUEST) & (i2 == -1)) {
             Uri data = intent.getData();
             if (this.videoView == null) {
-                this.videoView = (BackdropVideoView) findViewById(R.id.videoView);
+                this.videoView = (BackdropVideoView) findViewById(R.id.w_684);
             }
             this.videoView.setVisibility(0);
             this.videoView.setClipResolution(getClipResolution(data));
@@ -575,7 +575,7 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
         }
         int[] clipResolution = getClipResolution(uri);
         if (this.videoView == null) {
-            this.videoView = (BackdropVideoView) findViewById(R.id.videoView);
+            this.videoView = (BackdropVideoView) findViewById(R.id.w_684);
         }
         this.videoView.setClipResolution(clipResolution);
         this.videoView.setVisibility(0);
@@ -608,9 +608,9 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
 
     void loadingPanelInit(String str) {
         if (this.loading_panel == null) {
-            this.loading_panel = (LinearLayout) findViewById(R.id.linLay_loading_panel);
-            this.myProgressBar = (ProgressBar) findViewById(R.id.progressBarLoading);
-            this.tvStatus = (TextView) findViewById(R.id.tv_statusLoading);
+            this.loading_panel = (LinearLayout) findViewById(R.id.w_61d);
+            this.myProgressBar = (ProgressBar) findViewById(R.id.w_70f);
+            this.tvStatus = (TextView) findViewById(R.id.w_56d);
         }
         this.loading_panel.setVisibility(0);
         this.tvStatus.setText(str);
@@ -619,17 +619,17 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
 
     private void downloawdingInProcess() {
         if (this.loading_panel == null) {
-            this.loading_panel = (LinearLayout) findViewById(R.id.linLay_loading_panel);
+            this.loading_panel = (LinearLayout) findViewById(R.id.w_61d);
             this.loading_panel.setVisibility(0);
-            this.myProgressBar = (ProgressBar) findViewById(R.id.progressBarLoading);
-            this.tvStatus = (TextView) findViewById(R.id.tv_statusLoading);
+            this.myProgressBar = (ProgressBar) findViewById(R.id.w_70f);
+            this.tvStatus = (TextView) findViewById(R.id.w_56d);
             this.tvStatus.setText("Загрузка продолжается");
         }
     }
 
     public void randomDynColorTextPrefer() {
         if (getRandomBoolean()) {
-            MenuItem findItem = this.menu.findItem(R.id.item_dyn_color);
+            MenuItem findItem = this.menu.findItem(R.id.w_753);
             if (findItem != null) {
                 findItem.setChecked(true);
             }
@@ -674,7 +674,7 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
     public boolean onCreateOptionsMenu(Menu menu) {
         this.menu = menu;
         getMenuInflater().inflate(R.menu.player, menu);
-        MenuItem findItem = menu.findItem(R.id.item_text_settings_2lines);
+        MenuItem findItem = menu.findItem(R.id.w_817);
         boolean z = this.sp_Menu.getBoolean("isColorBrightnessLinesOn", true);
         findItem.setChecked(z);
         Content content = this.mContent;
@@ -799,21 +799,21 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
                 intent.putExtra("nomerAya", this.nomerAya - 1);
                 startActivity(intent);
                 break;
-            case R.id.item_left_panel /* 2131296562 */:
+            case R.id.w_645 /* 2131296562 */:
                 this.mBokovoiLayout.openDrawer(GravityCompat.START);
                 break;
-            case R.id.item_prefer_text /* 2131296577 */:
+            case R.id.w_54d /* 2131296577 */:
                 startChangePrefText();
                 break;
-            case R.id.item_share_audio /* 2131296582 */:
+            case R.id.w_69b /* 2131296582 */:
                 shareAudio();
                 break;
-            case R.id.item_sound_back_prefs /* 2131296591 */:
+            case R.id.w_668 /* 2131296591 */:
                 ShowDialog();
                 break;
             default:
                 switch (itemId) {
-                    case R.id.item_dyn_color /* 2131296554 */:
+                    case R.id.w_753 /* 2131296554 */:
                         this.mContent.isDynColor = !this.mContent.isDynColor;
                         menuItem.setChecked(this.mContent.isDynColor);
                         if (this.mContent.isDynColor) {
@@ -821,57 +821,57 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
                         }
                         this.mContent.changeTextColorRealTime(getRandomInt(360));
                         break;
-                    case R.id.item_exit /* 2131296555 */:
+                    case R.id.w_51d /* 2131296555 */:
                         finish();
                         break;
                     default:
                         switch (itemId) {
-                            case R.id.item_share_screenshot /* 2131296585 */:
+                            case R.id.w_665 /* 2131296585 */:
                                 sharePic();
                                 break;
-                            case R.id.item_show_help /* 2131296586 */:
+                            case R.id.w_84a /* 2131296586 */:
                                 showHelp();
                                 break;
                             default:
                                 switch (itemId) {
-                                    case R.id.item_sound_background_none /* 2131296593 */:
+                                    case R.id.w_845 /* 2131296593 */:
                                         killSoundBack();
                                         break;
-                                    case R.id.item_sound_background_wind /* 2131296594 */:
+                                    case R.id.w_6e4 /* 2131296594 */:
                                         startAudioBack(BACK_SOUND_NOISE[0]);
                                         break;
-                                    case R.id.item_sound_background_wind1 /* 2131296595 */:
+                                    case R.id.w_549 /* 2131296595 */:
                                         startAudioBack(BACK_SOUND_NOISE[1]);
                                         break;
-                                    case R.id.item_sound_background_wind2 /* 2131296596 */:
+                                    case R.id.w_59f /* 2131296596 */:
                                         startAudioBack(BACK_SOUND_NOISE[2]);
                                         break;
-                                    case R.id.item_sound_background_wind3 /* 2131296597 */:
+                                    case R.id.w_614 /* 2131296597 */:
                                         startAudioBack(BACK_SOUND_NOISE[3]);
                                         break;
-                                    case R.id.item_sound_background_wind4 /* 2131296598 */:
+                                    case R.id.w_553 /* 2131296598 */:
                                         startAudioBack(BACK_SOUND_NOISE[4]);
                                         break;
-                                    case R.id.item_sound_background_wind5 /* 2131296599 */:
+                                    case R.id.w_734 /* 2131296599 */:
                                         startAudioBack(BACK_SOUND_NOISE[5]);
                                         break;
                                     default:
                                         switch (itemId) {
-                                            case R.id.item_text_back_none /* 2131296602 */:
+                                            case R.id.w_861 /* 2131296602 */:
                                                 setBackTextSwitcher("txt_background_none");
                                                 break;
-                                            case R.id.item_text_back_simple /* 2131296603 */:
+                                            case R.id.w_7d6 /* 2131296603 */:
                                                 setBackTextSwitcher("txt_background_simple_black");
                                                 break;
-                                            case R.id.item_text_back_stoke /* 2131296604 */:
+                                            case R.id.w_639 /* 2131296604 */:
                                                 setBackTextSwitcher("txt_background_stoke");
                                                 break;
-                                            case R.id.item_text_back_translucent /* 2131296605 */:
+                                            case R.id.w_677 /* 2131296605 */:
                                                 setBackTextSwitcher("txt_background_translucent");
                                                 break;
                                             default:
                                                 switch (itemId) {
-                                                    case R.id.item_text_save_color /* 2131296607 */:
+                                                    case R.id.w_756 /* 2131296607 */:
                                                         SharedPreferences.Editor edit = this.sp_Menu.edit();
                                                         edit.putInt(SettingsFonts.COLOR_KEY_ARAB, Color.HSVToColor(this.mContent.hsvColor));
                                                         edit.putString("video_back", this.videoFon);
@@ -879,7 +879,7 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
                                                         edit.apply();
                                                         showVaiToast("Сохранены настройки По Умолчанию");
                                                         break;
-                                                    case R.id.item_text_settings_2lines /* 2131296608 */:
+                                                    case R.id.w_817 /* 2131296608 */:
                                                         boolean z = !this.sp_Menu.getBoolean("isColorBrightnessLinesOn", true);
                                                         this.mContent.isTextUIChangesON = z;
                                                         menuItem.setChecked(z);
@@ -893,40 +893,40 @@ public class ImmersiveScreen extends AppCompatActivity implements SharedPreferen
                                                         break;
                                                     default:
                                                         switch (itemId) {
-                                                            case R.id.item_video_background_Userfile /* 2131296613 */:
+                                                            case R.id.w_666 /* 2131296613 */:
                                                                 Intent intent2 = new Intent("android.intent.action.GET_CONTENT");
                                                                 intent2.addCategory("android.intent.category.OPENABLE");
                                                                 intent2.setType("video/*");
                                                                 startActivityForResult(intent2, this.CHOOSE_FILE_REQUEST);
                                                                 break;
-                                                            case R.id.item_video_background_lake /* 2131296614 */:
+                                                            case R.id.w_757 /* 2131296614 */:
                                                                 menuItem.setChecked(setVideoBackground("local 1"));
                                                                 break;
-                                                            case R.id.item_video_background_none /* 2131296615 */:
+                                                            case R.id.w_654 /* 2131296615 */:
                                                                 menuItem.setChecked(setVideoBackground("Stop"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_blacksky /* 2131296616 */:
+                                                            case R.id.w_6ce /* 2131296616 */:
                                                                 menuItem.setChecked(setVideoBackground("blacksky.ryd"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_cosmoearth /* 2131296617 */:
+                                                            case R.id.w_713 /* 2131296617 */:
                                                                 menuItem.setChecked(setVideoBackground("cosmo_earth.ryd"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_cosmosun /* 2131296618 */:
+                                                            case R.id.w_695 /* 2131296618 */:
                                                                 menuItem.setChecked(setVideoBackground("cosmo_sun.ryd"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_icesiyan /* 2131296619 */:
+                                                            case R.id.w_7e0 /* 2131296619 */:
                                                                 menuItem.setChecked(setVideoBackground("icesevsiyan.ryd"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_lava /* 2131296620 */:
+                                                            case R.id.w_6d1 /* 2131296620 */:
                                                                 menuItem.setChecked(setVideoBackground("lava.ryd"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_sky /* 2131296621 */:
+                                                            case R.id.w_629 /* 2131296621 */:
                                                                 menuItem.setChecked(setVideoBackground("sky.ryd"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_skywaves /* 2131296622 */:
+                                                            case R.id.w_54c /* 2131296622 */:
                                                                 menuItem.setChecked(setVideoBackground("skywaves.ryd"));
                                                                 break;
-                                                            case R.id.item_video_background_vaiQuran_vulkan /* 2131296623 */:
+                                                            case R.id.w_688 /* 2131296623 */:
                                                                 menuItem.setChecked(setVideoBackground("vulkan.ryd"));
                                                                 break;
                                                         }

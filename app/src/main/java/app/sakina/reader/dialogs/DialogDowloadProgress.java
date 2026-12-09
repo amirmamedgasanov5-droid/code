@@ -45,8 +45,8 @@ public class DialogDowloadProgress extends DialogFragment implements DownloadSte
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().getWindow().requestFeature(1);
-        View inflate = layoutInflater.inflate(R.layout.dialog_dowload_progress, viewGroup, true);
-        this.progressBar = (ProgressBar) inflate.findViewById(R.id.progress_bar_loading);
+        View inflate = layoutInflater.inflate(R.layout.ui_564, viewGroup, true);
+        this.progressBar = (ProgressBar) inflate.findViewById(R.id.w_844);
         DownloadInternetFile downloadInetFile = new DownloadInternetFile(getActivity(), this.localPath, Boolean.valueOf(this.isZip));
         downloadInetFile.setDownloadListner(this);
         downloadInetFile.execute(this.db_URL);

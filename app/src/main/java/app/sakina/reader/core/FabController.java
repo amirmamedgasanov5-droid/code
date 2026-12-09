@@ -36,7 +36,7 @@ public class FabController implements View.OnClickListener {
     }
 
     private void floatingActionButtons() {
-        this.fab_Main = (FloatingActionButton) this.act.findViewById(R.id.fab);
+        this.fab_Main = (FloatingActionButton) this.act.findViewById(R.id.w_55d);
         this.fab_Main.setOnClickListener(this);
         this.show_fab_1 = AnimationUtils.loadAnimation(this.act.getApplication(), R.anim.fab1_show);
         this.hide_fab_1 = AnimationUtils.loadAnimation(this.act.getApplication(), R.anim.fab1_hide);
@@ -44,9 +44,9 @@ public class FabController implements View.OnClickListener {
         this.hide_fab_2 = AnimationUtils.loadAnimation(this.act.getApplication(), R.anim.fab2_hide);
         this.show_fab_3 = AnimationUtils.loadAnimation(this.act.getApplication(), R.anim.fab3_show);
         this.hide_fab_3 = AnimationUtils.loadAnimation(this.act.getApplication(), R.anim.fab3_hide);
-        this.fab1 = (FloatingActionButton) this.act.findViewById(R.id.fab_1);
-        this.fab2 = (FloatingActionButton) this.act.findViewById(R.id.fab_2);
-        this.fab3 = (FloatingActionButton) this.act.findViewById(R.id.fab_3);
+        this.fab1 = (FloatingActionButton) this.act.findViewById(R.id.w_63a);
+        this.fab2 = (FloatingActionButton) this.act.findViewById(R.id.w_615);
+        this.fab3 = (FloatingActionButton) this.act.findViewById(R.id.w_577);
         this.fab1.setOnClickListener(this);
         this.fab2.setOnClickListener(this);
         this.fab3.setOnClickListener(this);

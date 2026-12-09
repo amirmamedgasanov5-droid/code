@@ -2699,11 +2699,11 @@ public class RecitationService extends MediaBrowserServiceCompat implements Shar
 
 
     private void showNotification() {
-        RemoteViews remoteViews = new RemoteViews(getPackageName(), R.layout.player_quran_status_bar);
-        RemoteViews remoteViews2 = new RemoteViews(getPackageName(), R.layout.player_quran_status_bar_expanded);
-        remoteViews.setViewVisibility(R.id.status_bar_icon, 0);
-        remoteViews.setViewVisibility(R.id.status_bar_album_art, 8);
-        remoteViews2.setImageViewBitmap(R.id.status_bar_album_art, PlayerConstants.getDefaultPlayerIcon(this));
+        RemoteViews remoteViews = new RemoteViews(getPackageName(), R.layout.ui_557);
+        RemoteViews remoteViews2 = new RemoteViews(getPackageName(), R.layout.ui_571);
+        remoteViews.setViewVisibility(R.id.w_7d3, 0);
+        remoteViews.setViewVisibility(R.id.w_828, 8);
+        remoteViews2.setImageViewBitmap(R.id.w_828, PlayerConstants.getDefaultPlayerIcon(this));
         Intent intent = new Intent(this, (Class<?>) SurahListScreen.class);
         intent.setAction("app.sakina.reader.services.RecitationService");
         intent.setFlags(268468224);
@@ -2720,21 +2720,21 @@ public class RecitationService extends MediaBrowserServiceCompat implements Shar
         Intent intent5 = new Intent(this, (Class<?>) RecitationService.class);
         intent5.putExtra("MP_NEW_STATE", 6);
         PendingIntent service4 = PendingIntent.getService(this, 0, intent5, 0);
-        remoteViews.setOnClickPendingIntent(R.id.status_bar_play, service2);
-        remoteViews2.setOnClickPendingIntent(R.id.status_bar_play, service2);
-        remoteViews.setOnClickPendingIntent(R.id.status_bar_next, service3);
-        remoteViews2.setOnClickPendingIntent(R.id.status_bar_next, service3);
-        remoteViews.setOnClickPendingIntent(R.id.status_bar_prev, service);
-        remoteViews2.setOnClickPendingIntent(R.id.status_bar_prev, service);
-        remoteViews.setOnClickPendingIntent(R.id.status_bar_collapse, service4);
-        remoteViews2.setOnClickPendingIntent(R.id.status_bar_collapse, service4);
-        remoteViews.setImageViewResource(R.id.status_bar_play, R.drawable.apollo_holo_dark_pause);
-        remoteViews2.setImageViewResource(R.id.status_bar_play, R.drawable.apollo_holo_dark_pause);
-        remoteViews.setTextViewText(R.id.status_bar_track_name, "Song Title");
-        remoteViews2.setTextViewText(R.id.status_bar_track_name, "Song Title");
-        remoteViews.setTextViewText(R.id.status_bar_artist_name, "Artist Name");
-        remoteViews2.setTextViewText(R.id.status_bar_artist_name, "Artist Name");
-        remoteViews2.setTextViewText(R.id.status_bar_album_name, "Album Name");
+        remoteViews.setOnClickPendingIntent(R.id.w_717, service2);
+        remoteViews2.setOnClickPendingIntent(R.id.w_717, service2);
+        remoteViews.setOnClickPendingIntent(R.id.w_6df, service3);
+        remoteViews2.setOnClickPendingIntent(R.id.w_6df, service3);
+        remoteViews.setOnClickPendingIntent(R.id.w_574, service);
+        remoteViews2.setOnClickPendingIntent(R.id.w_574, service);
+        remoteViews.setOnClickPendingIntent(R.id.w_550, service4);
+        remoteViews2.setOnClickPendingIntent(R.id.w_550, service4);
+        remoteViews.setImageViewResource(R.id.w_717, R.drawable.apollo_holo_dark_pause);
+        remoteViews2.setImageViewResource(R.id.w_717, R.drawable.apollo_holo_dark_pause);
+        remoteViews.setTextViewText(R.id.w_53b, "Song Title");
+        remoteViews2.setTextViewText(R.id.w_53b, "Song Title");
+        remoteViews.setTextViewText(R.id.w_6d5, "Artist Name");
+        remoteViews2.setTextViewText(R.id.w_6d5, "Artist Name");
+        remoteViews2.setTextViewText(R.id.w_7ad, "Album Name");
         this.nBuilder = new Notification.Builder(this).build();
         Notification notification = this.nBuilder;
         notification.contentView = remoteViews;

@@ -21,7 +21,7 @@ public class NamesListFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.infa_one_fragment, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_5c4, viewGroup, false);
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.pageNumber = arguments.getInt("numberOfPage");
@@ -31,6 +31,6 @@ public class NamesListFragment extends Fragment {
     }
 
     private void sobiraemSoderjanie(View view, int i) {
-        ((TextView) view.findViewById(R.id.infaTitle)).setText(i + "");
+        ((TextView) view.findViewById(R.id.w_740)).setText(i + "");
     }
 }

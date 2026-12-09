@@ -26,12 +26,12 @@ public class TitleBarHelper extends AppCompatActivity implements View.OnClickLis
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         requestWindowFeature(1);
-        setContentView(R.layout.common_show_other_in_zagolovok);
-        ((ImageView) findViewById(R.id.bt_cont_share)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.bt_choose_fon)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.bt_choose_pref_text)).setOnClickListener(this);
-        ((ImageView) findViewById(R.id.bt_pref_star)).setOnClickListener(this);
-        this.tv_fullName = (TextView) findViewById(R.id.tv_full_name);
+        setContentView(R.layout.ui_588);
+        ((ImageView) findViewById(R.id.w_5c2)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_6fd)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_58e)).setOnClickListener(this);
+        ((ImageView) findViewById(R.id.w_80d)).setOnClickListener(this);
+        this.tv_fullName = (TextView) findViewById(R.id.w_661);
         Intent intent = getIntent();
         this.prishol_Ot = intent.getStringExtra(StartQuranMode.WHAT_QURAN_KEY);
         this.razdel = intent.getStringArrayExtra(QuickFontsActivity.TITLES_SHORT);
@@ -46,23 +46,23 @@ public class TitleBarHelper extends AppCompatActivity implements View.OnClickLis
     public void onClick(View view) {
         Intent intent = new Intent();
         switch (view.getId()) {
-            case R.id.bt_choose_fon /* 2131296346 */:
+            case R.id.w_6fd /* 2131296346 */:
                 intent.setClass(this, QuickBackgroundActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, this.prishol_Ot);
                 startActivity(intent);
                 break;
-            case R.id.bt_choose_pref_text /* 2131296347 */:
+            case R.id.w_58e /* 2131296347 */:
                 intent.setClass(this, QuickFontsActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, this.prishol_Ot);
                 intent.putExtra(QuickFontsActivity.TITLES_SHORT, this.razdel);
                 intent.putExtra(QuickFontsActivity.TITLES_FULL, this.razdel_Names);
                 startActivity(intent);
                 break;
-            case R.id.bt_cont_share /* 2131296350 */:
+            case R.id.w_5c2 /* 2131296350 */:
                 String[] strArr = this.masShare;
                 SharingCommon.share(this, strArr[0], strArr[1], strArr[2]);
                 break;
-            case R.id.bt_pref_star /* 2131296353 */:
+            case R.id.w_80d /* 2131296353 */:
                 new PreferenceFavoritesCommon(this, this.prishol_Ot).addOrRemoveStar(this.nomerStranici);
                 break;
         }

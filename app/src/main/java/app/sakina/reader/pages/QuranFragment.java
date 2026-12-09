@@ -117,7 +117,7 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
         this.sp_Menu.registerOnSharedPreferenceChangeListener(this);
         this.dlgGoToAya = new DialogGoToAyah();
         this.dlgExtendedJuze = new DialogExtendedJuz();
-        View inflate = layoutInflater.inflate(R.layout.quran_chapter_two_listview_expand, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_559, viewGroup, false);
         this.allItems = new ArrayList();
         for (int i = 0; i < 114; i++) {
             ChapterItem chapter_item = new ChapterItem();
@@ -127,7 +127,7 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
             chapter_item.setName_Trans(this.sur_names_transcript[i]);
             this.allItems.add(chapter_item);
         }
-        this.lvMainChapter = (RecyclerView) inflate.findViewById(R.id.mainChapter);
+        this.lvMainChapter = (RecyclerView) inflate.findViewById(R.id.w_5c8);
         RecyclerView recyclerView = this.lvMainChapter;
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
         this.adapter = new QuranChapterRecyclerAdapter(getActivity(), this.allItems, this, this.sp_Menu);
@@ -139,7 +139,7 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
     }
 
     private void juzeContent(View view) {
-        this.explvJuzeChapter = (ExpandableListView) view.findViewById(R.id.juzeChapter_exp_list);
+        this.explvJuzeChapter = (ExpandableListView) view.findViewById(R.id.w_84e);
         ArrayList arrayList = new ArrayList();
         int i = 1;
         int i2 = 1;
@@ -181,7 +181,7 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
         menuInflater.inflate(R.menu.main_quran, menu);
-        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.action_search));
+        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.w_693));
         searchView.setQueryHint("Название Суры");
         searchView.setOnQueryTextListener(this);
         super.onCreateOptionsMenu(menu, menuInflater);
@@ -212,11 +212,11 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
         int i;
         this.lastQuranMode = this.sp_Menu.getString(StartQuranMode.LAST_QURAN_MODE_KEY, "app.sakina.reader_preferences");
         if (this.lastQuranMode.equals("pref_QuranPapper")) {
-            i = R.id.last_mode_page;
+            i = R.id.w_6d7;
         } else if (this.lastQuranMode.equals("pref_Quran_Visual")) {
-            i = R.id.last_mode_player;
+            i = R.id.w_60c;
         } else {
-            i = this.lastQuranMode.equals("pref_Quran_Zubri") ? R.id.last_mode_memorize : R.id.last_mode_read;
+            i = this.lastQuranMode.equals("pref_Quran_Zubri") ? R.id.w_537 : R.id.w_6eb;
         }
         menu.findItem(i).setIcon(R.drawable.ic_menu_bookmark_black_24dp);
     }
@@ -225,19 +225,19 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         Intent intent = new Intent();
         switch (menuItem.getItemId()) {
-            case R.id.item_continue /* 2131296547 */:
+            case R.id.w_69a /* 2131296547 */:
                 showToastCentre(getResources().getString(R.string.continue_reading));
                 break;
-            case R.id.item_download /* 2131296550 */:
+            case R.id.w_5ff /* 2131296550 */:
                 Intent intent2 = new Intent();
                 intent2.setClass(getActivity(), DownloadBoxFragment.class).putExtra("openFrag", 1);
                 startActivity(intent2);
                 break;
-            case R.id.item_find /* 2131296557 */:
+            case R.id.w_82c /* 2131296557 */:
                 QuranSearchAll.FIND_InAllQURAN();
                 getActivity().onSearchRequested();
                 break;
-            case R.id.item_stars /* 2131296600 */:
+            case R.id.w_761 /* 2131296600 */:
                 if (getActivity() instanceof FragmentMenuActions) {
                     FragmentActivity activity = getActivity();
                     getActivity();
@@ -246,7 +246,7 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
                     break;
                 }
                 break;
-            case R.id.last_mode_memorize /* 2131296655 */:
+            case R.id.w_537 /* 2131296655 */:
                 SharedPreferences sharedPreferences = getActivity().getSharedPreferences("pref_Quran_Zubri", 0);
                 int i = sharedPreferences.getInt("lastAya", 1);
                 int i2 = sharedPreferences.getInt("lastSura", 1);
@@ -255,13 +255,13 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
                 intent.putExtra("nomerAya", i);
                 startActivity(intent);
                 break;
-            case R.id.last_mode_page /* 2131296656 */:
+            case R.id.w_6d7 /* 2131296656 */:
                 int i3 = getActivity().getSharedPreferences("pref_QuranPapper", 0).getInt(MushafPageScreen.LAST_PAPPER_QURAN, 1);
                 intent.setClass(getActivity(), MushafPageScreen.class);
                 intent.putExtra(MushafPageScreen.OPEN_PAGE_QURAN, i3);
                 startActivity(intent);
                 break;
-            case R.id.last_mode_player /* 2131296657 */:
+            case R.id.w_60c /* 2131296657 */:
                 SharedPreferences sharedPreferences2 = getActivity().getSharedPreferences("pref_Quran_Visual", 0);
                 int i4 = sharedPreferences2.getInt("lastAya", 1);
                 int i5 = sharedPreferences2.getInt("lastSura", 1);
@@ -270,7 +270,7 @@ public class QuranFragment extends Fragment implements AdapterClickListener, Sha
                 intent.putExtra("nomerAya", i4 - 1);
                 startActivity(intent);
                 break;
-            case R.id.last_mode_read /* 2131296658 */:
+            case R.id.w_6eb /* 2131296658 */:
                 int i6 = this.sp_Menu.getInt("lastAya", 1);
                 int i7 = this.sp_Menu.getInt("lastSura", 1);
                 intent.setClass(getActivity(), SurahListScreen.class);

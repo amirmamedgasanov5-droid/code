@@ -214,7 +214,7 @@ public class DialogMushaf extends AppCompatDialogFragment implements View.OnClic
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle("Выберите мусхаф");
         int i = 0;
-        View inflate = layoutInflater.inflate(R.layout.dialog_choose_mushaf, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_5aa, viewGroup, false);
         AppLog.d(BookmarksDb.LOG_TAG, "СОЗДАНИЕ ФРАГМЕНТА  DIALOG MUSHAF");
         Bundle arguments = getArguments();
         VAI_QURAN_DIR = AppFolders.getPath_vaiQuran(getActivity());
@@ -222,14 +222,14 @@ public class DialogMushaf extends AppCompatDialogFragment implements View.OnClic
         if (!file.exists()) {
             file.mkdirs();
         }
-        ((Button) inflate.findViewById(R.id.bt_ok)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.w_62c)).setOnClickListener(this);
         this.prishol_Ot = arguments.getString(StartQuranMode.WHAT_QURAN_KEY);
         this.prishol_Ot_Audio = arguments.getString(AUDIO_PREF_KEY);
         this.whatTextChoose = arguments.getString(TEXT_CHANGE_VER, "Choose_Quran_text");
         AppLog.d(BookmarksDb.LOG_TAG, "Что за текст " + this.whatTextChoose);
         this.sPref = getActivity().getSharedPreferences(this.prishol_Ot, 0);
         this.curentText = this.sPref.getString(this.whatTextChoose, "NONE");
-        this.lvMain = (ListView) inflate.findViewById(R.id.lv_Check);
+        this.lvMain = (ListView) inflate.findViewById(R.id.w_745);
         this.lvMain.setChoiceMode(1);
         int i2 = android.R.layout.simple_list_item_single_choice;
         if (this.prishol_Ot.equals(ExtraPrefsActivity.PREF_SHOW_OTHER) && !this.whatTextChoose.equals("Choose_Quran_text")) {
@@ -313,10 +313,10 @@ public class DialogMushaf extends AppCompatDialogFragment implements View.OnClic
     @Override
     public void onClick(View view) {
         int id = view.getId();
-        if (id == R.id.bt_cancel) {
+        if (id == R.id.w_5cf) {
             dismiss();
         } else {
-            if (id != R.id.bt_ok) {
+            if (id != R.id.w_62c) {
                 return;
             }
             dismiss();

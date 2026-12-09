@@ -57,7 +57,7 @@ public class QuranChapterRecyclerAdapter extends RecyclerView.Adapter<QuranChapt
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.quran_chapter_item, viewGroup, false));
+        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_5b2, viewGroup, false));
     }
 
     @Override
@@ -101,10 +101,10 @@ public class QuranChapterRecyclerAdapter extends RecyclerView.Adapter<QuranChapt
                     return false;
                 }
             };
-            this.textNumber = (TextView) view.findViewById(R.id.tvChapNumber);
-            this.textPerevod = (TextView) view.findViewById(R.id.tvChapPerevod);
-            this.textTranscript = (TextView) view.findViewById(R.id.tvChapTranscrip);
-            this.imageSname = (ImageView) view.findViewById(R.id.ivSurName);
+            this.textNumber = (TextView) view.findViewById(R.id.w_772);
+            this.textPerevod = (TextView) view.findViewById(R.id.w_5a5);
+            this.textTranscript = (TextView) view.findViewById(R.id.w_76c);
+            this.imageSname = (ImageView) view.findViewById(R.id.w_6fc);
             this.textPerevod.setTypeface(QuranChapterRecyclerAdapter.this.tfRU, 1);
             view.setOnLongClickListener(this.longClickListener);
             view.setOnClickListener(this.clickListener);

@@ -23,8 +23,8 @@ public class DialogPageMushaf extends DialogFragment implements PageMushafChoose
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         getDialog().setTitle(getString(R.string.menu_item_change_mushaf));
         this.titles = getActivity().getResources().getStringArray(R.array.page_mushaf_choose);
-        View inflate = layoutInflater.inflate(R.layout.common_recycle_list, viewGroup, false);
-        RecyclerView recyclerView = (RecyclerView) inflate.findViewById(R.id.recyclerview);
+        View inflate = layoutInflater.inflate(R.layout.ui_553, viewGroup, false);
+        RecyclerView recyclerView = (RecyclerView) inflate.findViewById(R.id.w_7f8);
         recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
         this.adapter = new PageMushafChooseRecyclerAdapter(getActivity(), this.data, this.titles);
         this.adapter.setClickListener(this);

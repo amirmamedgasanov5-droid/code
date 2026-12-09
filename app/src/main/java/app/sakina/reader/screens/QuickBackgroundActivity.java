@@ -59,14 +59,14 @@ public class QuickBackgroundActivity extends FragmentActivity {
         attributes.gravity = GravityCompat.END;
         getWindow().setAttributes(attributes);
         setFinishOnTouchOutside(true);
-        setContentView(R.layout.choose_ui_data_list);
+        setContentView(R.layout.ui_563);
         String stringExtra = getIntent().getStringExtra(StartQuranMode.WHAT_QURAN_KEY);
         int i6 = 0;
         this.sp_Menu = getSharedPreferences(stringExtra, 0);
         this.nightRead = this.sp_Menu.getBoolean(ThemeFontsConfig.KEY_NIGHT_MODE, false);
         this.fontsConf = new ThemeFontsConfig(this, stringExtra);
-        ((TextView) findViewById(R.id.tvNameUIpref)).setText("Фон");
-        ListView listView = (ListView) findViewById(R.id.lv_Check);
+        ((TextView) findViewById(R.id.w_7b4)).setText("Фон");
+        ListView listView = (ListView) findViewById(R.id.w_745);
         this.isDefault_back_mode = getSharedPreferences("app.sakina.reader_preferences", 0).getBoolean("is_default_background_choode_mode", true);
         if (this.isDefault_back_mode) {
             i = R.array.background_title;

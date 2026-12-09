@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/w_7f1" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/w_607" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.viewpager.widget.ViewPager android:id="@id/w_73f" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        <com.google.android.material.appbar.AppBarLayout android:id="@id/w_5c3" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <androidx.appcompat.widget.Toolbar android:id="@id/w_831" android:layout_width="fill_parent" android:layout_height="?actionBarSize" app:layout_scrollFlags="enterAlways|scroll">
+                <androidx.appcompat.widget.SearchView android:layout_gravity="right" android:id="@id/w_56e" android:layout_width="wrap_content" android:layout_height="wrap_content" app:searchIcon="@drawable/ic_action_search" app:theme="@style/Theme.AppCompat.NoActionBar" />
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.AppBarLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/w_554" android:paddingBottom="114.4dip" android:scrollbars="vertical" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@id/w_55d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/fab_margin" android:src="@drawable/ic_add_white_24dp" app:backgroundTint="@color/islamic" app:layout_anchor="@id/w_73f" app:layout_anchorGravity="end|bottom|center" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</FrameLayout>

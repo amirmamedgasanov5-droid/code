@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout android:id="@id/drawer_layout" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <include layout="@layout/quran_visual_aya_my_view" />
-    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="start" android:id="@id/right_drawer_recycle" android:background="@color/black_trsprnt_40" android:paddingTop="33.0dip" android:clipToPadding="false" android:layout_width="270.0dip" android:layout_height="fill_parent" />
-</androidx.drawerlayout.widget.DrawerLayout>

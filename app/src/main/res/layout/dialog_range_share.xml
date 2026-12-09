@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <io.apptik.widget.MultiSlider android:id="@id/range_slider5" android:layout_width="fill_parent" android:layout_height="wrap_content" app:drawThumbsApart="true" app:stepsThumbsApart="1" app:thumbNumber="2" />
-    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
-        <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="2.0dip" />
-        <Button android:textStyle="bold" android:id="@id/btnAddStar" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Добавить Группу" android:layout_weight="1.0" style="?android:borderlessButtonStyle" />
-    </LinearLayout>
-</LinearLayout>

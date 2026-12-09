@@ -347,14 +347,14 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
         @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
-                view = SurahListScreen.this.mInflater.inflate(R.layout.listmix_item_quran, (ViewGroup) null);
+                view = SurahListScreen.this.mInflater.inflate(R.layout.ui_586, (ViewGroup) null);
                 SurahListScreen q_ListMiX = SurahListScreen.this;
                 q_ListMiX.holder = q_ListMiX.new ViewHolder();
                 if (SurahListScreen.this.podkrashivat_chitaemoe) {
-                    SurahListScreen.this.holder.viewColoring = view.findViewById(R.id.viewNowPlayColoring);
+                    SurahListScreen.this.holder.viewColoring = view.findViewById(R.id.w_612);
                 }
-                SurahListScreen.this.holder.wordFrame = (FlowLayout) view.findViewById(R.id.linlay_words_frame);
-                SurahListScreen.this.holder.textArabic = (TLabel) view.findViewById(R.id.tvArabicTL);
+                SurahListScreen.this.holder.wordFrame = (FlowLayout) view.findViewById(R.id.w_6e6);
+                SurahListScreen.this.holder.textArabic = (TLabel) view.findViewById(R.id.w_5af);
                 if (SurahListScreen.this.ArabInCentre == 1) {
                     SurahListScreen.this.holder.wordFrame.setChildSpacing(-65536);
                     RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) SurahListScreen.this.holder.textArabic.getLayoutParams();
@@ -369,9 +369,9 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
                 SurahListScreen.this.holder.textArabic.setTextSize(SurahListScreen.this.rzmArabic);
                 SurahListScreen.this.holder.textArabic.setTypeface(TypefaceManager.getTypeface(Integer.valueOf(SurahListScreen.this.idFontTL)));
                 if (SurahListScreen.this.pngVisibility.booleanValue()) {
-                    SurahListScreen.this.holder.Aya_pic = (ImageView) view.findViewById(R.id.ivAya);
+                    SurahListScreen.this.holder.Aya_pic = (ImageView) view.findViewById(R.id.w_5fd);
                 }
-                SurahListScreen.this.holder.textPerevod = (TextView) view.findViewById(R.id.tvPerevod);
+                SurahListScreen.this.holder.textPerevod = (TextView) view.findViewById(R.id.w_511);
                 if (SurahListScreen.this.PerevodInCentre == 1) {
                     ((RelativeLayout.LayoutParams) SurahListScreen.this.holder.textPerevod.getLayoutParams()).addRule(14);
                     SurahListScreen.this.holder.textPerevod.setGravity(17);
@@ -389,7 +389,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
                 if (SurahListScreen.this.perevodNeedTochListner) {
                     SurahListScreen.this.holder.textPerevod.setOnTouchListener(SurahListScreen.ssilkaToch);
                 }
-                SurahListScreen.this.holder.textTafsir = (TextView) view.findViewById(R.id.tvTafsir);
+                SurahListScreen.this.holder.textTafsir = (TextView) view.findViewById(R.id.w_84d);
                 if (SurahListScreen.this.TafsirInCentre == 1) {
                     SurahListScreen.this.holder.textTafsir.setGravity(17);
                 }
@@ -401,7 +401,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
                 if (SurahListScreen.this.link) {
                     SurahListScreen.this.holder.textTafsir.setOnTouchListener(SurahListScreen.ssilkaToch);
                 }
-                SurahListScreen.this.holder.textNumber = (TextView) view.findViewById(R.id.tvNumber);
+                SurahListScreen.this.holder.textNumber = (TextView) view.findViewById(R.id.w_839);
                 if (SurahListScreen.this.NumeratorInCentre != 0) {
                     RelativeLayout.LayoutParams layoutParams2 = (RelativeLayout.LayoutParams) SurahListScreen.this.holder.textNumber.getLayoutParams();
                     if (SurahListScreen.this.NumeratorInCentre == 1) {
@@ -667,7 +667,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
             int childCount = absListView.getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
                 if (this.pngVisibility.booleanValue()) {
-                    ImageView imageView = (ImageView) absListView.getChildAt(i2).findViewById(R.id.ivAya);
+                    ImageView imageView = (ImageView) absListView.getChildAt(i2).findViewById(R.id.w_5fd);
                     if (imageView.getTag() != null) {
                         imageView.setImageBitmap(makeBitmap(firstVisiblePosition + i2 + 1));
                         imageView.setTag(null);
@@ -676,7 +676,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
                 if (this.TafsirVisibility.booleanValue()) {
                     int i3 = firstVisiblePosition + i2;
                     if (this.Tafsir[i3].length() > 2) {
-                        TextView textView = (TextView) absListView.getChildAt(i2).findViewById(R.id.tvTafsir);
+                        TextView textView = (TextView) absListView.getChildAt(i2).findViewById(R.id.w_84d);
                         if (textView.getTag() != null) {
                             textView.setText(Html.fromHtml(this.Tafsir[i3]), TextView.BufferType.SPANNABLE);
                             textView.setTag(null);
@@ -730,12 +730,12 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.listmix_main);
+        setContentView(R.layout.ui_5b7);
         AppLog.d("myLogs", "ListMix onCreate");
         this.vaiQURANdirPNG = AppFolders.getPath_vaiQuran(this) + "png/";
         this.fabs = new FabController(this);
         bokovayaPanel();
-        this.linLay_base = (LinearLayout) findViewById(R.id.linLay_base);
+        this.linLay_base = (LinearLayout) findViewById(R.id.w_531);
         Intent intent = getIntent();
         this.nomerSuriInt = intent.getIntExtra("nomerSuri", 1);
         int intExtra = intent.getIntExtra("nomerAya", 0);
@@ -771,7 +771,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
         }
         this.mInflater = LayoutInflater.from(this);
         this.effadapter = new EfficientAdapter(this, this.sp_Menu);
-        this.lvMain = (ListView) findViewById(R.id.lvMain);
+        this.lvMain = (ListView) findViewById(R.id.w_529);
         setListMargins(this.txtOtstup);
         if (this.txtOtstup > 10) {
             this.lvMain.setVerticalScrollBarEnabled(false);
@@ -818,13 +818,13 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.fab_1 /* 2131296487 */:
+            case R.id.w_63a /* 2131296487 */:
                 this.mBokovoiLayout.openDrawer(GravityCompat.START);
                 break;
-            case R.id.fab_2 /* 2131296488 */:
+            case R.id.w_615 /* 2131296488 */:
                 this.fontsConf.dayNightSwitch();
                 break;
-            case R.id.fab_3 /* 2131296489 */:
+            case R.id.w_577 /* 2131296489 */:
                 showPereitiDialog(this.nomerSuriInt);
                 break;
         }
@@ -832,7 +832,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
 
     private void bokovayaPanel() {
         this.aya_leftPanel = getResources().getStringArray(R.array.aya_leftPanel);
-        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+        this.mBokovoiLayout = (DrawerLayout) findViewById(R.id.w_590);
         this.toggle = new ActionBarDrawerToggle(this, this.mBokovoiLayout, this.toolbar, R.string.drawer_open, R.string.drawer_close) {
             @Override
             public void onDrawerOpened(View view) {
@@ -850,7 +850,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
 
     private void custumBokovoiRightListView() {
         int[] iArr = QuranChapterRecyclerAdapter.SNAME_WHITE_ADR;
-        this.recyclerview = (RecyclerView) findViewById(R.id.right_drawer_recycle);
+        this.recyclerview = (RecyclerView) findViewById(R.id.w_5de);
         this.recyclerview.setLayoutManager(new LinearLayoutManager(this, 1, false));
         ArrayList arrayList = new ArrayList();
         QuranRightPaneListMiXRecyclerAdapter.Item item = new QuranRightPaneListMiXRecyclerAdapter.Item(0, "Суры");
@@ -879,9 +879,9 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
     }
 
     private void custumBokovoiLeftListView() {
-        this.mDrawerCustomList = (ListView) findViewById(R.id.left_drawer);
-        View inflate = getLayoutInflater().inflate(R.layout.listmix_leftpanel_header, (ViewGroup) null);
-        this.tvBokovoiHeader = (TextView) inflate.findViewById(R.id.tvHeaderTitle);
+        this.mDrawerCustomList = (ListView) findViewById(R.id.w_855);
+        View inflate = getLayoutInflater().inflate(R.layout.ui_569, (ViewGroup) null);
+        this.tvBokovoiHeader = (TextView) inflate.findViewById(R.id.w_7f3);
         this.mDrawerCustomList.addHeaderView(inflate);
         this.mDrawerCustomList.setAdapter((ListAdapter) new QuranLeftPaneListMiXAdapter(this));
         this.mDrawerCustomList.setOnItemClickListener(new DrawerItemClickListener());
@@ -922,7 +922,7 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
         if (i == 0) {
             return;
         }
-        String charSequence = ((TextView) view.findViewById(R.id.tvLMlleftPanel)).getText().toString();
+        String charSequence = ((TextView) view.findViewById(R.id.w_5c6)).getText().toString();
         if (charSequence.equals("NE_ZAKRIVAI")) {
             return;
         }
@@ -1028,32 +1028,32 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
     public boolean onContextItemSelected(MenuItem menuItem) {
         int i = ((AdapterView.AdapterContextMenuInfo) menuItem.getMenuInfo()).position;
         switch (menuItem.getItemId()) {
-            case R.id.cntx_menu_Player /* 2131296432 */:
+            case R.id.w_56c /* 2131296432 */:
                 showVisualAya(this, this.nomerSuriInt, i);
                 return true;
-            case R.id.cntx_menu_add_reminder /* 2131296433 */:
+            case R.id.w_7c3 /* 2131296433 */:
                 this.resInst.setAyaIndex(i);
                 showAddReminder(this, this.nomerSuriInt, i, this.resInst.getSurTitleOne_Perevod(this.nomerSuriInt - 1));
                 return true;
-            case R.id.cntx_menu_copy /* 2131296434 */:
+            case R.id.w_631 /* 2131296434 */:
                 shareCopy(i);
                 return true;
-            case R.id.cntx_menu_fast_pref /* 2131296435 */:
+            case R.id.w_80e /* 2131296435 */:
                 showPrefFastFonts();
                 return true;
-            case R.id.cntx_menu_group_update /* 2131296436 */:
+            case R.id.w_694 /* 2131296436 */:
             default:
                 return super.onContextItemSelected(menuItem);
-            case R.id.cntx_menu_learn /* 2131296437 */:
+            case R.id.w_755 /* 2131296437 */:
                 showRememberAya(this, this.nomerSuriInt, i);
                 return true;
-            case R.id.cntx_menu_play /* 2131296438 */:
+            case R.id.w_555 /* 2131296438 */:
                 this.playerHelper.playAyaNow(i + 1);
                 return true;
-            case R.id.cntx_menu_share /* 2131296439 */:
+            case R.id.w_774 /* 2131296439 */:
                 shareShare(i);
                 return true;
-            case R.id.cntx_menu_star /* 2131296440 */:
+            case R.id.w_69e /* 2131296440 */:
                 showAddStarDialog(this, this.nomerSuriInt, i);
                 return true;
         }
@@ -1612,22 +1612,22 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
                 AppLog.d("myLogs", "Неполучается ПОДКРАСИТЬ нужную позицию, т.к. (позиция) не отображается на экране.");
             } else {
                 View childAt = this.lvMain.getChildAt(i3);
-                this.ayaColor = childAt.findViewById(R.id.viewNowPlayColoring);
+                this.ayaColor = childAt.findViewById(R.id.w_612);
                 int i4 = R.drawable.quran_counter_back;
                 if ((this.audioTextPlayer == 1) & this.ArabVisibility.booleanValue()) {
                     if (this.isEveryWordTranslate) {
-                        this.ayaColor = childAt.findViewById(R.id.linlay_words_frame);
+                        this.ayaColor = childAt.findViewById(R.id.w_6e6);
                     } else {
-                        this.ayaColor = childAt.findViewById(R.id.tvArabicTL);
+                        this.ayaColor = childAt.findViewById(R.id.w_5af);
                     }
                     i4 = R.drawable.quran_play_color;
                 }
                 if ((this.audioTextPlayer == 2) & this.PerevodVisibility.booleanValue()) {
-                    this.ayaColor = childAt.findViewById(R.id.tvPerevod);
+                    this.ayaColor = childAt.findViewById(R.id.w_511);
                     i4 = R.drawable.quran_play_translate_color;
                 }
                 if ((this.audioTextPlayer == 3) & this.TafsirVisibility.booleanValue()) {
-                    this.ayaColor = childAt.findViewById(R.id.tvTafsir);
+                    this.ayaColor = childAt.findViewById(R.id.w_84d);
                     i4 = R.drawable.quran_play_tafsir_color;
                 }
                 colorOneTextView(childAt, this.ayaColor, i4);
@@ -1649,10 +1649,10 @@ public class SurahListScreen extends AppCompatActivity implements AbsListView.On
     }
 
     private void resetTextViewBackground(View view) {
-        view.findViewById(this.isEveryWordTranslate ? R.id.linlay_words_frame : R.id.tvArabicTL).setBackgroundColor(0);
-        view.findViewById(R.id.tvPerevod).setBackgroundColor(0);
-        view.findViewById(R.id.tvTafsir).setBackgroundColor(0);
-        view.findViewById(R.id.viewNowPlayColoring).setBackgroundColor(0);
+        view.findViewById(this.isEveryWordTranslate ? R.id.w_6e6 : R.id.w_5af).setBackgroundColor(0);
+        view.findViewById(R.id.w_511).setBackgroundColor(0);
+        view.findViewById(R.id.w_84d).setBackgroundColor(0);
+        view.findViewById(R.id.w_612).setBackgroundColor(0);
     }
 
     private void scrollingListView(int i) {

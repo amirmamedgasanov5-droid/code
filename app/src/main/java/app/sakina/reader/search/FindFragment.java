@@ -44,7 +44,7 @@ public class FindFragment extends Fragment {
     @Override
     public void onPrepareOptionsMenu(Menu menu) {
         super.onPrepareOptionsMenu(menu);
-        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.action_search));
+        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.w_693));
         searchView.setSuggestionsAdapter(this.mAdapter);
         searchView.setIconifiedByDefault(false);
         searchView.setOnSuggestionListener(new SearchView.OnSuggestionListener() {

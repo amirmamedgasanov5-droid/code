@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.google.android.material.textfield.TextInputLayout android:id="@id/w_54e" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginTop="20.8dip" android:layout_marginRight="20.8dip">
+            <EditText android:textSize="16.0sp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <Button android:textSize="12.0sp" android:typeface="sans" android:id="@id/w_513" android:layout_width="wrap_content" android:layout_height="35.0dip" android:layout_marginRight="13.0dip" android:text="Добавить из Корана" android:layout_below="@id/w_54e" android:layout_alignParentRight="true" style="?android:buttonBarButtonStyle" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:layout_below="@id/w_513">
+            <Button android:typeface="sans" android:textStyle="bold" android:id="@id/w_5cf" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Отмена" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+            <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="35.0dip" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip" />
+            <Button android:typeface="sans" android:textStyle="bold" android:id="@id/w_62c" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Ok" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+        </LinearLayout>
+    </RelativeLayout>
+</ScrollView>

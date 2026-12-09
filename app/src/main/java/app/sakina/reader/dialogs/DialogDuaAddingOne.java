@@ -111,18 +111,18 @@ public class DialogDuaAddingOne extends DialogFragment {
         } else {
             builder.setTitle(R.string.menu_item_update_dua);
         }
-        View inflate = getActivity().getLayoutInflater().inflate(R.layout.dialog_add_dua, (ViewGroup) null);
-        TextInputLayout textInputLayout2 = (TextInputLayout) inflate.findViewById(R.id.tilDialogTaskTitle);
+        View inflate = getActivity().getLayoutInflater().inflate(R.layout.ui_513, (ViewGroup) null);
+        TextInputLayout textInputLayout2 = (TextInputLayout) inflate.findViewById(R.id.w_606);
         final EditText editText = textInputLayout2.getEditText();
-        TextInputLayout textInputLayout3 = (TextInputLayout) inflate.findViewById(R.id.tilDialogDuaArabic);
+        TextInputLayout textInputLayout3 = (TextInputLayout) inflate.findViewById(R.id.w_7dd);
         this.etAr = textInputLayout3.getEditText();
-        TextInputLayout textInputLayout4 = (TextInputLayout) inflate.findViewById(R.id.tilDialogDuaTranslate);
+        TextInputLayout textInputLayout4 = (TextInputLayout) inflate.findViewById(R.id.w_73d);
         this.etRu = textInputLayout4.getEditText();
-        TextInputLayout textInputLayout5 = (TextInputLayout) inflate.findViewById(R.id.tilDialogDuaTransliteration);
+        TextInputLayout textInputLayout5 = (TextInputLayout) inflate.findViewById(R.id.w_827);
         this.etTri = textInputLayout5.getEditText();
-        TextInputLayout textInputLayout6 = (TextInputLayout) inflate.findViewById(R.id.tilDialogDuaComment);
+        TextInputLayout textInputLayout6 = (TextInputLayout) inflate.findViewById(R.id.w_6bd);
         this.etCmt = textInputLayout6.getEditText();
-        Spinner spinner = (Spinner) inflate.findViewById(R.id.spDialogTaskPriority);
+        Spinner spinner = (Spinner) inflate.findViewById(R.id.w_5df);
         textInputLayout2.setHint(getResources().getString(R.string.add_dua_title));
         textInputLayout3.setHint(getResources().getString(R.string.add_dua_arabic));
         textInputLayout4.setHint(getResources().getString(R.string.add_dua_translate));

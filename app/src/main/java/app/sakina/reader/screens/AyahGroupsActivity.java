@@ -164,14 +164,14 @@ public class AyahGroupsActivity extends AppCompatActivity implements DialogChoos
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.quran_groups_appbar_pager);
+        setContentView(R.layout.ui_56c);
         getWindow().setFlags(1024, 1024);
         this.fragManager = getSupportFragmentManager();
         isDbBookmarksEdited = false;
-        this.coordinLay = (CoordinatorLayout) findViewById(R.id.CoordBaseLayout);
-        this.appBarLayout = (AppBarLayout) findViewById(R.id.app_bar);
-        this.toolbar = (Toolbar) findViewById(R.id.toolbar);
-        this.mTitle = (TextView) this.toolbar.findViewById(R.id.toolbar_title);
+        this.coordinLay = (CoordinatorLayout) findViewById(R.id.w_657);
+        this.appBarLayout = (AppBarLayout) findViewById(R.id.w_7bc);
+        this.toolbar = (Toolbar) findViewById(R.id.w_831);
+        this.mTitle = (TextView) this.toolbar.findViewById(R.id.w_59e);
         setSupportActionBar(this.toolbar);
         this.dlgRange = new DialogChooseRange();
         this.dlgMushaf = new DialogMushaf();
@@ -199,7 +199,7 @@ public class AyahGroupsActivity extends AppCompatActivity implements DialogChoos
         if (this.isPlayerON) {
             playerInit();
         }
-        this.pager = (ViewPager) findViewById(R.id.common_pager);
+        this.pager = (ViewPager) findViewById(R.id.w_515);
         this.adapterPager = new MyFragmentPagerAdapter(this.fragManager);
         this.pager.setAdapter(this.adapterPager);
         this.pager.setCurrentItem(this.nomerPage);
@@ -215,7 +215,7 @@ public class AyahGroupsActivity extends AppCompatActivity implements DialogChoos
         QuranGroupsListFragment.isFirstStart = true;
         QuranGBookmarksRecyclerAdapter.zagruzPref(this, this.sPref);
         this.pager.addOnPageChangeListener(this.pageListner);
-        this.bottomSheetLayout = (LinearLayout) findViewById(R.id.bottomSheet);
+        this.bottomSheetLayout = (LinearLayout) findViewById(R.id.w_762);
         this.mBottomSheetBehavior = BottomSheetBehavior.from(this.bottomSheetLayout);
         if (this.isPlayerON) {
             setPanelFull();
@@ -430,7 +430,7 @@ public class AyahGroupsActivity extends AppCompatActivity implements DialogChoos
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.groups_content, menu);
-        MenuItem findItem = menu.findItem(R.id.item_on_of_player_panel);
+        MenuItem findItem = menu.findItem(R.id.w_698);
         findItem.setChecked(this.isPlayerON);
         if (this.isPlayerON) {
             findItem.setIcon(R.drawable.ic_groups_player_off);
@@ -441,7 +441,7 @@ public class AyahGroupsActivity extends AppCompatActivity implements DialogChoos
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         switch (menuItem.getItemId()) {
-            case R.id.item_on_of_player_panel /* 2131296569 */:
+            case R.id.w_698 /* 2131296569 */:
                 this.isPlayerON = !this.sPref.getBoolean(PLAYER_TURN_O_, false);
                 menuItem.setChecked(this.isPlayerON);
                 this.sPref.edit().putBoolean(PLAYER_TURN_O_, this.isPlayerON).commit();
@@ -458,13 +458,13 @@ public class AyahGroupsActivity extends AppCompatActivity implements DialogChoos
                     killZubriPlayer();
                     break;
                 }
-            case R.id.item_prefer_back /* 2131296575 */:
+            case R.id.w_716 /* 2131296575 */:
                 Intent intent = new Intent();
                 intent.setClass(this, QuickBackgroundActivity.class);
                 intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, QURAN_GROUPS);
                 startActivity(intent);
                 break;
-            case R.id.item_prefer_text /* 2131296577 */:
+            case R.id.w_54d /* 2131296577 */:
                 Intent intent2 = new Intent();
                 intent2.setClass(this, QuickFontsActivity.class);
                 intent2.putExtra(StartQuranMode.WHAT_QURAN_KEY, QURAN_GROUPS);
@@ -472,7 +472,7 @@ public class AyahGroupsActivity extends AppCompatActivity implements DialogChoos
                 intent2.putExtra(QuickFontsActivity.TITLES_FULL, imenaFULL);
                 startActivity(intent2);
                 break;
-            case R.id.item_share_prog /* 2131296584 */:
+            case R.id.w_706 /* 2131296584 */:
                 SharingCommon.shareAPP(this);
                 break;
         }

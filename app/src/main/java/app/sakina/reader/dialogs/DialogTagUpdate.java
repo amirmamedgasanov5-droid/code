@@ -28,16 +28,16 @@ public class DialogTagUpdate extends AppCompatDialogFragment implements View.OnC
         this.id = arguments.getInt(KEY_ID_NAME, -1);
         this.oldName = arguments.getString(KEY_OLD_NAME);
         getDialog().setTitle("Новое название");
-        View inflate = layoutInflater.inflate(R.layout.dialog_tag_update, viewGroup, false);
-        this.edTextComment = (EditText) inflate.findViewById(R.id.et_update);
+        View inflate = layoutInflater.inflate(R.layout.ui_574, viewGroup, false);
+        this.edTextComment = (EditText) inflate.findViewById(R.id.w_724);
         this.edTextComment.setText(this.oldName);
-        ((Button) inflate.findViewById(R.id.btnUpdate)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.w_573)).setOnClickListener(this);
         return inflate;
     }
 
     @Override
     public void onClick(View view) {
-        if (view.getId() != R.id.btnUpdate) {
+        if (view.getId() != R.id.w_573) {
             return;
         }
         Intent intent = new Intent();

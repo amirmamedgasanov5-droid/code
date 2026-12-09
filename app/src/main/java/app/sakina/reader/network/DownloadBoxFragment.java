@@ -34,19 +34,19 @@ public class DownloadBoxFragment extends FragmentActivity implements AyahChoiceL
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.download_box);
+        setContentView(R.layout.ui_561);
         getWindow().setFlags(1024, 1024);
         this.audioChteciFrag = new QuranAudioDownloadFragment();
         this.pngAyaFrag = new QuranAyahDownloadFragment();
         this.pngPageFrag = new QuranPageDownloadFragment();
         this.audioOtherFrag = new OtherDownloadFragment();
-        this.btKoranAudio = (Button) findViewById(R.id.btnAudio);
+        this.btKoranAudio = (Button) findViewById(R.id.w_7f0);
         this.btKoranAudio.setOnClickListener(this);
-        this.btAyaPNG = (Button) findViewById(R.id.btnPngAya);
+        this.btAyaPNG = (Button) findViewById(R.id.w_746);
         this.btAyaPNG.setOnClickListener(this);
-        this.btPagePNG = (Button) findViewById(R.id.btnPngPage);
+        this.btPagePNG = (Button) findViewById(R.id.w_72e);
         this.btPagePNG.setOnClickListener(this);
-        this.btOther = (Button) findViewById(R.id.btnOtherAudio);
+        this.btOther = (Button) findViewById(R.id.w_601);
         this.btOther.setOnClickListener(this);
         Intent intent = getIntent();
         int intExtra = intent.getIntExtra("openFrag", 1);
@@ -68,10 +68,10 @@ public class DownloadBoxFragment extends FragmentActivity implements AyahChoiceL
                 bundle.putInt("indxChtec", this.indxChtec);
                 this.audioChteciFrag.setArguments(bundle);
             }
-            this.fTrans.replace(R.id.frgmCont, this.audioChteciFrag);
+            this.fTrans.replace(R.id.w_6b0, this.audioChteciFrag);
         } else if (i == 2) {
             selectedState(this.btAyaPNG);
-            this.fTrans.replace(R.id.frgmCont, this.pngAyaFrag);
+            this.fTrans.replace(R.id.w_6b0, this.pngAyaFrag);
         } else if (i == 3) {
             selectedState(this.btPagePNG);
             if (this.numMushaf != -1) {
@@ -80,7 +80,7 @@ public class DownloadBoxFragment extends FragmentActivity implements AyahChoiceL
                 bundle2.putInt(PageImageService.MUSHAF_EXTRA, this.numMushaf);
                 this.pngPageFrag.setArguments(bundle2);
             }
-            this.fTrans.replace(R.id.frgmCont, this.pngPageFrag);
+            this.fTrans.replace(R.id.w_6b0, this.pngPageFrag);
         } else if (i == 4) {
             selectedState(this.btOther);
             if (this.otherVersion != -1) {
@@ -89,7 +89,7 @@ public class DownloadBoxFragment extends FragmentActivity implements AyahChoiceL
                 bundle3.putInt("version", this.otherVersion);
                 this.audioOtherFrag.setArguments(bundle3);
             }
-            this.fTrans.replace(R.id.frgmCont, this.audioOtherFrag);
+            this.fTrans.replace(R.id.w_6b0, this.audioOtherFrag);
         }
         this.fTrans.commit();
     }
@@ -98,21 +98,21 @@ public class DownloadBoxFragment extends FragmentActivity implements AyahChoiceL
     public void onClick(View view) {
         this.fTrans = getSupportFragmentManager().beginTransaction();
         switch (view.getId()) {
-            case R.id.btnAudio /* 2131296360 */:
+            case R.id.w_7f0 /* 2131296360 */:
                 selectedState(this.btKoranAudio);
-                this.fTrans.replace(R.id.frgmCont, this.audioChteciFrag);
+                this.fTrans.replace(R.id.w_6b0, this.audioChteciFrag);
                 break;
-            case R.id.btnOtherAudio /* 2131296371 */:
+            case R.id.w_601 /* 2131296371 */:
                 selectedState(this.btOther);
-                this.fTrans.replace(R.id.frgmCont, this.audioOtherFrag);
+                this.fTrans.replace(R.id.w_6b0, this.audioOtherFrag);
                 break;
-            case R.id.btnPngAya /* 2131296374 */:
+            case R.id.w_746 /* 2131296374 */:
                 selectedState(this.btAyaPNG);
-                this.fTrans.replace(R.id.frgmCont, this.pngAyaFrag);
+                this.fTrans.replace(R.id.w_6b0, this.pngAyaFrag);
                 break;
-            case R.id.btnPngPage /* 2131296375 */:
+            case R.id.w_72e /* 2131296375 */:
                 selectedState(this.btPagePNG);
-                this.fTrans.replace(R.id.frgmCont, this.pngPageFrag);
+                this.fTrans.replace(R.id.w_6b0, this.pngPageFrag);
                 break;
         }
         this.fTrans.commit();

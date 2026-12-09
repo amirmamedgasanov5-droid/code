@@ -119,7 +119,7 @@ public class ShowOtherPageObjectAdapter extends PagerAdapter {
         sPrefLoad();
         AppLog.d(BookmarksDb.LOG_TAG, "Колличество ключенных Текстов " + this.textsList.size() + UtilsTime.PROBEL + this.textsList.iterator());
         this.dgSendMail = new DialogSendMail();
-        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.saPager);
+        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_565);
     }
 
     public String[] getResName(String str, int i) {
@@ -161,9 +161,9 @@ public class ShowOtherPageObjectAdapter extends PagerAdapter {
 
     @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
-        View inflate = this.mInflater.inflate(R.layout.show_in_listmix_other, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_549, viewGroup, false);
         inflate.setTag(SwipePager.TAG_FIND_PAGE + i);
-        this.tv_SO_arab = (TLabel) inflate.findViewById(R.id.tv_SO_arab);
+        this.tv_SO_arab = (TLabel) inflate.findViewById(R.id.w_6f3);
         if (this.isArabVisibility && !this.verMushaf.equals(DialogMushaf.Mushaf.QW_WORDS_TRANS)) {
             this.tv_SO_arab.setTypeface(TypefaceManager.getTypeface(Integer.valueOf(this.idFontTL)));
             this.tv_SO_arab.setTextSize(this.rzmArabic);
@@ -174,7 +174,7 @@ public class ShowOtherPageObjectAdapter extends PagerAdapter {
         } else {
             this.tv_SO_arab.setVisibility(8);
         }
-        LinearLayout linearLayout = (LinearLayout) inflate.findViewById(R.id.idLinlayBox);
+        LinearLayout linearLayout = (LinearLayout) inflate.findViewById(R.id.w_81a);
         setLinLayMargins(linearLayout, this.txtOtstup);
         for (int i2 = 0; i2 < this.textsList.size(); i2++) {
             new ReadTextAsync(linearLayout, i, i2).execute(this.textsList.get(i2));
@@ -250,11 +250,11 @@ public class ShowOtherPageObjectAdapter extends PagerAdapter {
             if (ShowOtherPageObjectAdapter.this.isClosingActivity || str == null || str.length() < 3 || !this.el.isVisible()) {
                 return;
             }
-            View inflate = ShowOtherPageObjectAdapter.this.mInflater.inflate(R.layout.show_other_tv_inflate, (ViewGroup) null);
-            TextView textView = (TextView) inflate.findViewById(R.id.tv_SO_head);
+            View inflate = ShowOtherPageObjectAdapter.this.mInflater.inflate(R.layout.ui_57c, (ViewGroup) null);
+            TextView textView = (TextView) inflate.findViewById(R.id.w_7fc);
             textView.setTag(this.el.getTextKey());
             textView.setText(Html.fromHtml(this.el.getTitle()));
-            TextView textView2 = (TextView) inflate.findViewById(R.id.tv_SO_context);
+            TextView textView2 = (TextView) inflate.findViewById(R.id.w_52c);
             textView2.setTag(this.el.getTextKey());
             textView2.setTextSize(this.el.getSize());
             textView2.setTextColor(this.el.getColor());
@@ -262,7 +262,7 @@ public class ShowOtherPageObjectAdapter extends PagerAdapter {
             textView2.setMovementMethod(LinkMovementMethod.getInstance());
             textView2.setTypeface(this.el.getShrift());
             textView2.setText(Html.fromHtml(this.el.getText()));
-            ImageView imageView = (ImageView) inflate.findViewById(R.id.iv_letter_to_translator);
+            ImageView imageView = (ImageView) inflate.findViewById(R.id.w_70d);
             if (this.el.isNoMail()) {
                 imageView.setVisibility(8);
             } else {
@@ -365,7 +365,7 @@ public class ShowOtherPageObjectAdapter extends PagerAdapter {
     }
 
     public View getViewGroupTextContainer() {
-        return this.mCurView.findViewById(R.id.show_other_pager_container);
+        return this.mCurView.findViewById(R.id.w_653);
     }
 
     public String getShareText() {
@@ -416,10 +416,10 @@ public class ShowOtherPageObjectAdapter extends PagerAdapter {
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 int id = textView.getId();
-                if (id == R.id.tv_SO_arab) {
+                if (id == R.id.w_6f3) {
                     i = this.rzmArabic;
                 } else {
-                    i = id != R.id.tv_SO_context ? 15 : this.rzmPerevod;
+                    i = id != R.id.w_52c ? 15 : this.rzmPerevod;
                 }
                 if (i != 15) {
                     textView.setTextSize(i);

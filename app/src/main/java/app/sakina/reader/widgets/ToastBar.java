@@ -42,11 +42,11 @@ public class ToastBar {
     }
 
     public ToastBar(Activity activity, String str, int i) {
-        View inflate = activity.getLayoutInflater().inflate(app.sakina.reader.R.layout.custom_toast_layout, (ViewGroup) activity.findViewById(app.sakina.reader.R.id.toast_layout_root));
-        TextView textView = (TextView) inflate.findViewById(app.sakina.reader.R.id.toastmsg);
+        View inflate = activity.getLayoutInflater().inflate(app.sakina.reader.R.layout.ui_52c, (ViewGroup) activity.findViewById(app.sakina.reader.R.id.w_7eb));
+        TextView textView = (TextView) inflate.findViewById(app.sakina.reader.R.id.w_5e8);
         textView.setTextColor(-1);
         textView.setText(str);
-        ((ImageView) inflate.findViewById(app.sakina.reader.R.id.image)).setImageResource(i);
+        ((ImageView) inflate.findViewById(app.sakina.reader.R.id.w_524)).setImageResource(i);
         Toast toast = new Toast(activity.getApplicationContext());
         toast.setGravity(16, 0, 0);
         toast.setDuration(1);

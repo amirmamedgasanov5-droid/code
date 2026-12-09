@@ -28,7 +28,7 @@ public class SampleScreen extends FragmentActivity {
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.pref_listview_check_main);
+        setContentView(R.layout.ui_53b);
         displayListView();
         checkButtonClick();
     }
@@ -42,8 +42,8 @@ public class SampleScreen extends FragmentActivity {
         arrayList.add(new PrefCheckbox("AND", "Andorra", true));
         arrayList.add(new PrefCheckbox("AGO", "Angola", false));
         arrayList.add(new PrefCheckbox("AIA", "Anguilla", false));
-        this.dataAdapter = new MyCustomAdapter(this, R.layout.pref_list_item, arrayList);
-        ListView listView = (ListView) findViewById(R.id.lv_Check);
+        this.dataAdapter = new MyCustomAdapter(this, R.layout.ui_523, arrayList);
+        ListView listView = (ListView) findViewById(R.id.w_745);
         listView.setAdapter((ListAdapter) this.dataAdapter);
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -76,10 +76,10 @@ public class SampleScreen extends FragmentActivity {
             ViewHolder viewHolder;
             AppLog.d(BookmarksDb.LOG_TAG, String.valueOf(i));
             if (view == null) {
-                view = ((LayoutInflater) SampleScreen.this.getSystemService("layout_inflater")).inflate(R.layout.pref_list_item, (ViewGroup) null);
+                view = ((LayoutInflater) SampleScreen.this.getSystemService("layout_inflater")).inflate(R.layout.ui_523, (ViewGroup) null);
                 viewHolder = new ViewHolder();
-                viewHolder.tvOpisanie = (TextView) view.findViewById(R.id.prefTV);
-                viewHolder.cbGalka = (CheckBox) view.findViewById(R.id.prefCB);
+                viewHolder.tvOpisanie = (TextView) view.findViewById(R.id.w_560);
+                viewHolder.cbGalka = (CheckBox) view.findViewById(R.id.w_599);
                 view.setTag(viewHolder);
                 viewHolder.cbGalka.setOnClickListener(new View.OnClickListener() {
                     @Override

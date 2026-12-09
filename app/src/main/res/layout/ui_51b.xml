@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:gravity="center" android:layout_gravity="center" android:id="@id/w_76f" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ListView android:id="@id/w_773" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="@null" android:dividerHeight="0.0dip" android:foregroundGravity="center_vertical" />
+    </RelativeLayout>
+    <ImageButton android:layout_gravity="bottom|center|right" android:background="@android:drawable/ic_popup_sync" android:layout_width="17.0dip" android:layout_height="17.0dip" android:layout_marginRight="2.6dip" android:layout_marginBottom="2.6dip" android:alpha="0.3" />
+    <ImageButton android:layout_gravity="bottom|center|right" android:id="@id/w_609" android:layout_width="40.0dip" android:layout_height="40.0dip" android:alpha="0.0" />
+</FrameLayout>

@@ -23,7 +23,7 @@ public class MiniBoxFragment extends AppCompatActivity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         activityWindowParams();
-        setContentView(R.layout.frag_box_mini);
+        setContentView(R.layout.ui_55b);
         getWindow().setFlags(1024, 1024);
         Intent intent = getIntent();
         this.contVersion = intent.getStringExtra(CONTENT_VERSION);
@@ -36,7 +36,7 @@ public class MiniBoxFragment extends AppCompatActivity {
     private void openKrepMoreList() {
         AzkarAllListFragment newInstance = AzkarAllListFragment.newInstance(this.contVersion);
         this.fTrans = getSupportFragmentManager().beginTransaction();
-        this.fTrans.add(R.id.frgmBox, newInstance);
+        this.fTrans.add(R.id.w_759, newInstance);
         this.fTrans.commit();
     }
 

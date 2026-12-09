@@ -50,7 +50,7 @@ public class HadithMemorizeListFragmentLegacy extends ListFragment {
                 this.hadisLIST.add(new CounterItem());
             }
             AppLog.d(BookmarksDb.LOG_TAG, "ListFragment дал адрес - " + getTag());
-            AppLog.d(BookmarksDb.LOG_TAG, "ListFragment дал адрес - " + getTag() + " Pager " + R.id.common_pager);
+            AppLog.d(BookmarksDb.LOG_TAG, "ListFragment дал адрес - " + getTag() + " Pager " + R.id.w_515);
             HadithMemorizeListAdapter hadisNaizustListAdapter = new HadithMemorizeListAdapter(getActivity(), this.hadis, this.hadisLIST);
             this.play = new HadithPlayer(getActivity(), getListView(), hadisNaizustListAdapter, this.pageNum, this.hadisLIST);
             setListAdapter(hadisNaizustListAdapter);

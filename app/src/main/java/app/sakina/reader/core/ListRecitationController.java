@@ -41,22 +41,22 @@ public class ListRecitationController {
         @Override
         public void onClick(View view) {
             switch (view.getId()) {
-                case R.id.mp_back /* 2131296724 */:
+                case R.id.w_7de /* 2131296724 */:
                     ListRecitationController.this.setPlayerNewState(5);
                     break;
-                case R.id.mp_next /* 2131296734 */:
+                case R.id.w_816 /* 2131296734 */:
                     ListRecitationController.this.setPlayerNewState(4);
                     break;
-                case R.id.mp_play_pause /* 2131296736 */:
+                case R.id.w_785 /* 2131296736 */:
                     ListRecitationController.this.setPlayerNewState(7);
                     break;
-                case R.id.mp_setting /* 2131296744 */:
+                case R.id.w_587 /* 2131296744 */:
                     Intent intent = new Intent();
                     intent.setClass(ListRecitationController.this.act, AudioDialogActivity.class);
                     intent.putExtra(StartQuranMode.WHAT_QURAN_KEY, ListRecitationController.PREF_AUDIO_LISTMiX);
                     ListRecitationController.this.act.startActivity(intent);
                     break;
-                case R.id.mp_stop /* 2131296747 */:
+                case R.id.w_7b5 /* 2131296747 */:
                     ListRecitationController.this.setPlayerNewState(6);
                     break;
             }
@@ -111,11 +111,11 @@ public class ListRecitationController {
     }
 
     private void bottomsPlayer() {
-        this.btStop = (ImageView) this.act.findViewById(R.id.mp_stop);
-        this.btNext = (ImageView) this.act.findViewById(R.id.mp_next);
-        this.btBack = (ImageView) this.act.findViewById(R.id.mp_back);
-        this.btPlayPause = (ImageView) this.act.findViewById(R.id.mp_play_pause);
-        this.btAudioSettings = (ImageView) this.act.findViewById(R.id.mp_setting);
+        this.btStop = (ImageView) this.act.findViewById(R.id.w_7b5);
+        this.btNext = (ImageView) this.act.findViewById(R.id.w_816);
+        this.btBack = (ImageView) this.act.findViewById(R.id.w_7de);
+        this.btPlayPause = (ImageView) this.act.findViewById(R.id.w_785);
+        this.btAudioSettings = (ImageView) this.act.findViewById(R.id.w_587);
         this.btAudioSettings.setOnClickListener(this.onPlayerClickListener);
         this.btPlayPause.setOnClickListener(this.onPlayerClickListener);
         this.btStop.setOnClickListener(this.onPlayerClickListener);
@@ -177,7 +177,7 @@ public class ListRecitationController {
 
     public void playerLayoutInt() {
         if (this.player_panel == null) {
-            this.player_panel = (LinearLayout) this.act.findViewById(R.id.linLay_player_panel);
+            this.player_panel = (LinearLayout) this.act.findViewById(R.id.w_53f);
             bottomsPlayer();
         }
         this.player_panel.setVisibility(0);
@@ -259,9 +259,9 @@ public class ListRecitationController {
     public void downloawdingInitUI() {
         if (this.loading_panel == null) {
             this.player_panel.setVisibility(8);
-            this.loading_panel = (LinearLayout) this.act.findViewById(R.id.linLay_loading_panel);
-            this.myProgressBar = (ProgressBar) this.act.findViewById(R.id.progressBarLoading);
-            this.tvStatus = (TextView) this.act.findViewById(R.id.tv_statusLoading);
+            this.loading_panel = (LinearLayout) this.act.findViewById(R.id.w_61d);
+            this.myProgressBar = (ProgressBar) this.act.findViewById(R.id.w_70f);
+            this.tvStatus = (TextView) this.act.findViewById(R.id.w_56d);
             this.loading_panel.setVisibility(0);
             this.tvStatus.setText("Загрузка продолжается");
         }
@@ -279,9 +279,9 @@ public class ListRecitationController {
 
     void loadingPanelInit(String str) {
         if (this.loading_panel == null) {
-            this.loading_panel = (LinearLayout) this.act.findViewById(R.id.linLay_loading_panel);
-            this.myProgressBar = (ProgressBar) this.act.findViewById(R.id.progressBarLoading);
-            this.tvStatus = (TextView) this.act.findViewById(R.id.tv_statusLoading);
+            this.loading_panel = (LinearLayout) this.act.findViewById(R.id.w_61d);
+            this.myProgressBar = (ProgressBar) this.act.findViewById(R.id.w_70f);
+            this.tvStatus = (TextView) this.act.findViewById(R.id.w_56d);
         }
         this.loading_panel.setVisibility(0);
         this.tvStatus.setText(str);

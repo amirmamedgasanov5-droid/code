@@ -61,7 +61,7 @@ public class AzkarAllListAdapter extends RecyclerView.Adapter<AzkarAllListAdapte
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.krepost_all_list_item_chapters, viewGroup, false);
+        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_579, viewGroup, false);
         inflate.setBackgroundResource(this.mBackground);
         return new ViewHolder(inflate);
     }
@@ -118,9 +118,9 @@ public class AzkarAllListAdapter extends RecyclerView.Adapter<AzkarAllListAdapte
                     return true;
                 }
             };
-            this.textNumber = (TextView) view.findViewById(R.id.tvChapNumber);
+            this.textNumber = (TextView) view.findViewById(R.id.w_772);
             this.textNumber.setTypeface(AzkarAllListAdapter.this.tf);
-            this.textChapShort = (TextView) view.findViewById(R.id.tvKrepostChapShort);
+            this.textChapShort = (TextView) view.findViewById(R.id.w_6cc);
             this.textChapShort.setTypeface(AzkarAllListAdapter.this.tf);
             view.setOnLongClickListener(this.longClickListener);
             view.setOnClickListener(this.clickListener);

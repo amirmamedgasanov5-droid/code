@@ -171,7 +171,7 @@ public class HadithPlayer implements DownloadSteps {
         this.ctx = fragmentActivity;
         this.repeatCounterArray = arrayList;
         this.mainView = view;
-        this.lvFrag = (ListView) view.findViewById(R.id.lvMain);
+        this.lvFrag = (ListView) view.findViewById(R.id.w_529);
         this.adapter = baseAdapter;
         this.vaiQuran = AppFolders.getPath_vaiQuran(this.ctx);
         String str = this.vaiQuran;
@@ -418,7 +418,7 @@ public class HadithPlayer implements DownloadSteps {
             AppLog.w(BookmarksDb.LOG_TAG, "Нужная позиция (Visual), вне видимости экрана.");
             return;
         }
-        TextView textView = (TextView) this.lvFrag.getChildAt(firstVisiblePosition).findViewById(R.id.tvCounter);
+        TextView textView = (TextView) this.lvFrag.getChildAt(firstVisiblePosition).findViewById(R.id.w_5b2);
         int counter = this.repeatCounterArray.get(i).getCounter();
         if (counter > 0) {
             textView.setVisibility(0);
@@ -441,12 +441,12 @@ public class HadithPlayer implements DownloadSteps {
     }
 
     private void Bottoms() {
-        this.btPlayPause = (ImageView) this.mainView.findViewById(R.id.mp_play_pause);
+        this.btPlayPause = (ImageView) this.mainView.findViewById(R.id.w_785);
         this.btPlayPause.setOnClickListener(this.onPlayPauseClickListener);
-        this.btStop = (ImageView) this.mainView.findViewById(R.id.mp_stop);
+        this.btStop = (ImageView) this.mainView.findViewById(R.id.w_7b5);
         this.btStop.setOnClickListener(this.onStopClickListener);
-        this.spinMode = (Spinner) this.mainView.findViewById(R.id.spinnerMode);
-        this.spinQuantity = (Spinner) this.mainView.findViewById(R.id.spinnerQuantity);
+        this.spinMode = (Spinner) this.mainView.findViewById(R.id.w_79f);
+        this.spinQuantity = (Spinner) this.mainView.findViewById(R.id.w_7a3);
         this.spinMode.setOnItemSelectedListener(this.spinModeListner);
         this.spinQuantity.setOnItemSelectedListener(this.spinQuantityListner);
     }

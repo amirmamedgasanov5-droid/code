@@ -129,7 +129,7 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
         this.sPref = context.getSharedPreferences("pref_Krepost", 0);
         this.resKoran = QuranTextProvider.getInstance(this.ctx);
         zagruz();
-        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.common_pager);
+        this.mViewPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_515);
     }
 
     @Override
@@ -166,16 +166,16 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         int[] iArr;
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.krepost_main_text_sobirai, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_5c3, viewGroup, false);
         this.posBuffer = i;
         if (this.isShowOnlyStars && (iArr = this.starsINT) != null && iArr.length > 0) {
             this.posBuffer = iArr[i];
         }
         inflate.setTag(TAG_NAME_START + i);
-        this.llMain = (LinearLayout) inflate.findViewById(R.id.KrepostSobiratelLinLay);
+        this.llMain = (LinearLayout) inflate.findViewById(R.id.w_823);
         setLinLayMargins(this.txtOtstup);
-        this.chapter = (TextView) inflate.findViewById(R.id.tv_krrepost_chapter);
-        ((LinearLayout) inflate.findViewById(R.id.LinLayBackground)).setBackgroundResource(this.idBackground);
+        this.chapter = (TextView) inflate.findViewById(R.id.w_73a);
+        ((LinearLayout) inflate.findViewById(R.id.w_593)).setBackgroundResource(this.idBackground);
         dobavit(this.posBuffer);
         ((ViewPager) viewGroup).addView(inflate);
         return inflate;
@@ -285,9 +285,9 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
     }
 
     private void dobavitPerevodDua(String str) {
-        View inflate = this.mInflater.inflate(R.layout.krepost_text_perevod, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_537, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_content_perevod);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_5d7);
         textView.setTextColor(this.colorPerevod);
         textView.setTextSize(this.rzmPerevod);
         textView.setTypeface(this.shriftPerevod);
@@ -302,9 +302,9 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
     }
 
     private void dobavitArabicDua(String str, int i, int i2) {
-        View inflate = this.mInflater.inflate(R.layout.krepost_pager_text_arabic, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_593, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_content_arabic);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_605);
         textView.setTextColor(this.colorArabic);
         textView.setTextSize(this.rzmArabic);
         textView.setTypeface(this.shriftArabic);
@@ -320,10 +320,10 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
     }
 
     private void dobavitKoran(String str) {
-        View inflate = this.mInflater.inflate(R.layout.krepost_quran_one_aya_item, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_5dc, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
         this.resKoran.str_numSURA_z_numAYA(str);
-        TextView textView = (TextView) inflate.findViewById(R.id.zagolovok);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_5e4);
         if (this.isPerviiAyatKoranRes) {
             String str2 = this.resKoran.getSursTitles_Transliteration()[this.resKoran.getSuraPos() - 1];
             String str3 = this.resKoran.getSursTitles_Perevod()[this.resKoran.getSuraPos() - 1];
@@ -337,13 +337,13 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
             textView.setVisibility(8);
             dividerTransperent();
         }
-        TLabel tLabel = (TLabel) inflate.findViewById(R.id.tvArabicAyaName);
+        TLabel tLabel = (TLabel) inflate.findViewById(R.id.w_7df);
         tLabel.setTextColor(this.colorArabic);
         tLabel.setTextSize(this.rzmArabicQuran);
         tLabel.setTypeface(TypefaceManager.getTypeface(Integer.valueOf(this.idFontTL)));
         tLabel.setLineHeightMultiplier(this.intervalArabic);
         tLabel.setSpanned(Html.fromHtml(this.resKoran.getStringARABIC(this.isAlifLong)));
-        TextView textView2 = (TextView) inflate.findViewById(R.id.tvPerevodAyaName);
+        TextView textView2 = (TextView) inflate.findViewById(R.id.w_780);
         textView2.setTextColor(this.colorPerevod);
         textView2.setTextSize(this.rzmPerevod);
         textView2.setTypeface(this.shriftPerevod, 1);
@@ -362,9 +362,9 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
     }
 
     private void dobavitTranscriptDua(String str, int i, int i2) {
-        View inflate = this.mInflater.inflate(R.layout.krepost_text_transcript, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_5c8, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_content_transcript);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_83c);
         textView.setTextColor(this.colorTranscript);
         textView.setTextSize(this.rzmTranscript);
         textView.setTypeface(this.shriftTranscript);
@@ -415,15 +415,15 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
     }
 
     private void divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider_base, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_55f, (ViewGroup) null));
     }
 
     private void BOLD_divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_585, (ViewGroup) null));
     }
 
     private void Shalt_divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider_shalt, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_5ce, (ViewGroup) null));
     }
 
     private void dividerTransperent() {
@@ -436,7 +436,7 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
     }
 
     private void dividerComment() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider_comment, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_5bd, (ViewGroup) null));
     }
 
     @Override
@@ -458,7 +458,7 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
             View childAt = viewGroup.getChildAt(i);
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
-                if (textView.getId() != R.id.zagolovok) {
+                if (textView.getId() != R.id.w_5e4) {
                     sb.append(textView.getText().toString() + "\n \n");
                 } else if (textView.getVisibility() == 0) {
                     sb.append(textView.getText().toString().toUpperCase() + "\n \n");
@@ -591,13 +591,13 @@ public class AzkarPageObjectAdapter extends PagerAdapter implements PageContract
             } else if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 switch (textView.getId()) {
-                    case R.id.tvArabicAyaName /* 2131297080 */:
-                    case R.id.tv_common_discr_txt_ar /* 2131297153 */:
+                    case R.id.w_7df /* 2131297080 */:
+                    case R.id.w_783 /* 2131297153 */:
                         i = this.rzmArabic;
                         break;
-                    case R.id.tvPerevodAyaName /* 2131297119 */:
-                    case R.id.tv_common_discr_txt_ru /* 2131297154 */:
-                    case R.id.tv_name_discr_txt_cont /* 2131297165 */:
+                    case R.id.w_780 /* 2131297119 */:
+                    case R.id.w_830 /* 2131297154 */:
+                    case R.id.w_687 /* 2131297165 */:
                         i = this.rzmPerevod;
                         break;
                     default:

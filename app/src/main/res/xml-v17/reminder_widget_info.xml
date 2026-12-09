@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<appwidget-provider android:minWidth="250.0dip" android:minHeight="110.0dip" android:updatePeriodMillis="1800000" android:initialLayout="@layout/reminder_widget" android:configure="app.sakina.reader.ReminderWidgetSetupActivity" android:previewImage="@drawable/icon_last" android:resizeMode="horizontal|vertical" android:initialKeyguardLayout="@layout/reminder_widget" android:widgetCategory="home_screen|keyguard"
+<appwidget-provider android:minWidth="250.0dip" android:minHeight="110.0dip" android:updatePeriodMillis="1800000" android:initialLayout="@layout/ui_51b" android:configure="app.sakina.reader.ReminderWidgetSetupActivity" android:previewImage="@drawable/icon_last" android:resizeMode="horizontal|vertical" android:initialKeyguardLayout="@layout/ui_51b" android:widgetCategory="home_screen|keyguard"
   xmlns:android="http://schemas.android.com/apk/res/android" />

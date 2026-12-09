@@ -22,7 +22,7 @@ public class FootnoteScreen extends FragmentActivity {
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         requestWindowFeature(1);
-        setContentView(R.layout.snoski);
+        setContentView(R.layout.ui_527);
         Intent intent = getIntent();
         try {
             this.tipSnoski = intent.getData().getQueryParameter("tip");
@@ -32,7 +32,7 @@ public class FootnoteScreen extends FragmentActivity {
             AppLog.d("myTags", "Snoska: getQueryParameter  - NullPointerException " + e.getMessage());
         }
         this.snoski = getResources().getStringArray(getResources().getIdentifier("snoski_" + this.tipSnoski, "array", "app.sakina.reader"));
-        TextView textView = (TextView) findViewById(R.id.tv_snoska);
+        TextView textView = (TextView) findViewById(R.id.w_61b);
         textView.setText(Html.fromHtml(this.snoski[this.nomerSnoski]));
         textView.setOnTouchListener(new View.OnTouchListener() {
             @Override

@@ -59,7 +59,7 @@ public abstract class ReminderTaskFragment extends Fragment {
                 public void onClick(DialogInterface dialogInterface, int i2) {
                     ReminderTaskFragment.this.adapter.removeItem(i);
                     zArr[0] = true;
-                    Snackbar make = Snackbar.make(ReminderTaskFragment.this.getActivity().findViewById(R.id.coordinator), R.string.dialog_removed, 0);
+                    Snackbar make = Snackbar.make(ReminderTaskFragment.this.getActivity().findViewById(R.id.w_607), R.string.dialog_removed, 0);
                     make.setAction(R.string.dialog_cancel, new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {

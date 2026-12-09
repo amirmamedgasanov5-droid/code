@@ -30,18 +30,18 @@ public class DialogAddFavorite extends AppCompatDialogFragment implements View.O
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.sPref = PreferenceManager.getDefaultSharedPreferences(getActivity());
         getDialog().setTitle(PanelLayout.BOOKMARK_ADD);
-        View inflate = layoutInflater.inflate(R.layout.dialog_add_star, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_573, viewGroup, false);
         Bundle arguments = getArguments();
         this.dialogSura = arguments.getInt("SuraNumber", 1);
         this.dialogAya = arguments.getInt("AyaNumber", 1);
-        this.edTextComment = (EditText) inflate.findViewById(R.id.et_add_star);
-        ((Button) inflate.findViewById(R.id.btnAddStar)).setOnClickListener(this);
+        this.edTextComment = (EditText) inflate.findViewById(R.id.w_6d6);
+        ((Button) inflate.findViewById(R.id.w_60f)).setOnClickListener(this);
         return inflate;
     }
 
     @Override
     public void onClick(View view) {
-        if (view.getId() != R.id.btnAddStar) {
+        if (view.getId() != R.id.w_60f) {
             return;
         }
         readFromPref();

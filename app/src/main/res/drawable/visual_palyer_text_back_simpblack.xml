@@ -4,7 +4,7 @@
     <item>
         <shape>
             <solid android:color="#82000000" />
-            <corners android:radius="25.0dip" />
+            <corners android:radius="29.0dip" />
             <padding android:left="10.0dip" android:top="30.0dip" android:right="10.0dip" android:bottom="30.0dip" />
         </shape>
     </item>

@@ -67,9 +67,9 @@ public class AboutExpandableListAdapter extends BaseExpandableListAdapter {
     @Override
     public View getGroupView(int i, boolean z, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.about_elv_group_view, (ViewGroup) null);
+            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.ui_5d6, (ViewGroup) null);
         }
-        View findViewById = view.findViewById(app.sakina.reader.R.id.image_explist_indicator);
+        View findViewById = view.findViewById(app.sakina.reader.R.id.w_59d);
         if (findViewById != null) {
             ImageView imageView = (ImageView) findViewById;
             if (getChildrenCount(i) == 0) {
@@ -79,16 +79,16 @@ public class AboutExpandableListAdapter extends BaseExpandableListAdapter {
                 imageView.getDrawable().setState(GROUP_STATE_SETS[z ? 1 : 0]);
             }
         }
-        ((TextView) view.findViewById(app.sakina.reader.R.id.about_textGroup)).setText(this.groupname[i]);
+        ((TextView) view.findViewById(app.sakina.reader.R.id.w_77d)).setText(this.groupname[i]);
         return view;
     }
 
     @Override
     public View getChildView(int i, int i2, boolean z, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.about_elv_child_view, (ViewGroup) null);
+            view = ((LayoutInflater) this.mContext.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.ui_51d, (ViewGroup) null);
         }
-        ((TextView) view.findViewById(app.sakina.reader.R.id.tv_AboutChild)).setText(this.mGroups.get(i).get(i2));
+        ((TextView) view.findViewById(app.sakina.reader.R.id.w_77b)).setText(this.mGroups.get(i).get(i2));
         return view;
     }
 }

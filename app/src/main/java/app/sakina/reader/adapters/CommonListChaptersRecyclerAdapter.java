@@ -34,7 +34,7 @@ public class CommonListChaptersRecyclerAdapter extends RecyclerView.Adapter<Comm
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.common_list_item_chapter, viewGroup, false));
+        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_5ac, viewGroup, false));
     }
 
     @Override
@@ -69,9 +69,9 @@ public class CommonListChaptersRecyclerAdapter extends RecyclerView.Adapter<Comm
                     return false;
                 }
             };
-            this.textNumber = (TextView) view.findViewById(R.id.tvChapNumber);
+            this.textNumber = (TextView) view.findViewById(R.id.w_772);
             this.textNumber.setTypeface(CommonListChaptersRecyclerAdapter.this.tf);
-            this.textChapShort = (TextView) view.findViewById(R.id.tvChapShort);
+            this.textChapShort = (TextView) view.findViewById(R.id.w_6ec);
             this.textChapShort.setTypeface(CommonListChaptersRecyclerAdapter.this.tf);
             view.setOnLongClickListener(this.longClickListener);
             view.setOnClickListener(this.clickListener);

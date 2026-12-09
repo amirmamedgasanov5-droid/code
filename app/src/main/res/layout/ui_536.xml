@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:id="@id/w_653" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <app.sakina.reader.tabs.SlidingTabLayoutMiX android:id="@id/w_6d4" android:background="#ffececec" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <androidx.viewpager.widget.ViewPager android:id="@id/w_5a8" android:layout_width="fill_parent" android:layout_height="0.0px" android:layout_weight="1.0" android:layout_below="@id/w_6d4" android:layout_alignParentBottom="true" />
+    <View android:id="@id/w_600" android:background="@color/aslan_theme_color_trsprnt_20" android:layout_width="fill_parent" android:layout_height="2.0dip" android:layout_below="@id/w_6d4" />
+</RelativeLayout>

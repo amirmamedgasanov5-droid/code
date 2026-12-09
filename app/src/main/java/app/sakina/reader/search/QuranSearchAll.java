@@ -111,17 +111,17 @@ public class QuranSearchAll extends Activity implements SearchView.OnQueryTextLi
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.find_list);
-        this.tvKolFaindov = (TextView) findViewById(R.id.tv_list_kol);
-        this.searchView = (SearchView) findViewById(R.id.searchView);
-        this.settingsIV = (ImageView) findViewById(R.id.ic_settings);
+        setContentView(R.layout.ui_547);
+        this.tvKolFaindov = (TextView) findViewById(R.id.w_826);
+        this.searchView = (SearchView) findViewById(R.id.w_56e);
+        this.settingsIV = (ImageView) findViewById(R.id.w_714);
         this.settingsIV.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 QuranSearchAll.this.settings();
             }
         });
-        this.rv = (RecyclerView) findViewById(R.id.recycleSearchrView);
+        this.rv = (RecyclerView) findViewById(R.id.w_85a);
         RecyclerView recyclerView = this.rv;
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
         this.adapter = new QuranSearchAdapterRecycler(this, this.sborFaindsovForList, this);

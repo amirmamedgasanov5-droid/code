@@ -30,7 +30,7 @@ public class FocusReadingListAdapter extends RecyclerView.Adapter<FocusReadingLi
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.quran_nice_read_item_chapters, viewGroup, false));
+        return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_544, viewGroup, false));
     }
 
     @Override
@@ -69,9 +69,9 @@ public class FocusReadingListAdapter extends RecyclerView.Adapter<FocusReadingLi
                     return false;
                 }
             };
-            this.textNumber = (TextView) view.findViewById(R.id.tvChapNumber);
+            this.textNumber = (TextView) view.findViewById(R.id.w_772);
             this.textNumber.setTypeface(FocusReadingListAdapter.this.tf);
-            this.textChapShort = (TextView) view.findViewById(R.id.tvKrepostChapShort);
+            this.textChapShort = (TextView) view.findViewById(R.id.w_6cc);
             this.textChapShort.setTypeface(FocusReadingListAdapter.this.tf);
             view.setOnLongClickListener(this.longClickListener);
             view.setOnClickListener(this.clickListener);

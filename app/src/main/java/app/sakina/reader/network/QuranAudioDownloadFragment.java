@@ -72,13 +72,13 @@ public class QuranAudioDownloadFragment extends Fragment {
         @Override
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             switch (i) {
-                case R.id.rBt_Bezinterval /* 2131296822 */:
+                case R.id.w_517 /* 2131296822 */:
                     QuranAudioDownloadFragment.this.setModeBezinterval();
                     break;
-                case R.id.rBt_Interval /* 2131296823 */:
+                case R.id.w_552 /* 2131296823 */:
                     QuranAudioDownloadFragment.this.setModeInterval();
                     break;
-                case R.id.rBt_Translate /* 2131296824 */:
+                case R.id.w_6bc /* 2131296824 */:
                     QuranAudioDownloadFragment.this.setModeTranslates();
                     break;
             }
@@ -146,27 +146,27 @@ public class QuranAudioDownloadFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        View inflate = layoutInflater.inflate(R.layout.quran_download_audio, viewGroup, false);
+        View inflate = layoutInflater.inflate(R.layout.ui_567, viewGroup, false);
         this.sPref = PreferenceManager.getDefaultSharedPreferences(getActivity());
         Bundle arguments = getArguments();
         if (arguments != null) {
             this.isBezInterval = arguments.getBoolean(AudioDialogActivity.IS_BEZiNTERVAL_MODE, false);
             this.indxFirstChtec = arguments.getInt("indxChtec", -1);
         }
-        this.spinner = (Spinner) inflate.findViewById(R.id.spinAllQuran);
-        this.rb = (RadioGroup) inflate.findViewById(R.id.rGroup_ModeChoose);
-        this.tvKachaem = (TextView) inflate.findViewById(R.id.tvChtoKachat);
-        this.progressFile = (ProgressBar) inflate.findViewById(R.id.pbDownload);
-        this.progressALL = (ProgressBar) inflate.findViewById(R.id.pbUnzip);
-        this.btQuranLoad = (Button) inflate.findViewById(R.id.bt_quranLoad);
+        this.spinner = (Spinner) inflate.findViewById(R.id.w_727);
+        this.rb = (RadioGroup) inflate.findViewById(R.id.w_83d);
+        this.tvKachaem = (TextView) inflate.findViewById(R.id.w_81b);
+        this.progressFile = (ProgressBar) inflate.findViewById(R.id.w_628);
+        this.progressALL = (ProgressBar) inflate.findViewById(R.id.w_5ca);
+        this.btQuranLoad = (Button) inflate.findViewById(R.id.w_5dd);
         this.btQuranLoad.setOnClickListener(this.dowload_ClickListener);
-        this.btSelectSurs = (Button) inflate.findViewById(R.id.btChooseSurs);
+        this.btSelectSurs = (Button) inflate.findViewById(R.id.w_55e);
         this.btSelectSurs.setOnClickListener(this.chooseSurs_ClickListener);
-        this.tv_now = (TextView) inflate.findViewById(R.id.tvNowLoaded);
-        this.tv_all = (TextView) inflate.findViewById(R.id.tvAllLoad);
-        this.tv_log = (TextView) inflate.findViewById(R.id.download_infa);
+        this.tv_now = (TextView) inflate.findViewById(R.id.w_566);
+        this.tv_all = (TextView) inflate.findViewById(R.id.w_51e);
+        this.tv_log = (TextView) inflate.findViewById(R.id.w_6d0);
         this.tv_log.setMovementMethod(new ScrollingMovementMethod());
-        this.cbCheckOnLine = (CheckBox) inflate.findViewById(R.id.cbBrokenCheckInternet);
+        this.cbCheckOnLine = (CheckBox) inflate.findViewById(R.id.w_65a);
         startSetRadioGroup();
         this.dlgChooseSura = new DialogChooseDownloadSurah();
         mainConnection();
@@ -175,10 +175,10 @@ public class QuranAudioDownloadFragment extends Fragment {
 
     private void startSetRadioGroup() {
         if (this.isBezInterval) {
-            this.rb.check(R.id.rBt_Bezinterval);
+            this.rb.check(R.id.w_517);
             setModeBezinterval();
         } else {
-            this.rb.check(R.id.rBt_Interval);
+            this.rb.check(R.id.w_552);
         }
         this.rb.setOnCheckedChangeListener(this.radioGroupListner);
         int i = this.indxFirstChtec;

@@ -97,7 +97,7 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
         this.starsPref = new PreferenceFavoritesCommon(this.ctx, AzkarUserContentActivity.PREF_ADD_DUA);
         this.resInst = QuranTextProvider.getInstance(this.ctx);
         zagruz();
-        this.standartPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.common_pager);
+        this.standartPager = (ViewPager) ((Activity) this.ctx).findViewById(R.id.w_515);
     }
 
     private void makeInnerList(String str) {
@@ -190,15 +190,15 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         int[] iArr;
         this.mInflater = (LayoutInflater) this.ctx.getSystemService("layout_inflater");
-        View inflate = this.mInflater.inflate(R.layout.krepost_main_text_sobirai, viewGroup, false);
+        View inflate = this.mInflater.inflate(R.layout.ui_5c3, viewGroup, false);
         this.posBuffer = i;
         if (this.isShowOnlyStars && (iArr = this.starsINT) != null && iArr.length > 0) {
             this.posBuffer = iArr[i];
         }
         inflate.setTag("myPage" + i);
-        this.llMain = (LinearLayout) inflate.findViewById(R.id.KrepostSobiratelLinLay);
-        this.chapter = (TextView) inflate.findViewById(R.id.tv_krrepost_chapter);
-        ((LinearLayout) inflate.findViewById(R.id.LinLayBackground)).setBackgroundResource(this.ctx.getResources().getIdentifier(this.sPref.getString(QuickBackgroundActivity.KEY_FON, "back_24"), "drawable", "app.sakina.reader"));
+        this.llMain = (LinearLayout) inflate.findViewById(R.id.w_823);
+        this.chapter = (TextView) inflate.findViewById(R.id.w_73a);
+        ((LinearLayout) inflate.findViewById(R.id.w_593)).setBackgroundResource(this.ctx.getResources().getIdentifier(this.sPref.getString(QuickBackgroundActivity.KEY_FON, "back_24"), "drawable", "app.sakina.reader"));
         dobavit(this.posBuffer);
         ((ViewPager) viewGroup).addView(inflate);
         return inflate;
@@ -228,9 +228,9 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
             return;
         }
         dividerComment();
-        View inflate = this.mInflater.inflate(R.layout.krepost_text_perevod, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_537, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_content_perevod);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_5d7);
         textView.setTextColor(this.colorPerevod);
         textView.setTextSize(this.rzmPerevod);
         textView.setTypeface(this.shriftPerevod);
@@ -259,9 +259,9 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
         if (modelDua.getPerevod().length() < 5) {
             return;
         }
-        View inflate = this.mInflater.inflate(R.layout.krepost_text_perevod, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_537, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_content_perevod);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_5d7);
         textView.setTextColor(this.colorPerevod);
         textView.setTextSize(this.rzmPerevod);
         textView.setTypeface(this.shriftPerevod);
@@ -280,9 +280,9 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
         if (modelDua.getArabic().length() < 5) {
             return;
         }
-        View inflate = this.mInflater.inflate(R.layout.krepost_pager_text_arabic, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_593, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_content_arabic);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_605);
         textView.setTextColor(this.colorArabic);
         textView.setTextSize(this.rzmArabic);
         textView.setTypeface(this.shriftArabic);
@@ -300,9 +300,9 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
         if (modelDua.getTransliteration().length() < 5) {
             return;
         }
-        View inflate = this.mInflater.inflate(R.layout.krepost_text_transcript, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_5c8, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
-        TextView textView = (TextView) inflate.findViewById(R.id.tv_common_content_transcript);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_83c);
         textView.setTextColor(this.colorTranscript);
         textView.setTextSize(this.rzmTranscript);
         textView.setTypeface(this.shriftTranscript);
@@ -313,10 +313,10 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
     }
 
     private void dobavitKoran(String str) {
-        View inflate = this.mInflater.inflate(R.layout.krepost_quran_one_aya_item, (ViewGroup) null);
+        View inflate = this.mInflater.inflate(R.layout.ui_5dc, (ViewGroup) null);
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -2);
         this.resInst.str_numSURA_z_numAYA(str);
-        TextView textView = (TextView) inflate.findViewById(R.id.zagolovok);
+        TextView textView = (TextView) inflate.findViewById(R.id.w_5e4);
         if (this.isPerviiAyatKoranRes) {
             String str2 = QuranTextProvider.getInstance(this.ctx).getSursTitles_Transliteration()[this.resInst.getSuraPos() - 1];
             String str3 = QuranTextProvider.getInstance(this.ctx).getSursTitles_Perevod()[this.resInst.getSuraPos() - 1];
@@ -330,13 +330,13 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
             textView.setVisibility(8);
             dividerTransperent();
         }
-        TextView textView2 = (TextView) inflate.findViewById(R.id.tvArabicAyaName);
+        TextView textView2 = (TextView) inflate.findViewById(R.id.w_7df);
         textView2.setTextColor(this.colorArabic);
         textView2.setTextSize(this.rzmArabic);
         textView2.setTypeface(this.shriftArabic);
         textView2.setLineSpacing(0.0f, this.intervalArabic);
         textView2.setText(Html.fromHtml(this.resInst.getStringARABIC(false)));
-        TextView textView3 = (TextView) inflate.findViewById(R.id.tvPerevodAyaName);
+        TextView textView3 = (TextView) inflate.findViewById(R.id.w_780);
         textView3.setTextColor(this.colorPerevod);
         textView3.setTextSize(this.rzmPerevod);
         textView3.setTypeface(this.shriftPerevod, 1);
@@ -355,15 +355,15 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
     }
 
     private void divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider_base, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_55f, (ViewGroup) null));
     }
 
     private void BOLD_divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_585, (ViewGroup) null));
     }
 
     private void Shalt_divider() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider_shalt, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_5ce, (ViewGroup) null));
     }
 
     private void dividerTransperent() {
@@ -376,7 +376,7 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
     }
 
     private void dividerComment() {
-        this.llMain.addView(this.mInflater.inflate(R.layout.divider_comment, (ViewGroup) null));
+        this.llMain.addView(this.mInflater.inflate(R.layout.ui_5bd, (ViewGroup) null));
     }
 
     @Override
@@ -396,7 +396,7 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
             View childAt = viewGroup.getChildAt(i);
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
-                if (textView.getId() != R.id.zagolovok) {
+                if (textView.getId() != R.id.w_5e4) {
                     sb.append(textView.getText().toString() + "\n \n");
                 } else if (textView.getVisibility() == 0) {
                     sb.append(textView.getText().toString().toUpperCase() + "\n \n");

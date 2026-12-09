@@ -26,8 +26,8 @@ public class ArabicFontRegistry {
         try {
             return this.mapTypefaces.get(str).intValue();
         } catch (NullPointerException unused) {
-            registerTypeface("Quran_8.ttf", R.id.typeface_Some_Problem);
-            return R.id.typeface_Some_Problem;
+            registerTypeface("Quran_8.ttf", R.id.w_66e);
+            return R.id.w_66e;
         }
     }
 
@@ -38,34 +38,34 @@ public class ArabicFontRegistry {
                 ArabicFontRegistry.this.mapTypefaces = new HashMap();
                 Map<String, Integer> map = ArabicFontRegistry.this.mapTypefaces;
                 String str = SettingsFonts.Q_FONT_EMPTY;
-                Integer valueOf = Integer.valueOf(R.id.typeface_Quran_8);
+                Integer valueOf = Integer.valueOf(R.id.w_61f);
                 map.put(str, valueOf);
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_1, Integer.valueOf(R.id.typeface_Quran_1));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_2, Integer.valueOf(R.id.typeface_Quran_2));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_3, Integer.valueOf(R.id.typeface_Quran_3));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_4, Integer.valueOf(R.id.typeface_Quran_4));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_5, Integer.valueOf(R.id.typeface_Quran_5));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_6, Integer.valueOf(R.id.typeface_Quran_6));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_7, Integer.valueOf(R.id.typeface_Quran_7));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_1, Integer.valueOf(R.id.w_73c));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_2, Integer.valueOf(R.id.w_5e2));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_3, Integer.valueOf(R.id.w_527));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_4, Integer.valueOf(R.id.w_720));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_5, Integer.valueOf(R.id.w_5b5));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_6, Integer.valueOf(R.id.w_7d4));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_7, Integer.valueOf(R.id.w_6fa));
                 ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_8, valueOf);
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_9, Integer.valueOf(R.id.typeface_Quran_9));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_10, Integer.valueOf(R.id.typeface_Quran_10));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_11, Integer.valueOf(R.id.typeface_Quran_11));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_12, Integer.valueOf(R.id.typeface_Quran_12));
-                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_13, Integer.valueOf(R.id.typeface_Quran_13));
-                ArabicFontRegistry.this.registerTypeface("Quran_8.ttf", R.id.typeface_Quran_8);
-                ArabicFontRegistry.this.registerTypeface("Quran_1.ttf", R.id.typeface_Quran_1);
-                ArabicFontRegistry.this.registerTypeface("Quran_2.ttf", R.id.typeface_Quran_2);
-                ArabicFontRegistry.this.registerTypeface("Quran_3.ttf", R.id.typeface_Quran_3);
-                ArabicFontRegistry.this.registerTypeface("Quran_4.ttf", R.id.typeface_Quran_4);
-                ArabicFontRegistry.this.registerTypeface("Quran_5.ttf", R.id.typeface_Quran_5);
-                ArabicFontRegistry.this.registerTypeface("Quran_6.ttf", R.id.typeface_Quran_6);
-                ArabicFontRegistry.this.registerTypeface("Quran_7.ttf", R.id.typeface_Quran_7);
-                ArabicFontRegistry.this.registerTypeface("Quran_9.ttf", R.id.typeface_Quran_9);
-                ArabicFontRegistry.this.registerTypeface("Quran_10.ttf", R.id.typeface_Quran_10);
-                ArabicFontRegistry.this.registerTypeface("Quran_11.ttf", R.id.typeface_Quran_11);
-                ArabicFontRegistry.this.registerTypeface("Quran_12.ttf", R.id.typeface_Quran_12);
-                ArabicFontRegistry.this.registerTypeface("Quran_13.ttf", R.id.typeface_Quran_13);
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_9, Integer.valueOf(R.id.w_806));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_10, Integer.valueOf(R.id.w_7d2));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_11, Integer.valueOf(R.id.w_5a6));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_12, Integer.valueOf(R.id.w_682));
+                ArabicFontRegistry.this.mapTypefaces.put(SettingsFonts.Q_FONT_13, Integer.valueOf(R.id.w_72c));
+                ArabicFontRegistry.this.registerTypeface("Quran_8.ttf", R.id.w_61f);
+                ArabicFontRegistry.this.registerTypeface("Quran_1.ttf", R.id.w_73c);
+                ArabicFontRegistry.this.registerTypeface("Quran_2.ttf", R.id.w_5e2);
+                ArabicFontRegistry.this.registerTypeface("Quran_3.ttf", R.id.w_527);
+                ArabicFontRegistry.this.registerTypeface("Quran_4.ttf", R.id.w_720);
+                ArabicFontRegistry.this.registerTypeface("Quran_5.ttf", R.id.w_5b5);
+                ArabicFontRegistry.this.registerTypeface("Quran_6.ttf", R.id.w_7d4);
+                ArabicFontRegistry.this.registerTypeface("Quran_7.ttf", R.id.w_6fa);
+                ArabicFontRegistry.this.registerTypeface("Quran_9.ttf", R.id.w_806);
+                ArabicFontRegistry.this.registerTypeface("Quran_10.ttf", R.id.w_7d2);
+                ArabicFontRegistry.this.registerTypeface("Quran_11.ttf", R.id.w_5a6);
+                ArabicFontRegistry.this.registerTypeface("Quran_12.ttf", R.id.w_682);
+                ArabicFontRegistry.this.registerTypeface("Quran_13.ttf", R.id.w_72c);
             }
         }).start();
     }

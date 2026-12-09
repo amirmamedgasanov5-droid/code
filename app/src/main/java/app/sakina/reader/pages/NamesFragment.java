@@ -53,7 +53,7 @@ public class NamesFragment extends Fragment implements AdapterClickListener, Sea
 
     @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.common_recycle_list, viewGroup, false);
+        RecyclerView recyclerView = (RecyclerView) layoutInflater.inflate(R.layout.ui_553, viewGroup, false);
         this.allItems = new ArrayList();
         getResourceForChapter();
         for (int i = 0; i < 99; i++) {
@@ -87,7 +87,7 @@ public class NamesFragment extends Fragment implements AdapterClickListener, Sea
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
         menuInflater.inflate(R.menu.main_names, menu);
-        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.action_search));
+        SearchView searchView = (SearchView) MenuItemCompat.getActionView(menu.findItem(R.id.w_693));
         searchView.setQueryHint("Поиск");
         searchView.setOnQueryTextListener(this);
         super.onCreateOptionsMenu(menu, menuInflater);
@@ -117,17 +117,17 @@ public class NamesFragment extends Fragment implements AdapterClickListener, Sea
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         Intent intent = new Intent();
         int itemId = menuItem.getItemId();
-        if (itemId == R.id.item_continue) {
+        if (itemId == R.id.w_69a) {
             FragmentActivity activity = getActivity();
             getActivity();
             int i = activity.getSharedPreferences(NamesActivity.NAMES, 0).getInt("start_page_pos", 0);
             intent.setClass(getActivity(), NamesActivity.class);
             intent.putExtra("page", i);
             startActivity(intent);
-        } else if (itemId == R.id.item_quiz_names) {
+        } else if (itemId == R.id.w_5b1) {
             intent.setClass(getActivity(), NamesQuizHomeActivity.class);
             startActivity(intent);
-        } else if (itemId == R.id.item_stars && (getActivity() instanceof FragmentMenuActions)) {
+        } else if (itemId == R.id.w_761 && (getActivity() instanceof FragmentMenuActions)) {
             FragmentActivity activity2 = getActivity();
             getActivity();
             SharedPreferences.Editor edit = activity2.getSharedPreferences(ArticlePageActivity.COMMON, 0).edit();

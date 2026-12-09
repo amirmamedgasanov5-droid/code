@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:id="@id/w_6be" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.5dip" android:text="Священный Коран" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <CheckBox android:id="@id/w_790" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" />
+        <SeekBar android:id="@id/w_849" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="58.5dip" android:layout_marginRight="19.5dip" android:max="70" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Смысловой перевод" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <CheckBox android:id="@id/w_853" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" />
+        <SeekBar android:id="@id/w_699" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="58.5dip" android:layout_marginRight="19.5dip" android:max="90" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Тафсир" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <CheckBox android:id="@id/w_801" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" />
+        <SeekBar android:id="@id/w_796" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="58.5dip" android:layout_marginRight="19.5dip" android:max="90" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="52.0dip">
+        <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <Button android:textStyle="bold" android:id="@id/w_573" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Готово" android:layout_weight="1.0" style="?android:borderlessButtonStyle" />
+    </LinearLayout>
+</LinearLayout>

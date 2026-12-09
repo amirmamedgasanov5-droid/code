@@ -70,9 +70,9 @@ public class AzkarExpandableListAdapter extends BaseExpandableListAdapter {
     @Override
     public View getGroupView(int i, boolean z, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.krepost_list_expandable_group, (ViewGroup) null);
+            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.ui_5b4, (ViewGroup) null);
         }
-        View findViewById = view.findViewById(app.sakina.reader.R.id.image_explist_indicator);
+        View findViewById = view.findViewById(app.sakina.reader.R.id.w_59d);
         if (findViewById != null) {
             ImageView imageView = (ImageView) findViewById;
             if (getChildrenCount(i) == 0) {
@@ -82,16 +82,16 @@ public class AzkarExpandableListAdapter extends BaseExpandableListAdapter {
                 imageView.getDrawable().setState(GROUP_STATE_SETS[z ? 1 : 0]);
             }
         }
-        ((TextView) view.findViewById(app.sakina.reader.R.id.about_textGroup)).setText(this.groupname[i]);
+        ((TextView) view.findViewById(app.sakina.reader.R.id.w_77d)).setText(this.groupname[i]);
         return view;
     }
 
     @Override
     public View getChildView(int i, int i2, boolean z, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.krepost_list_expandable_child_view, (ViewGroup) null);
+            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(app.sakina.reader.R.layout.ui_541, (ViewGroup) null);
         }
-        ((TextView) view.findViewById(app.sakina.reader.R.id.tv_AboutChild)).setText(Html.fromHtml(this.glavi[this.mGroups.get(i).get(i2).intValue() - 1]));
+        ((TextView) view.findViewById(app.sakina.reader.R.id.w_77b)).setText(Html.fromHtml(this.glavi[this.mGroups.get(i).get(i2).intValue() - 1]));
         return view;
     }
 }

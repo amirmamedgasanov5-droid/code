@@ -9,7 +9,7 @@ public class HelpVisual extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        setContentView(R.layout.help_visual);
+        setContentView(R.layout.ui_51a);
     }
 
     @Override

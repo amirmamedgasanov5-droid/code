@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="32.5dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <CheckBox android:id="@id/w_7e6" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.8dip" android:text="@string/week_monday" />
+    <CheckBox android:id="@id/w_763" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/week_tuesday" />
+    <CheckBox android:id="@id/w_7fd" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/week_wednesday" />
+    <CheckBox android:id="@id/w_5d1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/week_thursday" />
+    <CheckBox android:id="@id/w_6e1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/week_friday" />
+    <CheckBox android:id="@id/w_808" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/week_saturday" />
+    <CheckBox android:id="@id/w_5ee" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/week_sunday" />
+</LinearLayout>

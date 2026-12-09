@@ -23,16 +23,16 @@ public class TickerWidget extends AppWidgetProvider {
     }
 
     static void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int i) {
-        RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.reminder_widget_run_line);
+        RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.ui_5da);
         String string = context.getSharedPreferences(TickerWidgetSetupActivity.PREFS_NAME, 0).getString(TickerWidgetSetupActivity.PREF_PREFIX_KEY + i, null);
-        remoteViews.setTextViewText(R.id.appwidget_text, "");
+        remoteViews.setTextViewText(R.id.w_5cc, "");
         if (string == null || string.equals(ReminderWidget.WG_QURAN) || string.equals(ReminderWidget.WG_QURAN_STARS)) {
             int[] quran = WidgetData.setQuran(context, remoteViews, string != null && string.equals(ReminderWidget.WG_QURAN_STARS));
             if (quran != null) {
                 Intent intent = new Intent(context, (Class<?>) SurahListScreen.class);
                 intent.putExtra("nomerSuri", quran[0]);
                 intent.putExtra("nomerAya", quran[1]);
-                remoteViews.setOnClickPendingIntent(R.id.appwidget_text, PendingIntent.getActivity(context, i, intent, 134217728));
+                remoteViews.setOnClickPendingIntent(R.id.w_5cc, PendingIntent.getActivity(context, i, intent, 134217728));
             }
         } else if (string.equals(ReminderWidget.WG_ULYAMA)) {
             WidgetData.setUlyama(context, remoteViews);
@@ -40,7 +40,7 @@ public class TickerWidget extends AppWidgetProvider {
             int names = WidgetData.setNames(context, remoteViews);
             Intent intent2 = new Intent(context, (Class<?>) NamesActivity.class);
             intent2.putExtra("page", names);
-            remoteViews.setOnClickPendingIntent(R.id.appwidget_text, PendingIntent.getActivity(context, i, intent2, 134217728));
+            remoteViews.setOnClickPendingIntent(R.id.w_5cc, PendingIntent.getActivity(context, i, intent2, 134217728));
         } else if (string.equals(ReminderWidget.WG_HIJRA)) {
             WidgetData.setHijra(remoteViews);
         }

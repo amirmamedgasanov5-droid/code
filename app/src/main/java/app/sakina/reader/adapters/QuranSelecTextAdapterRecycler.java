@@ -39,7 +39,7 @@ public class QuranSelecTextAdapterRecycler extends RecyclerView.Adapter<QuranSel
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
-        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.quran_download_textdb_item, viewGroup, false);
+        View inflate = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.ui_54f, viewGroup, false);
         inflate.setBackgroundResource(this.mBackground);
         return new ViewHolder(inflate);
     }
@@ -78,7 +78,7 @@ public class QuranSelecTextAdapterRecycler extends RecyclerView.Adapter<QuranSel
                 public void onClick(View view2) {
                     int adapterPosition = ViewHolder.this.getAdapterPosition();
                     switch (view2.getId()) {
-                        case R.id.checkBox /* 2131296423 */:
+                        case R.id.w_75e /* 2131296423 */:
                             CheckBox checkBox = (CheckBox) view2;
                             DialogMushaf.Mushaf mushaf = (DialogMushaf.Mushaf) view2.getTag();
                             if (checkBox.isChecked()) {
@@ -90,10 +90,10 @@ public class QuranSelecTextAdapterRecycler extends RecyclerView.Adapter<QuranSel
                                 QuranSearchAll.prefSaveFindInText(QuranSelecTextAdapterRecycler.this.ctx, QuranSelecTextAdapterRecycler.this.findInTextSet);
                                 break;
                             }
-                        case R.id.ivDelete /* 2131296628 */:
+                        case R.id.w_5a4 /* 2131296628 */:
                             QuranSelecTextAdapterRecycler.this.iFrag.deleteDB(QuranSelecTextAdapterRecycler.this.textsList.get(adapterPosition).getName());
                             break;
-                        case R.id.ivDownload /* 2131296629 */:
+                        case R.id.w_858 /* 2131296629 */:
                             QuranSelecTextAdapterRecycler.this.iFrag.dowloadTextBegin(DialogMushaf.MULTI_TEXTS_KEY, ((DialogMushaf.Mushaf) view2.getTag()).key);
                             break;
                     }
@@ -106,11 +106,11 @@ public class QuranSelecTextAdapterRecycler extends RecyclerView.Adapter<QuranSel
                 }
             };
             this.name = (TextView) view.findViewById(R.id.text);
-            this.cb = (CheckBox) view.findViewById(R.id.checkBox);
+            this.cb = (CheckBox) view.findViewById(R.id.w_75e);
             this.cb.setOnClickListener(this.clickListener);
-            this.ivLoad = (ImageView) view.findViewById(R.id.ivDownload);
+            this.ivLoad = (ImageView) view.findViewById(R.id.w_858);
             this.ivLoad.setOnClickListener(this.clickListener);
-            this.ivDelete = (ImageView) view.findViewById(R.id.ivDelete);
+            this.ivDelete = (ImageView) view.findViewById(R.id.w_5a4);
             this.ivDelete.setOnClickListener(this.clickListener);
         }
     }

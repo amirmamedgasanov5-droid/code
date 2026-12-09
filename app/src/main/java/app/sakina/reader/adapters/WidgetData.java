@@ -57,7 +57,7 @@ public class WidgetData {
                 quranRes = getQuranRes(context);
             }
             if (quranRes.equals("noStars")) {
-                remoteViews.setTextViewText(R.id.appwidget_text, Html.fromHtml("<font face=\"sans\" color=\"red\"><big><b>Нет Закладок!</b></big></font> <br/> <font color=\"green\">Создайте Закладки</font>"));
+                remoteViews.setTextViewText(R.id.w_5cc, Html.fromHtml("<font face=\"sans\" color=\"red\"><big><b>Нет Закладок!</b></big></font> <br/> <font color=\"green\">Создайте Закладки</font>"));
                 return null;
             }
             int i = getSurAyaNUMS(quranRes)[0];
@@ -73,23 +73,23 @@ public class WidgetData {
                 spannableString.setSpan(new StyleSpan(1), 0, fromHtml.length(), 0);
                 fromHtml = spannableString;
             }
-            remoteViews.setTextViewText(R.id.appwidget_text, fromHtml);
+            remoteViews.setTextViewText(R.id.w_5cc, fromHtml);
             Bundle bundle = new Bundle();
             bundle.putString(ReminderWidget.WG_TYPE, ReminderWidget.WG_QURAN);
             bundle.putInt(ReminderWidget.EXTRA_SURA, i);
             bundle.putInt(ReminderWidget.EXTRA_AYA, i3);
             Intent intent = new Intent();
             intent.putExtras(bundle);
-            remoteViews.setOnClickFillInIntent(R.id.appwidget_text, intent);
+            remoteViews.setOnClickFillInIntent(R.id.w_5cc, intent);
             return new int[]{i, i3};
         } catch (Resources.NotFoundException unused) {
-            remoteViews.setTextViewText(R.id.appwidget_text, "ошибка чтения");
+            remoteViews.setTextViewText(R.id.w_5cc, "ошибка чтения");
             return null;
         }
     }
 
     public static void setHijra(RemoteViews remoteViews) {
-        remoteViews.setTextViewText(R.id.appwidget_text, Html.fromHtml("<big>" + UtilsTime.getNowDateHijraDMY() + "</big>"));
+        remoteViews.setTextViewText(R.id.w_5cc, Html.fromHtml("<big>" + UtilsTime.getNowDateHijraDMY() + "</big>"));
     }
 
     public static int setNames(Context context, RemoteViews remoteViews) {
@@ -104,18 +104,18 @@ public class WidgetData {
         sb.append(stringArray3[randomInt]);
         sb.append("<br/><br/>");
         sb.append("<i>" + stringArray2[randomInt] + "<i>");
-        remoteViews.setTextViewText(R.id.appwidget_text, Html.fromHtml(sb.toString()));
+        remoteViews.setTextViewText(R.id.w_5cc, Html.fromHtml(sb.toString()));
         Bundle bundle = new Bundle();
         bundle.putString(ReminderWidget.WG_TYPE, ReminderWidget.WG_NAMES);
         bundle.putInt("page", intArray[randomInt] + (-1));
         Intent intent = new Intent();
         intent.putExtras(bundle);
-        remoteViews.setOnClickFillInIntent(R.id.appwidget_text, intent);
+        remoteViews.setOnClickFillInIntent(R.id.w_5cc, intent);
         return intArray[randomInt] - 1;
     }
 
     public static void setUlyama(Context context, RemoteViews remoteViews) {
         String[] stringArray = context.getResources().getStringArray(R.array.kalama_ulyama);
-        remoteViews.setTextViewText(R.id.appwidget_text, Html.fromHtml(stringArray[getRandomInt(stringArray.length)]));
+        remoteViews.setTextViewText(R.id.w_5cc, Html.fromHtml(stringArray[getRandomInt(stringArray.length)]));
     }
 }
