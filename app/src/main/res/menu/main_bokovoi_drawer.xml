@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:icon="@drawable/ic_menu_books2_white_24dp" android:id="@id/nav_book_all" android:title="@string/all_books" />
+        <item android:icon="@drawable/ic_menu_quran_white_24dp" android:id="@id/nav_book_koran" android:title="@string/Koran" />
+        <item android:icon="@drawable/ic_menu_name_white_24dp" android:id="@id/nav_book_imena" android:title="@string/names_of_God" />
+        <item android:icon="@drawable/ic_menu_krepost_white_24dp" android:id="@id/nav_book_krepost" android:title="@string/krepost" />
+        <item android:icon="@drawable/ic_menu_book2_white_24dp" android:id="@id/nav_book_navavi" android:title="@string/hadis_navavi" />
+        <item android:icon="@drawable/ic_menu_bookmarks_white_24dp" android:id="@id/nav_books_stars" android:title="@string/all_stars" />
+    </group>
+    <item android:title="@string/menu_more_pref">
+        <menu>
+            <item android:icon="@drawable/ic_menu_nice_read_white_24dp" android:id="@id/nav_nice_read" android:title="@string/menu_item_nice_read" />
+            <item android:icon="@drawable/ic_menu_guide_white_24dp" android:id="@id/nav_guide" android:title="@string/menu_item_guide" />
+            <item android:icon="@drawable/ic_menu_message_white_24dp" android:id="@id/nav_message" android:title="@string/menu_item_message" />
+            <item android:icon="@drawable/ic_menu_settings_gears_white_24dp" android:id="@id/nav_main_settings" android:title="@string/menu_item_pref_main" />
+            <item android:icon="@drawable/ic_menu_help3_white_24dp" android:id="@id/nav_help" android:title="@string/menu_item_help" />
+            <item android:icon="@drawable/ic_menu_about2_white_24dp" android:id="@id/nav_about" android:title="@string/HeaderMainMenuABOUT_title" />
+        </menu>
+    </item>
+</menu>

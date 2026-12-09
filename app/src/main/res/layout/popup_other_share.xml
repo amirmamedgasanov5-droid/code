@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/llSharePopup" android:background="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivCopy" android:background="@drawable/player_states_shapes" android:layout_width="33.0dip" android:layout_height="33.0dip" android:layout_marginTop="19.0dip" app:srcCompat="@drawable/ic_menu_copy2_white_24dp" />
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivScreenshot" android:background="@drawable/player_states_shapes" android:layout_width="33.0dip" android:layout_height="33.0dip" android:layout_marginTop="19.0dip" app:srcCompat="@drawable/ic_screen_share_white_24dp" />
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivShare" android:background="@drawable/player_states_shapes" android:layout_width="33.0dip" android:layout_height="33.0dip" android:layout_marginTop="19.0dip" android:layout_marginBottom="19.0dip" app:srcCompat="@drawable/ic_menu_share_white_24dp" />
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:background="@color/aslan_theme_color_night_trsprnt_20" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivShareMain" android:background="@drawable/player_states_shapes" android:layout_width="33.0dip" android:layout_height="33.0dip" android:layout_marginTop="19.0dip" app:srcCompat="@drawable/ic_menu_share_white_24dp" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivScreenshotMain" android:background="@drawable/player_states_shapes" android:layout_width="33.0dip" android:layout_height="33.0dip" android:layout_marginTop="19.0dip" app:srcCompat="@drawable/ic_screen_share_white_24dp" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivCopyMain" android:background="@drawable/player_states_shapes" android:layout_width="33.0dip" android:layout_height="33.0dip" android:layout_marginTop="19.0dip" app:srcCompat="@drawable/ic_menu_copy2_white_24dp" />
+        <View android:background="@color/aslan_theme_color_night_trsprnt_20" android:layout_width="50.0dip" android:layout_height="2.0dip" android:layout_marginTop="15.0dip" />
+    </LinearLayout>
+</LinearLayout>

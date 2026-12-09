@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Spinner android:gravity="center_horizontal" android:id="@id/spinnerTags" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:prompt="@string/menu_item_sorting" />
+    <TextView android:textColor="@color/andryBlue" android:gravity="center" android:id="@id/tv_range_select" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="Несколько аятов?" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:id="@id/linLayRange" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <EditText android:gravity="center" android:id="@id/et_start" android:layout_width="60.0dip" android:layout_height="wrap_content" android:hint="1" android:ems="10" android:inputType="number" />
+        <TextView android:textAppearance="?android:textAppearanceLarge" android:textSize="28.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" - " />
+        <EditText android:gravity="center" android:id="@id/et_end" android:layout_width="60.0dip" android:layout_height="wrap_content" android:minWidth="24.0dip" android:hint="3" android:ems="10" android:inputType="number" />
+    </LinearLayout>
+    <TextView android:textSize="16.0sp" android:typeface="serif" android:textStyle="bold|italic" android:layout_gravity="center_horizontal" android:id="@id/tv_comment" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="Комментарий к Аяту" />
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="7.0dip">
+        <EditText android:gravity="center_horizontal" android:id="@id/et_add_star" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minWidth="200.0dip" android:hint="без комментария">
+            <requestFocus />
+        </EditText>
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="10.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <Button android:typeface="serif" android:textStyle="bold" android:id="@id/btnModular" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Все закладки" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+        <View android:background="#ff777777" android:layout_width="1.0dip" android:layout_height="fill_parent" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" />
+        <Button android:typeface="serif" android:textStyle="bold" android:id="@id/btnSomeChange" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Добавить" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+    </LinearLayout>
+</LinearLayout>

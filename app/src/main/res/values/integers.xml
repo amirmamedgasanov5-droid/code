@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <integer name="gradient_radius">500</integer>
+    <integer name="shadowDx">2</integer>
+    <integer name="shadowDy">2</integer>
+    <integer name="shadowRadius">4</integer>
+    </resources>

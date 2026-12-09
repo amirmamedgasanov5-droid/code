@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryPref_Display">
+        <CheckBoxPreference android:title="@string/ScreenOn_title" android:key="ScreenOnAlways" android:summary="@string/ScreenOn_summary" android:defaultValue="false" />
+    </ing.galgaev.quran.menu.MyPrefCategory>
+    <CheckBoxPreference android:title="@string/ShowOtherListMix_title" android:key="open_Other_InListmix" android:summary="@string/ShowOtherListMix_summary" android:defaultValue="true" />
+    <CheckBoxPreference android:title="@string/Two_fingers_work_title" android:key="two_fingers_work" android:summary="@string/Two_fingers_work_summary" android:defaultValue="true" />
+    <CheckBoxPreference android:title="@string/isFastScroller_title" android:key="isFastScrollerOn_InlistMix" android:summary="@string/isFastScroller_summary" android:defaultValue="false" />
+    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/Txt_audio_binding">
+        <CheckBoxPreference android:title="@string/Sledovat_chtec_title" android:key="Sledovat_chtec" android:summary="@string/Sledovat_chtec_summary" android:defaultValue="true" />
+        <CheckBoxPreference android:title="@string/Podkrashivat_chtec_title" android:key="Podkrashivat_za_chtecom" android:summary="@string/Podkrashivat_chtec_summary" android:defaultValue="true" />
+    </ing.galgaev.quran.menu.MyPrefCategory>
+    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryPreNight">
+        <CheckBoxPreference android:title="@string/ThemeNight_title" android:key="nightRead" android:summary="@string/ThemeNight_summary" android:defaultValue="false" />
+    </ing.galgaev.quran.menu.MyPrefCategory>
+    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryPref1_number">
+        <SwitchPreference android:title="@string/Style_Number_title" android:key="Style_Number_Arabic" android:defaultValue="false" android:summaryOn="@string/Style_Number_summary_on" android:summaryOff="@string/Style_Number_summary_off" android:switchTextOn="٣ ٢ ١" android:switchTextOff="1 2 3" />
+    </ing.galgaev.quran.menu.MyPrefCategory>
+    <SwitchPreference android:title="@string/fonts_style" android:key="Fonts_style_on_off" android:defaultValue="true" android:summaryOn="@string/fonts_style_summary_on" android:summaryOff="@string/fonts_style_summary_off" android:switchTextOn="@string/yes" android:switchTextOff="@string/no" />
+    <ListPreference android:entries="@array/theme_choose_title" android:title="@string/Theme_choose_title" android:key="theme_listmix" android:summary="@string/Theme_choose_summary" android:defaultValue="0" android:entryValues="@array/theme_choose_values" />
+    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryPreTheme_Back_Choose">
+        <ListPreference android:entries="@array/background_title" android:title="@string/ChooseBackground_title" android:key="fon_listmix" android:summary="@string/ChooseBackground_summary" android:defaultValue="listmix_back_0" android:entryValues="@array/background_values" />
+        <CheckBoxPreference android:title="@string/ThemeDynamicChb_title" android:key="dynamicTheme" android:summary="@string/ThemeDynamicChb_summary" android:defaultValue="false" />
+    </ing.galgaev.quran.menu.MyPrefCategory>
+    <ListPreference android:entries="@array/start_Quran_mode_titles" android:title="@string/MainQuranMode_title" android:key="main_Quran_Mode" android:summary="@string/MainQuranMode_summary" android:defaultValue="@string/main_Quran_default" android:entryValues="@array/start_Quran_mode_values" />
+</PreferenceScreen>

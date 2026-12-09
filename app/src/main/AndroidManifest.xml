@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.QUICKBOOT_POWERON"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE"/>
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:icon="@drawable/icon_last" android:label="Коран и Сунна" android:name="ing.galgaev.quran.MyApp" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/MyMaterialTheme.Start">
+        <activity android:name="ing.galgaev.quran.First_Main_Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data android:name="android.app.default_searchable" android:value="ing.galgaev.quran.find.QSearchAll"/>
+        </activity>
+        <activity android:name="ing.galgaev.quran.Q_ListMiX" android:theme="@style/ListMixTheme">
+            <intent-filter>
+                <data android:host="list_quran" android:scheme="sura-activity"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data android:name="android.app.default_searchable" android:value="ing.galgaev.quran.find.QSearchAll"/>
+        </activity>
+        <activity android:name="ing.galgaev.quran.Q_PaperPage" android:theme="@android:style/Theme.DeviceDefault.Light.DarkActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="quran"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.Q_Naizust"/>
+        <activity android:label="Хвала Аллаху" android:launchMode="singleTask" android:name="ing.galgaev.quran.Q_VisualAya" android:screenOrientation="sensorLandscape" android:theme="@style/VisualPlayerTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.HelpVisual" android:theme="@style/Theme.CustomTranslucent"/>
+        <activity android:name="ing.galgaev.quran.menu.MenuMAIN">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.menu.MenuSoundActivity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.find.QSearchAll" android:theme="@android:style/Theme.Holo.DialogWhenLarge.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+            </intent-filter>
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+        </activity>
+        <activity android:label="Поиск Динамичный" android:name="ing.galgaev.quran.find.NewSearch">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.Quran_Text_Page_Activity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.FileManager">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.FileChooseSD">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="@string/names_of_God" android:launchMode="singleTop" android:name="ing.galgaev.quran.activity.Names_Activity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="@string/quiz_names_name" android:name="ing.galgaev.quran.activity.NamesQuizHomeActivity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="@string/quiz_names_name" android:name="ing.galgaev.quran.activity.NamesQuizActivity"/>
+        <activity android:label="@string/quiz_names_name" android:name="ing.galgaev.quran.activity.NamesQuizEndActivity"/>
+        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.Krepost_Activity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.Krepost_UserContentActivity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.Hadis_Zubri_Activity"/>
+        <activity android:name="ing.galgaev.quran.activity.Hadis_Navavi_Activity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.Common_Page_Activity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.ShowInZagolovokCommon" android:theme="@style/HintDlgTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.BookmarkDlg_Activity" android:theme="@android:style/Theme.Holo.Dialog.NoActionBar.MinWidth"/>
+        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.AudioDlg_Activity" android:theme="@style/ChteciDlgTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.FragBox_vPager_Books"/>
+        <activity android:name="ing.galgaev.quran.activity.Frag_One_Box"/>
+        <activity android:name="ing.galgaev.quran.activity.Quran_Groups_Content_Activity">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.VaiMessage" android:theme="@style/VaiMessageTheme"/>
+        <activity android:name="ing.galgaev.quran.download.Frag_box_Download"/>
+        <activity android:name="ing.galgaev.quran.activity.FragBox_Main_Activity"/>
+        <activity android:name="ing.galgaev.quran.activity.Hint" android:theme="@style/HintDlgTheme">
+            <intent-filter>
+                <data android:host="dialog_quran" android:scheme="sura-adialog"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.JuzeExt" android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth"/>
+        <activity android:name="ing.galgaev.quran.activity.Snoska" android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth">
+            <intent-filter>
+                <data android:host="dialog_snoski" android:scheme="footnote"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:launchMode="singleTop" android:name="ing.galgaev.quran.dialog.DialogSoundPWRFX" android:theme="@style/ChteciDlgTheme">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.Frag_One_Box_Mini" android:theme="@style/ShowOtherTheme">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.UlyamaSaid_Actitvity" android:theme="@style/ShowOtherTheme">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.ShowOther" android:theme="@style/ShowOtherTheme">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.ShowOtherWords" android:theme="@style/ShowOtherTheme">
+            <intent-filter>
+                <data android:host="zubri_quran" android:scheme="each-word"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="ing.galgaev.quran.activity.PrefFastFonts" android:theme="@style/PrefFontsTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.PrefColorChoose" android:theme="@style/ShowOtherTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.PreferThemeList" android:theme="@style/VaiMessageTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.PrefFastBack" android:theme="@style/VaiMessageTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.quran_zubri_pref" android:theme="@style/PrefBackgroundTheme"/>
+        <activity android:name="ing.galgaev.quran.activity.Show_other_pref" android:theme="@style/HintDlgTheme"/>
+        <activity android:label="Напомнить" android:name="ing.galgaev.quran.activity.ReminderAll_List_Activity"/>
+        <activity android:label="Напомнить" android:name="ing.galgaev.quran.activity.ReminderAdd_One_Activity" android:theme="@style/ShowOtherTheme"/>
+        <activity android:label="Добавить Ду'a" android:name="ing.galgaev.quran.activity.KrepostAddDua_Activity"/>
+        <receiver android:name="androidx.media.session.MediaButtonReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON"/>
+                <action android:name="android.media.AUDIO_BECOMING_NOISY"/>
+            </intent-filter>
+        </receiver>
+        <service android:exported="true" android:name="ing.galgaev.quran.service.Quran_Audio_Service">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON"/>
+                <action android:name="android.media.AUDIO_BECOMING_NOISY"/>
+                <action android:name="android.media.browse.MediaBrowserService"/>
+                <action android:name="ing.galgaev.quran.service.Quran_Audio_Service"/>
+            </intent-filter>
+        </service>
+        <service android:name="ing.galgaev.quran.service.PNG_Aya_Broadcast_Service">
+            <intent-filter>
+                <action android:name="ing.galgaev.quran.service.pngService_Broadcast"/>
+            </intent-filter>
+        </service>
+        <service android:name="ing.galgaev.quran.service.Audio_everyAya_Service">
+            <intent-filter>
+                <action android:name="ing.galgaev.quran.service.declamationDownload_Service"/>
+            </intent-filter>
+        </service>
+        <service android:name="ing.galgaev.quran.service.PNG_Paper_Service">
+            <intent-filter>
+                <action android:name="ing.galgaev.quran.service.PNG_Paper_Broadcast_Service"/>
+            </intent-filter>
+        </service>
+        <service android:name="ing.galgaev.quran.service.Other_Audio_Broadcast_Service">
+            <intent-filter>
+                <action android:name="ing.galgaev.quran.service.Other_Audio_Broadcast_Service"/>
+            </intent-filter>
+        </service>
+        <receiver android:name="ing.galgaev.quran.Widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/reminder_widget_info"/>
+        </receiver>
+        <activity android:name="ing.galgaev.quran.WidgetConfigureActivity">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+        <service android:name="ing.galgaev.quran.service.WidgetList_Service" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <activity android:name="ing.galgaev.quran.WidgetRunLineConfigureActivity">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+        <receiver android:name="ing.galgaev.quran.WidgetRunLine">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/reminder_widget_run_line_info"/>
+        </receiver>
+        <receiver android:name="ing.galgaev.quran.Notif.AlarmReceiver" android:process=":remote"/>
+        <receiver android:enabled="true" android:exported="true" android:name="ing.galgaev.quran.MyBroadReceivStartOS">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.REBOOT"/>
+            </intent-filter>
+        </receiver>
+        <service android:enabled="true" android:exported="true" android:name="ing.galgaev.quran.service.BonusPlayerService">
+            <intent-filter>
+                <action android:name="ing.galgaev.quran.service.BonusPlayerService"/>
+            </intent-filter>
+        </service>
+        <service android:enabled="true" android:exported="true" android:name="ing.galgaev.quran.service.RecordService"/>
+        <service android:name="ing.galgaev.quran.ScreenStateService" android:stopWithTask="false"/>
+        <receiver android:name="ing.galgaev.quran.ScreenReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.SCREEN_OFF"/>
+                <action android:name="android.intent.action.SCREEN_ON"/>
+            </intent-filter>
+        </receiver>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:exported="true" android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"/>
+        <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+    </application>
+</manifest>

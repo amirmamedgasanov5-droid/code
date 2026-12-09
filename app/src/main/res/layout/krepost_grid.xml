@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <GridView android:scrollbarStyle="insideOverlay" android:gravity="center" android:id="@id/grid_Krepost" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="12.0dip" android:stretchMode="columnWidth" android:columnWidth="150.0dip" android:numColumns="auto_fit" />
+</LinearLayout>

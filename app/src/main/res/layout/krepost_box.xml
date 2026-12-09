@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:id="@id/show_other_pager_container" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:id="@id/linLayPanel" android:layout_width="fill_parent" android:layout_height="36.0dip" android:layout_alignParentTop="true">
+        <Button android:textStyle="bold" android:id="@id/btnKrepAll" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Все" android:layout_weight="1.0" style="@style/choose_box_names" />
+        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" />
+        <Button android:textStyle="bold" android:id="@id/btnKrepGroup" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Группы" android:layout_weight="1.0" style="@style/choose_box_names" />
+        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" />
+        <Button android:textStyle="bold" android:id="@id/btnKrepPicz" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Образ" android:layout_weight="1.0" style="@style/choose_box_names" />
+        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" />
+        <ImageButton android:id="@id/btnKrepRabbana" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" app:srcCompat="@drawable/ic_menu_quran3_white_24dp" style="@style/choose_box_names" />
+    </LinearLayout>
+    <View android:id="@id/ViewLongShadow" android:background="@drawable/main_shadow50" android:layout_width="fill_parent" android:layout_height="5.0dip" android:layout_below="@id/linLayPanel" />
+    <FrameLayout android:id="@id/frgmCont" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/linLayPanel" android:layout_alignParentLeft="true" />
+    <View android:id="@id/ViewShortShadow" android:background="@drawable/main_shadow20_theme_color" android:layout_width="fill_parent" android:layout_height="3.0dip" android:layout_below="@id/linLayPanel" />
+</RelativeLayout>
