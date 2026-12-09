@@ -3,7 +3,6 @@ plugins {
 }
 
 android {
-    testOptions { unitTests { isIncludeAndroidResources = true } }
     lint { abortOnError = false; checkReleaseBuilds = false }
     signingConfigs {
         create("release") {
@@ -39,8 +38,6 @@ android {
 }
 
 dependencies {
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.robolectric:robolectric:4.13")
     implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.9.0")

@@ -52,6 +52,8 @@
     </style>
     <style name="MyMaterialTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
         <item name="buttonStyle">@style/PillButton</item>
+        <item name="fontFamily">@font/ui_sans</item>
+        <item name="android:fontFamily">@font/ui_sans</item>
         <item name="android:textColor">#ff000000</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorPrimary">@color/colorPrimary</item>
