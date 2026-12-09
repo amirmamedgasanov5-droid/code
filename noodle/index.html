@@ -9,10 +9,9 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>
-  // apply saved theme before paint
   try {
     var t = localStorage.getItem('noodle-theme');
     if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -22,79 +21,83 @@
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-links">
-    <button class="nav-link is-active" data-page="home" data-i18n="nav_home">home</button>
-    <button class="nav-link" data-page="services" data-i18n="nav_services">services</button>
-    <button class="nav-link" data-page="contact" data-i18n="nav_contact">contact</button>
+<header class="header">
+  <a class="logo" href="#top">Noodle</a>
+  <nav class="menu">
+    <a href="#work" data-i18n="nav_work">Work</a>
+    <a href="#services" data-i18n="nav_services">Services</a>
+    <a href="#process" data-i18n="nav_process">Process</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button id="lang" aria-label="Language">RU</button>
+    <button id="theme" aria-label="Theme">Dark</button>
   </div>
-  <div class="nav-links">
-    <button class="nav-btn" id="lang">ru</button>
-    <button class="nav-btn" id="theme">dark</button>
-  </div>
-</nav>
+</header>
 
-<main>
-  <!-- HOME -->
-  <section class="page is-active" id="home">
-    <div class="content">
-      <div class="block">
-        <div class="section">
-          <p data-i18n="h1a">noodle — a studio for products, websites and apps.</p>
-          <p data-i18n="h1b">designed in figma. built in code.</p>
-        </div>
-        <div class="section">
-          <p data-i18n="h2a">we work with a few projects at a time</p>
-          <p data-i18n="h2b">so every one gets full attention.</p>
-        </div>
-        <p class="secondary" data-i18n="h3">open for new projects.</p>
-      </div>
-      <div class="buttons">
-        <a class="btn btn-primary" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_tg">write on telegram</a>
-        <button class="btn btn-secondary" id="copy-home" data-copy="amirmamedgasanov5@gmail.com">
-          <span class="swap swap-a" data-i18n="btn_copy">copy email</span>
-          <span class="swap swap-b" data-i18n="btn_copied">copied</span>
-        </button>
-      </div>
+<main id="top">
+
+  <section class="hero">
+    <h1 data-i18n="hero">Noodle is a studio that designs and builds products, websites and apps.</h1>
+    <dl class="meta">
+      <div><dt data-i18n="m1">Focus</dt><dd data-i18n="m1v">Product, web, mobile</dd></div>
+      <div><dt data-i18n="m2">Tools</dt><dd data-i18n="m2v">Figma, HTML, CSS, JavaScript</dd></div>
+      <div><dt data-i18n="m3">Status</dt><dd data-i18n="m3v">Open for new projects</dd></div>
+      <div><dt data-i18n="m4">Local time</dt><dd id="clock">—</dd></div>
+    </dl>
+  </section>
+
+  <section class="section" id="work">
+    <h2 data-i18n="nav_work">Work</h2>
+    <div class="body">
+      <ul class="list" id="work-list"></ul>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section class="page" id="services">
-    <div class="content">
-      <div class="list">
-        <div class="row"><span class="num">01</span><span class="name" data-i18n="s1">products</span><span class="secondary" data-i18n="s1d">from idea to a working product</span></div>
-        <div class="row"><span class="num">02</span><span class="name" data-i18n="s2">websites</span><span class="secondary" data-i18n="s2d">landing pages, portfolios, company sites</span></div>
-        <div class="row"><span class="num">03</span><span class="name" data-i18n="s3">apps</span><span class="secondary" data-i18n="s3d">web and mobile interfaces</span></div>
-        <div class="row"><span class="num">04</span><span class="name" data-i18n="s4">design in figma</span><span class="secondary" data-i18n="s4d">interfaces, design systems, prototypes</span></div>
-      </div>
-      <p class="secondary" data-i18n="s_note">every pixel. every interaction. every detail.</p>
+  <section class="section" id="services">
+    <h2 data-i18n="nav_services">Services</h2>
+    <div class="body">
+      <ul class="list">
+        <li><span class="idx">01</span><span class="title" data-i18n="s1">Products</span><span class="desc" data-i18n="s1d">From the first idea to a working product.</span></li>
+        <li><span class="idx">02</span><span class="title" data-i18n="s2">Websites</span><span class="desc" data-i18n="s2d">Landing pages, portfolios and company sites.</span></li>
+        <li><span class="idx">03</span><span class="title" data-i18n="s3">Apps</span><span class="desc" data-i18n="s3d">Interfaces for web and mobile applications.</span></li>
+        <li><span class="idx">04</span><span class="title" data-i18n="s4">Design in Figma</span><span class="desc" data-i18n="s4d">Interfaces, design systems and prototypes.</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="page" id="contact">
-    <div class="content">
-      <div class="block">
-        <div class="section">
-          <p data-i18n="c1">tell us what you are building.</p>
-          <p data-i18n="c2">we reply within a day.</p>
-        </div>
-        <div class="list">
-          <a class="row link" href="https://t.me/nuzyt" target="_blank" rel="noopener"><span class="secondary">telegram</span><span>@nuzyt</span></a>
-          <a class="row link" href="mailto:amirmamedgasanov5@gmail.com"><span class="secondary" data-i18n="mail">email</span><span>amirmamedgasanov5@gmail.com</span></a>
-        </div>
-      </div>
-      <div class="buttons">
-        <a class="btn btn-primary" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_tg">write on telegram</a>
-        <button class="btn btn-secondary" data-copy="amirmamedgasanov5@gmail.com">
-          <span class="swap swap-a" data-i18n="btn_copy">copy email</span>
-          <span class="swap swap-b" data-i18n="btn_copied">copied</span>
-        </button>
-      </div>
+  <section class="section" id="process">
+    <h2 data-i18n="nav_process">Process</h2>
+    <div class="body">
+      <ul class="list">
+        <li><span class="idx">01</span><span class="title" data-i18n="p1">Brief</span><span class="desc" data-i18n="p1d">We discuss the goal, audience and scope.</span></li>
+        <li><span class="idx">02</span><span class="title" data-i18n="p2">Design</span><span class="desc" data-i18n="p2d">Structure and interface in Figma, with reviews.</span></li>
+        <li><span class="idx">03</span><span class="title" data-i18n="p3">Build</span><span class="desc" data-i18n="p3d">Clean, fast code that matches the design to the pixel.</span></li>
+        <li><span class="idx">04</span><span class="title" data-i18n="p4">Launch</span><span class="desc" data-i18n="p4d">Release, handover and support after.</span></li>
+      </ul>
     </div>
   </section>
+
+  <section class="section" id="contact">
+    <h2 data-i18n="nav_contact">Contact</h2>
+    <div class="body">
+      <ul class="list">
+        <li><a class="row-link" href="https://t.me/nuzyt" target="_blank" rel="noopener"><span class="title">Telegram</span><span class="desc">@nuzyt</span><span class="arrow">↗</span></a></li>
+        <li><a class="row-link" href="mailto:amirmamedgasanov5@gmail.com"><span class="title" data-i18n="mail">Email</span><span class="desc">amirmamedgasanov5@gmail.com</span><span class="arrow">↗</span></a></li>
+      </ul>
+      <button class="btn" id="copy" data-copy="amirmamedgasanov5@gmail.com">
+        <span class="swap a" data-i18n="btn_copy">Copy email</span>
+        <span class="swap b" data-i18n="btn_copied">Copied</span>
+      </button>
+    </div>
+  </section>
+
 </main>
+
+<footer class="footer">
+  <span>© 2026 Noodle</span>
+  <a href="#top" data-i18n="top">Back to top</a>
+</footer>
 
 <script src="script.js"></script>
 </body>
