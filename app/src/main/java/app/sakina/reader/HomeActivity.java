@@ -101,7 +101,7 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
         super.onCreate(bundle);
         AppLog.d(BookmarksDb.LOG_TAG, "-- ПРИЛОЖЕНИЕ СТАРТОНУЛО --");
         this.sp_Menu = PreferenceManager.getDefaultSharedPreferences(this);
-        if (this.sp_Menu.getInt(KEY_MAIN_THEME, 2) == 2) {
+        if (this.sp_Menu.getInt(KEY_MAIN_THEME, 1) == 2) {
             setTheme(R.style.MyMaterialTheme_Night);
             i = R.color.black;
         } else {
@@ -423,7 +423,7 @@ public class HomeActivity extends AppCompatActivity implements FragmentMenuActio
                             menuItem.setIcon(R.drawable.ic_menu_book2_black_24dp);
                             break;
                         case R.id.w_585 /* 2131296701 */:
-                            this.sp_Menu.edit().putInt(KEY_MAIN_THEME, 2).apply();
+                            this.sp_Menu.edit().putInt(KEY_MAIN_THEME, 1).apply();
                             recreate();
                             break;
                         case R.id.w_6ac /* 2131296702 */:

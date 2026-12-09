@@ -65,8 +65,14 @@ public class ReaderApp extends Application {
             }
         }
         @Override public void onActivityStarted(android.app.Activity a) { }
-        @Override public void onActivityResumed(android.app.Activity a) { }
-        @Override public void onActivityPaused(android.app.Activity a) { }
+        private long resumedAt;
+        @Override public void onActivityResumed(android.app.Activity a) { resumedAt = System.currentTimeMillis(); }
+        @Override public void onActivityPaused(android.app.Activity a) {
+            if (resumedAt > 0) {
+                app.sakina.reader.core.ReadingStats.add(android.preference.PreferenceManager.getDefaultSharedPreferences(a), (System.currentTimeMillis() - resumedAt) / 1000);
+                resumedAt = 0;
+            }
+        }
         @Override public void onActivityStopped(android.app.Activity a) { }
         @Override public void onActivitySaveInstanceState(android.app.Activity a, android.os.Bundle b) { }
         @Override public void onActivityDestroyed(android.app.Activity a) { }

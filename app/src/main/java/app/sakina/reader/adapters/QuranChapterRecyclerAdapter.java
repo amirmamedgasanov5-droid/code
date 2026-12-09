@@ -39,7 +39,7 @@ public class QuranChapterRecyclerAdapter extends RecyclerView.Adapter<QuranChapt
         this.lasSura = sharedPreferences.getInt(QuranFragment.LAST_SURA_QURAN_MODE_KEY, 1);
         this.options.inPreferredConfig = Bitmap.Config.ALPHA_8;
         this.tfRU = Typeface.createFromAsset(context.getAssets(), SettingsFonts.RU_FONT_13);
-        if (sharedPreferences.getInt(HomeActivity.KEY_MAIN_THEME, 2) == 2) {
+        if (sharedPreferences.getInt(HomeActivity.KEY_MAIN_THEME, 1) == 2) {
             this.snameThemeBuf = SNAME_WHITE_ADR;
         } else {
             this.snameThemeBuf = SNAME_BLACK_ADR;

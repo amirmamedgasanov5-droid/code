@@ -23,7 +23,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     }
 
     private static final int INDICATOR_HEIGHT_DP = 3;
-    private static final int DEFAULT_INDICATOR = 0x66FF8A65;
+    private static final int DEFAULT_INDICATOR = 0x334E9A5A;
 
     private final LinearLayout strip;
     private final Paint indicatorPaint = new Paint();
@@ -31,6 +31,22 @@ public class SlidingTabLayout extends HorizontalScrollView {
     private ViewPager pager;
     private TabColorizer colorizer;
     private boolean distributeEvenly;
+    private boolean light;
+
+    /** Use theme-aware dark/light labels and a green selected state (for bars on a surface background). */
+    public void setLightStyle() {
+        light = true;
+        invalidate();
+    }
+
+    private int labelColor(boolean on) {
+        if (!light) return 0xFFFFFFFF;
+        if (on) return 0xFF4E9A5A;
+        android.util.TypedValue tv = new android.util.TypedValue();
+        int bg = 0xFFFFFFFF;
+        if (getContext().getTheme().resolveAttribute(app.sakina.reader.R.attr.themePrimaryBackground, tv, true) && tv.type >= android.util.TypedValue.TYPE_FIRST_COLOR_INT && tv.type <= android.util.TypedValue.TYPE_LAST_COLOR_INT) bg = tv.data;
+        return androidx.core.graphics.ColorUtils.calculateLuminance(bg) < 0.5 ? 0xFFCCCCCC : 0xFF5B635D;
+    }
     private int selected;
     private float offset;
 
@@ -138,7 +154,9 @@ public class SlidingTabLayout extends HorizontalScrollView {
 
     private void highlight(int position) {
         for (int i = 0; i < strip.getChildCount(); i++) {
-            strip.getChildAt(i).setAlpha(i == position ? 1f : 0.65f);
+            View v = strip.getChildAt(i);
+            v.setAlpha(i == position ? 1f : 0.85f);
+            if (v instanceof TextView) ((TextView) v).setTextColor(labelColor(i == position));
         }
     }
 

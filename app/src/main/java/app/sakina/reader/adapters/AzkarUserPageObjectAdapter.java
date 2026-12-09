@@ -434,6 +434,6 @@ public class AzkarUserPageObjectAdapter extends PagerAdapter {
     }
 
     private String addLink(int i, int i2) {
-        return String.format(" <a href=\"sura-activity://list_quran?sura=%d&aya=%d\"><small>(%d)</small></a> ", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i2));
+        return String.format(" <a href=\"skr-read://list_quran?sura=%d&aya=%d\"><small>(%d)</small></a> ", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i2));
     }
 }

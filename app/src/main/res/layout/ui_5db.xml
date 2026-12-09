@@ -2,7 +2,7 @@
 <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <androidx.viewpager.widget.ViewPager android:id="@id/w_5a8" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_above="@id/w_6d4" />
-    <app.sakina.reader.tabs.SlidingTabLayout android:id="@id/w_6d4" android:background="@drawable/toolbar_card" android:elevation="10dp" android:layout_width="fill_parent" android:layout_height="56dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp" android:layout_marginBottom="12dp" android:layout_alignParentBottom="true" />
+    <app.sakina.reader.tabs.SlidingTabLayout android:id="@id/w_6d4" android:background="@drawable/nav_bar_bg" android:elevation="10dp" android:layout_width="fill_parent" android:layout_height="60dp" android:layout_alignParentBottom="true" />
     <View android:id="@id/w_6f7" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
     <View android:id="@id/w_600" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
 </RelativeLayout>

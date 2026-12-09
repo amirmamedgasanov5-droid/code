@@ -44,6 +44,7 @@ public class HomeTabsFragment extends Fragment {
     private void mySlidingTabs(View view, ViewPager viewPager) {
         this.mSlidingTabLayout = (SlidingTabLayout) view.findViewById(R.id.w_6d4);
         this.mSlidingTabLayout.setDistributeEvenly(true);
+        this.mSlidingTabLayout.setLightStyle();
         this.mSlidingTabLayout.setViewPager(viewPager);
     }
 

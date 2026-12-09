@@ -32,7 +32,7 @@ public class QuranChapterAdapter extends RecyclerView.Adapter<QuranChapterAdapte
         this.sortingSuraPos = quranSort_Objs;
         this.options.inPreferredConfig = Bitmap.Config.ALPHA_8;
         this.tfRU = Typeface.createFromAsset(this.ctx.getAssets(), SettingsFonts.RU_FONT_13);
-        if (PreferenceManager.getDefaultSharedPreferences(this.ctx).getInt(HomeActivity.KEY_MAIN_THEME, 2) == 2) {
+        if (PreferenceManager.getDefaultSharedPreferences(this.ctx).getInt(HomeActivity.KEY_MAIN_THEME, 1) == 2) {
             this.snameThemeBuf = QuranChapterRecyclerAdapter.SNAME_WHITE_ADR;
         } else {
             this.snameThemeBuf = QuranChapterRecyclerAdapter.SNAME_BLACK_ADR;

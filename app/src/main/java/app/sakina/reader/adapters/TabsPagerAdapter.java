@@ -14,12 +14,12 @@ public class TabsPagerAdapter extends FragmentPagerAdapter {
 
     @Override
     public int getCount() {
-        return 4;
+        return 5;
     }
 
     public TabsPagerAdapter(FragmentManager fragmentManager) {
         super(fragmentManager);
-        this.names = new String[]{PanelLayout.BOOK_QURAN, "Азкары", "Имена", "Хадис"};
+        this.names = new String[]{"Сегодня", PanelLayout.BOOK_QURAN, "Азкары", "Имена", "Хадис"};
     }
 
     @Override
@@ -29,6 +29,10 @@ public class TabsPagerAdapter extends FragmentPagerAdapter {
 
     @Override
     public Fragment getItem(int i) {
+        if (i == 0) {
+            return new app.sakina.reader.pages.TodayFragment();
+        }
+        i--;
         if (i == 0) {
             return new QuranFragment();
         }
