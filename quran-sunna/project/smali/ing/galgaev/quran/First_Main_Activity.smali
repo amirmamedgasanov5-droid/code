@@ -1589,6 +1589,8 @@
 
     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/Toolbar;->setTitle(Ljava/lang/CharSequence;)V
 
+    invoke-direct {p0, v1}, Ling/galgaev/quran/First_Main_Activity;->updateLogo(Ljava/lang/CharSequence;)V
+
     .line 622
     invoke-direct {p0}, Ling/galgaev/quran/First_Main_Activity;->setDefaultBookCheckedInNavigationMenu()V
 
@@ -1710,6 +1712,8 @@
     const-string v1, "\u0418\u0441\u043b\u0430\u043c"
 
     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/Toolbar;->setTitle(Ljava/lang/CharSequence;)V
+
+    invoke-direct {p0, v1}, Ling/galgaev/quran/First_Main_Activity;->updateLogo(Ljava/lang/CharSequence;)V
 
     .line 143
     iget-object v0, p0, Ling/galgaev/quran/First_Main_Activity;->toolbar:Landroidx/appcompat/widget/Toolbar;
@@ -2230,6 +2234,8 @@
 
     invoke-virtual {v0, p1}, Landroidx/appcompat/widget/Toolbar;->setTitle(Ljava/lang/CharSequence;)V
 
+    invoke-direct {p0, p1}, Ling/galgaev/quran/First_Main_Activity;->updateLogo(Ljava/lang/CharSequence;)V
+
     .line 414
     iget-object p1, p0, Ling/galgaev/quran/First_Main_Activity;->fragManager:Landroidx/fragment/app/FragmentManager;
 
@@ -2262,5 +2268,36 @@
 
     invoke-virtual {p0, v1, v0}, Ling/galgaev/quran/First_Main_Activity;->setNewFragment(Ljava/lang/String;Landroidx/fragment/app/Fragment;)V
 
+    return-void
+.end method
+
+.method private updateLogo(Ljava/lang/CharSequence;)V
+    .locals 4
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v0
+    const-string v1, "toolbar_logo"
+    const-string v2, "id"
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move-result-object v3
+    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v0
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+    move-result-object v0
+    if-eqz v0, :cond_end
+    const-string v1, "\u0418\u0441\u043b\u0430\u043c"
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :cond_hide
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+    iget-object v0, p0, Ling/galgaev/quran/First_Main_Activity;->toolbar:Landroidx/appcompat/widget/Toolbar;
+    const-string v1, ""
+    invoke-virtual {v0, v1}, Landroidx/appcompat/widget/Toolbar;->setTitle(Ljava/lang/CharSequence;)V
+    goto :cond_end
+    :cond_hide
+    const/16 v1, 0x8
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+    :cond_end
     return-void
 .end method

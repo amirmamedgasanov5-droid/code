@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE"/>
-    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:icon="@drawable/icon_last" android:label="Коран и Сунна" android:name="ing.galgaev.quran.MyApp" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/MyMaterialTheme.Start">
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:icon="@drawable/icon_last" android:label="Нур Аят" android:name="ing.galgaev.quran.MyApp" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/MyMaterialTheme.Start">
         <activity android:name="ing.galgaev.quran.First_Main_Activity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
