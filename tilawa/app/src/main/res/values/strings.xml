@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">Тилава</string>
+    <string name="nav_surahs">Суры</string>
+    <string name="nav_bookmarks">Закладки</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="search">Поиск</string>
+    <string name="filter_hint">Найти суру: название или номер</string>
+    <string name="search_hint">Слово на арабском, русском или транслитерации</string>
+    <string name="search_hint_long">Введите минимум 2 символа</string>
+    <string name="no_results">Ничего не найдено</string>
+    <string name="no_bookmarks">Закладок пока нет.\nНажмите на значок закладки у аята.</string>
+    <string name="continue_reading">Продолжить чтение</string>
+    <string name="continue_at">%1$s, аят %2$d</string>
+    <string name="verse_of_day">Аят дня</string>
+    <string name="daily_ref">%1$s, аят %2$d</string>
+    <string name="surah_meta">%1$s · %2$s · аятов: %3$d</string>
+    <string name="meccan">Мекканская</string>
+    <string name="medinan">Мединская</string>
+    <string name="verses_count">аятов: %1$d</string>
+    <string name="verse_ref">%1$d:%2$d</string>
+    <string name="now_playing">%1$s · аят %2$d</string>
+    <string name="audio_error">Не удалось воспроизвести аудио. Проверьте интернет.</string>
+    <string name="play">Воспроизвести</string>
+    <string name="prev">Назад</string>
+    <string name="next">Вперёд</string>
+    <string name="stop">Закрыть</string>
+    <string name="copy">Копировать</string>
+    <string name="share">Поделиться</string>
+    <string name="copied">Скопировано</string>
+    <string name="bookmark_added">Добавлено в закладки</string>
+    <string name="bookmark_removed">Удалено из закладок</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="translation_language">Язык перевода</string>
+    <string name="show_translation">Показывать перевод</string>
+    <string name="show_translit">Показывать транслитерацию</string>
+    <string name="arabic_size">Размер арабского текста</string>
+    <string name="reciter">Чтец</string>
+    <string-array name="reciters">
+        <item>Мишари Рашид аль-Афаси</item>
+        <item>Махмуд Халиль аль-Хусари</item>
+        <item>Абдуль-Басит Абдус-Самад</item>
+        <item>Махер аль-Муайкили</item>
+    </string-array>
+    <string name="about">О приложении</string>
+    <string name="about_text">Арабский текст, транслитерация и переводы: проект quran-json (лицензия CC BY 4.0), источник — The Noble Qur\'an Encyclopedia (quranenc.com). Шрифт Amiri — лицензия SIL OFL. Аудио воспроизводится с everyayah.com (нужен интернет).</string>
+</resources>

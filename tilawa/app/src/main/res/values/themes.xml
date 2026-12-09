@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Tilawa" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#0F5C4D</item>
+        <item name="colorSecondaryContainer">#CFE9E1</item>
+    </style>
+</resources>
