@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>тишь — парфюм: ирис и ветивер</title>
+<meta name="claude:search" content="Одностраничный лендинг парфюма «тишь» (ирис и ветивер) с 3D-сценой: стеклянный флакон с янтарной жидкостью стоит перед гигантским словом «тишь» и преломляет его. Есть пирамида нот и два флакона с ценами. Спокойная зелёно-серая палитра с бордовым акцентом, сайт-визитка, luxury perfume landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#C9D0C1; --ink:#26301F; --accent:#9E1630;
+    --ink-soft:rgba(38,48,31,.72); --line:rgba(38,48,31,.2);
+    --serif:"Cormorant Garamond","Times New Roman",serif;
+    --sans:"Jost",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  #gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+  #gl.on{opacity:1}
+  .fallback{position:fixed;inset:0;z-index:0;display:none;align-items:center;justify-content:center;
+    font:italic 600 34vw/1 var(--serif);color:var(--ink)}
+  .no-gl .fallback{display:flex}
+
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,4vw,56px);mix-blend-mode:normal}
+  .logo{font:italic 600 30px/1 var(--serif);letter-spacing:.01em}
+  .nav ul{display:flex;gap:34px;list-style:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+  .nav ul a{position:relative;padding:4px 0}
+  .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .nav ul a:hover::after{transform:scaleX(1)}
+  .cart{font-size:13px;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+  .cart b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:500;font-size:12px;letter-spacing:0;transition:background .3s,transform .3s}
+  .cart b.bump{background:var(--accent);transform:scale(1.25)}
+
+  /* hero */
+  .hero{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:120px clamp(20px,4vw,56px) clamp(28px,5vh,56px)}
+  .hero-top{position:absolute;top:92px;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .hero-copy{max-width:520px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+  h1{font:italic 600 clamp(34px,4.6vw,66px)/1.02 var(--serif);letter-spacing:-.005em;margin-bottom:18px}
+  .hero p.lead{font-weight:300;font-size:17px;color:var(--ink-soft);max-width:430px;margin-bottom:28px}
+  .cta-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#F4EFE3;padding:16px 30px;border-radius:999px;
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:transform .3s,box-shadow .3s,background .3s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(158,22,48,.7);background:#8a1229}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+  .link{font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+  .scroll-hint{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,5vh,56px);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;color:var(--ink-soft)}
+  .scroll-hint::after{content:"";width:1px;height:56px;background:var(--ink-soft);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+  @keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+  /* sections */
+  section.block{position:relative;z-index:2;background:var(--bg);padding:clamp(80px,12vw,160px) clamp(20px,4vw,56px)}
+  section.block.first{box-shadow:0 -30px 60px -20px rgba(38,48,31,.22);border-top:1px solid var(--line)}
+  .wrap{max-width:1180px;margin:0 auto}
+  .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;font-weight:500}
+  h2{font:italic 600 clamp(38px,6vw,86px)/1 var(--serif);margin-bottom:20px}
+  .intro{font-weight:300;font-size:18px;color:var(--ink-soft);max-width:520px}
+
+  /* notes */
+  .notes{display:grid;grid-template-columns:320px 1fr;gap:clamp(30px,6vw,90px);margin-top:70px;align-items:start}
+  .pyramid svg{display:block;width:320px;height:330px;overflow:visible}
+  .pyramid text{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-anchor:middle}
+  .tiers{border-top:1px solid var(--line)}
+  .tier{height:110px;display:grid;grid-template-columns:150px 1fr;align-items:center;gap:24px;border-bottom:1px solid var(--line)}
+  .tier:last-child{height:110px}
+  .tier .name{font:italic 600 clamp(34px,4vw,52px)/1 var(--serif)}
+  .tier .name small{display:block;font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .tier p{font-weight:300;color:var(--ink-soft);font-size:16px;line-height:1.5;max-width:420px}
+
+  /* products */
+  .products{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);margin-top:64px}
+  .card{position:relative;background:rgba(255,255,255,.22);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3vw,44px);
+    display:flex;flex-direction:column;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),background .4s}
+  .card:hover{transform:translateY(-6px);background:rgba(255,255,255,.34)}
+  .card .stage{height:330px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line);margin-bottom:26px;padding-bottom:20px}
+  .card .stage svg{height:100%;width:auto;overflow:visible;filter:drop-shadow(0 18px 14px rgba(38,48,31,.22))}
+  .card.s50 .stage svg{height:78%}
+  .card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+  .card h3{font:italic 600 clamp(40px,4.4vw,60px)/1 var(--serif)}
+  .card h3 span{font:400 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-left:6px}
+  .price{font:500 24px var(--sans);white-space:nowrap}
+  .card p{font-weight:300;color:var(--ink-soft);margin-bottom:26px}
+  .card .btn{align-self:flex-start}
+
+  /* footer */
+  footer{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding:clamp(60px,9vw,110px) clamp(20px,4vw,56px) 40px}
+  footer .wrap{display:flex;flex-direction:column;gap:40px}
+  footer .big{font:italic 600 clamp(80px,22vw,300px)/.8 var(--serif);letter-spacing:-.01em;opacity:.95}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:28px;z-index:20;transform:translate(-50%,30px);opacity:0;pointer-events:none;
+    background:var(--ink);color:var(--bg);padding:14px 26px;border-radius:999px;font-size:14px;transition:.45s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .hero .rv{transition-delay:.4s}
+
+  @media (max-width:900px){
+    .notes{grid-template-columns:1fr;margin-top:48px}
+    .pyramid{display:flex;justify-content:center}
+    .pyramid svg{width:260px;height:auto}
+    .tier{height:auto;padding:22px 0;grid-template-columns:1fr;gap:10px}
+    .products{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .nav ul{display:none}
+    .logo{font-size:26px}
+    .hero{padding-top:100px}
+    .hero-top{top:78px;font-size:10px}
+    .hero-top span:last-child{display:none}
+    .hero p.lead{font-size:15px;margin-bottom:22px}
+    .scroll-hint{display:none}
+    .btn{padding:15px 24px;font-size:12px}
+    .card .stage{height:280px}
+    .toast{white-space:normal;width:max-content;max-width:calc(100vw - 40px);text-align:center;border-radius:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .scroll-hint::after{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9A24E"/><stop offset="1" stop-color="#B8641F"/>
+    </linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8E6A2A"/><stop offset=".35" stop-color="#E5C77E"/><stop offset="1" stop-color="#7A5A22"/>
+    </linearGradient>
+    <symbol id="flacon" viewBox="0 0 120 210">
+      <rect x="40" y="2" width="40" height="48" rx="5" fill="#1F241B"/>
+      <rect x="40" y="2" width="9" height="48" rx="4" fill="#fff" opacity=".1"/>
+      <rect x="44" y="50" width="32" height="12" fill="url(#gBrass)"/>
+      <rect x="38" y="60" width="44" height="8" rx="2" fill="url(#gBrass)"/>
+      <rect x="6" y="66" width="108" height="140" rx="16" fill="#D9E0D0" fill-opacity=".45" stroke="#26301F" stroke-opacity=".4"/>
+      <rect x="12" y="92" width="96" height="108" rx="10" fill="url(#gAmber)" opacity=".92"/>
+      <rect x="32" y="116" width="56" height="64" fill="#EFE9D6"/>
+      <text x="60" y="152" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="18" fill="#26301F">тишь</text>
+      <rect x="40" y="160" width="40" height="1" fill="#9E1630"/>
+      <rect x="10" y="72" width="9" height="128" rx="4" fill="url(#gGlass)"/>
+      <rect x="98" y="72" width="5" height="128" rx="2.5" fill="url(#gGlass)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="fallback" aria-hidden="true">тишь</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a class="logo" href="#top">тишь</a>
+  <ul>
+    <li><a href="#notes">Ноты</a></li>
+    <li><a href="#flacons">Флаконы</a></li>
+  </ul>
+  <div class="cart">Корзина <b id="cartCount">0</b></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-top"><span>Eau de parfum</span><span>Ирис · Ветивер</span></div>
+  <div class="hero-copy rv">
+    <div class="eyebrow">Тишь · аромат №1</div>
+    <h1>Запах первого снега в&nbsp;Бурабае</h1>
+    <p class="lead">Холодный воздух, влажная хвоя и корень ириса. Парфюм, в котором нет ничего лишнего — только пауза.</p>
+    <div class="cta-row">
+      <a class="btn" href="#flacons">Выбрать флакон</a>
+      <a class="link" href="#notes">Ноты</a>
+    </div>
+  </div>
+  <div class="scroll-hint">листайте</div>
+</header>
+
+<section class="block first" id="notes">
+  <div class="wrap">
+    <div class="kicker rv">Состав</div>
+    <h2 class="rv">Пирамида нот</h2>
+    <p class="intro rv">Три ноты, три вздоха. Аромат раскрывается медленно: сначала — свет, потом — холод, в конце — земля.</p>
+
+    <div class="notes">
+      <div class="pyramid rv">
+        <svg viewBox="0 0 320 330" role="img" aria-label="Пирамида: бергамот, ирис, ветивер">
+          <polygon points="160,6 206.2,104 113.8,104" fill="#26301F" fill-opacity=".1" stroke="#26301F" stroke-opacity=".35"/>
+          <polygon points="110.9,110 209.1,110 258.1,214 61.9,214" fill="#26301F" fill-opacity=".3" stroke="#26301F" stroke-opacity=".35"/>
+          <polygon points="59.1,220 260.9,220 310,324 10,324" fill="#26301F"/>
+          <circle cx="160" cy="46" r="4" fill="#9E1630"/>
+          <text x="160" y="84" fill="#26301F">верх</text>
+          <text x="160" y="166" fill="#26301F">сердце</text>
+          <text x="160" y="276" fill="#C9D0C1">база</text>
+        </svg>
+      </div>
+      <div class="tiers">
+        <div class="tier rv">
+          <div class="name"><small>верхняя нота</small>Бергамот</div>
+          <p>Холодная цитрусовая вспышка, как первый вдох на морозе. Горьковатый и прозрачный.</p>
+        </div>
+        <div class="tier rv">
+          <div class="name"><small>нота сердца</small>Ирис</div>
+          <p>Пудровый, прохладный корень ириса — запах свежевыпавшего снега и каменной пыли.</p>
+        </div>
+        <div class="tier rv">
+          <div class="name"><small>базовая нота</small>Ветивер</div>
+          <p>Сухой, дымный, землистый. Он держит тишину, когда всё остальное уже отзвучало.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="flacons" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker rv">Коллекция</div>
+    <h2 class="rv">Два флакона</h2>
+    <p class="intro rv">Один аромат — два размера. Стекло, латунное горлышко и матовая крышка цвета хвои.</p>
+
+    <div class="products">
+      <article class="card s50 rv">
+        <div class="stage"><svg viewBox="0 0 120 210" aria-hidden="true"><use href="#flacon"/></svg></div>
+        <div class="meta"><h3>50<span>мл</span></h3><div class="price">38&nbsp;000&nbsp;₸</div></div>
+        <p>Для сумки и дороги. Достаточно, чтобы унести с собой кусочек зимы.</p>
+        <button class="btn add" data-name="тишь 50 мл">В корзину</button>
+      </article>
+      <article class="card s100 rv">
+        <div class="stage"><svg viewBox="0 0 120 210" aria-hidden="true"><use href="#flacon"/></svg></div>
+        <div class="meta"><h3>100<span>мл</span></h3><div class="price">56&nbsp;000&nbsp;₸</div></div>
+        <p>Для дома и долгой зимы. Выгоднее по цене за миллилитр.</p>
+        <button class="btn add" data-name="тишь 100 мл">В корзину</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">тишь</div>
+    <div class="row"><span>Ирис · Ветивер · Бергамот</span><span>Бурабай, первый снег</span><span>© 2026</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------- обычный UI ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+const cartEl = document.getElementById('cartCount'), toast = document.getElementById('toast');
+let cart = 0, tt;
+document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+  cart++; cartEl.textContent = cart;
+  cartEl.classList.add('bump'); setTimeout(() => cartEl.classList.remove('bump'), 300);
+  toast.textContent = b.dataset.name + ' — добавлено в корзину';
+  toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200);
+}));
+
+/* ---------- 3D ---------- */
+const BG = '#C9D0C1', INK = '#26301F';
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+async function main(){
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(new THREE.Color(BG));
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(BG);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const FOV = 30, WORD_Z = -2.2;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+
+  // шрифты нужны до рисования слова
+  try {
+    await Promise.race([
+      Promise.all([
+        document.fonts.load('italic 600 200px "Cormorant Garamond"', 'тишьти шь'),
+        document.fonts.load('400 20px "Jost"', 'тишь')
+      ]),
+      new Promise(r => setTimeout(r, 3500))
+    ]);
+  } catch(e){}
+
+  /* --- общие uniform'ы стекла --- */
+  const U = {
+    uTex: {value:null},
+    uRes: {value:new THREE.Vector2(1,1)},
+    uC:   {value:new THREE.Vector2(.5,.5)}
+  };
+  const vert = `
+    varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vC;
+    void main(){
+      vL = position;
+      vN = normalize(normalMatrix * normal);
+      vec4 mv = modelViewMatrix * vec4(position,1.0);
+      vV = -mv.xyz;
+      vC = (modelViewMatrix * vec4(0.0,0.0,0.0,1.0)).xyz;
+      gl_Position = projectionMatrix * mv;
+    }`;
+  const common = `
+    varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vC;
+    uniform sampler2D uTex; uniform vec2 uRes; uniform vec2 uC;
+    uniform float uMag; uniform float uK; uniform float uCA;
+    // слово за флаконом, хроматическая аберрация по разным каналам
+    vec3 bgCA(vec2 uv, vec2 dir, float ca){
+      return vec3(texture2D(uTex, uv + dir*ca).r,
+                  texture2D(uTex, uv).g,
+                  texture2D(uTex, uv - dir*ca).b);
+    }`;
+
+  // 1) стеклянное тело: преломляет слово
+  const glassMat = new THREE.ShaderMaterial({
+    uniforms:{...U, uMag:{value:.955}, uK:{value:.075}, uCA:{value:.016}},
+    vertexShader:vert,
+    fragmentShader:common+`
+    void main(){
+      vec2 uv = gl_FragCoord.xy / uRes;
+      vec3 N = normalize(vN); vec3 V = normalize(vV);
+      float ndv = clamp(dot(N,V),0.0,1.0);
+      float fres = pow(1.0-ndv, 2.0);
+      vec2 asp = vec2(uRes.y/uRes.x, 1.0);
+      vec2 tuv = uC + (uv-uC)*uMag + N.xy*uK*asp*(0.35+1.8*fres);
+      vec2 dir = N.xy*asp + (uv-uC)*0.35;
+      vec3 col = bgCA(tuv, dir, uCA*(0.4+2.4*fres));
+      col *= mix(vec3(0.985,1.0,0.99), vec3(0.58,0.78,0.70), clamp(fres*1.25,0.0,1.0));
+      col = mix(col, vec3(0.80,0.86,0.78), 0.05);
+      col *= mix(0.72, 1.0, smoothstep(-1.0,-0.62,vL.y));
+      gl_FragColor = vec4(col,1.0);
+      #include <colorspace_fragment>
+    }`,
+    transparent:true, depthWrite:false, blending:THREE.NoBlending
+  });
+
+  // 2) янтарная жидкость (тинт 1.0, 0.74, 0.42)
+  const liquidMat = new THREE.ShaderMaterial({
+    uniforms:{...U, uMag:{value:.80}, uK:{value:.11}, uCA:{value:.022}},
+    vertexShader:vert,
+    fragmentShader:common+`
+    void main(){
+      vec2 uv = gl_FragCoord.xy / uRes;
+      vec3 N = normalize(vN); vec3 V = normalize(vV);
+      float ndv = clamp(dot(N,V),0.0,1.0);
+      float fres = pow(1.0-ndv, 2.0);
+      vec2 asp = vec2(uRes.y/uRes.x, 1.0);
+      vec2 tuv = uC + (uv-uC)*uMag + N.xy*uK*asp*(0.4+1.6*fres);
+      vec2 dir = N.xy*asp + (uv-uC)*0.4;
+      vec3 col = bgCA(tuv, dir, uCA*(0.5+2.0*fres));
+      vec3 tint = vec3(1.0,0.74,0.42);
+      col *= mix(tint, tint*tint, clamp(fres*1.1,0.0,1.0));
+      col += vec3(0.20,0.085,0.0) * (0.55+0.45*ndv);            // тёплое свечение
+      col *= mix(0.78, 1.0, smoothstep(-0.76,-0.45,vL.y));      // глубже у дна
+      col += vec3(0.55,0.32,0.08) * smoothstep(0.64,0.76,vL.y) * 0.45; // мениск
+      gl_FragColor = vec4(col,1.0);
+      #include <colorspace_fragment>
+    }`,
+    transparent:true, depthWrite:false, blending:THREE.NoBlending
+  });
+
+  // 3) блики и френель по краям (аддитивно)
+  const glossMat = new THREE.ShaderMaterial({
+    uniforms:{...U},
+    vertexShader:vert,
+    fragmentShader:`
+    varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec3 vC;
+    void main(){
+      vec3 N = normalize(vN); vec3 V = normalize(vV);
+      float ndv = clamp(dot(N,V),0.0,1.0);
+      float fres = pow(1.0-ndv, 3.0);
+      vec3 L1 = normalize(vec3(-0.55,0.7,0.65));
+      vec3 L2 = normalize(vec3(0.75,-0.1,0.55));
+      float s1 = pow(max(dot(N,normalize(L1+V)),0.0), 110.0) * 1.3;
+      float s2 = pow(max(dot(N,normalize(L2+V)),0.0), 70.0) * 0.45;
+      // «окно» — длинный блик на плоской грани, привязан к экрану
+      float rel = (-vV.x) - vC.x;
+      float vf = smoothstep(-0.9,-0.2,vL.y) * (1.0-smoothstep(0.55,0.97,vL.y));
+      float w1 = smoothstep(0.075,0.0,abs(rel+0.46)) * vf * 0.34;
+      float w2 = smoothstep(0.022,0.0,abs(rel-0.56)) * vf * 0.22;
+      float rim = fres * 0.62;
+      float g = (s1+s2+w1+w2) * (0.45+0.55*ndv) + rim;
+      gl_FragColor = vec4(vec3(0.96,1.0,0.97)*g, 1.0);
+    }`,
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending
+  });
+
+  /* --- флакон --- */
+  const root = new THREE.Group();
+  const spin = new THREE.Group();
+  root.add(spin); scene.add(root);
+
+  const shellGeo = new RoundedBoxGeometry(1.7, 2, 1, 8, 0.15);
+  const glass = new THREE.Mesh(shellGeo, glassMat); glass.renderOrder = 1;
+  const liquid = new THREE.Mesh(new RoundedBoxGeometry(1.48, 1.52, 0.78, 6, 0.1), liquidMat);
+  liquid.position.y = -0.17; liquid.renderOrder = 2;
+  const gloss = new THREE.Mesh(shellGeo, glossMat); gloss.renderOrder = 3;
+  spin.add(glass, liquid, gloss);
+
+  const brass = new THREE.MeshStandardMaterial({color:0xC9A04E, metalness:1, roughness:.26, envMapIntensity:1.3});
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(.4,.43,.1,48), brass); collar.position.y = 1.05;
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.3,.34,.2,48), brass); neck.position.y = 1.2;
+  const lip = new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.05,48), brass); lip.position.y = 1.325;
+
+  // матовая крышка #1F241B (точёный профиль)
+  const prof = [[0,0],[.43,0],[.45,.03],[.45,.6],[.435,.65],[.39,.69],[0,.69]].map(p => new THREE.Vector2(p[0],p[1]));
+  const cap = new THREE.Mesh(new THREE.LatheGeometry(prof, 64),
+    new THREE.MeshStandardMaterial({color:0x1F241B, roughness:.78, metalness:.05, envMapIntensity:.7}));
+  cap.position.y = 1.35;
+  spin.add(collar, neck, lip, cap);
+
+  // этикетка
+  const lc = document.createElement('canvas'); lc.width = 600; lc.height = 760;
+  { const g = lc.getContext('2d');
+    g.fillStyle = '#EEE8D5'; g.fillRect(0,0,600,760);
+    g.strokeStyle = 'rgba(38,48,31,.45)'; g.lineWidth = 3; g.strokeRect(22,22,556,716);
+    g.fillStyle = INK; g.textAlign = 'center';
+    g.font = '600 20px Jost, sans-serif'; g.letterSpacing = '8px';
+    g.fillText('EAU DE PARFUM', 300, 110);
+    g.font = 'italic 600 210px "Cormorant Garamond", serif'; g.letterSpacing = '0px';
+    g.fillText('тишь', 300, 360);
+    g.fillStyle = '#9E1630'; g.fillRect(260, 410, 80, 3);
+    g.fillStyle = INK; g.font = '500 24px Jost, sans-serif'; g.letterSpacing = '6px';
+    g.fillText('ИРИС · ВЕТИВЕР', 300, 480);
+    g.font = '300 22px Jost, sans-serif'; g.letterSpacing = '3px';
+    g.fillText('первый снег в Бурабае', 300, 530);
+    g.font = '500 26px Jost, sans-serif'; g.letterSpacing = '5px';
+    g.fillText('50 ML', 300, 670);
+  }
+  const labelTex = new THREE.CanvasTexture(lc); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = 8;
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(.95, 1.2),
+    new THREE.MeshStandardMaterial({map:labelTex, roughness:.85, metalness:0}));
+  label.position.set(0,-.14,.506);
+  spin.add(label);
+
+  // мягкая тень
+  const sc = document.createElement('canvas'); sc.width = 512; sc.height = 128;
+  { const g = sc.getContext('2d');
+    g.save(); g.translate(256,64); g.scale(1,.25);
+    let gr = g.createRadialGradient(0,0,0,0,0,256);
+    gr.addColorStop(0,'rgba(24,32,18,.55)'); gr.addColorStop(.45,'rgba(24,32,18,.22)'); gr.addColorStop(1,'rgba(24,32,18,0)');
+    g.fillStyle = gr; g.fillRect(-256,-256,512,512); g.restore();
+    g.save(); g.translate(256,60); g.scale(1,.2);
+    gr = g.createRadialGradient(0,0,0,0,0,120);
+    gr.addColorStop(0,'rgba(190,100,20,.35)'); gr.addColorStop(1,'rgba(190,100,20,0)');
+    g.fillStyle = gr; g.fillRect(-256,-256,512,512); g.restore();
+  }
+  const shTex = new THREE.CanvasTexture(sc); shTex.colorSpace = THREE.SRGBColorSpace;
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+    new THREE.MeshBasicMaterial({map:shTex, transparent:true, depthWrite:false, toneMapped:false}));
+  shadow.scale.set(4.1,1.0,1); shadow.position.set(0,-1.08,-.15); shadow.renderOrder = 0;
+  root.add(shadow);
+
+  /* --- плоскость со словом --- */
+  const wordMesh = new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+    new THREE.MeshBasicMaterial({color:0xffffff, toneMapped:false}));
+  wordMesh.position.z = WORD_Z; scene.add(wordMesh);
+
+  let wordTex = null, layout = {cy:.46, baseY:0};
+  function drawWord(W,H,dpr,portrait,cy){
+    const c = document.createElement('canvas');
+    c.width = Math.min(4096, Math.round(W*dpr)); c.height = Math.min(4096, Math.round(H*dpr));
+    const g = c.getContext('2d');
+    g.scale(c.width/W, c.height/H);
+    g.fillStyle = BG; g.fillRect(0,0,W,H);
+    g.fillStyle = INK; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    const FONT = s => `italic 600 ${s}px "Cormorant Garamond", "Times New Roman", serif`;
+    const meas = t => { g.font = FONT(200); const m = g.measureText(t);
+      return {l:m.actualBoundingBoxLeft, r:m.actualBoundingBoxRight, a:m.actualBoundingBoxAscent, d:m.actualBoundingBoxDescent}; };
+    const place = (t,m,k,cx,cyy) => { g.font = FONT(200*k);
+      g.fillText(t, cx - (m.r-m.l)/2*k, cyy - (m.d-m.a)/2*k); };
+    if (!portrait){
+      const m = meas('тишь'), iw = m.l+m.r, ih = m.a+m.d;
+      const k = Math.min(.96*W/iw, .5*H/ih);
+      place('тишь', m, k, W/2, cy*H);
+    } else {
+      const m1 = meas('ти'), m2 = meas('шь');
+      const iw = Math.max(m1.l+m1.r, m2.l+m2.r), ih = Math.max(m1.a+m1.d, m2.a+m2.d);
+      const gap = .14*ih;
+      const k = Math.min(.96*W/iw, .46*H/(2*ih+gap));
+      const off = (ih+gap)/2*k;
+      place('ти', m1, k, W/2, cy*H - off);
+      place('шь', m2, k, W/2, cy*H + off);
+    }
+    if (wordTex) wordTex.dispose();
+    wordTex = new THREE.CanvasTexture(c);
+    wordTex.colorSpace = THREE.SRGBColorSpace;
+    wordTex.generateMipmaps = false; wordTex.minFilter = THREE.LinearFilter; wordTex.magFilter = THREE.LinearFilter;
+    U.uTex.value = wordTex; wordMesh.material.map = wordTex; wordMesh.material.needsUpdate = true;
+  }
+
+  /* --- размеры --- */
+  let lastW = 0, lastH = 0;
+  function resize(force){
+    const W = innerWidth, H = innerHeight;
+    if (!force && W === lastW && Math.abs(H-lastH) < 150) return;   // адресная строка на телефоне
+    lastW = W; lastH = H;
+    const aspect = W/H, portrait = aspect < .85;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(W, H, true);
+    camera.aspect = aspect;
+    camera.position.z = portrait ? Math.max(9.5, 3.05/(2*Math.tan(THREE.MathUtils.degToRad(FOV/2))*aspect)) : 9.5;
+    camera.updateProjectionMatrix();
+    const dist = camera.position.z - WORD_Z;
+    const hh = 2*dist*Math.tan(THREE.MathUtils.degToRad(FOV/2));
+    wordMesh.scale.set(hh*aspect, hh, 1);                          // ровно на весь кадр
+    const Hv = 2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(FOV/2));
+    const cy = portrait ? .36 : .43;
+    layout.baseY = Hv*(.5-cy) - .38;                               // центр группы (0.38) → в кадр
+    layout.cy = cy;
+    const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); U.uRes.value.copy(v);
+    drawWord(W, H, renderer.getPixelRatio(), portrait, cy);
+  }
+  resize(true);
+  addEventListener('resize', () => resize(false));
+
+  /* --- ввод --- */
+  const tgt = {x:0,y:0}, cur = {x:0,y:0};
+  addEventListener('pointermove', e => { tgt.x = (e.clientX/innerWidth)*2-1; tgt.y = (e.clientY/innerHeight)*2-1; }, {passive:true});
+  addEventListener('pointerleave', () => { tgt.x = 0; tgt.y = 0; });
+  let scrollP = 0;
+  const onScroll = () => { scrollP = Math.min(1, Math.max(0, scrollY/innerHeight)); };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* --- цикл --- */
+  const clock = new THREE.Clock(), pv = new THREE.Vector3();
+  function frame(){
+    requestAnimationFrame(frame);
+    if (document.hidden || scrollY > innerHeight*1.05) return;
+    const t = clock.getElapsedTime(), k = reduce ? 0 : 1;
+    cur.x += (tgt.x-cur.x)*.05; cur.y += (tgt.y-cur.y)*.05;
+    spin.rotation.y = Math.sin(t*.5)*.22*k + cur.x*.6 + scrollP*1.6;
+    spin.rotation.x = cur.y*.16 + Math.sin(t*.4)*.025*k;
+    spin.rotation.z = Math.sin(t*.7)*.03*k;
+    root.position.y = layout.baseY + Math.sin(t*.9)*.04*k + scrollP*.35;
+    shadow.scale.x = 4.1*(1 - Math.sin(t*.9)*.03*k);
+    root.updateMatrixWorld(true);
+    pv.set(0,0,0).applyMatrix4(spin.matrixWorld).project(camera);
+    U.uC.value.set(pv.x*.5+.5, pv.y*.5+.5);
+    renderer.render(scene, camera);
+  }
+  frame();
+  requestAnimationFrame(() => canvas.classList.add('on'));
+}
+
+main().catch(err => { console.error(err); document.documentElement.classList.add('no-gl'); });
+</script>
+</body>
+</html>
