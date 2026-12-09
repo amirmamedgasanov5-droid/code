@@ -61,4 +61,9 @@
     </attr>
     <attr name="typeface" format="reference" />
     <attr name="verticalSpacing" format="dimension" />
-    </resources>
+        <declare-styleable name="SliderPreference">
+        <attr name="seekMin" format="integer"/>
+        <attr name="unitsBefore" format="string"/>
+        <attr name="unitsAfter" format="string"/>
+    </declare-styleable>
+</resources>

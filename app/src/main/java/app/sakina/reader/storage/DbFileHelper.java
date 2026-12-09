@@ -56,8 +56,15 @@ public class DbFileHelper {
 
     public void copyDataBase(String str, String str2, Boolean bool, UnzipSteps unzipSteps) throws IOException {
         this.unPackListner = unzipSteps;
-        InputStream open = this.ctx.getAssets().open(str);
         String str3 = str2 + str;
+        InputStream open;
+        try {
+            open = this.ctx.getAssets().open(str);
+        } catch (IOException e) {
+            new File(str3).getParentFile().mkdirs();
+            SQLiteDatabase.openOrCreateDatabase(str3, (SQLiteDatabase.CursorFactory) null).close();
+            return;
+        }
         FileOutputStream fileOutputStream = new FileOutputStream(str3);
         byte[] bArr = new byte[1024];
         while (true) {

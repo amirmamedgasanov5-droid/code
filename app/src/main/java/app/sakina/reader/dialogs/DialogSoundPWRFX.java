@@ -107,17 +107,17 @@ public class DialogSoundPWRFX extends AppCompatActivity implements SeekBar.OnSee
     final String LOG_TAG = BookmarksDb.LOG_TAG;
     private float slowdownTempo = 1.0f;
 
-    public static native void pwrCompressor(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, boolean z);
+    public static void pwrCompressor(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, boolean z) { }
 
-    public static native void pwrPlayerEQ(float f, float f2, float f3, boolean z);
+    public static void pwrPlayerEQ(float f, float f2, float f3, boolean z) { }
 
-    public static native void pwrPlayerEcho(float f, float f2, float f3, float f4, float f5, boolean z);
+    public static void pwrPlayerEcho(float f, float f2, float f3, float f4, float f5, boolean z) { }
 
-    private static native void pwrPlayerFlanger(float f, float f2, float f3, boolean z);
+    private static void pwrPlayerFlanger(float f, float f2, float f3, boolean z) { }
 
-    public static native void pwrPlayerReverb(float f, float f2, float f3, float f4, boolean z);
+    public static void pwrPlayerReverb(float f, float f2, float f3, float f4, boolean z) { }
 
-    public static native void pwrPlayerSetTempo(float f);
+    public static void pwrPlayerSetTempo(float f) { }
 
     @Override
     public void onStartTrackingTouch(SeekBar seekBar) {

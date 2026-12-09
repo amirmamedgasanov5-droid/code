@@ -276,7 +276,7 @@ public class MemorizeScreen extends AppCompatActivity implements AbsListView.OnS
     }
 
     private void zagruz() {
-        this.isSuperpowered = this.sPref.getBoolean("PWR_Player_ON", true);
+        this.isSuperpowered = false;
         this.txtOtstup = this.sPref.getInt(SettingsFonts.FONT_KEY_INDENT_GROUP, 30);
         this.colorDividerC = this.sPref.getInt("colorDividerCentr", -1776412);
         this.colorDividerL = this.sPref.getInt("colorDividerLeft", -1776416);

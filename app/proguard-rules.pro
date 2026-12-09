@@ -6,3 +6,10 @@
 -keep class * extends android.content.ContentProvider
 -keepclassmembers class * { public <init>(android.content.Context, android.util.AttributeSet); }
 -keepattributes *Annotation*,Signature
+-keep class * extends androidx.fragment.app.Fragment { <init>(); }
+-keep class * extends android.app.Fragment { <init>(); }
+-keep class * extends android.preference.Preference { <init>(...); }
+-keep class * extends android.view.View { <init>(...); }
+-keepclassmembers enum * { public static **[] values(); public static ** valueOf(java.lang.String); }
+-keepclassmembers class * implements java.io.Serializable { *; }
+-keepclassmembers class * implements android.os.Parcelable { public static final ** CREATOR; }
