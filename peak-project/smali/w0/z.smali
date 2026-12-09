@@ -1,0 +1,47 @@
+.class public final Lw0/z;
+.super Lw0/J;
+.source "SourceFile"
+
+
+# static fields
+.field public static final c:Lw0/z;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    new-instance v0, Lw0/z;
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2, v1}, Lw0/J;-><init>(III)V
+
+    sput-object v0, Lw0/z;->c:Lw0/z;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lq0/t;Lv0/c;Lv0/F0;LD0/n;Lw0/K;)V
+    .locals 0
+
+    const/4 p3, 0x0
+
+    invoke-virtual {p1, p3}, Lq0/t;->c(I)I
+
+    move-result p3
+
+    const/4 p4, 0x1
+
+    invoke-virtual {p1, p4}, Lq0/t;->c(I)I
+
+    move-result p1
+
+    invoke-interface {p2, p3, p1}, Lv0/c;->m(II)V
+
+    return-void
+.end method

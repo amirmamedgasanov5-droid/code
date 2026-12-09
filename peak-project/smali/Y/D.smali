@@ -1,0 +1,92 @@
+.class public final synthetic LY/D;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements LK4/e;
+
+
+# instance fields
+.field public final synthetic I:LH0/q;
+
+.field public final synthetic J:LY/f;
+
+.field public final synthetic K:LY/h;
+
+.field public final synthetic L:LH0/g;
+
+.field public final synthetic M:I
+
+.field public final synthetic N:I
+
+.field public final synthetic O:LD0/g;
+
+.field public final synthetic P:I
+
+
+# direct methods
+.method public synthetic constructor <init>(LH0/q;LY/f;LY/h;LH0/g;IILD0/g;I)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LY/D;->I:LH0/q;
+
+    iput-object p2, p0, LY/D;->J:LY/f;
+
+    iput-object p3, p0, LY/D;->K:LY/h;
+
+    iput-object p4, p0, LY/D;->L:LH0/g;
+
+    iput p5, p0, LY/D;->M:I
+
+    iput p6, p0, LY/D;->N:I
+
+    iput-object p7, p0, LY/D;->O:LD0/g;
+
+    iput p8, p0, LY/D;->P:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 9
+
+    move-object v7, p1
+
+    check-cast v7, Lv0/r;
+
+    check-cast p2, Ljava/lang/Integer;
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    iget p1, p0, LY/D;->P:I
+
+    or-int/lit8 p1, p1, 0x1
+
+    invoke-static {p1}, Lv0/b;->B(I)I
+
+    move-result v8
+
+    iget-object v6, p0, LY/D;->O:LD0/g;
+
+    iget-object v0, p0, LY/D;->I:LH0/q;
+
+    iget-object v1, p0, LY/D;->J:LY/f;
+
+    iget-object v2, p0, LY/D;->K:LY/h;
+
+    iget-object v3, p0, LY/D;->L:LH0/g;
+
+    iget v4, p0, LY/D;->M:I
+
+    iget v5, p0, LY/D;->N:I
+
+    invoke-static/range {v0 .. v8}, LY/c;->b(LH0/q;LY/f;LY/h;LH0/g;IILD0/g;Lv0/r;I)V
+
+    sget-object p1, Lx4/n;->a:Lx4/n;
+
+    return-object p1
+.end method

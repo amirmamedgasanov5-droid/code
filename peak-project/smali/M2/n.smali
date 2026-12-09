@@ -1,0 +1,159 @@
+.class public final synthetic LM2/n;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements LK4/c;
+
+
+# instance fields
+.field public final synthetic I:LK4/a;
+
+.field public final synthetic J:LK4/a;
+
+.field public final synthetic K:F
+
+.field public final synthetic L:Z
+
+
+# direct methods
+.method public synthetic constructor <init>(LK4/a;LK4/a;FZ)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LM2/n;->I:LK4/a;
+
+    iput-object p2, p0, LM2/n;->J:LK4/a;
+
+    iput p3, p0, LM2/n;->K:F
+
+    iput-boolean p4, p0, LM2/n;->L:Z
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 5
+
+    check-cast p1, LO0/B;
+
+    const-string v0, "$this$graphicsLayer"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/k;->g(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iget-object v0, p0, LM2/n;->I:LK4/a;
+
+    invoke-interface {v0}, LK4/a;->invoke()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+
+    move-result v0
+
+    const v1, 0x3ec28f5c    # 0.38f
+
+    mul-float/2addr v1, v0
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    add-float/2addr v1, v2
+
+    iget-object v3, p0, LM2/n;->J:LK4/a;
+
+    invoke-interface {v3}, LK4/a;->invoke()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/Number;
+
+    invoke-virtual {v4}, Ljava/lang/Number;->floatValue()F
+
+    move-result v4
+
+    invoke-static {v1, v4}, LM2/e;->b(FF)F
+
+    move-result v4
+
+    invoke-interface {p1, v4}, LO0/B;->s(F)V
+
+    invoke-interface {v3}, LK4/a;->invoke()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Number;
+
+    invoke-virtual {v3}, Ljava/lang/Number;->floatValue()F
+
+    move-result v3
+
+    invoke-static {v1, v3}, LM2/e;->c(FF)F
+
+    move-result v1
+
+    invoke-interface {p1, v1}, LO0/B;->h(F)V
+
+    const/high16 v1, -0x80000000
+
+    iget v3, p0, LM2/n;->K:F
+
+    mul-float/2addr v3, v1
+
+    mul-float/2addr v3, v0
+
+    invoke-interface {p1, v3}, LO0/B;->n(F)V
+
+    new-instance v1, LM2/K;
+
+    invoke-interface {p1}, LO0/B;->g()F
+
+    move-result v3
+
+    invoke-interface {p1}, LO0/B;->r()F
+
+    move-result v4
+
+    invoke-direct {v1, v3, v4}, LM2/K;-><init>(FF)V
+
+    invoke-interface {p1, v1}, LO0/B;->R0(LO0/P;)V
+
+    const/4 v1, 0x1
+
+    invoke-interface {p1, v1}, LO0/B;->w(Z)V
+
+    const v1, 0x3a83126f    # 0.001f
+
+    cmpl-float v0, v0, v1
+
+    if-lez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v2, 0x0
+
+    :goto_0
+    iget-boolean v0, p0, LM2/n;->L:Z
+
+    if-eqz v0, :cond_1
+
+    const v0, 0x3c03126f    # 0.008f
+
+    cmpg-float v1, v2, v0
+
+    if-gez v1, :cond_1
+
+    move v2, v0
+
+    :cond_1
+    invoke-interface {p1, v2}, LO0/B;->f(F)V
+
+    sget-object p1, Lx4/n;->a:Lx4/n;
+
+    return-object p1
+.end method
