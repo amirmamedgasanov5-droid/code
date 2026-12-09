@@ -114,6 +114,18 @@ public class SurahsFragment extends Fragment {
 
     private void bindHeader(View v) {
         QuranRepo repo = QuranRepo.get(requireContext());
+        int maxRead = prefs.maxRead();
+        View progressCard = v.findViewById(R.id.card_progress);
+        progressCard.setVisibility(maxRead > 0 ? View.VISIBLE : View.GONE);
+        if (maxRead > 0) {
+            float pct = 100f * maxRead / QuranRepo.TOTAL_VERSES;
+            ((TextView) v.findViewById(R.id.progress_text)).setText(
+                    getString(R.string.progress_text, String.format(Locale.getDefault(), "%.1f", pct)));
+            ((android.widget.ProgressBar) v.findViewById(R.id.progress_bar)).setProgress(Math.round(pct * 10));
+            int streak = prefs.streak();
+            ((TextView) v.findViewById(R.id.streak_text)).setText(
+                    streak > 0 ? getString(R.string.streak_text, streak) : getString(R.string.streak_none));
+        }
         View cont = v.findViewById(R.id.card_continue);
         int ls = prefs.lastSurah();
         if (ls > 0) {

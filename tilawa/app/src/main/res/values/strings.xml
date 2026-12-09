@@ -46,4 +46,26 @@
     </string-array>
     <string name="about">О приложении</string>
     <string name="about_text">Арабский текст, транслитерация и переводы: проект quran-json (лицензия CC BY 4.0), источник — The Noble Qur\'an Encyclopedia (quranenc.com). Шрифт Amiri — лицензия SIL OFL. Аудио воспроизводится с everyayah.com (нужен интернет).</string>
+    <string name="nav_juz">Джузы</string>
+    <string name="nav_names">99 имён</string>
+    <string name="juz_n">Джуз %1$d</string>
+    <string name="juz_starts">Начало: %1$s, аят %2$d</string>
+    <string name="mushaf_mode">Режим Мусхафа</string>
+    <string name="download_surah">Скачать суру для офлайн</string>
+    <string name="download_started">Загрузка началась</string>
+    <string name="downloading">Загрузка: %1$d из %2$d</string>
+    <string name="download_done">Сура скачана, аудио работает без интернета</string>
+    <string name="download_failed">Не удалось скачать. Проверьте интернет.</string>
+    <string name="already_downloaded">Эта сура уже скачана</string>
+    <string name="repeat">Повтор аята</string>
+    <string name="repeat_label">×%1$d</string>
+    <string name="speed">Скорость</string>
+    <string name="reminder">Напоминание</string>
+    <string name="reminder_daily">Ежедневно напоминать о чтении</string>
+    <string name="reminder_channel">Напоминания о чтении</string>
+    <string name="reminder_text">Время для чтения. Продолжить с того места, где остановились?</string>
+    <string name="notif_denied">Разрешите уведомления в настройках телефона, чтобы получать напоминания</string>
+    <string name="progress_text">Прочитано %1$s%% Корана</string>
+    <string name="streak_text">Дней подряд: %1$d</string>
+    <string name="streak_none">Прочитайте хоть один аят сегодня, чтобы начать серию</string>
 </resources>

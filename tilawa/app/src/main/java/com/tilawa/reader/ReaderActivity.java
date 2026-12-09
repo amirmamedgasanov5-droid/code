@@ -3,6 +3,13 @@ package com.tilawa.reader;
 import android.graphics.Typeface;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.media.PlaybackParams;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.ScrollView;
+import java.io.File;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -33,9 +40,14 @@ public class ReaderActivity extends AppCompatActivity implements VerseAdapter.Li
     private MediaPlayer player;
     private int playingIndex = -1;
     private boolean prepared;
+    private int lastPlayed = -1;
     private View playerBar;
     private TextView playerTitle;
     private ImageButton playerToggle;
+    private TextView speedBtn, repeatBtn, mushafText;
+    private View mushafScroll;
+    private int repeatLeft;
+    private final Handler ui = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle b) {
@@ -69,6 +81,22 @@ public class ReaderActivity extends AppCompatActivity implements VerseAdapter.Li
         playerTitle = findViewById(R.id.player_title);
         playerToggle = findViewById(R.id.player_toggle);
         playerToggle.setOnClickListener(v -> togglePlayback());
+        speedBtn = findViewById(R.id.player_speed);
+        repeatBtn = findViewById(R.id.player_repeat);
+        mushafText = findViewById(R.id.mushaf_text);
+        mushafScroll = findViewById(R.id.mushaf_scroll);
+        speedBtn.setOnClickListener(v -> {
+            prefs.setSpeedIndex((prefs.speedIndex() + 1) % Prefs.SPEEDS.length);
+            updateOptionLabels();
+            applySpeed();
+        });
+        repeatBtn.setOnClickListener(v -> {
+            prefs.setRepeatIndex((prefs.repeatIndex() + 1) % Prefs.REPEATS.length);
+            updateOptionLabels();
+            repeatLeft = Prefs.REPEATS[prefs.repeatIndex()] - 1;
+        });
+        updateOptionLabels();
+        applyMode();
         findViewById(R.id.player_next).setOnClickListener(v -> playIndex(playingIndex + 1));
         findViewById(R.id.player_prev).setOnClickListener(v -> playIndex(playingIndex - 1));
         findViewById(R.id.player_stop).setOnClickListener(v -> stopPlayback());
@@ -107,27 +135,133 @@ public class ReaderActivity extends AppCompatActivity implements VerseAdapter.Li
         adapter.setPlaying(index);
         list.smoothScrollToPosition(index);
         playerBar.setVisibility(View.VISIBLE);
+        if (index != lastPlayed) repeatLeft = Prefs.REPEATS[prefs.repeatIndex()] - 1;
+        lastPlayed = index;
         playerTitle.setText(getString(R.string.now_playing, surah.translit, index + 1));
         playerToggle.setImageResource(R.drawable.ic_pause);
         player = new MediaPlayer();
         player.setAudioAttributes(new AudioAttributes.Builder()
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).setUsage(AudioAttributes.USAGE_MEDIA).build());
         try {
-            player.setDataSource(url(verses.get(index)));
+            Verse v = verses.get(index);
+            String reciter = Prefs.RECITER_IDS[prefs.reciter()];
+            File cached = AudioCache.file(this, reciter, v.surah, v.number);
+            if (AudioCache.has(this, reciter, v.surah, v.number)) player.setDataSource(cached.getAbsolutePath());
+            else player.setDataSource(url(v));
         } catch (IOException e) {
             onAudioError();
             return;
         }
         player.setOnPreparedListener(mp -> {
             prepared = true;
+            applySpeed();
             mp.start();
         });
-        player.setOnCompletionListener(mp -> playIndex(playingIndex + 1));
+        player.setOnCompletionListener(mp -> {
+            if (repeatLeft > 0) {
+                repeatLeft--;
+                mp.seekTo(0);
+                mp.start();
+            } else {
+                playIndex(playingIndex + 1);
+            }
+        });
         player.setOnErrorListener((mp, what, extra) -> {
             onAudioError();
             return true;
         });
         player.prepareAsync();
+    }
+
+    private void applySpeed() {
+        if (player == null || !prepared) return;
+        try {
+            boolean was = player.isPlaying();
+            player.setPlaybackParams(new PlaybackParams().setSpeed(Prefs.SPEEDS[prefs.speedIndex()]));
+            if (!was) player.pause();
+        } catch (IllegalStateException | IllegalArgumentException ignored) {
+            // speed change not supported on this device
+        }
+    }
+
+    private void updateOptionLabels() {
+        float sp = Prefs.SPEEDS[prefs.speedIndex()];
+        speedBtn.setText(String.format(Locale.US, "%s×", sp == (int) sp ? String.valueOf((int) sp) : String.valueOf(sp)));
+        repeatBtn.setText(getString(R.string.repeat_label, Prefs.REPEATS[prefs.repeatIndex()]));
+    }
+
+    // ---- reading mode / menu -----------------------------------------------------------------
+
+    private static String arabicDigits(int n) {
+        StringBuilder b = new StringBuilder();
+        for (char c : String.valueOf(n).toCharArray()) b.append((char) ('\u0660' + (c - '0')));
+        return b.toString();
+    }
+
+    private void applyMode() {
+        boolean mushaf = prefs.mushaf();
+        list.setVisibility(mushaf ? View.GONE : View.VISIBLE);
+        mushafScroll.setVisibility(mushaf ? View.VISIBLE : View.GONE);
+        if (mushaf) {
+            stopPlayback();
+            StringBuilder b = new StringBuilder();
+            if (surah.id != 1 && surah.id != 9) b.append("بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ\n");
+            for (Verse v : verses) b.append(v.arabic).append(" \uFD3F").append(arabicDigits(v.number)).append("\uFD3E ");
+            mushafText.setTypeface(ResourcesCompat.getFont(this, R.font.amiri));
+            mushafText.setTextSize(prefs.arabicSize() + 2);
+            mushafText.setText(b.toString().trim());
+        }
+        invalidateOptionsMenu();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.reader_menu, menu);
+        menu.findItem(R.id.action_mushaf).setChecked(prefs.mushaf());
+        menu.findItem(R.id.action_download).setVisible(!prefs.mushaf());
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_mushaf) {
+            prefs.setMushaf(!prefs.mushaf());
+            applyMode();
+            return true;
+        }
+        if (item.getItemId() == R.id.action_download) {
+            downloadSurah();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void downloadSurah() {
+        final String reciter = Prefs.RECITER_IDS[prefs.reciter()];
+        int have = AudioCache.cachedCount(this, reciter, surah.id, surah.verses);
+        if (have == surah.verses) {
+            Toast.makeText(this, R.string.already_downloaded, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Toast.makeText(this, R.string.download_started, Toast.LENGTH_SHORT).show();
+        AudioCache.downloadSurah(getApplicationContext(), reciter, surah.id, surah.verses, ui, new AudioCache.Progress() {
+            @Override
+            public void onProgress(int done, int total) {
+                if (!isFinishing()) tbSubtitle(getString(R.string.downloading, done, total));
+            }
+
+            @Override
+            public void onFinished(boolean ok) {
+                if (isFinishing()) return;
+                tbSubtitle(surah.meaning(prefs.lang()) + " · " + getString(R.string.verses_count, surah.verses));
+                Toast.makeText(ReaderActivity.this, ok ? R.string.download_done : R.string.download_failed, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void tbSubtitle(String s) {
+        MaterialToolbar tb = findViewById(R.id.toolbar);
+        tb.setSubtitle(s);
     }
 
     private void onAudioError() {
@@ -150,6 +284,7 @@ public class ReaderActivity extends AppCompatActivity implements VerseAdapter.Li
     private void stopPlayback() {
         releasePlayer();
         playingIndex = -1;
+        lastPlayed = -1;
         adapter.setPlaying(-1);
         playerBar.setVisibility(View.GONE);
     }

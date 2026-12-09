@@ -23,6 +23,8 @@ public class MainActivity extends AppCompatActivity {
         nav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             Fragment f = id == R.id.nav_bookmarks ? new BookmarksFragment()
+                    : id == R.id.nav_juz ? new JuzFragment()
+                    : id == R.id.nav_names ? new NamesFragment()
                     : id == R.id.nav_settings ? new SettingsFragment() : new SurahsFragment();
             getSupportFragmentManager().beginTransaction().replace(R.id.container, f).commit();
             return true;

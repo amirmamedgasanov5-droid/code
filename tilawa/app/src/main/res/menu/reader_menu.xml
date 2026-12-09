@@ -1,0 +1,4 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_mushaf" android:title="@string/mushaf_mode" android:checkable="true" app:showAsAction="never"/>
+    <item android:id="@+id/action_download" android:title="@string/download_surah" app:showAsAction="never"/>
+</menu>

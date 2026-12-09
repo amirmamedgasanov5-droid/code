@@ -20,6 +20,15 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 public class SettingsFragment extends Fragment {
+    private MaterialSwitch reminderSwitch;
+    private Prefs prefs;
+    private final androidx.activity.result.ActivityResultLauncher<String> notifPermission =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+                    granted -> {
+                        // The reminder works either way; without permission Android just hides the notification.
+                        if (!granted) android.widget.Toast.makeText(requireContext(), R.string.notif_denied, android.widget.Toast.LENGTH_LONG).show();
+                    });
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inf, @Nullable ViewGroup c, @Nullable Bundle b) {
@@ -64,6 +73,22 @@ public class SettingsFragment extends Fragment {
             @Override public void onStartTrackingTouch(SeekBar s) {}
             @Override public void onStopTrackingTouch(SeekBar s) {}
         });
+
+        prefs = p;
+        reminderSwitch = v.findViewById(R.id.sw_reminder);
+        final android.widget.Button timeBtn = v.findViewById(R.id.reminder_time);
+        timeBtn.setText(String.format(java.util.Locale.US, "%02d:%02d", p.reminderHour(), p.reminderMinute()));
+        reminderSwitch.setChecked(p.reminderOn());
+        reminderSwitch.setOnCheckedChangeListener((x, on) -> {
+            p.setReminder(on, p.reminderHour(), p.reminderMinute());
+            Reminder.schedule(requireContext());
+            if (on && android.os.Build.VERSION.SDK_INT >= 33) notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+        });
+        timeBtn.setOnClickListener(x -> new android.app.TimePickerDialog(requireContext(), (tp, h, m) -> {
+            p.setReminder(p.reminderOn(), h, m);
+            timeBtn.setText(String.format(java.util.Locale.US, "%02d:%02d", h, m));
+            Reminder.schedule(requireContext());
+        }, p.reminderHour(), p.reminderMinute(), true).show());
 
         Spinner rec = v.findViewById(R.id.reciter_spinner);
         rec.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item,

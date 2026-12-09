@@ -50,7 +50,44 @@ public class Prefs {
     }
 
     public void setLastRead(int surah, int ayah) {
-        p.edit().putInt("lastSurah", surah).putInt("lastAyah", ayah).apply();
+        SharedPreferences.Editor e = p.edit().putInt("lastSurah", surah).putInt("lastAyah", ayah);
+        int pos = QuranRepo.globalIndex(surah, ayah);
+        if (pos > p.getInt("maxRead", 0)) e.putInt("maxRead", pos);
+        String today = java.time.LocalDate.now().toString();
+        String last = p.getString("lastDay", "");
+        if (!today.equals(last)) {
+            boolean consecutive = java.time.LocalDate.now().minusDays(1).toString().equals(last);
+            e.putInt("streak", consecutive ? p.getInt("streak", 0) + 1 : 1).putString("lastDay", today);
+        }
+        e.apply();
+    }
+
+    public int maxRead() { return p.getInt("maxRead", 0); }
+
+    /** Current streak of consecutive reading days (0 if the streak has been broken). */
+    public int streak() {
+        String last = p.getString("lastDay", "");
+        java.time.LocalDate now = java.time.LocalDate.now();
+        if (last.equals(now.toString()) || last.equals(now.minusDays(1).toString())) return p.getInt("streak", 0);
+        return 0;
+    }
+
+    public boolean mushaf() { return p.getBoolean("mushaf", false); }
+    public void setMushaf(boolean v) { p.edit().putBoolean("mushaf", v).apply(); }
+
+    public static final float[] SPEEDS = {0.75f, 1f, 1.25f, 1.5f};
+    public static final int[] REPEATS = {1, 2, 3, 5, 10};
+
+    public int speedIndex() { return p.getInt("speed", 1); }
+    public void setSpeedIndex(int v) { p.edit().putInt("speed", v).apply(); }
+    public int repeatIndex() { return p.getInt("repeat", 0); }
+    public void setRepeatIndex(int v) { p.edit().putInt("repeat", v).apply(); }
+
+    public boolean reminderOn() { return p.getBoolean("remOn", false); }
+    public int reminderHour() { return p.getInt("remHour", 20); }
+    public int reminderMinute() { return p.getInt("remMin", 0); }
+    public void setReminder(boolean on, int hour, int minute) {
+        p.edit().putBoolean("remOn", on).putInt("remHour", hour).putInt("remMin", minute).apply();
     }
 
     public int lastSurah() { return p.getInt("lastSurah", 0); }

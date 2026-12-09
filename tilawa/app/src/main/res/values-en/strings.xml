@@ -45,4 +45,27 @@
     </string-array>
     <string name="about">About</string>
     <string name="about_text">Arabic text, transliteration and translations: quran-json project (CC BY 4.0), sourced from The Noble Qur\'an Encyclopedia (quranenc.com). Amiri font under the SIL OFL. Audio streams from everyayah.com (internet required).</string>
+    <string name="nav_juz">Juz</string>
+    <string name="nav_names">99 Names</string>
+    <string name="juz_n">Juz %1$d</string>
+    <string name="juz_starts">Starts: %1$s, verse %2$d</string>
+    <string name="mushaf_mode">Mushaf mode</string>
+    <string name="download_surah">Download surah for offline</string>
+    <string name="download_started">Download started</string>
+    <string name="downloading">Downloading: %1$d of %2$d</string>
+    <string name="download_done">Surah downloaded, audio works offline</string>
+    <string name="download_failed">Download failed. Check your connection.</string>
+    <string name="already_downloaded">This surah is already downloaded</string>
+    <string name="repeat">Repeat verse</string>
+    <string name="repeat_label">×%1$d</string>
+    <string name="speed">Speed</string>
+    <string name="reminder">Reminder</string>
+    <string name="reminder_daily">Remind me to read every day</string>
+    <string name="reminder_channel">Reading reminders</string>
+    <string name="reminder_text">Time to read. Continue where you left off?</string>
+    <string name="notif_denied">Allow notifications in system settings to receive reminders</string>
+    <string name="progress_text">%1$s%% of the Quran read</string>
+    <string name="streak_text">Day streak: %1$d</string>
+    <string name="streak_none">Read at least one verse today to start a streak</string>
+    <string name="verse_ref">%1$d:%2$d</string>
 </resources>

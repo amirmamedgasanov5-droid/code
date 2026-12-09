@@ -19,6 +19,9 @@
         <TextView android:id="@+id/size_preview" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ" android:layoutDirection="rtl" android:textDirection="rtl"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/reciter" android:textAppearance="?attr/textAppearanceTitleSmall"/>
         <Spinner android:id="@+id/reciter_spinner" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/reminder" android:textAppearance="?attr/textAppearanceTitleSmall"/>
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/sw_reminder" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reminder_daily"/>
+        <Button android:id="@+id/reminder_time" style="?attr/materialButtonOutlinedStyle" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/about" android:textAppearance="?attr/textAppearanceTitleSmall"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/about_text" android:textAppearance="?attr/textAppearanceBodySmall"/>
     </LinearLayout>
