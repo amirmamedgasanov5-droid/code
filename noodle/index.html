@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noodle</title>
+<meta name="description" content="Noodle — studio for products, websites, apps and design in Figma.">
+<meta name="google" content="notranslate">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // apply saved theme before paint
+  try {
+    var t = localStorage.getItem('noodle-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-links">
+    <button class="nav-link is-active" data-page="home" data-i18n="nav_home">home</button>
+    <button class="nav-link" data-page="services" data-i18n="nav_services">services</button>
+    <button class="nav-link" data-page="contact" data-i18n="nav_contact">contact</button>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn" id="lang">ru</button>
+    <button class="nav-btn" id="theme">dark</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section class="page is-active" id="home">
+    <div class="content">
+      <div class="block">
+        <div class="section">
+          <p data-i18n="h1a">noodle — a studio for products, websites and apps.</p>
+          <p data-i18n="h1b">designed in figma. built in code.</p>
+        </div>
+        <div class="section">
+          <p data-i18n="h2a">we work with a few projects at a time</p>
+          <p data-i18n="h2b">so every one gets full attention.</p>
+        </div>
+        <p class="secondary" data-i18n="h3">open for new projects.</p>
+      </div>
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_tg">write on telegram</a>
+        <button class="btn btn-secondary" id="copy-home" data-copy="amirmamedgasanov5@gmail.com">
+          <span class="swap swap-a" data-i18n="btn_copy">copy email</span>
+          <span class="swap swap-b" data-i18n="btn_copied">copied</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="page" id="services">
+    <div class="content">
+      <div class="list">
+        <div class="row"><span class="num">01</span><span class="name" data-i18n="s1">products</span><span class="secondary" data-i18n="s1d">from idea to a working product</span></div>
+        <div class="row"><span class="num">02</span><span class="name" data-i18n="s2">websites</span><span class="secondary" data-i18n="s2d">landing pages, portfolios, company sites</span></div>
+        <div class="row"><span class="num">03</span><span class="name" data-i18n="s3">apps</span><span class="secondary" data-i18n="s3d">web and mobile interfaces</span></div>
+        <div class="row"><span class="num">04</span><span class="name" data-i18n="s4">design in figma</span><span class="secondary" data-i18n="s4d">interfaces, design systems, prototypes</span></div>
+      </div>
+      <p class="secondary" data-i18n="s_note">every pixel. every interaction. every detail.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="contact">
+    <div class="content">
+      <div class="block">
+        <div class="section">
+          <p data-i18n="c1">tell us what you are building.</p>
+          <p data-i18n="c2">we reply within a day.</p>
+        </div>
+        <div class="list">
+          <a class="row link" href="https://t.me/nuzyt" target="_blank" rel="noopener"><span class="secondary">telegram</span><span>@nuzyt</span></a>
+          <a class="row link" href="mailto:amirmamedgasanov5@gmail.com"><span class="secondary" data-i18n="mail">email</span><span>amirmamedgasanov5@gmail.com</span></a>
+        </div>
+      </div>
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_tg">write on telegram</a>
+        <button class="btn btn-secondary" data-copy="amirmamedgasanov5@gmail.com">
+          <span class="swap swap-a" data-i18n="btn_copy">copy email</span>
+          <span class="swap swap-b" data-i18n="btn_copied">copied</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
