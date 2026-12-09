@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="22.0sp" android:typeface="sans" android:gravity="center_horizontal" android:id="@id/w_67c" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginTop="6.5dip" android:layout_marginRight="10.4dip" android:layout_marginBottom="6.5dip" android:text="@string/trans_write_mail" />
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <TextView android:textSize="22.0sp" android:typeface="sans" android:gravity="center_horizontal" android:id="@id/w_67c" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginTop="6.5dip" android:layout_marginRight="10.4dip" android:layout_marginBottom="6.5dip" android:text="@string/trans_write_mail"/>
     <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
-        <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="2.0dip" android:layout_marginLeft="2.6dip" android:layout_marginRight="2.6dip" />
-        <Button android:textSize="18.0sp" android:textStyle="bold" android:id="@id/w_729" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Написать переводчику" android:layout_weight="1.0" />
+        <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="2.0dip" android:layout_marginLeft="2.6dip" android:layout_marginRight="2.6dip"/>
+        <Button android:textSize="18.0sp" android:textStyle="bold" android:id="@id/w_729" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Написать переводчику" android:layout_weight="1.0"/>
     </LinearLayout>
 </LinearLayout>

@@ -1,16 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:id="@id/w_531" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ListView android:id="@id/w_529" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@id/w_531" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <ListView android:id="@id/w_529" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" android:divider="@android:color/transparent" android:dividerHeight="8dp" android:clipToPadding="false" android:paddingLeft="10dp"/>
     <LinearLayout android:orientation="vertical" android:id="@id/w_61d" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
-        <TextView android:textColor="@color/visibleInBlackTheme" android:gravity="center" android:id="@id/w_56d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" />
-        <ProgressBar android:id="@id/w_70f" android:layout_width="fill_parent" android:layout_height="3.0dip" android:max="100" android:indeterminate="false" android:progressDrawable="@drawable/progress_bar" style="?android:progressBarStyleHorizontal" />
+        <TextView android:textColor="@color/visibleInBlackTheme" android:gravity="center" android:id="@id/w_56d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text=""/>
+        <ProgressBar android:id="@id/w_70f" android:layout_width="fill_parent" android:layout_height="3.0dip" android:max="100" android:indeterminate="false" android:progressDrawable="@drawable/progress_bar" style="?android:progressBarStyleHorizontal"/>
     </LinearLayout>
     <LinearLayout android:gravity="center" android:id="@id/w_53f" android:paddingBottom="6.5dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="40.0dip">
-        <ImageView android:id="@id/w_7de" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_marginRight="10.4dip" android:src="@android:drawable/ic_media_previous" />
-        <ImageView android:id="@id/w_785" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginRight="10.4dip" android:src="@android:drawable/ic_media_pause" />
-        <ImageView android:id="@id/w_816" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginRight="10.4dip" android:src="@android:drawable/ic_media_next" />
-        <ImageView android:id="@id/w_7b5" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginRight="10.4dip" android:src="@drawable/ic_media_stop" />
-        <ImageView android:layout_gravity="center_vertical" android:id="@id/w_587" android:background="@drawable/player_states_shapes" android:paddingBottom="5.2dip" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="13.0dip" app:srcCompat="@drawable/ic_menu_chtec_black_24dp" />
+        <ImageView android:id="@id/w_7de" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_marginRight="10.4dip" android:src="@android:drawable/ic_media_previous"/>
+        <ImageView android:id="@id/w_785" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginRight="10.4dip" android:src="@android:drawable/ic_media_pause"/>
+        <ImageView android:id="@id/w_816" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginRight="10.4dip" android:src="@android:drawable/ic_media_next"/>
+        <ImageView android:id="@id/w_7b5" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.4dip" android:layout_marginRight="10.4dip" android:src="@drawable/ic_media_stop"/>
+        <ImageView android:layout_gravity="center_vertical" android:id="@id/w_587" android:background="@drawable/player_states_shapes" android:paddingBottom="5.2dip" android:layout_width="30.0sp" android:layout_height="30.0sp" android:layout_marginLeft="13.0dip" app:srcCompat="@drawable/ic_menu_chtec_black_24dp"/>
     </LinearLayout>
 </LinearLayout>

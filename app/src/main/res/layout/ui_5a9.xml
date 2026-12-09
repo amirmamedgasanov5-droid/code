@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
         <com.google.android.material.textfield.TextInputLayout android:id="@id/w_54e" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginTop="20.8dip" android:layout_marginRight="20.8dip">
-            <EditText android:textSize="16.0sp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine"/>
+            <EditText android:textSize="16.0sp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" android:background="@drawable/field_bg"/>
         </com.google.android.material.textfield.TextInputLayout>
         <Button android:textSize="12.0sp" android:typeface="sans" android:id="@id/w_513" android:layout_width="wrap_content" android:layout_height="35.0dip" android:layout_marginRight="13.0dip" android:text="Добавить из Корана" android:layout_below="@id/w_54e" android:layout_alignParentRight="true" style="?android:buttonBarButtonStyle"/>
         <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:layout_below="@id/w_513">

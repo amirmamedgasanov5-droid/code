@@ -1,32 +1,31 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version='1.0' encoding='UTF-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
         <com.google.android.material.textfield.TextInputLayout android:id="@id/w_606" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginTop="20.8dip" android:layout_marginRight="20.8dip">
-            <EditText android:textSize="16.0sp" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <EditText android:textSize="16.0sp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:background="@drawable/field_bg"/>
         </com.google.android.material.textfield.TextInputLayout>
         <RelativeLayout android:id="@id/w_51b" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="26.0dip" android:layout_marginBottom="16.9dip" android:layout_below="@id/w_606">
-            <Spinner android:id="@id/w_6ba" android:layout_width="160.0dip" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginRight="20.8dip" android:layout_centerVertical="true" />
-            <TextView android:textSize="16.0sp" android:gravity="center" android:id="@id/w_568" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginRight="20.8dip" android:text="hijra" android:layout_toRightOf="@id/w_6ba" android:layout_centerVertical="true" />
+            <Spinner android:id="@id/w_6ba" android:layout_width="160.0dip" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginRight="20.8dip" android:layout_centerVertical="true"/>
+            <TextView android:textSize="16.0sp" android:gravity="center" android:id="@id/w_568" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginRight="20.8dip" android:text="hijra" android:layout_toRightOf="@id/w_6ba" android:layout_centerVertical="true"/>
         </RelativeLayout>
         <com.google.android.material.textfield.TextInputLayout android:id="@id/w_768" android:layout_width="130.0dip" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginBottom="20.8dip" android:layout_below="@id/w_51b">
-            <EditText android:textSize="16.0sp" android:focusableInTouchMode="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:cursorVisible="false" android:inputType="none" />
+            <EditText android:textSize="16.0sp" android:focusableInTouchMode="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:cursorVisible="false" android:inputType="none" android:background="@drawable/field_bg"/>
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.textfield.TextInputLayout android:id="@id/w_65d" android:layout_width="130.0dip" android:layout_height="wrap_content" android:layout_marginRight="20.8dip" android:layout_below="@id/w_51b" android:layout_alignParentRight="true">
-            <EditText android:textSize="16.0sp" android:focusableInTouchMode="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:cursorVisible="false" android:inputType="none" />
+            <EditText android:textSize="16.0sp" android:focusableInTouchMode="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:cursorVisible="false" android:inputType="none" android:background="@drawable/field_bg"/>
         </com.google.android.material.textfield.TextInputLayout>
-        <TextView android:textSize="15.0sp" android:textColor="@color/grey_bar" android:id="@id/w_69d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="32.5dip" android:layout_marginRight="20.8dip" android:text="@string/menu_more_pref" android:layout_below="@id/w_768" />
+        <TextView android:textSize="15.0sp" android:textColor="@color/grey_bar" android:id="@id/w_69d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="32.5dip" android:layout_marginRight="20.8dip" android:text="@string/menu_more_pref" android:layout_below="@id/w_768"/>
         <RelativeLayout android:id="@id/w_6bb" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/w_69d">
-            <Switch android:id="@id/w_748" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32.5dip" android:text="@string/menu_item_lights" />
-            <Switch android:id="@id/w_72f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="32.5dip" android:text="@string/menu_item_vibration" android:layout_alignParentRight="true" />
+            <Switch android:id="@id/w_748" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32.5dip" android:text="@string/menu_item_lights"/>
+            <Switch android:id="@id/w_72f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="32.5dip" android:text="@string/menu_item_vibration" android:layout_alignParentRight="true"/>
             <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_below="@id/w_72f" android:layout_alignParentRight="true">
-                <TextView android:textColor="@color/font_4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="-17.0dip" android:text="значимость" />
-                <Spinner android:id="@id/w_6da" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginRight="20.8dip" />
-                <TextView android:textColor="@color/font_4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="-17.0dip" android:text="цвет" />
-                <Spinner android:id="@id/w_59c" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginRight="20.8dip" />
+                <TextView android:textColor="@color/font_4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="-17.0dip" android:text="значимость"/>
+                <Spinner android:id="@id/w_6da" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginRight="20.8dip"/>
+                <TextView android:textColor="@color/font_4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="-17.0dip" android:text="цвет"/>
+                <Spinner android:id="@id/w_59c" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginRight="20.8dip"/>
             </LinearLayout>
-            <Spinner android:id="@id/w_74c" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginRight="20.8dip" android:layout_below="@id/w_6f9" />
-            <TextView android:textSize="15.0sp" android:textColor="@color/font_4" android:gravity="center_horizontal" android:id="@id/w_6f9" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginRight="0.0dip" android:layout_marginBottom="-17.0dip" android:text="@string/menu_random" android:layout_below="@id/w_748" android:layout_alignRight="@id/w_748" android:layout_marginEnd="0.0dip" android:layout_alignEnd="@id/w_74c" />
+            <Spinner android:id="@id/w_74c" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginRight="20.8dip" android:layout_below="@id/w_6f9"/>
+            <TextView android:textSize="15.0sp" android:textColor="@color/font_4" android:gravity="center_horizontal" android:id="@id/w_6f9" android:layout_width="150.0dip" android:layout_height="wrap_content" android:layout_marginLeft="20.8dip" android:layout_marginRight="0.0dip" android:layout_marginBottom="-17.0dip" android:text="@string/menu_random" android:layout_below="@id/w_748" android:layout_alignRight="@id/w_748" android:layout_marginEnd="0.0dip" android:layout_alignEnd="@id/w_74c"/>
         </RelativeLayout>
     </RelativeLayout>
 </ScrollView>

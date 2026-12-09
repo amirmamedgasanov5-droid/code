@@ -3,13 +3,13 @@
     <Spinner android:gravity="center_horizontal" android:id="@id/w_71c" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:prompt="@string/menu_item_sorting"/>
     <TextView android:textColor="@color/andryBlue" android:gravity="center" android:id="@id/w_722" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="13.0dip" android:text="Несколько аятов?"/>
     <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:id="@id/w_602" android:layout_width="fill_parent" android:layout_height="wrap_content">
-        <EditText android:gravity="center" android:id="@id/w_52e" android:layout_width="60.0dip" android:layout_height="wrap_content" android:minWidth="24.0dip" android:hint="3" android:ems="10" android:inputType="number"/>
+        <EditText android:gravity="center" android:id="@id/w_52e" android:layout_width="60.0dip" android:layout_height="wrap_content" android:minWidth="24.0dip" android:hint="3" android:ems="10" android:inputType="number" android:background="@drawable/field_bg"/>
     <TextView android:textAppearance="?android:textAppearanceLarge" android:textSize="28.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" - "/>
-        <EditText android:gravity="center" android:id="@id/w_836" android:layout_width="60.0dip" android:layout_height="wrap_content" android:hint="1" android:ems="10" android:inputType="number"/>
+        <EditText android:gravity="center" android:id="@id/w_836" android:layout_width="60.0dip" android:layout_height="wrap_content" android:hint="1" android:ems="10" android:inputType="number" android:background="@drawable/field_bg"/>
         </LinearLayout>
     <TextView android:textSize="16.0sp" android:typeface="serif" android:textStyle="bold|italic" android:layout_gravity="center_horizontal" android:id="@id/w_6aa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13.0dip" android:text="Комментарий к Аяту"/>
     <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="9.1dip">
-        <EditText android:gravity="center_horizontal" android:id="@id/w_6d6" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minWidth="200.0dip" android:hint="без комментария">
+        <EditText android:gravity="center_horizontal" android:id="@id/w_6d6" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minWidth="200.0dip" android:hint="без комментария" android:background="@drawable/field_bg">
             <requestFocus/>
         </EditText>
     </LinearLayout>

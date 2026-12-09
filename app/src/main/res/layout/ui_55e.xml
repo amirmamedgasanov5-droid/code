@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@id/w_67f" android:layout_width="fill_parent" android:layout_height="fill_parent">
-    <ListView android:id="@id/w_529" android:paddingBottom="117.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_alignParentTop="true"/>
+    <ListView android:id="@id/w_529" android:paddingBottom="117.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_alignParentTop="true" android:divider="@android:color/transparent" android:dividerHeight="8dp"/>
     <RelativeLayout android:id="@id/w_6a7" android:background="#ba270e02" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
         <RelativeLayout android:id="@id/w_702" android:visibility="visible" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/w_5b6">
             <LinearLayout android:gravity="center" android:id="@id/w_6de" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">

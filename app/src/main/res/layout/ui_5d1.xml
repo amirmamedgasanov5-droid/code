@@ -1,34 +1,33 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version='1.0' encoding='UTF-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
         <RadioGroup android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/w_7a8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3.9dip">
-            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_78a" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:checked="true" android:button="@android:color/transparent" android:text="Коран" android:drawableTop="@drawable/fonts_radio_button" />
-            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_5d2" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Перевод" android:drawableTop="@drawable/fonts_radio_button" />
-            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_7e7" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Тафсир" android:drawableTop="@drawable/fonts_radio_button" />
+            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_78a" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:checked="true" android:button="@android:color/transparent" android:text="Коран" android:drawableTop="@drawable/fonts_radio_button"/>
+            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_5d2" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Перевод" android:drawableTop="@drawable/fonts_radio_button"/>
+            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_7e7" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Тафсир" android:drawableTop="@drawable/fonts_radio_button"/>
         </RadioGroup>
-        <Switch android:layout_gravity="center_horizontal" android:id="@id/w_58b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13.0dip" android:textOn="Да" android:textOff="Нет" android:text="Показывать :" />
+        <Switch android:layout_gravity="center_horizontal" android:id="@id/w_58b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13.0dip" android:textOn="Да" android:textOff="Нет" android:text="Показывать :"/>
         <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/w_532" android:layout_width="fill_parent" android:layout_height="wrap_content">
-            <TextView android:textSize="18.0sp" android:typeface="serif" android:textStyle="italic" android:layout_gravity="center_horizontal" android:id="@id/w_7a9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.4dip" android:text="Выбрать шрифт" />
+            <TextView android:textSize="18.0sp" android:typeface="serif" android:textStyle="italic" android:layout_gravity="center_horizontal" android:id="@id/w_7a9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.4dip" android:text="Выбрать шрифт"/>
             <RadioGroup android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/w_6ca" android:layout_width="wrap_content" android:layout_height="wrap_content">
-                <RadioButton android:id="@id/w_655" android:text="1" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_810" android:text="2" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_760" android:text="3" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_787" android:text="4" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_575" android:text="5" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_5bf" android:text="6" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_5fb" android:text="7" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_5ec" android:text="8" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_64b" android:text="9" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_6a2" android:text="10" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_679" android:text="11" style="@style/radio_bt_choose_fonts_style" />
-                <RadioButton android:id="@id/w_7aa" android:text="S" style="@style/radio_bt_choose_fonts_style" />
+                <RadioButton android:id="@id/w_655" android:text="1" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_810" android:text="2" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_760" android:text="3" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_787" android:text="4" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_575" android:text="5" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_5bf" android:text="6" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_5fb" android:text="7" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_5ec" android:text="8" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_64b" android:text="9" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_6a2" android:text="10" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_679" android:text="11" style="@style/radio_bt_choose_fonts_style"/>
+                <RadioButton android:id="@id/w_7aa" android:text="S" style="@style/radio_bt_choose_fonts_style"/>
             </RadioGroup>
-            <Spinner android:gravity="center_horizontal" android:id="@id/w_732" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" />
-            <TextView android:textSize="18.0sp" android:gravity="center" android:layout_gravity="center" android:id="@id/w_7f4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.6dip" android:text="Межстрочный интервал" />
-            <SeekBar android:id="@id/w_856" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="15" />
-            <TextView android:textSize="20.0dip" android:layout_gravity="center_horizontal" android:id="@id/w_6d9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="9.1dip" android:text="Размер Текста" android:lineSpacingMultiplier="1.0" />
-            <SeekBar android:layout_gravity="center_horizontal" android:id="@id/w_5f0" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="9.1dip" android:max="30" />
+            <Spinner android:gravity="center_horizontal" android:id="@id/w_732" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.5dip"/>
+            <TextView android:textSize="18.0sp" android:gravity="center" android:layout_gravity="center" android:id="@id/w_7f4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.6dip" android:text="Межстрочный интервал"/>
+            <SeekBar android:id="@id/w_856" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="15"/>
+            <TextView android:textSize="20.0dip" android:layout_gravity="center_horizontal" android:id="@id/w_6d9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="9.1dip" android:text="Размер Текста" android:lineSpacingMultiplier="1.0"/>
+            <SeekBar android:layout_gravity="center_horizontal" android:id="@id/w_5f0" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="9.1dip" android:max="30"/>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
