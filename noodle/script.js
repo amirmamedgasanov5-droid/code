@@ -5,155 +5,123 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ---------- WORK ----------
-     These cards are concept previews. Replace them with real projects:
-     { kind: 'web', name: {en:'Project', ru:'Проект'}, tag: {en:'Website', ru:'Сайт'}, year: '2026',
-       img: 'images/project.jpg'  // optional screenshot, shown instead of the sketch
-       url: 'https://...' }       // optional link
-     kinds: web, app, dash, folio, system */
-  var WORK = [
-    { kind: 'folio',  name: { en: 'Portfolio',     ru: 'Портфолио' },    tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
-    { kind: 'app',    name: { en: 'Mobile app',    ru: 'Приложение' },   tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
-    { kind: 'web',    name: { en: 'Landing page',  ru: 'Лендинг' },      tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
-    { kind: 'dash',   name: { en: 'Dashboard',     ru: 'Дашборд' },      tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
-    { kind: 'system', name: { en: 'Design system', ru: 'Дизайн-система' }, tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' }
-  ];
-  var SHOTS = {
-    web:   '<b class="l" style="width:70%"></b><b class="l" style="width:46%"></b><b class="l s" style="width:60%"></b><b class="p"></b><b class="big"></b>',
-    app:   '<div class="ring"></div><div class="item"><i></i><b></b></div><div class="item"><i></i><b></b></div><div class="item"><i></i><b></b></div>',
-    dash:  '<b class="l" style="width:40%"></b><div class="bars"><b style="height:35%"></b><b style="height:60%"></b><b style="height:45%"></b><b style="height:85%"></b><b style="height:55%"></b><b style="height:70%"></b></div><b class="l s" style="width:55%"></b>',
-    folio: '<b class="l" style="width:52%"></b><div class="mosaic"><b></b><b></b><b></b></div>',
-    system:'<div class="swatches"><i></i><i></i><i></i></div><div class="btns"><i></i><i></i></div><b class="l" style="width:70%"></b><b class="l s" style="width:50%"></b><b class="big"></b>'
-  };
+     Add your projects here. They appear in the Work list automatically.
+     { name: 'Project name', type: {en:'Website', ru:'Сайт'}, year: '2026',
+       url: 'https://...',          // optional link
+       img: 'images/project.jpg' }  // optional: preview that follows the cursor */
+  var WORK = [];
 
   /* ---------- i18n ---------- */
   var RU = {
     nav_work: 'Работы', nav_services: 'Услуги', nav_process: 'Процесс', nav_contact: 'Контакты',
-    btn_tg: 'Telegram', btn_start: 'Начать проект', btn_copy: 'Скопировать почту', btn_copied: 'Скопировано',
-    hero: 'Делаем то, чем людям приятно пользоваться',
-    lead: 'Noodle — небольшая студия. Продукты, сайты и приложения: проектируем в Figma, собираем в коде.',
-    statement: 'Мы проектируем интерфейсы в Figma и собираем их в коде. Продукты, сайты и приложения, от первого наброска до дня запуска.',
-    s1: 'Продукты', s1d: 'От первой идеи до рабочего продукта, к которому возвращаются.',
-    s2: 'Сайты', s2d: 'Лендинги, портфолио и сайты компаний: быстрые и аккуратные.',
-    s3: 'Приложения', s3d: 'Понятные и удобные интерфейсы для веб и мобильных приложений.',
-    s4: 'Дизайн в Figma', s4d: 'Интерфейсы, дизайн-системы и прототипы, готовые к разработке.',
-    p1: 'Бриф', p1d: 'Обсуждаем цель, аудиторию и объём, затем согласуем план.',
-    p2: 'Дизайн', p2d: 'Структура и интерфейс в Figma, с правками по ходу работы.',
-    p3: 'Разработка', p3d: 'Чистый быстрый код, точно как в макете.',
-    p4: 'Запуск', p4d: 'Релиз, передача проекта и поддержка после запуска.',
-    cta_title: 'Есть идея? Давайте обсудим.', cta_text: 'Расскажите, что вы создаёте. Обычно отвечаем в течение дня.',
-    top: 'Наверх'
+    theme_dark: 'Тёмная', theme_light: 'Светлая',
+    tag: 'Noodle — студия дизайна и разработки',
+    hero: 'Проектируем интерфейсы и *воплощаем* их в коде.',
+    intro: 'Noodle — небольшая студия. Делаем продукты, сайты и приложения. Проектируем в Figma и собираем сами, поэтому то, что вы утвердили, то и выходит в релиз.',
+    k_do: 'Что делаем', k_say: 'Написать', mail: 'Почта ↗',
+    s1: 'Продукты', s2: 'Сайты', s3: 'Приложения', s4: 'Дизайн в Figma',
+    s1d: 'Приложения и веб-продукты. Помогаем понять, что строить, затем проектируем и делаем.',
+    s2d: 'Сайты для студий, компаний и людей. Быстрые, удобные в редактировании, без шаблонного вида.',
+    s3d: 'Интерфейсы для iOS, Android и веба с понятной логикой и аккуратными деталями.',
+    s4d: 'Дизайн интерфейсов, дизайн-системы и прототипы, с которыми справится любой разработчик.',
+    l_work: '(01) Работы', l_services: '(02) Услуги', l_process: '(03) Процесс', l_contact: '(04) Контакты',
+    work_note: 'Кейсы скоро появятся.',
+    story: 'Сначала мы <em>обсуждаем<sup>1</sup></em>, что вам нужно и для кого. Затем <em>проектируем<sup>2</sup></em> в Figma и рано показываем всё, что получилось. Затем <em>собираем<sup>3</sup></em> чистым кодом, который совпадает с макетом до пикселя. И <em>запускаем<sup>4</sup></em>, оставаясь рядом после релиза.',
+    cta: 'Есть проект? Давайте *поговорим.*',
+    btn_copy: 'Копировать', btn_copy2: 'Скопировать почту', btn_start: 'Начать проект', btn_copied: 'Скопировано', time: 'Местное время', top: 'Наверх ↑',
+    work_cta: 'Ваш проект', work_cta_d: 'Ближайшее окно свободно ↗'
   };
   var EN = {};
-  $$('[data-i18n]').forEach(function (el) { EN[el.dataset.i18n] = el.textContent; });
+  $$('[data-i18n]').forEach(function (el) { EN[el.dataset.i18n] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent; });
+  EN.theme_light = 'Light'; EN.work_cta = 'Your project'; EN.work_cta_d = 'Next slot is open ↗';
   var lang = 'en';
   try { lang = localStorage.getItem('noodle-lang') || (/^ru/i.test(navigator.language) ? 'ru' : 'en'); } catch (e) {}
+  var dict = function () { return lang === 'ru' ? RU : EN; };
 
-  function splitWords(el, text, cls) {
+  // words wrapped in *asterisks* become italic
+  function splitWords(el, text) {
     el.textContent = '';
-    text.split(' ').forEach(function (word, i, arr) {
-      var w = document.createElement('span');
-      if (cls === 'scroll') { w.className = 'sw'; w.textContent = word; el.appendChild(w); }
-      else {
-        w.className = 'w'; var s = document.createElement('span'); s.style.setProperty('--i', i); s.textContent = word; w.appendChild(s); el.appendChild(w);
-      }
-      if (i < arr.length - 1) el.appendChild(document.createTextNode(' '));
+    var parts = text.split(' ');
+    parts.forEach(function (word, i) {
+      var it = /^\*.*\*[.,!?]*$/.test(word) || word.charAt(0) === '*';
+      var clean = word.replace(/\*/g, '');
+      var w = document.createElement('span'); w.className = 'w';
+      var s = document.createElement('span'); s.style.setProperty('--i', i);
+      if (it) { var e = document.createElement('em'); e.textContent = clean; s.appendChild(e); } else s.textContent = clean;
+      w.appendChild(s); el.appendChild(w);
+      if (i < parts.length - 1) el.appendChild(document.createTextNode(' '));
     });
   }
-  var words = [];
+
   function renderWork() {
-    var fan = $('#fan'), n = WORK.length, mid = (n - 1) / 2, narrow = innerWidth < 640;
-    var step = narrow ? 96 : Math.min(232, (innerWidth - 80) / n);
-    fan.innerHTML = '';
-    WORK.forEach(function (w, i) {
-      var d = i - mid, el = document.createElement(w.url ? 'a' : 'div');
-      el.className = 'work'; if (w.url) { el.href = w.url; el.target = '_blank'; el.rel = 'noopener'; }
-      el.style.setProperty('--i', i);
-      el.style.setProperty('--x', Math.round(d * step) + 'px');
-      el.style.setProperty('--y', Math.round(d * d * 10) + 'px');
-      el.style.setProperty('--r', (d * 4) + 'deg');
-      el.style.zIndex = n - Math.abs(Math.round(d));
-      el.innerHTML = '<div class="work-in"><div class="work-top"><span></span><span></span></div><div class="shot"></div></div>';
-      var t = $$('.work-top span', el);
-      t[0].textContent = w.name[lang]; t[1].textContent = w.tag[lang] + ' · ' + w.year;
-      var shot = $('.shot', el);
-      if (w.img) shot.innerHTML = '<img alt="" src="' + w.img + '">';
-      else { shot.className = 'shot ' + (w.kind === 'app' ? 'app' : ''); shot.innerHTML = SHOTS[w.kind] || SHOTS.web; }
-      fan.appendChild(el);
+    var d = dict(), box = $('#work-rows'); box.innerHTML = '';
+    $('#work-note').style.display = WORK.length ? 'none' : '';
+    var list = WORK.map(function (w, i) {
+      return { n: ('0' + (i + 1)).slice(-2), title: w.name, desc: (w.type ? w.type[lang] + ', ' : '') + w.year, url: w.url, img: w.img };
     });
-    setTimeout(function () { $$('.work', fan).forEach(function (e) { e.classList.add('settled'); }); }, 500 + n * 90 + 1500);
+    if (!WORK.length) list.push({ n: '→', title: d.work_cta, desc: d.work_cta_d, url: 'https://t.me/nuzyt' });
+    list.forEach(function (it) {
+      var row = document.createElement(it.url ? 'a' : 'div'); row.className = 'row rv';
+      if (it.url) { row.href = it.url; row.target = '_blank'; row.rel = 'noopener'; }
+      if (it.img) row.dataset.img = it.img;
+      row.innerHTML = '<span class="mono n"></span><h3></h3><p></p>';
+      row.children[0].textContent = it.n; row.children[1].textContent = it.title; row.children[2].textContent = it.desc;
+      box.appendChild(row); io.observe(row);
+    });
   }
+
+  function syncTheme() { $('#theme').textContent = dict()[root.dataset.theme === 'dark' ? 'theme_light' : 'theme_dark']; }
   function applyLang() {
-    var d = lang === 'ru' ? RU : EN;
+    var d = dict();
     $$('[data-i18n]').forEach(function (el) {
-      var t = d[el.dataset.i18n];
+      var t = d[el.dataset.i18n]; if (t == null) return;
       if (el.hasAttribute('data-split')) splitWords(el, t);
-      else if (el.id === 'statement') { splitWords(el, t, 'scroll'); words = $$('.sw', el); onScroll(); }
+      else if (el.hasAttribute('data-html')) el.innerHTML = t;
       else el.textContent = t;
     });
     root.lang = lang;
     $('#lang').textContent = lang === 'ru' ? 'EN' : 'RU';
-    var wasReady = !!$('.work.settled');
-    renderWork();
-    if (document.body.classList.contains('ready')) { $$('.work').forEach(function (e) { e.style.transitionDelay = '0s'; }); }
+    syncTheme(); renderWork();
     try { localStorage.setItem('noodle-lang', lang); } catch (e) {}
   }
   $('#lang').addEventListener('click', function () { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); });
-
-  /* ---------- theme ---------- */
-  $('#theme').addEventListener('click', function (e) {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    var apply = function () { root.dataset.theme = next; try { localStorage.setItem('noodle-theme', next); } catch (er) {} };
-    if (!document.startViewTransition || reduce) return apply();
-    var x = e.clientX, y = e.clientY, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(apply).ready.then(function () {
-      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 800, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' });
-    });
+  $('#theme').addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('noodle-theme', root.dataset.theme); } catch (e) {}
+    syncTheme();
   });
 
   /* ---------- copy ---------- */
-  $$('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var done = function () { btn.classList.add('done'); setTimeout(function () { btn.classList.remove('done'); }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, done);
-      else { var t = document.createElement('textarea'); t.value = btn.dataset.copy; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
+  $$('[data-copy]').forEach(function (cb) {
+    cb.addEventListener('click', function () {
+      var done = function () { cb.classList.add('done'); setTimeout(function () { cb.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(cb.dataset.copy).then(done, done);
+      else { var t = document.createElement('textarea'); t.value = cb.dataset.copy; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
     });
   });
 
-  /* ---------- reveal on scroll ---------- */
+  /* ---------- clock ---------- */
+  var clock = $('#clock');
+  function tick() { clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  tick(); setInterval(tick, 10000);
+
+  /* ---------- reveal ---------- */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: .12 });
-  $$('.reveal').forEach(function (el) { io.observe(el); });
+  }, { threshold: .15 });
+  $$('.rv,.foot h2').forEach(function (el) { io.observe(el); });
 
-  /* ---------- scroll: statement words light up, fan parallax ---------- */
-  var stmt = $('#statement'), fanIn = $('#fan');
-  function onScroll() {
-    if (!words.length) return;
-    var r = stmt.getBoundingClientRect(), vh = innerHeight;
-    var p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .55 + r.height * .6)));
-    var n = Math.round(p * words.length);
-    words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', function () { renderWork(); $$('.work').forEach(function (e) { e.style.transitionDelay = '0s'; }); onScroll(); });
-
-  // cards lean toward the pointer a little
-  var fanEl = $('.fan');
-  if (matchMedia('(hover:hover)').matches && !reduce) {
-    addEventListener('mousemove', function (e) {
-      var k = (e.clientX / innerWidth - .5);
-      fanIn.style.transform = 'translateX(' + (k * -24) + 'px)';
+  /* ---------- project preview follows the cursor ---------- */
+  var peek = $('#peek'), pimg = $('img', peek), px = 0, py = 0, tx = 0, ty = 0, on = false;
+  if (matchMedia('(hover:hover)').matches) {
+    document.addEventListener('mousemove', function (e) { tx = e.clientX + 24; ty = e.clientY + 24; });
+    document.addEventListener('mouseover', function (e) {
+      var r = e.target.closest && e.target.closest('[data-img]');
+      if (r) { pimg.src = r.dataset.img; peek.classList.add('on'); on = true; } else if (on) { peek.classList.remove('on'); on = false; }
     });
-    fanIn.style.transition = 'transform .8s cubic-bezier(.16,1,.3,1)';
+    (function loop() { px += (tx - px) * .15; py += (ty - py) * .15; peek.style.transform = 'translate(' + px + 'px,' + py + 'px)'; requestAnimationFrame(loop); })();
   }
 
-  /* process rows light up near the middle of the screen */
-  $$('.prow').forEach(function (r) {
-    new IntersectionObserver(function (es) { r.classList.toggle('on', es[0].isIntersecting); }, { rootMargin: '-42% 0px -42% 0px' }).observe(r);
-  });
-
-  /* ---------- start ---------- */
   applyLang();
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('ready'); }); });
 })();
