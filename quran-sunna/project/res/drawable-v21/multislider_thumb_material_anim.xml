@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:tint="?android:colorControlNormal" android:shape="ring" android:useLevel="false" android:insetLeft="3.0dip" android:insetRight="3.0dip" android:innerRadius="2.0dip" android:thickness="2.0dip">
+            <solid android:color="@color/white" />
+            <size android:height="18.0dip" android:width="18.0dip" />
+        </shape>
+    </item>
+    <item android:state_pressed="true" android:id="@id/pressed" android:drawable="@drawable/multislider_thumb_pressed_to_unpressed" />
+    <item android:id="@id/unpressed" android:drawable="@drawable/multislider_thumb_unpressed_to_pressed" />
+    <transition android:drawable="@drawable/multislider_thumb_unpressed_to_pressed_animation" android:toId="@id/pressed" android:fromId="@id/unpressed" />
+    <transition android:drawable="@drawable/multislider_thumb_pressed_to_unpressed_animation" android:toId="@id/unpressed" android:fromId="@id/pressed" />
+</animated-selector>

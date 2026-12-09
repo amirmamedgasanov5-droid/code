@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="16.0sp" android:typeface="serif" android:textColor="#ffffffff" android:id="@id/tv_SO_head" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20.0dip" android:text="tv_SO_Head" android:layout_toLeftOf="@id/iv_letter_to_translator" android:layout_alignParentLeft="true" style="@style/WidgetText" />
+    <TextView android:textSize="16.0sp" android:typeface="serif" android:textColor="#ffffffff" android:id="@id/tv_SO_context" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:layout_marginBottom="35.0dip" android:text="tv_SO_ctx" android:layout_below="@id/tv_SO_head" android:layout_alignParentLeft="true" style="@style/WidgetText" />
+    <ImageView android:id="@id/iv_letter_to_translator" android:background="@drawable/player_states_shapes" android:layout_width="18.0sp" android:layout_height="18.0sp" android:layout_marginTop="2.0dip" android:layout_marginRight="15.0dip" android:layout_alignParentRight="true" android:alpha="0.5" app:srcCompat="@drawable/ic_menu_editor_white_24dp" />
+</RelativeLayout>

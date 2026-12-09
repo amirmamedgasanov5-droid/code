@@ -1,0 +1,19 @@
+package com.google.android.gms.common.api.internal;
+
+import com.google.android.gms.common.ConnectionResult;
+
+/* loaded from: classes.dex */
+final class zacf implements Runnable {
+    private final /* synthetic */ zace zakj;
+
+    zacf(zace zaceVar) {
+        this.zakj = zaceVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        zach zachVar;
+        zachVar = this.zakj.zaki;
+        zachVar.zag(new ConnectionResult(4));
+    }
+}

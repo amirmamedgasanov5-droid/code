@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="wrap_content" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/LinearLayout1" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="36.0dip">
+            <Button android:textStyle="bold" android:id="@id/btnAudio" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Аудио" android:layout_weight="1.0" style="@style/choose_box_names" />
+            <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" />
+            <Button android:textStyle="bold" android:id="@id/btnPngAya" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Образ" android:layout_weight="1.0" style="@style/choose_box_names" />
+            <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" />
+            <Button android:textStyle="bold" android:id="@id/btnPngPage" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Стр." android:layout_weight="1.0" style="@style/choose_box_names" />
+            <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" />
+            <Button android:textStyle="bold" android:id="@id/btnOtherAudio" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Остальное" android:layout_weight="1.0" style="@style/choose_box_names" />
+        </LinearLayout>
+        <View android:background="?android:dividerVertical" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_alignParentTop="true" />
+        <FrameLayout android:id="@id/frgmCont" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

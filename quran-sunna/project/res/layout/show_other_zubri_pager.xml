@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/flBack" android:background="@drawable/show_other_back" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="20.0dip" android:layout_marginBottom="20.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <view android:id="@id/saPager" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" class="ing.galgaev.quran.saview.SaViewPager" />
+    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:id="@id/linLay_test" android:layout_width="wrap_content" android:layout_height="fill_parent" />
+    <RelativeLayout android:gravity="center" android:layout_gravity="top" android:background="@drawable/show_other_panel_top" android:clickable="true" android:layout_width="fill_parent" android:layout_height="50.0dip">
+        <HorizontalScrollView android:scrollbarThumbHorizontal="@drawable/zubri_other_scrollbar_style" android:id="@id/hscrollUP" android:paddingLeft="12.0dip" android:paddingRight="12.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent">
+            <LinearLayout android:id="@id/linLay_zubri_upPanel" android:layout_width="wrap_content" android:layout_height="fill_parent">
+                <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:id="@id/tv_Q_aya_all" android:paddingLeft="15.0dip" android:paddingRight="15.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="tv_SO_arab" android:maxLines="1" android:scrollHorizontally="true" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" android:lineSpacingMultiplier="1.1" style="@style/WidgetText" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </RelativeLayout>
+    <RelativeLayout android:gravity="center" android:layout_gravity="bottom" android:background="@drawable/show_other_panel_bottom" android:clickable="true" android:layout_width="fill_parent" android:layout_height="40.0dip">
+        <ImageView android:id="@id/aya_previous" android:background="@drawable/player_states_shapes" android:layout_width="24.0sp" android:layout_height="24.0sp" android:layout_marginLeft="25.0dip" android:layout_alignParentLeft="true" android:layout_centerVertical="true" app:srcCompat="@drawable/ic_menu_previous_black_24dp" />
+        <ImageView android:layout_gravity="end" android:id="@id/aya_next" android:background="@drawable/player_states_shapes" android:layout_width="24.0sp" android:layout_height="24.0sp" android:layout_marginRight="25.0dip" android:layout_alignParentRight="true" android:layout_centerVertical="true" app:srcCompat="@drawable/ic_menu_next_black_24dp" />
+        <LinearLayout android:id="@id/linLay_zubri_playPanel" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_centerHorizontal="true">
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/mp_play" android:background="@drawable/player_states_shapes" android:layout_width="24.0sp" android:layout_height="24.0sp" app:srcCompat="@drawable/ic_menu_play_begin_white_24dp" />
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/mp_play_ver2" android:background="@drawable/player_states_shapes" android:layout_width="24.0sp" android:layout_height="24.0sp" android:layout_marginLeft="30.0dip" app:srcCompat="@drawable/ic_menu_play_begin_white_24dp" />
+        </LinearLayout>
+    </RelativeLayout>
+</FrameLayout>

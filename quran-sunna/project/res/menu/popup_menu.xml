@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@id/menugroup1">
+        <item android:id="@id/menu_share" android:title="Поделиться" />
+        <item android:id="@id/menu_stars" android:title="Добвить в избранное" />
+        <item android:id="@id/menu_tekst" android:title="Текст">
+            <menu>
+                <item android:id="@id/submenu1" android:checked="true" android:title="Арабский" android:checkable="true" />
+                <item android:id="@id/submenu2" android:checked="true" android:title="Смысловой Перевод" android:checkable="true" />
+                <item android:id="@id/submenu3" android:checked="true" android:title="Тафсир" android:checkable="true" />
+            </menu>
+        </item>
+    </group>
+    <group android:id="@id/menugroup2">
+        <item android:id="@id/menu4" android:title="Воспроизвести" />
+        <item android:enabled="false" android:id="@id/menu5" android:title="Добавить в закладки" />
+        <item android:id="@id/menu6" android:title="Popup menu item 6" />
+    </group>
+</menu>
