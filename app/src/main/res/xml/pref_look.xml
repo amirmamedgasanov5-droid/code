@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="Палитра">
+        <ListPreference android:key="look_palette" android:title="Цветовая схема" android:summary="%s" android:entries="@array/look_palette_names" android:entryValues="@array/look_palette_values" android:defaultValue="plum" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Движение">
+        <CheckBoxPreference android:key="look_anim" android:title="Анимация переходов" android:summary="Плавное появление экранов" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Размер">
+        <app.sakina.reader.settings.SliderPreference android:key="look_scale" android:title="Масштаб интерфейса" android:max="130" android:defaultValue="100" app:seekMin="85" app:unitsAfter=" %" xmlns:app="http://schemas.android.com/apk/res-auto" />
+    </PreferenceCategory>
+</PreferenceScreen>

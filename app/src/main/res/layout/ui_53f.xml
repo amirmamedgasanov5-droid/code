@@ -1,59 +1,58 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version='1.0' encoding='UTF-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
         <RadioGroup android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/w_7a8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3.9dip">
-            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_78a" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:checked="true" android:button="@android:color/transparent" android:text="Коран" android:drawableTop="@drawable/fonts_radio_button" />
-            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_5d2" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Смыслы" android:drawableTop="@drawable/fonts_radio_button" />
-            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_51f" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Тафсир" android:drawableTop="@drawable/fonts_radio_button" />
+            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_78a" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:checked="true" android:button="@android:color/transparent" android:text="Коран" android:drawableTop="@drawable/fonts_radio_button"/>
+            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_5d2" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Смыслы" android:drawableTop="@drawable/fonts_radio_button"/>
+            <RadioButton android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/w_51f" android:background="@android:color/transparent" android:layout_width="100.0dip" android:layout_height="wrap_content" android:button="@android:color/transparent" android:text="Тафсир" android:drawableTop="@drawable/fonts_radio_button"/>
         </RadioGroup>
         <LinearLayout android:orientation="vertical" android:id="@id/w_519" android:background="@color/black_trsprnt_5" android:layout_width="fill_parent" android:layout_height="wrap_content">
             <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
-                <CheckBox android:id="@id/w_78d" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/Reverbation_title" android:layout_weight="1.0" />
-                <CheckBox android:id="@id/w_78c" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/ReverbationEND_title" android:layout_weight="1.0" />
-            </LinearLayout>
+                <CheckBox android:id="@id/w_78c" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/ReverbationEND_title" android:layout_weight="1.0"/>
+            <CheckBox android:id="@id/w_78d" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/Reverbation_title" android:layout_weight="1.0"/>
+                </LinearLayout>
             <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
-                <TextView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:text="Уровень Эхо" android:hint="Уровень эффекта" />
-                <SeekBar android:id="@id/w_521" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:text="Размер помещения" />
-                <SeekBar android:id="@id/w_551" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="9000" />
+                <TextView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:text="Уровень Эхо" android:hint="Уровень эффекта"/>
+                <SeekBar android:id="@id/w_521" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:text="Размер помещения"/>
+                <SeekBar android:id="@id/w_551" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="9000"/>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
-            <CheckBox android:id="@id/w_582" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/VirtualizationFX" android:layout_weight="1.0" />
-            <CheckBox android:id="@id/w_5ea" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/equalizer" android:layout_weight="1.0" />
-        </LinearLayout>
+            <CheckBox android:id="@id/w_5ea" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/equalizer" android:layout_weight="1.0"/>
+        <CheckBox android:id="@id/w_582" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/VirtualizationFX" android:layout_weight="1.0"/>
+            </LinearLayout>
         <ScrollView android:layout_width="fill_parent" android:layout_height="wrap_content">
             <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:id="@id/w_765" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.5dip" android:text="@string/VirtualizationFX_subtitle" android:hint="Уровень эффекта" />
-                <SeekBar android:id="@id/w_522" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="1000" />
-                <LinearLayout android:orientation="vertical" android:id="@id/w_66c" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:id="@id/w_765" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.5dip" android:text="@string/VirtualizationFX_subtitle" android:hint="Уровень эффекта"/>
+                <SeekBar android:id="@id/w_522" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="1000"/>
+                <LinearLayout android:orientation="vertical" android:id="@id/w_66c" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0"/>
             </LinearLayout>
         </ScrollView>
         <ScrollView android:id="@id/w_5eb" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
             <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.5dip" android:text="Высокочаст. фильтр" />
-                <SeekBar android:id="@id/w_626" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="19900" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Продолжительность" />
-                <SeekBar android:id="@id/w_70a" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="19900" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Плотность" />
-                <SeekBar android:id="@id/w_76d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="1000" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Диффузия" />
-                <SeekBar android:id="@id/w_735" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="1000" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Отражение Уровень" />
-                <SeekBar android:id="@id/w_57b" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="10000" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Отражение продолжительность" />
-                <SeekBar android:id="@id/w_7ef" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="300" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Реверберация Уровень" />
-                <SeekBar android:id="@id/w_583" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="11000" />
-                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Реверберация продолжительность" />
-                <SeekBar android:id="@id/w_5fa" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100" />
-                <CheckBox android:id="@id/w_589" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Привязан к MP" />
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.5dip" android:text="Высокочаст. фильтр"/>
+                <SeekBar android:id="@id/w_626" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="19900"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Продолжительность"/>
+                <SeekBar android:id="@id/w_70a" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="19900"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Плотность"/>
+                <SeekBar android:id="@id/w_76d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="1000"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Диффузия"/>
+                <SeekBar android:id="@id/w_735" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="1000"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Отражение Уровень"/>
+                <SeekBar android:id="@id/w_57b" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="10000"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Отражение продолжительность"/>
+                <SeekBar android:id="@id/w_7ef" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="300"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Реверберация Уровень"/>
+                <SeekBar android:id="@id/w_583" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="11000"/>
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="bold" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.5dip" android:text="Реверберация продолжительность"/>
+                <SeekBar android:id="@id/w_5fa" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="100"/>
+                <CheckBox android:id="@id/w_589" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Привязан к MP"/>
             </LinearLayout>
         </ScrollView>
         <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="52.0dip">
-            <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="2.0dip" />
-            <Button android:textStyle="bold" android:id="@id/w_573" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Готово" android:layout_weight="1.0" style="?android:borderlessButtonStyle" />
+            <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="2.0dip"/>
+            <Button android:textStyle="bold" android:id="@id/w_573" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Готово" android:layout_weight="1.0" style="?android:borderlessButtonStyle"/>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

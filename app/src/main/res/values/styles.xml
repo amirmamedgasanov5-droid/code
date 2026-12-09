@@ -50,7 +50,14 @@
         <item name="android:paddingLeft">24dp</item>
         <item name="android:paddingRight">24dp</item>
     </style>
+    <style name="ZoomWindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_out</item>
+    </style>
     <style name="MyMaterialTheme" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:windowAnimationStyle">@style/ZoomWindowAnim</item>
         <item name="buttonStyle">@style/PillButton</item>
         <item name="fontFamily">@font/ui_sans</item>
         <item name="android:fontFamily">@font/ui_sans</item>
@@ -281,5 +288,20 @@
         <item name="android:shadowDx">1.0</item>
         <item name="android:shadowDy">1.0</item>
         <item name="android:shadowRadius">5.0</item>
+    </style>
+    <style name="PaletteOcean">
+        <item name="colorPrimary">#ff0b4f6c</item>
+        <item name="colorPrimaryDark">#ff083a50</item>
+        <item name="colorAccent">#ff20bf55</item>
+    </style>
+    <style name="PaletteForest">
+        <item name="colorPrimary">#ff1b5e3b</item>
+        <item name="colorPrimaryDark">#ff12442a</item>
+        <item name="colorAccent">#fff2b705</item>
+    </style>
+    <style name="PaletteSand">
+        <item name="colorPrimary">#ff8a5a2b</item>
+        <item name="colorPrimaryDark">#ff6b4420</item>
+        <item name="colorAccent">#ff2a9d8f</item>
     </style>
 </resources>

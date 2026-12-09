@@ -1,15 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version='1.0' encoding='UTF-8'?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
     <LinearLayout android:orientation="horizontal" android:id="@id/w_591" android:layout_width="fill_parent" android:layout_height="36.0dip" android:layout_marginLeft="0.0dip" android:layout_marginTop="0.0dip" android:layout_alignParentLeft="true" android:layout_alignParentTop="true">
-        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_598" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Коран" android:layout_weight="1.0" style="@style/choose_box_names" />
-        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip" />
-        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_649" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Крепость" android:layout_weight="1.0" style="@style/choose_box_names" />
-        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip" />
-        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_69c" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Имена" android:layout_weight="1.0" style="@style/choose_box_names" />
-        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip" />
-        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_520" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Хадисы" android:layout_weight="1.0" style="@style/choose_box_names" />
-    </LinearLayout>
-    <FrameLayout android:id="@id/w_6b0" android:paddingTop="1.3dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/w_591" android:layout_alignParentLeft="true" />
-    <View android:id="@id/w_600" android:background="@drawable/main_shadow50" android:layout_width="fill_parent" android:layout_height="3.0dip" android:layout_below="@id/w_591" />
+        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_520" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Хадисы" android:layout_weight="1.0" style="@style/choose_box_names"/>
+    <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip"/>
+        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_69c" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Имена" android:layout_weight="1.0" style="@style/choose_box_names"/>
+        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip"/>
+        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_649" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Крепость" android:layout_weight="1.0" style="@style/choose_box_names"/>
+        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip"/>
+        <Button android:textSize="16.0sp" android:textStyle="bold" android:id="@id/w_598" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Коран" android:layout_weight="1.0" style="@style/choose_box_names"/>
+        </LinearLayout>
+    <FrameLayout android:id="@id/w_6b0" android:paddingTop="1.3dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/w_591" android:layout_alignParentLeft="true"/>
+    <View android:id="@id/w_600" android:background="@drawable/main_shadow50" android:layout_width="fill_parent" android:layout_height="3.0dip" android:layout_below="@id/w_591"/>
 </RelativeLayout>

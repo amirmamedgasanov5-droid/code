@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <preference-headers
   xmlns:android="http://schemas.android.com/apk/res/android">
+    <header android:icon="@android:drawable/ic_menu_gallery" android:title="Оформление" android:summary="Палитра, анимация, масштаб" android:fragment="app.sakina.reader.settings.SettingsLook" />
     <header android:icon="@android:drawable/ic_menu_view" android:title="@string/HeaderMainMenuVIS_title" android:summary="@string/HeaderMainMenuVIS_summary" android:fragment="app.sakina.reader.settings.SettingsVisibility" />
     <header android:icon="@android:drawable/ic_menu_sort_alphabetically" android:title="@string/HeaderMainMenuFONTS_title" android:summary="@string/HeaderMainMenuFONTS_summary" android:fragment="app.sakina.reader.settings.SettingsFonts" />
     <header android:icon="@android:drawable/ic_menu_slideshow" android:title="@string/HeaderMainMenuAUDIO_title" android:fragment="app.sakina.reader.settings.SettingsAudio" />

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<set android:fillAfter="true"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <translate android:interpolator="@android:anim/linear_interpolator" android:duration="500" android:fromXDelta="-25.0%" android:toXDelta="0.0%" android:fromYDelta="-169.99817%" android:toYDelta="0.0%" />
-    <alpha android:interpolator="@android:anim/accelerate_interpolator" android:duration="800" android:fromAlpha="1.0" android:toAlpha="0.0" />
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:interpolator="@android:anim/accelerate_interpolator">
+    <scale android:fromXScale="1.0" android:toXScale="0.82" android:fromYScale="1.0" android:toYScale="0.82" android:pivotX="50%" android:pivotY="50%" android:duration="200"/>
+    <alpha android:fromAlpha="1.0" android:toAlpha="0.0" android:duration="200"/>
 </set>

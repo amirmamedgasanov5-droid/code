@@ -1,12 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="15.0sp" android:typeface="serif" android:textColor="?themeQuranFragNums" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/w_772" android:background="@drawable/ic_surah_number" android:layout_width="30.0dip" android:layout_height="wrap_content" android:layout_marginLeft="9.1dip" android:text="114" android:layout_centerVertical="true" />
-    <RelativeLayout android:layout_gravity="center_vertical" android:id="@id/w_604" android:paddingTop="2.6dip" android:paddingBottom="2.6dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_weight="1.0" android:layout_alignParentLeft="true" android:layout_centerVertical="true">
-        <TextView android:textSize="15.0sp" android:textColor="?themeQuranFragSubTitle" android:id="@id/w_5a5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Russian" android:layout_below="@id/w_76c" />
-        <TextView android:textSize="17.0sp" android:typeface="serif" android:id="@id/w_76c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="1.3dip" android:text="Transcript" style="?themeQuranFragTitleTransliteration" />
-    </RelativeLayout>
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <RelativeLayout android:layout_gravity="center_vertical" android:id="@id/w_837" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
-        <ImageView android:layout_gravity="center|right" android:id="@id/w_6fc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/sname_1" android:layout_weight="1.0" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+        <ImageView android:layout_gravity="center|right" android:id="@id/w_6fc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/sname_1" android:layout_weight="1.0" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
     </RelativeLayout>
-</LinearLayout>
+<RelativeLayout android:layout_gravity="center_vertical" android:id="@id/w_604" android:paddingTop="2.6dip" android:paddingBottom="2.6dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_weight="1.0" android:layout_alignParentLeft="true" android:layout_centerVertical="true">
+        <TextView android:textSize="15.0sp" android:textColor="?themeQuranFragSubTitle" android:id="@id/w_5a5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Russian" android:layout_below="@id/w_76c"/>
+        <TextView android:textSize="17.0sp" android:typeface="serif" android:id="@id/w_76c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="1.3dip" android:text="Transcript" style="?themeQuranFragTitleTransliteration"/>
+    </RelativeLayout>
+    <TextView android:textSize="15.0sp" android:typeface="serif" android:textColor="?themeQuranFragNums" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/w_772" android:background="@drawable/ic_surah_number" android:layout_width="30.0dip" android:layout_height="wrap_content" android:layout_marginLeft="9.1dip" android:text="114" android:layout_centerVertical="true"/>
+    </LinearLayout>

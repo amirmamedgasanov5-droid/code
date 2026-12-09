@@ -12,6 +12,6 @@ public class SettingsMain extends PreferenceActivity {
 
     @Override
     protected boolean isValidFragment(String str) {
-        return SettingsVisibility.class.getName().equals(str) || SettingsFonts.class.getName().equals(str) || SettingsAudio.class.getName().equals(str) || SettingsSearch.class.getName().equals(str) || SettingsTheme.class.getName().equals(str) || SettingsAbout.class.getName().equals(str) || SettingsHidden.class.getName().equals(str);
+        return SettingsLook.class.getName().equals(str) || SettingsVisibility.class.getName().equals(str) || SettingsFonts.class.getName().equals(str) || SettingsAudio.class.getName().equals(str) || SettingsSearch.class.getName().equals(str) || SettingsTheme.class.getName().equals(str) || SettingsAbout.class.getName().equals(str) || SettingsHidden.class.getName().equals(str);
     }
 }

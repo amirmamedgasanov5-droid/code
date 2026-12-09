@@ -1,12 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="horizontal" android:background="@drawable/face_activity_chapter_states_shapes" android:layout_width="fill_parent" android:layout_height="wrap_content" android:baselineAligned="false"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="23.0sp" android:layout_gravity="center_vertical" android:id="@id/w_782" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="26.0dip" android:minWidth="25.0dip" android:text="99" style="?themeMainTextStyle" />
-    <RelativeLayout android:layout_gravity="center_vertical" android:paddingLeft="13.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:touchscreenBlocksFocus="false">
-        <TextView android:textSize="17.0sp" android:id="@id/w_7af" android:paddingLeft="2.6dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Russian" android:layout_below="@id/w_5aa" style="?themeMainTextStyle" />
-        <TextView android:textSize="20.0sp" android:id="@id/w_5aa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2.6dip" android:text="Transcript" style="?themeMainTextStyle" />
-    </RelativeLayout>
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:background="@drawable/face_activity_chapter_states_shapes" android:layout_width="fill_parent" android:layout_height="wrap_content" android:baselineAligned="false">
     <RelativeLayout android:layout_gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
-        <TextView android:textSize="25.0sp" android:id="@id/w_857" android:padding="6.5dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="22.1dip" android:text="ARABIC" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="?themeMainTextStyle" />
+        <TextView android:textSize="25.0sp" android:id="@id/w_857" android:padding="6.5dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="22.1dip" android:text="ARABIC" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="?themeMainTextStyle"/>
     </RelativeLayout>
-</LinearLayout>
+<RelativeLayout android:layout_gravity="center_vertical" android:paddingLeft="13.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:touchscreenBlocksFocus="false">
+        <TextView android:textSize="17.0sp" android:id="@id/w_7af" android:paddingLeft="2.6dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Russian" android:layout_below="@id/w_5aa" style="?themeMainTextStyle"/>
+        <TextView android:textSize="20.0sp" android:id="@id/w_5aa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2.6dip" android:text="Transcript" style="?themeMainTextStyle"/>
+    </RelativeLayout>
+    <TextView android:textSize="23.0sp" android:layout_gravity="center_vertical" android:id="@id/w_782" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="26.0dip" android:minWidth="25.0dip" android:text="99" style="?themeMainTextStyle"/>
+    </LinearLayout>
