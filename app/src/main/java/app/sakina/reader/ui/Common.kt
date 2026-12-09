@@ -1,0 +1,100 @@
+package app.sakina.reader.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.ClickableText
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import app.sakina.reader.data.LINK_TAG
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}) {
+    TopAppBar(
+        title = { Text(title, maxLines = 1, fontWeight = FontWeight.Bold) },
+        navigationIcon = {
+            if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Назад") }
+        },
+        actions = actions,
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+    )
+}
+
+@Composable
+fun Card(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    val m = modifier.fillMaxWidth()
+    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+    if (onClick != null) {
+        androidx.compose.material3.Card(onClick, m, colors = colors, border = border) { Column(Modifier.padding(16.dp), content = content) }
+    } else {
+        androidx.compose.material3.Card(m, colors = colors, border = border) { Column(Modifier.padding(16.dp), content = content) }
+    }
+}
+
+@Composable
+fun NumberBadge(n: Int, modifier: Modifier = Modifier) {
+    Box(
+        modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.Center,
+    ) { Text("$n", color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold, fontSize = 14.sp) }
+}
+
+@Composable
+fun SectionLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 4.dp))
+}
+
+/** Rich text with tappable links (footnotes, ayah references). */
+@Composable
+fun RichLinkText(text: AnnotatedString, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyLarge, onLink: (String) -> Unit) {
+    ClickableText(
+        text = text,
+        modifier = modifier,
+        style = style.copy(color = MaterialTheme.colorScheme.onSurface),
+        onClick = { off -> text.getStringAnnotations(LINK_TAG, off, off).firstOrNull()?.let { onLink(it.item) } },
+    )
+}
+
+@Composable
+fun Empty(text: String) {
+    Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
+        Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+fun RtlText(text: AnnotatedString, modifier: Modifier = Modifier, style: TextStyle) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Text(text, modifier.fillMaxWidth(), style = style.copy(textDirection = TextDirection.Rtl, textAlign = TextAlign.Start))
+    }
+}
+
+@Composable
+fun RtlText(text: String, modifier: Modifier = Modifier, style: TextStyle) = RtlText(AnnotatedString(text), modifier, style)
+
+@Composable
+fun Pill(text: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(selected = selected, onClick = onClick, label = { Text(text) })
+}
+
+fun Modifier.tappable(onClick: () -> Unit) = clickable(onClick = onClick)

@@ -1,0 +1,20 @@
+package app.sakina.reader
+
+import android.content.Context
+import app.sakina.reader.audio.Recitation
+import app.sakina.reader.data.Db
+import app.sakina.reader.data.Prefs
+import app.sakina.reader.data.UserData
+
+/** Process-wide singletons, created once from the application context. */
+class AppContainer(context: Context) {
+    val prefs = Prefs(context)
+    val user = UserData(context)
+    val recitation = Recitation(context)
+
+    init {
+        @Suppress("DEPRECATION")
+        val version = context.packageManager.getPackageInfo(context.packageName, 0).versionCode
+        Db.init(context, version)
+    }
+}

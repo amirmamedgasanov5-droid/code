@@ -1,0 +1,68 @@
+package app.sakina.reader.screens
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import app.sakina.reader.AppContainer
+import app.sakina.reader.data.*
+import app.sakina.reader.ui.*
+
+/** One ayah per screen; swipe to move, optional recitation that follows the pager. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun ImmersiveScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) {
+    val prefs = c.prefs
+    val rec = c.recitation
+    val info = Quran.sura(sura)
+    val pager = rememberPagerState(initialPage = (startAya - 1).coerceIn(0, info.ayahCount - 1)) { info.ayahCount }
+    val link = MaterialTheme.colorScheme.primary
+    val playing = rec.current
+    LaunchedEffect(playing) {
+        if (playing != null && playing.sura == sura && playing.aya - 1 != pager.currentPage) pager.animateScrollToPage(playing.aya - 1)
+    }
+    LaunchedEffect(pager.currentPage) { prefs.setLast(sura, pager.currentPage + 1) }
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopBar("${info.transcription} · ${pager.currentPage + 1}/${info.ayahCount}", onBack = { nav.popBackStack() }) {
+                IconButton({
+                    if (rec.isPlaying) rec.toggle() else rec.play(prefs.reciter, sura, pager.currentPage + 1)
+                }) { Icon(if (rec.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Слушать") }
+            }
+        },
+    ) { pad ->
+        HorizontalPager(pager, Modifier.padding(pad).fillMaxSize()) { i ->
+            val aya = i + 1
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+                verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                RtlText(
+                    RichText.parse(Quran.arabic(prefs.script, sura, aya), link, prefs.script == Script.Tajweed),
+                    style = MaterialTheme.typography.headlineMedium.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize + 8).sp, lineHeight = ((prefs.arabicSize + 8) * 1.9f).sp, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground),
+                )
+                if (prefs.showTranslation) {
+                    Spacer(Modifier.height(24.dp))
+                    prefs.translations.sortedBy { it.ordinal }.take(1).forEach { t ->
+                        Text(RichText.parse(Quran.translated(t, sura, aya), link), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge.copy(fontSize = (prefs.textSize + 2).sp, lineHeight = ((prefs.textSize + 2) * 1.6f).sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}

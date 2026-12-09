@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<CheckedTextView android:textSize="13.0sp" android:textColor="@color/white" android:ellipsize="marquee" android:gravity="center" android:id="@android:id/text1" android:background="@color/black_trsprnt_60" android:layout_width="fill_parent" android:layout_height="?android:listPreferredItemHeightSmall" android:singleLine="true" style="?android:spinnerDropDownItemStyle"
-  xmlns:android="http://schemas.android.com/apk/res/android" />

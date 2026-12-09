@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<selector
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape>
-            <gradient android:startColor="#ffd7f8fd" android:endColor="#ffd7f8fd" android:angle="180.0" android:type="linear" android:centerColor="#fff1fdfe" />
-        </shape>
-    </item>
-</selector>

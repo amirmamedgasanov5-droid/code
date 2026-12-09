@@ -1,0 +1,118 @@
+package app.sakina.reader.screens
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import app.sakina.reader.AppContainer
+import app.sakina.reader.data.*
+import app.sakina.reader.ui.*
+
+@Composable
+fun SearchScreen(c: AppContainer, nav: NavController) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var results by remember { mutableStateOf<List<Quran.Hit>>(emptyList()) }
+    val focus = remember { FocusRequester() }
+    val link = MaterialTheme.colorScheme.primary
+    val t = c.prefs.translations.firstOrNull() ?: Translation.Kuliev
+    LaunchedEffect(query) {
+        kotlinx.coroutines.delay(250)
+        results = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Quran.search(query, t) }
+    }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Поиск", onBack = { nav.popBackStack() }) }) { pad ->
+        Column(Modifier.padding(pad).padding(horizontal = 16.dp)) {
+            OutlinedTextField(
+                query, { query = it }, Modifier.fillMaxWidth().focusRequester(focus), singleLine = true,
+                placeholder = { Text("Слово по-русски или по-арабски") }, leadingIcon = { Icon(Icons.Rounded.Search, null) },
+            )
+            Spacer(Modifier.height(8.dp))
+            if (query.length >= 2) Text("Найдено: ${results.size}${if (results.size >= 200) "+" else ""}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 8.dp)) {
+                items(results) { h ->
+                    Card(onClick = { nav.navigate("reader/${h.ref.sura}/${h.ref.aya}") }) {
+                        Text("${Quran.sura(h.ref.sura).transcription} · ${h.ref.sura}:${h.ref.aya}", style = MaterialTheme.typography.labelLarge, color = link)
+                        Spacer(Modifier.height(6.dp))
+                        Text(RichText.plain(h.translation))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun BookmarksScreen(c: AppContainer, nav: NavController) {
+    val user = c.user
+    var group by rememberSaveable { mutableStateOf(UserData.DEFAULT_GROUP) }
+    var newGroup by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<Bookmark?>(null) }
+    val items = user.bookmarks.filter { it.group == group }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
+        TopBar("Закладки", onBack = { nav.popBackStack() }) {
+            TextButton({ newGroup = true }) { Text("Новая группа") }
+        }
+    }) { pad ->
+        Column(Modifier.padding(pad)) {
+            androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(user.groups.toList()) { g ->
+                    Pill(g, g == group) { group = g }
+                }
+            }
+            if (group != UserData.DEFAULT_GROUP) TextButton({ user.removeGroup(group); group = UserData.DEFAULT_GROUP }, Modifier.padding(start = 8.dp)) { Text("Удалить группу «$group»") }
+            if (items.isEmpty()) Empty("В этой группе пока пусто. Нажмите на закладку у аята при чтении.")
+            LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(items) { b ->
+                    Card(onClick = { nav.navigate("reader/${b.sura}/${b.aya}") }) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("${Quran.sura(b.sura).transcription}, аят ${b.aya}", style = MaterialTheme.typography.titleMedium)
+                                if (b.note.isNotBlank()) Text(b.note, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            IconButton({ editing = b }) { Icon(Icons.Rounded.Edit, "Изменить") }
+                            IconButton({ user.toggleBookmark(b.sura, b.aya) }) { Icon(Icons.Rounded.Delete, "Удалить") }
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(RichText.plain(Quran.translated(Translation.Kuliev, b.sura, b.aya)), maxLines = 3, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
+    }
+    if (newGroup) {
+        var name by remember { mutableStateOf("") }
+        AlertDialog(onDismissRequest = { newGroup = false }, title = { Text("Новая группа") },
+            text = { OutlinedTextField(name, { name = it }, singleLine = true) },
+            confirmButton = { TextButton({ user.addGroup(name); if (name.isNotBlank()) group = name.trim(); newGroup = false }) { Text("Создать") } },
+            dismissButton = { TextButton({ newGroup = false }) { Text("Отмена") } })
+    }
+    editing?.let { b ->
+        var g by remember { mutableStateOf(b.group) }
+        var note by remember { mutableStateOf(b.note) }
+        AlertDialog(onDismissRequest = { editing = null }, title = { Text("Закладка ${b.sura}:${b.aya}") },
+            text = {
+                Column {
+                    OutlinedTextField(note, { note = it }, label = { Text("Заметка") })
+                    Spacer(Modifier.height(8.dp))
+                    user.groups.forEach { name -> Row(Modifier.fillMaxWidth().clickable { g = name }, verticalAlignment = Alignment.CenterVertically) { RadioButton(g == name, { g = name }); Text(name) } }
+                }
+            },
+            confirmButton = { TextButton({ user.update(b, g, note); editing = null }) { Text("Сохранить") } },
+            dismissButton = { TextButton({ editing = null }) { Text("Отмена") } })
+    }
+}

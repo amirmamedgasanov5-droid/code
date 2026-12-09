@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:icon="@drawable/ic_action_previous_item" android:id="@id/w_69a" android:title="@string/menu_item_continue" app:showAsAction="ifRoom" />
-    <item android:icon="@drawable/ic_action_search" android:id="@id/w_693" android:title="@string/search_title" app:actionViewClass="androidx.appcompat.widget.SearchView" app:showAsAction="collapseActionView|ifRoom" />
-    <item android:icon="@drawable/ic_action_no_star" android:id="@id/w_761" android:title="@string/menu_item_bookmarks" app:showAsAction="ifRoom" />
-    <item android:icon="@drawable/ic_action_labels" android:id="@id/w_5f2" android:title="@string/menu_item_add_dua" app:showAsAction="ifRoom" />
-</menu>

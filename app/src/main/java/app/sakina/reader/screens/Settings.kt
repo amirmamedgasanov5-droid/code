@@ -1,0 +1,91 @@
+package app.sakina.reader.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.border
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import app.sakina.reader.AppContainer
+import app.sakina.reader.Reminders
+import app.sakina.reader.data.*
+import app.sakina.reader.ui.*
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SettingsScreen(c: AppContainer, nav: NavController) {
+    val p = c.prefs
+    val ctx = LocalContext.current
+    var reciters by remember { mutableStateOf(false) }
+    fun reschedule() = Reminders.scheduleAll(ctx, p)
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Настройки", onBack = { nav.popBackStack() }) }) { pad ->
+        Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Card {
+                SectionLabel("Оформление")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { ThemeMode.entries.forEach { Pill(it.title, p.themeMode == it) { p.setThemeMode(it) } } }
+                Spacer(Modifier.height(12.dp))
+                Text("Цветовая схема", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Palette.entries.forEach { pal ->
+                        Box(
+                            Modifier.size(44.dp).clip(CircleShape).background(Color(pal.seed))
+                                .border(if (p.palette == pal) 3.dp else 0.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
+                                .clickable { p.setPalette(pal) },
+                        )
+                    }
+                }
+            }
+            Card {
+                SectionLabel("Чтение")
+                Text("Арабский текст", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Script.entries.forEach { Pill(it.title, p.script == it) { p.setScript(it) } } }
+                Spacer(Modifier.height(10.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Показывать перевод", Modifier.weight(1f)); Switch(p.showTranslation, p::setShowTranslation) }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Translation.entries.forEach { t -> FilterChip(t in p.translations, { p.toggleTranslation(t) }, { Text(t.title) }) } }
+                Spacer(Modifier.height(8.dp))
+                Text("Размер арабского: ${p.arabicSize}")
+                Slider(p.arabicSize.toFloat(), { p.setArabicSize(it.toInt()) }, valueRange = 20f..52f)
+                Text("Размер перевода: ${p.textSize}")
+                Slider(p.textSize.toFloat(), { p.setTextSize(it.toInt()) }, valueRange = 12f..28f)
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Не гасить экран", Modifier.weight(1f)); Switch(p.keepScreenOn, p::setKeepScreenOn) }
+            }
+            Card {
+                SectionLabel("Аудио")
+                Row(Modifier.fillMaxWidth().clickable { reciters = true }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Чтец", fontWeight = FontWeight.SemiBold)
+                        Text(Content.reciters.firstOrNull { it.folder == p.reciter }?.title ?: p.reciter, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Прокручивать за чтецом", Modifier.weight(1f)); Switch(p.followAudio, p::setFollowAudio) }
+            }
+            Card {
+                SectionLabel("Напоминания")
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Время для чтения", Modifier.weight(1f)); Switch(p.remindReading, { p.setRemindReading(it); reschedule() }) }
+                if (p.remindReading) {
+                    Text("Час напоминания: ${p.readingHour}:00")
+                    Slider(p.readingHour.toFloat(), { p.setReadingHour(it.toInt()); reschedule() }, valueRange = 0f..23f, steps = 22)
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Утренние азкары (6:00)", Modifier.weight(1f)); Switch(p.remindMorning, { p.setRemindMorning(it); reschedule() }) }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Вечерние азкары (17:00)", Modifier.weight(1f)); Switch(p.remindEvening, { p.setRemindEvening(it); reschedule() }) }
+            }
+            Card {
+                SectionLabel("О приложении")
+                Text("Сакина 2.0 — чтение Корана, азкары, имена Аллаха, хадисы и книги. Аудио потоком с everyayah.com; тексты хранятся в приложении.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+    if (reciters) ReciterDialog(p) { reciters = false }
+}

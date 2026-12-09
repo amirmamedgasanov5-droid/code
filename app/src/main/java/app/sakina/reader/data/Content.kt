@@ -1,0 +1,153 @@
+package app.sakina.reader.data
+
+data class Dua(val index: Int, val title: String, val translation: String, val arabic: String, val transcription: String, val counter: Int)
+
+data class DuaGroup(val title: String, val chapters: List<Int>)
+
+data class Name(val index: Int, val arabic: String, val translit: String, val meaning: String)
+
+data class Hadith(val index: Int, val arabicTitle: String, val title: String, val arabic: String, val text: String)
+
+data class Book(val id: String, val title: String, val chapters: List<String>, val sources: List<String>)
+
+/** Non-Quran content: invocations, names, hadiths and reference books. */
+object Content {
+    // ---- Invocations -------------------------------------------------------------------
+
+    val duaChapterTitles: List<String> by lazy { Db.list("krepost_chapters") }
+
+    val duaChapterShort: List<String> by lazy { Db.list("krepost_chapters_short") }
+
+    private val duaKeys: List<String> by lazy { Db.list("krepost_string_array_adr_name") }
+    private val duaCounters: List<String> by lazy { Db.list("krepost_chetki") }
+
+    val duaGroups: List<DuaGroup> by lazy {
+        val titles = Db.list("krepost_exList_groups")
+        val keys = listOf(
+            "kr_utro_vecher", "kr_dom_semia", "kr_eda_pitie", "kr_radost_bespokoistvo", "kr_putishesvie",
+            "kr_namaz", "kr_molba", "kr_hadzh_umra", "kr_pravila", "kr_priroda", "kr_bolezn_smert",
+        )
+        val g = keys.mapIndexed { i, k -> DuaGroup(titles.getOrElse(i) { k }, Db.ints(k)) }
+        g
+    }
+
+    /** Invocations belonging to a chapter (1-based). */
+    fun duas(chapter: Int): List<Dua> {
+        val out = ArrayList<Dua>()
+        var k = 1
+        while (true) {
+            val key = "krepost_content${chapter}_$k"
+            val item = Db.list(key)
+            if (item.isEmpty()) break
+            val idx = duaKeys.indexOf(key)
+            val c = if (idx >= 0) duaCounters.getOrNull(idx)?.toIntOrNull() ?: -1 else -1
+            out.add(Dua(k, duaChapterShort.getOrElse(chapter - 1) { "" }, item.getOrElse(0) { "" }, item.getOrElse(1) { "" }, item.getOrElse(2) { "" }, c))
+            k++
+        }
+        return out
+    }
+
+    /** Additional "Prophets' supplications" collection. */
+    val moreDuas: List<Dua> by lazy {
+        val out = ArrayList<Dua>()
+        val chapts = Db.list("krepost_more_chapts")
+        for (i in 1..chapts.size) {
+            val d = Db.list("krepost_more_dua$i")
+            if (d.size >= 4) out.add(Dua(i, "Мольба $i", d[1], d[2], d[3], -1))
+        }
+        out
+    }
+
+    // ---- Footnotes ----------------------------------------------------------------------
+
+    fun footnote(tip: String, number: Int): String? {
+        val list = Db.list("snoski_$tip")
+        return list.getOrNull(number - 1)
+    }
+
+    // ---- Names of Allah -----------------------------------------------------------------
+
+    val names: List<Name> by lazy {
+        val a = Db.list("namesofGod_arabic")
+        val t = Db.list("namesofGod_transcript")
+        val r = Db.list("namesofGod_rus")
+        a.indices.map { Name(it + 1, a[it], t.getOrElse(it) { "" }, r.getOrElse(it) { "" }) }
+    }
+
+    /** Commentary items of a name: either "sura,aya" references or HTML paragraphs. */
+    fun nameContent(n: Int): List<String> = Db.list("names_content$n")
+
+    // ---- Forty hadiths ------------------------------------------------------------------
+
+    val hadiths: List<Hadith> by lazy {
+        val at = Db.list("hadis_arabic_counter")
+        val rt = Db.list("hadis_names_chapter")
+        val rc = Db.list("hadis_rus_counter")
+        rt.indices.map {
+            val c = Db.list("hadis_navavi_content${it + 1}")
+            Hadith(it + 1, at.getOrElse(it) { "" }, rc.getOrElse(it) { "" } + ". " + rt[it], c.getOrElse(0) { "" }, c.getOrElse(1) { "" })
+        }
+    }
+
+    /** Sentence-by-sentence text of hadith for memorisation: pairs of Arabic and Russian. */
+    fun hadithFragments(n: Int): List<Pair<String, String>> {
+        val items = Db.list("hadis_naizust_cont$n")
+        val out = ArrayList<Pair<String, String>>()
+        var i = 0
+        while (i + 2 < items.size) {
+            out.add(items[i + 1] to items[i + 2])
+            i += 3
+        }
+        return out
+    }
+
+    val scholarSayings: List<String> by lazy { Db.list("kalama_ulyama") }
+
+    val ramadanHadith: List<String> by lazy { Db.list("ramadan_reminder") }
+
+    // ---- Beautiful recitations ----------------------------------------------------------
+
+    data class Selection(val sura: Int, val from: Int, val to: Int, val reciter: String, val title: String)
+
+    val selections: List<Selection> by lazy {
+        Db.list("nice_read_collection").mapNotNull {
+            val m = Regex("^(\\d+):(\\d+)[–-](\\d+)\\*([^#]+)#\\d+%(.*)$", RegexOption.DOT_MATCHES_ALL).find(it) ?: return@mapNotNull null
+            Selection(m.groupValues[1].toInt(), m.groupValues[2].toInt(), m.groupValues[3].toInt(), m.groupValues[4], m.groupValues[5])
+        }
+    }
+
+    // ---- Reference books ----------------------------------------------------------------
+
+    val books: List<Book> by lazy {
+        fun book(id: String, title: String, chap: String, names: String) =
+            Book(id, title, Db.list(chap), Db.list(names))
+        listOf(
+            book("osnoveri", "Три основы и их доказательства", "osnoveri_chapt", "osnoveri_cont_names"),
+            book("opengrud", "Открой свою грудь", "opengrud_chap", "opengrud_cont_names"),
+            book("tauhid", "Знай Таухид", "know_Tauhid_chap", "know_Tauhid_cont_names"),
+            book("shahada", "Свидетельство веры", "shahada_chap", "shahada_cont_names"),
+            book("shirk", "О многобожии", "shirk_chap", "shirk_res_cont_names"),
+            book("rukya", "Рукъя", "rukya_chap", "rukya_cont_names"),
+            book("sudjud", "Аяты земного поклона", "sudjud_quran_chap", "sudjud_res_cont_names"),
+            book("sira", "Жизнеописание Пророка ﷺ", "main_sira_chap", "main_sira_cont_names"),
+            book("sahabi", "Сподвижники", "sahabi_sira_chap", "sahabi_sira_cont_names"),
+            book("duaprophets", "Мольбы пророков", "dua_Prorokov_chap", "dua_Prorokov_cont_names"),
+            book("duamuslim", "Мольбы верующих", "dua_Musulman_chap", "dua_Musulman_cont_names"),
+            book("duaother", "Другие мольбы", "dua_Other_chap", "dua_Other_cont_names"),
+            book("tolk", "Толкование имён Аллаха", "tolkovanie_names_chap", "tolkovanie_names_res_cont_names"),
+            book("author", "Об авторе тафсира", "about_avtor_chap", "about_avtor_res_cont_names"),
+        ).filter { it.chapters.isNotEmpty() }
+    }
+
+    fun bookContent(source: String): List<String> = Db.list(source)
+
+    // ---- Reciters -----------------------------------------------------------------------
+
+    data class Reciter(val folder: String, val title: String)
+
+    val reciters: List<Reciter> by lazy {
+        val v = Db.list("chteci_value")
+        val t = Db.list("chteci_title_lv")
+        v.indices.map { Reciter(v[it], t.getOrElse(it) { v[it] }) }
+    }
+}

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:id="@id/w_54d" android:title="@string/menu_item_prefer_text" app:showAsAction="never" />
-    <item android:id="@id/w_716" android:title="@string/menu_item_prefer_back" app:showAsAction="never" />
-    <item android:icon="@android:drawable/ic_menu_share" android:id="@id/w_706" android:title="@string/menu_item_share_prog" app:showAsAction="never" />
-    <item android:id="@id/w_7ae" android:title="@string/menu_item_day_night" app:showAsAction="never" />
-    <item android:id="@id/w_5e5" android:title="@string/menu_item_tts_sec" app:showAsAction="never" />
-</menu>

@@ -1,5 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:paddingLeft="13.0dip" android:paddingRight="13.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:rotationY="180.0">
-    <ImageView android:id="@id/w_805" android:layout_width="wrap_content" android:layout_height="70.0dip" android:scaleType="centerCrop" android:adjustViewBounds="true" android:layout_centerHorizontal="true"/>
-    <TextView android:id="@id/w_7a2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.5dip" android:text="\ 555555555555" android:layout_below="@id/w_805" android:layout_centerHorizontal="true"/>
-</RelativeLayout>

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:id="@id/w_52a" android:title="@string/menu_item_base_save" app:showAsAction="never" />
-    <item android:id="@id/w_6a6" android:title="@string/menu_item_base_restore" app:showAsAction="never" />
-</menu>

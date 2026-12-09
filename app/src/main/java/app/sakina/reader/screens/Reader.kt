@@ -1,0 +1,275 @@
+package app.sakina.reader.screens
+
+import android.content.Intent
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import app.sakina.reader.AppContainer
+import app.sakina.reader.data.*
+import app.sakina.reader.ui.*
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) {
+    val prefs = c.prefs
+    val rec = c.recitation
+    val info = Quran.sura(sura)
+    val links = rememberLinks(nav)
+    val listState = rememberLazyListState()
+    var showDisplay by remember { mutableStateOf(false) }
+    var showMemorize by remember { mutableStateOf(false) }
+    var showReciters by remember { mutableStateOf(false) }
+    val hasBasmala = sura != 1 && sura != 9
+    val offset = if (hasBasmala) 1 else 0
+
+    LaunchedEffect(sura, startAya) { listState.scrollToItem((startAya - 1 + offset + 1).coerceAtLeast(0).coerceAtMost(info.ayahCount + offset)) }
+    LaunchedEffect(listState) {
+        snapshotFlow { listState.firstVisibleItemIndex }.collect { idx ->
+            val aya = (idx - offset).coerceIn(1, info.ayahCount)
+            prefs.setLast(sura, aya)
+        }
+    }
+    val playing = rec.current
+    LaunchedEffect(playing) {
+        if (playing != null && playing.sura == sura && prefs.followAudio) {
+            listState.animateScrollToItem(playing.aya - 1 + offset + 1)
+        }
+    }
+
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopBar(info.transcription, onBack = { nav.popBackStack() }) {
+                IconButton({ nav.navigate("mushaf/${Quran.pageOf(sura, 1)}") }) { Icon(Icons.Rounded.AutoStories, "Страницы") }
+                IconButton({ nav.navigate("immersive/$sura/1") }) { Icon(Icons.Rounded.Fullscreen, "Аят на экране") }
+                IconButton({ showDisplay = true }) { Icon(Icons.Rounded.TextFields, "Вид") }
+            }
+        },
+        bottomBar = { PlayerBar(c, sura, onMemorize = { showMemorize = true }, onReciter = { showReciters = true }) },
+    ) { pad ->
+        LazyColumn(
+            Modifier.padding(pad), state = listState,
+            contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(key = "head") { SuraHeader(info) }
+            if (hasBasmala) item(key = "basmala") {
+                RtlText("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", Modifier.padding(vertical = 4.dp), MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.primary, lineHeight = 50.sp, fontWeight = FontWeight.Normal))
+            }
+            itemsIndexed(List(info.ayahCount) { it + 1 }, key = { _, a -> a }) { _, aya ->
+                AyahCard(c, sura, aya, highlighted = playing?.sura == sura && playing.aya == aya, links = links, onPlay = {
+                    rec.play(prefs.reciter, sura, aya)
+                })
+            }
+            item { Spacer(Modifier.height(24.dp)) }
+        }
+    }
+    FootnoteDialog(links)
+    if (showDisplay) DisplaySheet(prefs) { showDisplay = false }
+    if (showReciters) ReciterDialog(prefs) { showReciters = false }
+    if (showMemorize) MemorizeSheet(c, sura, playing?.aya ?: prefs.lastAya) { showMemorize = false }
+}
+
+@Composable
+private fun SuraHeader(info: SuraInfo) {
+    Card {
+        Text(info.arabic, fontFamily = ArabicFont, fontSize = 34.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Text(info.meaning, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+        Text(
+            "${if (info.meccan) "Мекканская" else "Мединская"} · ${info.ayahCount} ${ayahWord(info.ayahCount)} · ниспослана ${info.revelationOrder}-й",
+            Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: LinkHandler, onPlay: () -> Unit) {
+    val prefs = c.prefs
+    val user = c.user
+    val ctx = LocalContext.current
+    val clip = LocalClipboardManager.current
+    val link = MaterialTheme.colorScheme.primary
+    var words by remember { mutableStateOf(false) }
+    val bookmarked = user.isBookmarked(sura, aya)
+    val arabic = remember(sura, aya, prefs.script) { Quran.arabic(prefs.script, sura, aya) }
+    val container = if (highlighted) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+    androidx.compose.material3.Card(
+        Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = container),
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (highlighted) link else MaterialTheme.colorScheme.outline),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                NumberBadge(aya)
+                Spacer(Modifier.weight(1f))
+                IconButton(onPlay) { Icon(Icons.Rounded.PlayArrow, "Слушать") }
+                IconButton({ user.toggleBookmark(sura, aya) }) { Icon(if (bookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, "Закладка", tint = if (bookmarked) link else MaterialTheme.colorScheme.onSurfaceVariant) }
+                IconButton({ words = !words }) { Icon(Icons.Rounded.ViewWeek, "По словам", tint = if (words) link else MaterialTheme.colorScheme.onSurfaceVariant) }
+                IconButton({ clip.setText(AnnotatedString(shareText(prefs, sura, aya))) }) { Icon(Icons.Rounded.ContentCopy, "Копировать") }
+                IconButton({
+                    val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText(prefs, sura, aya))
+                    ctx.startActivity(Intent.createChooser(i, "Поделиться"))
+                }) { Icon(Icons.Rounded.Share, "Поделиться") }
+            }
+            Spacer(Modifier.height(10.dp))
+            if (words) {
+                val ws = remember(sura, aya, prefs.script) { Quran.words(sura, aya, prefs.script == Script.Tajweed) }
+                androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ws.forEach { w ->
+                        Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
+                            Text(RichText.parse(w, link, prefs.script == Script.Tajweed), Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize - 4).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
+                        }
+                    }
+                }
+            } else {
+                RtlText(
+                    RichText.parse(arabic, link, prefs.script == Script.Tajweed),
+                    style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = prefs.arabicSize.sp, lineHeight = (prefs.arabicSize * 1.9f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface),
+                )
+            }
+            if (prefs.showTranslation) {
+                prefs.translations.sortedBy { it.ordinal }.forEach { t ->
+                    Spacer(Modifier.height(12.dp))
+                    if (prefs.translations.size > 1) Text(t.title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    RichLinkText(RichText.parse(Quran.translated(t, sura, aya), link), style = MaterialTheme.typography.bodyLarge.copy(fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.6f).sp), onLink = links::open)
+                }
+            }
+        }
+    }
+}
+
+private fun shareText(prefs: Prefs, sura: Int, aya: Int): String {
+    val sb = StringBuilder(RichText.plain(Quran.arabic(Script.Uthmani, sura, aya)))
+    prefs.translations.sortedBy { it.ordinal }.forEach { sb.append("\n\n").append(RichText.plain(Quran.translated(it, sura, aya))) }
+    sb.append("\n\n— ${Quran.sura(sura).transcription}, ${sura}:${aya}")
+    return sb.toString()
+}
+
+// ---------------------------------------------------------------------------------------------
+// Player bar and sheets
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+fun PlayerBar(c: AppContainer, sura: Int, onMemorize: () -> Unit, onReciter: () -> Unit) {
+    val rec = c.recitation
+    val cur = rec.current
+    Surface(tonalElevation = 3.dp, color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                Text(if (cur != null) "${Quran.sura(cur.sura).transcription}, аят ${cur.aya}" else "Слушать суру", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(Content.reciters.firstOrNull { it.folder == c.prefs.reciter }?.title ?: c.prefs.reciter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
+            IconButton(onReciter) { Icon(Icons.Rounded.RecordVoiceOver, "Чтец") }
+            IconButton(onMemorize) { Icon(Icons.Rounded.Repeat, "Заучивание") }
+            if (cur != null) {
+                IconButton(rec::previous) { Icon(Icons.Rounded.SkipPrevious, "Назад") }
+                FilledIconButton(rec::toggle) {
+                    if (rec.isBuffering) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+                    else Icon(if (rec.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Пауза")
+                }
+                IconButton(rec::next) { Icon(Icons.Rounded.SkipNext, "Вперёд") }
+                IconButton(rec::stop) { Icon(Icons.Rounded.Close, "Стоп") }
+            } else {
+                FilledIconButton({ rec.play(c.prefs.reciter, sura, 1) }) { Icon(Icons.Rounded.PlayArrow, "Слушать") }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DisplaySheet(prefs: Prefs, onDismiss: () -> Unit) {
+    ModalBottomSheet(onDismiss) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
+            SectionLabel("Арабский текст")
+            @OptIn(ExperimentalLayoutApi::class)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Script.entries.forEach { Pill(it.title, prefs.script == it) { prefs.setScript(it) } } }
+            SectionLabel("Перевод")
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Показывать перевод", Modifier.weight(1f)); Switch(prefs.showTranslation, prefs::setShowTranslation)
+            }
+            @OptIn(ExperimentalLayoutApi::class)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Translation.entries.forEach { t -> FilterChip(t in prefs.translations, { prefs.toggleTranslation(t) }, { Text(t.title) }) }
+            }
+            SectionLabel("Размер арабского: ${prefs.arabicSize}")
+            Slider(prefs.arabicSize.toFloat(), { prefs.setArabicSize(it.toInt()) }, valueRange = 20f..52f)
+            SectionLabel("Размер перевода: ${prefs.textSize}")
+            Slider(prefs.textSize.toFloat(), { prefs.setTextSize(it.toInt()) }, valueRange = 12f..28f)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Следовать за чтецом", Modifier.weight(1f)); Switch(prefs.followAudio, prefs::setFollowAudio)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Не гасить экран", Modifier.weight(1f)); Switch(prefs.keepScreenOn, prefs::setKeepScreenOn)
+            }
+        }
+    }
+}
+
+@Composable
+fun ReciterDialog(prefs: Prefs, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Чтец", fontWeight = FontWeight.Bold) },
+        text = {
+            LazyColumn {
+                itemsIndexed(Content.reciters) { _, r ->
+                    Row(Modifier.fillMaxWidth().clickableRow { prefs.setReciter(r.folder); onDismiss() }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(prefs.reciter == r.folder, null)
+                        Text(r.title, Modifier.padding(start = 12.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onDismiss) { Text("Закрыть") } },
+    )
+}
+
+private fun Modifier.clickableRow(onClick: () -> Unit) = this.then(Modifier.clickable(onClick = onClick))
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MemorizeSheet(c: AppContainer, sura: Int, currentAya: Int, onDismiss: () -> Unit) {
+    val max = Quran.sura(sura).ayahCount
+    var from by remember { mutableFloatStateOf(currentAya.coerceIn(1, max).toFloat()) }
+    var to by remember { mutableFloatStateOf(minOf(max, currentAya + 4).toFloat()) }
+    var each by remember { mutableFloatStateOf(3f) }
+    var loops by remember { mutableFloatStateOf(1f) }
+    ModalBottomSheet(onDismiss) {
+        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
+            Text("Заучивание", style = MaterialTheme.typography.titleLarge)
+            Text("Каждый аят повторяется заданное число раз.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SectionLabel("С аята ${from.toInt()}")
+            Slider(from, { from = it; if (to < it) to = it }, valueRange = 1f..max.toFloat().coerceAtLeast(2f))
+            SectionLabel("По аят ${to.toInt()}")
+            Slider(to, { to = it.coerceAtLeast(from) }, valueRange = 1f..max.toFloat().coerceAtLeast(2f))
+            SectionLabel("Повторов каждого аята: ${each.toInt()}")
+            Slider(each, { each = it }, valueRange = 1f..10f, steps = 8)
+            SectionLabel("Кругов всего отрывка: ${loops.toInt()}")
+            Slider(loops, { loops = it }, valueRange = 1f..10f, steps = 8)
+            Spacer(Modifier.height(8.dp))
+            Button({
+                c.recitation.play(c.prefs.reciter, sura, from.toInt(), to.toInt(), each.toInt(), loops.toInt()); onDismiss()
+            }, Modifier.fillMaxWidth()) { Text("Начать") }
+        }
+    }
+}

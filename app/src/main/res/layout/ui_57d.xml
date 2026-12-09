@@ -1,4 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="4dp" android:background="@drawable/juze_states_shapes">
-    <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/grey_bar" android:gravity="center" android:id="@id/w_5cb" android:layout_width="fill_parent" android:layout_height="46dp" android:text="99"/>
-</FrameLayout>

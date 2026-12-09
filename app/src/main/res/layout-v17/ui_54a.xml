@@ -1,5 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:paddingLeft="13.0dip" android:paddingTop="6.5dip" android:paddingRight="13.0dip" android:paddingBottom="6.5dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.9dip" android:paddingEnd="13.0dip" app:layout_collapseParallaxMultiplier="1.0">
-    <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:gravity="center_vertical" android:id="@id/w_6a4" android:paddingLeft="19.5dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0"/>
-<ImageView android:id="@id/w_547" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="40.0dip" android:layout_weight="0.0" app:srcCompat="@drawable/btn_radio_on"/>
-    </LinearLayout>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:orientation="vertical" android:padding="15.6dip" android:layout_width="wrap_content" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <View android:id="@id/w_703" android:background="@drawable/divider_base_backgrnd_left" android:layout_width="100.0dip" android:layout_height="1.0dip" android:layout_alignParentLeft="true" android:layout_alignParentStart="true" />
-    <View android:id="@id/w_586" android:background="@drawable/divider_base_backgrnd" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="130.0dip" android:layout_marginRight="130.0dip" android:layout_centerInParent="true" />
-    <View android:id="@id/w_58d" android:background="@drawable/divider_base_backgrnd_right" android:layout_width="100.0dip" android:layout_height="1.0dip" android:layout_alignParentRight="true" android:layout_alignParentEnd="true" />
-</RelativeLayout>

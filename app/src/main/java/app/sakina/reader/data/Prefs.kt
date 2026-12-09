@@ -1,0 +1,122 @@
+package app.sakina.reader.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+enum class ThemeMode(val title: String) { System("Как в системе"), Light("Светлая"), Dark("Тёмная") }
+
+enum class Palette(val title: String, val seed: Long) {
+    Green("Хвоя", 0xFF2E7D4F),
+    Ocean("Океан", 0xFF1E6A8C),
+    Plum("Слива", 0xFF7A3E7E),
+    Sand("Песок", 0xFFA66A2C),
+}
+
+/** User settings backed by SharedPreferences and exposed as Compose state. */
+class Prefs(context: Context) {
+    private val sp: SharedPreferences = context.getSharedPreferences("sakina", Context.MODE_PRIVATE)
+
+    @set:JvmName("_themeMode")
+    var themeMode by mutableStateOf(ThemeMode.entries.getOrElse(sp.getInt("theme", 0)) { ThemeMode.System })
+        private set
+    @set:JvmName("_palette")
+    var palette by mutableStateOf(Palette.entries.getOrElse(sp.getInt("palette", 0)) { Palette.Green })
+        private set
+    @set:JvmName("_script")
+    var script by mutableStateOf(Script.entries.getOrElse(sp.getInt("script", 1)) { Script.Tajweed })
+        private set
+    @set:JvmName("_translations")
+    var translations by mutableStateOf(sp.getStringSet("translations", setOf("Kuliev"))!!.mapNotNull { n -> Translation.entries.firstOrNull { it.name == n } }.toSet())
+        private set
+    @set:JvmName("_showTranslation")
+    var showTranslation by mutableStateOf(sp.getBoolean("showTranslation", true))
+        private set
+    @set:JvmName("_arabicSize")
+    var arabicSize by mutableStateOf(sp.getInt("arabicSize", 30))
+        private set
+    @set:JvmName("_textSize")
+    var textSize by mutableStateOf(sp.getInt("textSize", 16))
+        private set
+    @set:JvmName("_reciter")
+    var reciter by mutableStateOf(sp.getString("reciter", "Alafasy_128kbps")!!)
+        private set
+    @set:JvmName("_keepScreenOn")
+    var keepScreenOn by mutableStateOf(sp.getBoolean("keepOn", false))
+        private set
+    @set:JvmName("_followAudio")
+    var followAudio by mutableStateOf(sp.getBoolean("follow", true))
+        private set
+    @set:JvmName("_goalMinutes")
+    var goalMinutes by mutableStateOf(sp.getInt("goal", 5))
+        private set
+    @set:JvmName("_lastSura")
+    var lastSura by mutableStateOf(sp.getInt("lastSura", 1))
+        private set
+    @set:JvmName("_lastAya")
+    var lastAya by mutableStateOf(sp.getInt("lastAya", 1))
+        private set
+    @set:JvmName("_remindReading")
+    var remindReading by mutableStateOf(sp.getBoolean("remindReading", false))
+        private set
+    @set:JvmName("_remindMorning")
+    var remindMorning by mutableStateOf(sp.getBoolean("remindMorning", false))
+        private set
+    @set:JvmName("_remindEvening")
+    var remindEvening by mutableStateOf(sp.getBoolean("remindEvening", false))
+        private set
+    @set:JvmName("_readingHour")
+    var readingHour by mutableStateOf(sp.getInt("readingHour", 20))
+        private set
+
+    fun setThemeMode(v: ThemeMode) { themeMode = v; sp.edit().putInt("theme", v.ordinal).apply() }
+    fun setPalette(v: Palette) { palette = v; sp.edit().putInt("palette", v.ordinal).apply() }
+    fun setScript(v: Script) { script = v; sp.edit().putInt("script", v.ordinal).apply() }
+    fun toggleTranslation(t: Translation) {
+        translations = if (t in translations) translations - t else translations + t
+        sp.edit().putStringSet("translations", translations.map { it.name }.toSet()).apply()
+    }
+    fun setShowTranslation(v: Boolean) { showTranslation = v; sp.edit().putBoolean("showTranslation", v).apply() }
+    fun setArabicSize(v: Int) { arabicSize = v; sp.edit().putInt("arabicSize", v).apply() }
+    fun setTextSize(v: Int) { textSize = v; sp.edit().putInt("textSize", v).apply() }
+    fun setReciter(v: String) { reciter = v; sp.edit().putString("reciter", v).apply() }
+    fun setKeepScreenOn(v: Boolean) { keepScreenOn = v; sp.edit().putBoolean("keepOn", v).apply() }
+    fun setFollowAudio(v: Boolean) { followAudio = v; sp.edit().putBoolean("follow", v).apply() }
+    fun setGoal(v: Int) { goalMinutes = v.coerceIn(1, 120); sp.edit().putInt("goal", goalMinutes).apply() }
+    fun setLast(sura: Int, aya: Int) {
+        lastSura = sura; lastAya = aya
+        sp.edit().putInt("lastSura", sura).putInt("lastAya", aya).apply()
+    }
+    fun setRemindReading(v: Boolean) { remindReading = v; sp.edit().putBoolean("remindReading", v).apply() }
+    fun setRemindMorning(v: Boolean) { remindMorning = v; sp.edit().putBoolean("remindMorning", v).apply() }
+    fun setRemindEvening(v: Boolean) { remindEvening = v; sp.edit().putBoolean("remindEvening", v).apply() }
+    fun setReadingHour(v: Int) { readingHour = v.coerceIn(0, 23); sp.edit().putInt("readingHour", readingHour).apply() }
+
+    // ---- time spent reading, seconds per day ----
+
+    private fun dayKey(daysAgo: Int): String {
+        val c = java.util.Calendar.getInstance()
+        c.add(java.util.Calendar.DAY_OF_YEAR, -daysAgo)
+        return "t_" + java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(c.time)
+    }
+
+    fun secondsOn(daysAgo: Int): Long = sp.getLong(dayKey(daysAgo), 0L)
+
+    fun addSeconds(seconds: Long) {
+        if (seconds > 0) sp.edit().putLong(dayKey(0), secondsOn(0) + seconds).apply()
+    }
+
+    fun streak(): Int {
+        var n = 0
+        var d = if (secondsOn(0) >= 60) 0 else 1
+        while (d < 400 && secondsOn(d) >= 60) { n++; d++ }
+        return n
+    }
+
+    // ---- counters of invocations (per day) ----
+
+    fun counter(key: String): Int = sp.getInt("c_${dayKey(0)}_$key", 0)
+    fun setCounter(key: String, v: Int) { sp.edit().putInt("c_${dayKey(0)}_$key", v).apply() }
+}

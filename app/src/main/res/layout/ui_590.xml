@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <View android:id="@id/w_64f" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginRight="156.0dip" android:layout_marginBottom="156.0dip" android:layout_alignParentBottom="true" />
-    <View android:id="@id/w_6f5" android:background="@drawable/color_select_bright" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginLeft="13.0dip" android:layout_marginRight="104.0dip" android:layout_marginBottom="19.5dip" android:layout_alignParentBottom="true" />
-    <View android:id="@id/w_6fb" android:background="@color/priority_low" android:layout_width="60.0dip" android:layout_height="60.0dip" android:layout_margin="6.5dip" android:layout_marginLeft="13.0dip" android:layout_marginTop="13.0dip" android:layout_marginRight="13.0dip" android:layout_marginBottom="13.0dip" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" />
-    <app.sakina.reader.widgets.ProgressLine android:layout_width="40.0dip" android:layout_height="fill_parent" android:layout_marginTop="13.0dip" android:layout_marginRight="19.5dip" android:layout_marginBottom="104.0dip" android:layout_alignParentRight="true" />
-</RelativeLayout>

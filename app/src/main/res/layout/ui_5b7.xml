@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout android:id="@id/w_590" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <include layout="@layout/ui_5d4" />
-    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="end" android:id="@id/w_5de" android:background="@drawable/panel_left_background" android:layout_width="270.0dip" android:layout_height="fill_parent" />
-    <ListView android:layout_gravity="start" android:id="@id/w_855" android:background="@drawable/panel_left_background" android:paddingBottom="78.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="240.0dip" android:layout_height="fill_parent" android:divider="@null" android:choiceMode="singleChoice" />
-</androidx.drawerlayout.widget.DrawerLayout>
