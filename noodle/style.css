@@ -61,6 +61,7 @@ h1,h2,h3,h4{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;let
 .head{margin-bottom:32px}
 .head h2{font-size:32px;line-height:1.1;letter-spacing:-.035em}
 .head p{margin-top:8px;color:var(--muted)}
+.head .more{margin-top:16px}
 
 /* work */
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
