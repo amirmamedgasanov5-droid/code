@@ -18,7 +18,7 @@ import ing.galgaev.quran.objects.Chapter_item;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class NamesChapterAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class NamesChapterAdapter extends RecyclerView.Adapter<NamesChapterAdapter.ViewHolder> {
     List<Chapter_item> allItems;
     Context ctx;
     Typeface fontAR;

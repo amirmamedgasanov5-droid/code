@@ -15,7 +15,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /* loaded from: classes.dex */
-public class QuranSearchAdapteRecyle extends RecyclerView.Adapter<ViewHolder> {
+public class QuranSearchAdapteRecyle extends RecyclerView.Adapter<QuranSearchAdapteRecyle.ViewHolder> {
     private Context ctx;
     ArrayList<String> list;
     private int mBackground;

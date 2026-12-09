@@ -642,88 +642,37 @@ public class PlayQuran_Visual_Original {
 
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
-            final int i;
             Log.d(DB_GBookmarks.LOG_TAG, " состояние ЗАДАЧИ(загрузка с инета) " + this.taskDownloading.getStatus().toString());
-            if (this.taskDownloading.getStatus().toString() == "FINISHED") {
-                try {
-                    i = this.taskDownloading.get().intValue();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                    i = 0;
-                    Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i);
-                    ((Activity) PlayQuran_Visual_Original.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Visual_Original.MyTimerTask.1
-                        @Override // java.lang.Runnable
-                        public void run() {
-                            if ((i == 200) | (i == 206)) {
-                                PlayQuran_Visual_Original.this.state_PLAY();
-                                PlayQuran_Visual_Original.this.playNOW();
-                                return;
-                            }
-                            int i2 = i;
-                            if (i2 == 404) {
-                                Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Такого Файла(данного чтеца) нет на сервере", 1).show();
-                                PlayQuran_Visual_Original.this.state_PAUSE();
-                                return;
-                            }
-                            if (((i2 != 404) & (i != 200)) && (i != 206)) {
-                                Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Ошибка соединения - " + i, 1).show();
-                                PlayQuran_Visual_Original.this.state_PAUSE();
-                            }
-                        }
-                    });
-                    this.timer.cancel();
-                    this.timer.purge();
-                } catch (ExecutionException e2) {
-                    e2.printStackTrace();
-                    i = 0;
-                    Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i);
-                    ((Activity) PlayQuran_Visual_Original.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Visual_Original.MyTimerTask.1
-                        @Override // java.lang.Runnable
-                        public void run() {
-                            if ((i == 200) | (i == 206)) {
-                                PlayQuran_Visual_Original.this.state_PLAY();
-                                PlayQuran_Visual_Original.this.playNOW();
-                                return;
-                            }
-                            int i2 = i;
-                            if (i2 == 404) {
-                                Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Такого Файла(данного чтеца) нет на сервере", 1).show();
-                                PlayQuran_Visual_Original.this.state_PAUSE();
-                                return;
-                            }
-                            if (((i2 != 404) & (i != 200)) && (i != 206)) {
-                                Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Ошибка соединения - " + i, 1).show();
-                                PlayQuran_Visual_Original.this.state_PAUSE();
-                            }
-                        }
-                    });
-                    this.timer.cancel();
-                    this.timer.purge();
-                }
-                Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i);
-                ((Activity) PlayQuran_Visual_Original.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Visual_Original.MyTimerTask.1
-                    @Override // java.lang.Runnable
-                    public void run() {
-                        if ((i == 200) | (i == 206)) {
-                            PlayQuran_Visual_Original.this.state_PLAY();
-                            PlayQuran_Visual_Original.this.playNOW();
-                            return;
-                        }
-                        int i2 = i;
-                        if (i2 == 404) {
-                            Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Такого Файла(данного чтеца) нет на сервере", 1).show();
-                            PlayQuran_Visual_Original.this.state_PAUSE();
-                            return;
-                        }
-                        if (((i2 != 404) & (i != 200)) && (i != 206)) {
-                            Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Ошибка соединения - " + i, 1).show();
-                            PlayQuran_Visual_Original.this.state_PAUSE();
-                        }
-                    }
-                });
-                this.timer.cancel();
-                this.timer.purge();
+            if (this.taskDownloading.getStatus() != android.os.AsyncTask.Status.FINISHED) {
+                return;
             }
+            int i3 = 0;
+            try {
+                i3 = this.taskDownloading.get().intValue();
+            } catch (InterruptedException | ExecutionException e) {
+                e.printStackTrace();
+            }
+            final int i = i3;
+            Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i);
+            ((Activity) PlayQuran_Visual_Original.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Visual_Original.MyTimerTask.1
+                @Override // java.lang.Runnable
+                public void run() {
+                    if ((i == 200) | (i == 206)) {
+                        PlayQuran_Visual_Original.this.state_PLAY();
+                        PlayQuran_Visual_Original.this.playNOW();
+                        return;
+                    }
+                    if (i == 404) {
+                        Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Такого Файла(данного чтеца) нет на сервере", 1).show();
+                        PlayQuran_Visual_Original.this.state_PAUSE();
+                    } else {
+                        Toast.makeText(PlayQuran_Visual_Original.this.ctx, "Ошибка соединения - " + i, 1).show();
+                        PlayQuran_Visual_Original.this.state_PAUSE();
+                    }
+                }
+            });
+            this.timer.cancel();
+            this.timer.purge();
         }
     }
 
@@ -962,7 +911,7 @@ public class PlayQuran_Visual_Original {
 
     public boolean mpIsPausing() {
         if (this.mediaPlayer != null) {
-            return !r0.isPlaying();
+            return !this.mediaPlayer.isPlaying();
         }
         return false;
     }
@@ -1098,6 +1047,7 @@ public class PlayQuran_Visual_Original {
                         environmentalReverb.setEnabled(true);
                     }
                 });
+                try {
                 while (PlayQuran_Visual_Original.this.rever < 1) {
                     PlayQuran_Visual_Original.this.rever += 1000;
                     PlayQuran_Visual_Original.this.h.post(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Visual_Original.17.2
@@ -1108,6 +1058,9 @@ public class PlayQuran_Visual_Original {
                     });
                     Log.d(DB_GBookmarks.LOG_TAG, "Ревербация " + PlayQuran_Visual_Original.this.rever);
                     TimeUnit.MILLISECONDS.sleep(200L);
+                }
+                } catch (InterruptedException e3) {
+                    e3.printStackTrace();
                 }
             }
         });

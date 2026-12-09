@@ -133,7 +133,6 @@ public class DialogDuaAddingOne extends DialogFragment {
         if (!this.isNewDua) {
             textInputLayout = textInputLayout2;
             modelDua = new ModelDua(this.title, this.arabic, this.perevod, this.trans, this.comment, this.date, this.color, this.status, this.timeStamp);
-            editText = editText;
             editText.setText(this.title);
             this.etAr.setText(this.arabic);
             this.etRu.setText(this.perevod);

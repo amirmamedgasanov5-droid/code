@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import ing.galgaev.quran.R;
 
 /* loaded from: classes.dex */
-public class KrepostImageRecyclerAdapter2 extends RecyclerView.Adapter<ViewHolder> {
+public class KrepostImageRecyclerAdapter2 extends RecyclerView.Adapter<KrepostImageRecyclerAdapter2.ViewHolder> {
     private String[] glaviShort;
     private int mBackground;
     private Context mContext;

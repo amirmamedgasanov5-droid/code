@@ -48,8 +48,7 @@ public class ReminderCurrentTaskFragment extends ReminderTaskFragment {
 
     @Override // ing.galgaev.quran.fragments.ReminderTaskFragment
     public void addTask(ModelTask modelTask, boolean z) {
-        ModelTaskSeparator modelTaskSeparator;
-        int i;
+        ModelTaskSeparator modelTaskSeparator = null;
         checkAdapter();
         int i2 = 0;
         while (true) {
@@ -87,14 +86,12 @@ public class ReminderCurrentTaskFragment extends ReminderTaskFragment {
                 this.adapter.containsSeparatorEveryDay = true;
                 modelTaskSeparator = new ModelTaskSeparator(R.string.separator_everyday);
             }
-            modelTaskSeparator = null;
         } else if (modelTask.getRepeatMode() == 1) {
             modelTask.setDateStatus(R.string.separator_dayinweek);
             if (!this.adapter.containsSeparatorDayInWeek) {
                 this.adapter.containsSeparatorDayInWeek = true;
                 modelTaskSeparator = new ModelTaskSeparator(R.string.separator_dayinweek);
             }
-            modelTaskSeparator = null;
         } else {
             if (modelTask.getRepeatMode() == 2) {
                 modelTask.setDateStatus(R.string.separator_onetime);
@@ -103,12 +100,11 @@ public class ReminderCurrentTaskFragment extends ReminderTaskFragment {
                     modelTaskSeparator = new ModelTaskSeparator(R.string.separator_onetime);
                 }
             }
-            modelTaskSeparator = null;
         }
         if (i2 != -1) {
-            if (!this.adapter.getItem(i2 - 1).isTask() && i2 - 2 >= 0 && this.adapter.getItem(i).isTask()) {
+            if (!this.adapter.getItem(i2 - 1).isTask() && i2 - 2 >= 0 && this.adapter.getItem(i2 - 2).isTask()) {
                 Log.d(Log.MY_LOGS, "от найденной  на 2 позиции  назад Напоминание? " + i2);
-                if (((ModelTask) this.adapter.getItem(i)).getDateStatus() == modelTask.getDateStatus()) {
+                if (((ModelTask) this.adapter.getItem(i2 - 2)).getDateStatus() == modelTask.getDateStatus()) {
                     i2--;
                     Log.d(Log.MY_LOGS, "Статусы сошлись " + i2);
                 }
@@ -152,21 +148,19 @@ public class ReminderCurrentTaskFragment extends ReminderTaskFragment {
     }
 
     private void myAddTask(ModelTask modelTask) {
-        ModelTaskSeparator modelTaskSeparator;
+        ModelTaskSeparator modelTaskSeparator = null;
         if (modelTask.getRepeatMode() == 0) {
             modelTask.setDateStatus(R.string.separator_everyday);
             if (!this.adapter.containsSeparatorEveryDay) {
                 this.adapter.containsSeparatorEveryDay = true;
                 modelTaskSeparator = new ModelTaskSeparator(R.string.separator_everyday);
             }
-            modelTaskSeparator = null;
         } else if (modelTask.getRepeatMode() == 1) {
             modelTask.setDateStatus(R.string.separator_dayinweek);
             if (!this.adapter.containsSeparatorDayInWeek) {
                 this.adapter.containsSeparatorDayInWeek = true;
                 modelTaskSeparator = new ModelTaskSeparator(R.string.separator_dayinweek);
             }
-            modelTaskSeparator = null;
         } else {
             if (modelTask.getRepeatMode() == 2) {
                 modelTask.setDateStatus(R.string.separator_onetime);
@@ -175,7 +169,6 @@ public class ReminderCurrentTaskFragment extends ReminderTaskFragment {
                     modelTaskSeparator = new ModelTaskSeparator(R.string.separator_onetime);
                 }
             }
-            modelTaskSeparator = null;
         }
         if (modelTaskSeparator != null) {
             this.adapter.addItem(modelTaskSeparator);

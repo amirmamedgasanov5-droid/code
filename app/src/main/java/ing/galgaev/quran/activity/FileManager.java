@@ -69,16 +69,16 @@ public class FileManager extends Activity {
         String str;
         File file;
         Iterator it = Arrays.asList("/storage/sdcard0", "/storage/sdcard1", "/storage/extsdcard", "/storage/extSdCard", "/storage/external_SD", "/storage/ext_sd", "/storage/removable/sdcard1", "/storage/sdcard0/external_sdcard", "/mnt/extsdcard", "/mnt/extSdCard", "/mnt/external", "/mnt/external_sd", "/mnt/ext_sd", "/mnt/sdcard/external_sd", "/mnt/media_rw/sdcard1", "/mnt/emmc", "/removable/microsd", "/data/sdext", "/data/sdext2", "/data/sdext3", "/data/sdext4").iterator();
-        loop0: while (true) {
-            str = null;
-            while (it.hasNext()) {
-                File file2 = new File(Environment.getRootDirectory() + ((String) it.next()));
-                Log.d(DB_GBookmarks.LOG_TAG, " Это директория - " + file2.isDirectory() + ",     Можем Записать - " + file2.canWrite() + "  =  " + file2);
-                if (file2.isDirectory() && file2.canWrite()) {
-                    Log.d(DB_GBookmarks.LOG_TAG, "_______________ПРОЩЕЛ ");
-                    str = file2.getAbsolutePath();
-                    if (new File(str, "test_" + new SimpleDateFormat("ddMMyyyy_HHmmss").format(new Date())).mkdirs()) {
-                    }
+        str = null;
+        while (it.hasNext()) {
+            File file2 = new File(Environment.getRootDirectory() + ((String) it.next()));
+            Log.d(DB_GBookmarks.LOG_TAG, " Это директория - " + file2.isDirectory() + ",     Можем Записать - " + file2.canWrite() + "  =  " + file2);
+            if (file2.isDirectory() && file2.canWrite()) {
+                Log.d(DB_GBookmarks.LOG_TAG, "_______________ПРОЩЕЛ ");
+                str = file2.getAbsolutePath();
+                File testDir = new File(str, "test_" + new SimpleDateFormat("ddMMyyyy_HHmmss").format(new Date()));
+                if (testDir.mkdirs()) {
+                    testDir.delete();
                 }
             }
         }

@@ -249,7 +249,7 @@ public class PlayQuran_Zubri_Native implements SeekBar.OnSeekBarChangeListener, 
         @Override // java.lang.Runnable
         public void run() {
             PlayQuran_Zubri_Native.this.setGreyBackAllListItems();
-            PlayQuran_Zubri_Native.this.coloringListItem(r0.posAya - 1);
+            PlayQuran_Zubri_Native.this.coloringListItem(PlayQuran_Zubri_Native.this.posAya - 1);
         }
     };
     View.OnClickListener onPlayPauseClickListener = new View.OnClickListener() { // from class: ing.galgaev.quran.common.PlayQuran_Zubri_Native.12
@@ -838,94 +838,39 @@ public class PlayQuran_Zubri_Native implements SeekBar.OnSeekBarChangeListener, 
 
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
-            final int i;
             Log.d(DB_GBookmarks.LOG_TAG, " состояние ЗАДАЧИ(загрузка с инета) " + this.taskDownloading.getStatus().toString());
-            if (this.taskDownloading.getStatus().toString() == "FINISHED") {
-                try {
-                    i = this.taskDownloading.get().intValue();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                    i = 0;
-                    Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i + " номер аята " + PlayQuran_Zubri_Native.this.posAya);
-                    ((Activity) PlayQuran_Zubri_Native.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Zubri_Native.MyTimerTask.1
-                        @Override // java.lang.Runnable
-                        public void run() {
-                            if ((i == 200) | (i == 206)) {
-                                if (PlayQuran_Zubri_Native.this.mPlayerMODE != 0) {
-                                    PlayQuran_Zubri_Native.this.playAYA(PlayQuran_Zubri_Native.this.posAya);
-                                    return;
-                                } else {
-                                    PlayQuran_Zubri_Native.this.playAYA(MyTimerTask.this.ayaPlayAfterDownloding);
-                                    return;
-                                }
-                            }
-                            int i2 = i;
-                            if (i2 == 404) {
-                                Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Такого Аята(данного чтеца) нет на сервере", 1).show();
-                                return;
-                            }
-                            if (((i2 != 404) & (i != 200)) && (i != 206)) {
-                                Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Ошибка соединения - " + i, 1).show();
-                            }
-                        }
-                    });
-                    this.timer.cancel();
-                    this.timer.purge();
-                } catch (ExecutionException e2) {
-                    e2.printStackTrace();
-                    i = 0;
-                    Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i + " номер аята " + PlayQuran_Zubri_Native.this.posAya);
-                    ((Activity) PlayQuran_Zubri_Native.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Zubri_Native.MyTimerTask.1
-                        @Override // java.lang.Runnable
-                        public void run() {
-                            if ((i == 200) | (i == 206)) {
-                                if (PlayQuran_Zubri_Native.this.mPlayerMODE != 0) {
-                                    PlayQuran_Zubri_Native.this.playAYA(PlayQuran_Zubri_Native.this.posAya);
-                                    return;
-                                } else {
-                                    PlayQuran_Zubri_Native.this.playAYA(MyTimerTask.this.ayaPlayAfterDownloding);
-                                    return;
-                                }
-                            }
-                            int i2 = i;
-                            if (i2 == 404) {
-                                Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Такого Аята(данного чтеца) нет на сервере", 1).show();
-                                return;
-                            }
-                            if (((i2 != 404) & (i != 200)) && (i != 206)) {
-                                Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Ошибка соединения - " + i, 1).show();
-                            }
-                        }
-                    });
-                    this.timer.cancel();
-                    this.timer.purge();
-                }
-                Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i + " номер аята " + PlayQuran_Zubri_Native.this.posAya);
-                ((Activity) PlayQuran_Zubri_Native.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Zubri_Native.MyTimerTask.1
-                    @Override // java.lang.Runnable
-                    public void run() {
-                        if ((i == 200) | (i == 206)) {
-                            if (PlayQuran_Zubri_Native.this.mPlayerMODE != 0) {
-                                PlayQuran_Zubri_Native.this.playAYA(PlayQuran_Zubri_Native.this.posAya);
-                                return;
-                            } else {
-                                PlayQuran_Zubri_Native.this.playAYA(MyTimerTask.this.ayaPlayAfterDownloding);
-                                return;
-                            }
-                        }
-                        int i2 = i;
-                        if (i2 == 404) {
-                            Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Такого Аята(данного чтеца) нет на сервере", 1).show();
+            if (this.taskDownloading.getStatus() != android.os.AsyncTask.Status.FINISHED) {
+                return;
+            }
+            int i3 = 0;
+            try {
+                i3 = this.taskDownloading.get().intValue();
+            } catch (InterruptedException | ExecutionException e) {
+                e.printStackTrace();
+            }
+            final int i = i3;
+            Log.d(DB_GBookmarks.LOG_TAG, "Результат в onPostExecute " + i + " номер аята " + PlayQuran_Zubri_Native.this.posAya);
+            ((Activity) PlayQuran_Zubri_Native.this.ctx).runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.common.PlayQuran_Zubri_Native.MyTimerTask.1
+                @Override // java.lang.Runnable
+                public void run() {
+                    if ((i == 200) | (i == 206)) {
+                        if (PlayQuran_Zubri_Native.this.mPlayerMODE != 0) {
+                            PlayQuran_Zubri_Native.this.playAYA(PlayQuran_Zubri_Native.this.posAya);
+                            return;
+                        } else {
+                            PlayQuran_Zubri_Native.this.playAYA(MyTimerTask.this.ayaPlayAfterDownloding);
                             return;
                         }
-                        if (((i2 != 404) & (i != 200)) && (i != 206)) {
-                            Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Ошибка соединения - " + i, 1).show();
-                        }
                     }
-                });
-                this.timer.cancel();
-                this.timer.purge();
-            }
+                    if (i == 404) {
+                        Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Такого Аята(данного чтеца) нет на сервере", 1).show();
+                    } else {
+                        Toast.makeText(PlayQuran_Zubri_Native.this.ctx, "Ошибка соединения - " + i, 1).show();
+                    }
+                }
+            });
+            this.timer.cancel();
+            this.timer.purge();
         }
     }
 
@@ -1008,6 +953,7 @@ public class PlayQuran_Zubri_Native implements SeekBar.OnSeekBarChangeListener, 
 
     private void uvelichitCounter(int i) {
         int counter = this.quranCounterArray.get(i).getCounter();
+        int r2 = counter;
         if (counter < 99999) {
             int i2 = counter + this.counterQuantity;
             r2 = ((i2 < 99999 ? 1 : 0) & (i2 > 33 ? 1 : 0)) != 0 ? this.counterQuantity : i2;

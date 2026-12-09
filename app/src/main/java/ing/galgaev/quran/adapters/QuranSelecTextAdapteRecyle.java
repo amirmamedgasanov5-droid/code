@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.Set;
 
 /* loaded from: classes.dex */
-public class QuranSelecTextAdapteRecyle extends RecyclerView.Adapter<ViewHolder> {
+public class QuranSelecTextAdapteRecyle extends RecyclerView.Adapter<QuranSelecTextAdapteRecyle.ViewHolder> {
     private Context ctx;
     private final Set<String> findInTextSet;
     DownloadTextInterface iFrag;

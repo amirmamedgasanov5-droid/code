@@ -465,7 +465,7 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
     }
 
     public boolean setVideoBackground(String str) {
-        final String str2 = str;
+        String str2 = str;
         this.videoFon = str2;
         this.isVideoFonON = true;
         Uri uri = null;
@@ -480,8 +480,8 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
             }
             return false;
         }
-        final String path_vaiQuran = VaiFolder.getPath_vaiQuran(this);
-        final String str3 = this.BACK_AVI_URL;
+        String path_vaiQuran = VaiFolder.getPath_vaiQuran(this);
+        String str3 = this.BACK_AVI_URL;
         if (str2.equals("Random")) {
             String[] strArr = this.TXT_BACK_massive;
             setBackTextSwitcher(strArr[getRandomInt(strArr.length)]);
@@ -524,14 +524,17 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
                     return false;
                 }
                 Log.d("myLogs", " Q_VisualAya ЗАГРУЗИТЬ ЗАГРУЗИТЬ ЗАГРУЗИТЬ ЗАГРУЗИТЬ ЗАГРУЗИТЬ ЗАГРУЗИТЬ ЗАГРУЗИТЬ ЗАГРУЗИТЬ  ");
+                final String downloadPath = path_vaiQuran;
+                final String downloadUrl = str3;
+                final String videoName = str2;
                 new AlertDialog.Builder(this).setTitle("Файл отсутствует").setMessage("Загрузить видеоряд?").setPositiveButton(R.string.yes, new DialogInterface.OnClickListener() { // from class: ing.galgaev.quran.Q_VisualAya.3
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i) {
-                        DownloadInetFile downloadInetFile = new DownloadInetFile(Q_VisualAya.this, path_vaiQuran, false);
+                        DownloadInetFile downloadInetFile = new DownloadInetFile(Q_VisualAya.this, downloadPath, false);
                         downloadInetFile.setDownloadListner(new DownloadSteps() { // from class: ing.galgaev.quran.Q_VisualAya.3.1
                             @Override // ing.galgaev.quran.intrface.DownloadSteps
                             public void onDowloadComplite(Integer num) {
-                                Q_VisualAya.this.setVideoBackground(str2);
+                                Q_VisualAya.this.setVideoBackground(videoName);
                                 Q_VisualAya.this.loading_panel.setVisibility(8);
                             }
 
@@ -551,7 +554,7 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
                                 Q_VisualAya.this.showVaiToast("Отмена загрузки");
                             }
                         });
-                        downloadInetFile.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, str3);
+                        downloadInetFile.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, downloadUrl);
                     }
                 }).setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() { // from class: ing.galgaev.quran.Q_VisualAya.2
                     @Override // android.content.DialogInterface.OnClickListener
@@ -812,7 +815,7 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
             default:
                 switch (itemId) {
                     case R.id.item_dyn_color /* 2131296554 */:
-                        this.mContent.isDynColor = !r0.isDynColor;
+                        this.mContent.isDynColor = !this.mContent.isDynColor;
                         menuItem.setChecked(this.mContent.isDynColor);
                         if (this.mContent.isDynColor) {
                             this.mContent.nowSaturation = 0.2f;
@@ -1310,7 +1313,7 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
                         if (ayaCurrentPos < Content.this.vremyAyta) {
                             Log.d("myLogs", "Q_VisualAya Ждем милисек  " + ((Content.this.vremyAyta - Content.this.waitStartScroll) / (Content.this.childHeight - Content.this.rootClass.disHeight)));
                             if (Content.this.rootClass.isActivityResumed) {
-                                Content.this.handlerAutoScroll.postDelayed(Content.this.scrolling, r0 - 3);
+                                Content.this.handlerAutoScroll.postDelayed(Content.this.scrolling, ((long) ((Content.this.vremyAyta - Content.this.waitStartScroll) / (Content.this.childHeight - Content.this.rootClass.disHeight))) - 3);
                             }
                         }
                     }
@@ -1651,7 +1654,7 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
                         float f2 = (i * 1) / 4;
                         float f3 = (i * 3) / 4;
                         if ((rawX > f2) && (rawX < f3)) {
-                            this.rootClass.setBrightness((int) (((rawX - f2) / (i - (r13 / 2))) * 255.0f));
+                            this.rootClass.setBrightness((int) (((rawX - f2) / (i - (i / 2))) * 255.0f));
                             textSetColor(new float[]{this.nowColor, this.defSaturation, 1.0f});
                             this.nowSaturation = this.defSaturation;
                             this.nowValue = 1.0f;
@@ -1719,11 +1722,12 @@ public class Q_VisualAya extends AppCompatActivity implements SharedPreferences.
                                 this.colorNewRealTime = Color.HSVToColor(new float[]{i2, Content.this.nowSaturation, Content.this.nowValue});
                                 Content.this.nowColor = i2;
                                 TimeUnit.MILLISECONDS.sleep(250L);
+                                final int colorNow = this.colorNewRealTime;
                                 Content.this.rootClass.runOnUiThread(new Runnable() { // from class: ing.galgaev.quran.Q_VisualAya.Content.2.1
                                     @Override // java.lang.Runnable
                                     public void run() {
-                                        ((TextView) Content.this.mTextSwitch.getChildAt(0)).setTextColor(AnonymousClass2.this.colorNewRealTime);
-                                        ((TextView) Content.this.mTextSwitch.getChildAt(1)).setTextColor(AnonymousClass2.this.colorNewRealTime);
+                                        ((TextView) Content.this.mTextSwitch.getChildAt(0)).setTextColor(colorNow);
+                                        ((TextView) Content.this.mTextSwitch.getChildAt(1)).setTextColor(colorNow);
                                     }
                                 });
                             }

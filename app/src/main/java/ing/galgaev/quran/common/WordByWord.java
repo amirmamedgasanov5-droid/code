@@ -140,6 +140,45 @@ public class WordByWord {
         }
     }
 
+    /** Строит строки «слово за словом»: арабское слово с переводом под ним. */
+    public void setWords(LinearLayout linearLayout, int i, int i2) {
+        if (this.pngVisibility != null && this.pngVisibility.booleanValue()) {
+            setBihindPicWordsLinLay(linearLayout, i, i2);
+            return;
+        }
+        linearLayout.removeAllViews();
+        String[] stringArray = this.res.getStringArray(this.res.getIdentifier(RES_WORDS + i2 + "_" + i, "array", "ing.galgaev.quran"));
+        LinearLayout createRow = createRow();
+        int i3 = 0;
+        for (int i4 = 0; i4 < stringArray.length; i4++) {
+            final int wordIndex = i4;
+            final int ayaNumber = i;
+            RelativeLayout relativeLayout = (RelativeLayout) this.mInflater.inflate(R.layout.poslovnii_gravity_cent, (ViewGroup) null);
+            setTextViewParams(relativeLayout);
+            this.ar.setText(Html.fromHtml(stringArray[i4]));
+            String str = this.allWords != null ? this.allWords.get(i2 + "_" + i + "_" + (i4 + 1)) : null;
+            this.ru.setText(str == null ? "" : str);
+            if (this.isClickWord) {
+                relativeLayout.setOnClickListener(new View.OnClickListener() { // from class: ing.galgaev.quran.common.WordByWord.6
+                    @Override // android.view.View.OnClickListener
+                    public void onClick(View view) {
+                        WordByWord.this.setWordAction(ayaNumber, wordIndex);
+                    }
+                });
+            }
+            relativeLayout.measure(0, 0);
+            int measuredWidth = i3 + relativeLayout.getMeasuredWidth();
+            if (measuredWidth >= this.disWidth) {
+                linearLayout.addView(createRow);
+                measuredWidth = relativeLayout.getMeasuredWidth();
+                createRow = createRow();
+            }
+            i3 = measuredWidth;
+            createRow.addView(relativeLayout);
+        }
+        linearLayout.addView(createRow);
+    }
+
     private LinearLayout createRow() {
         LinearLayout linearLayout = new LinearLayout(this.ctx);
         linearLayout.setOrientation(0);
@@ -175,7 +214,7 @@ public class WordByWord {
         String str8 = DB_GBookmarks.LOG_TAG;
         if (childCount == 0) {
             LinearLayout createRow = createRow();
-            final int i7 = 0;
+            int i7 = 0;
             int i8 = 0;
             while (i7 < length) {
                 StringBuilder sb2 = new StringBuilder();
@@ -198,11 +237,12 @@ public class WordByWord {
                 textView3.setTextColor(this.colorPerevod);
                 textView3.setTextSize(this.rzmPerevod);
                 textView3.setTypeface(this.shriftPerevod);
+                final int clickedWord7 = i7;
                 if (this.isClickWord) {
                     imageView3.setOnClickListener(new View.OnClickListener() { // from class: ing.galgaev.quran.common.WordByWord.4
                         @Override // android.view.View.OnClickListener
                         public void onClick(View view) {
-                            WordByWord.this.setWordAction(i, i7);
+                            WordByWord.this.setWordAction(i, clickedWord7);
                         }
                     });
                 }
@@ -237,7 +277,7 @@ public class WordByWord {
                 ((RelativeLayout) linearLayout4.getChildAt(i11)).setVisibility(8);
             }
         }
-        final int i12 = 0;
+        int i12 = 0;
         int i13 = 0;
         int i14 = 0;
         int i15 = 0;
@@ -296,11 +336,12 @@ public class WordByWord {
             sb7.append(" коробка ");
             sb7.append(i12);
             Log.d(str3, sb7.toString());
+            final int clickedWord12 = i12;
             if (this.isClickWord) {
                 imageView.setOnClickListener(new View.OnClickListener() { // from class: ing.galgaev.quran.common.WordByWord.5
                     @Override // android.view.View.OnClickListener
                     public void onClick(View view) {
-                        WordByWord.this.setWordAction(i, i12);
+                        WordByWord.this.setWordAction(i, clickedWord12);
                     }
                 });
             }
@@ -361,7 +402,7 @@ public class WordByWord {
                     imageView2.setOnClickListener(new View.OnClickListener() { // from class: ing.galgaev.quran.common.WordByWord.6
                         @Override // android.view.View.OnClickListener
                         public void onClick(View view) {
-                            WordByWord.this.setWordAction(i, i12);
+                            WordByWord.this.setWordAction(i, clickedWord12);
                         }
                     });
                 }

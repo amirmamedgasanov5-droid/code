@@ -362,7 +362,7 @@ public class Quran_Groups_Content_Activity extends AppCompatActivity implements 
 
     @Override // ing.galgaev.quran.intrface.PlayerSyncUiFace
     public void restoreCounter(List<?> list) {
-        this.allPagesRepeatCounts = list;
+        this.allPagesRepeatCounts = (List<ArrayList<Counter_Obj>>) list;
     }
 
     @Override // ing.galgaev.quran.intrface.PlayerSyncUiFace

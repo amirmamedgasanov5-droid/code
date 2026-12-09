@@ -296,7 +296,9 @@ public class NamesPageObjectAdapter extends PagerAdapter {
         int childCount = viewGroup.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             View childAt = viewGroup.getChildAt(i2);
-            if (childAt instanceof TextView) {
+            if (childAt instanceof TLabel) {
+                ((TLabel) childAt).setTextSize(this.rzmArabicQuran);
+            } else if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 switch (textView.getId()) {
                     case R.id.tvArabicAyaName /* 2131297080 */:
@@ -315,8 +317,6 @@ public class NamesPageObjectAdapter extends PagerAdapter {
                 if (i != 15) {
                     textView.setTextSize(i);
                 }
-            } else if (childAt instanceof TLabel) {
-                ((TLabel) childAt).setTextSize(this.rzmArabicQuran);
             } else if (childAt instanceof ViewGroup) {
                 resizeTVs((ViewGroup) childAt);
             }

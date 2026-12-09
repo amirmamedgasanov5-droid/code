@@ -198,7 +198,7 @@ public class PrefFastFonts extends FragmentActivity implements View.OnClickListe
                 edit.commit();
             }
         });
-        this.tvTextIndent = (TextView) findViewById(R.id.tv_extIndent_res_0x7f090393);
+        this.tvTextIndent = (TextView) findViewById(R.id.tvTextIndent);
         this.seekBarTextIndent = (SeekBar) findViewById(R.id.sbTextIndent);
         this.seekBarTextIndent.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() { // from class: ing.galgaev.quran.activity.PrefFastFonts.3
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
@@ -358,7 +358,7 @@ public class PrefFastFonts extends FragmentActivity implements View.OnClickListe
         if (i == 100) {
             stringArray = getResources().getStringArray(R.array.fonts_names_arabic);
         } else {
-            stringArray = getResources().getStringArray(R.array.fonts_names__yrillic_res_0x7f0334d4);
+            stringArray = getResources().getStringArray(R.array.fonts_names_cyrillic);
         }
         this.spinnerFontsAdapter = new ArrayAdapter<String>(this, R.layout.spinner_dropdown_font_typeface_item, stringArray) { // from class: ing.galgaev.quran.activity.PrefFastFonts.7
             @Override // android.widget.ArrayAdapter, android.widget.BaseAdapter, android.widget.SpinnerAdapter

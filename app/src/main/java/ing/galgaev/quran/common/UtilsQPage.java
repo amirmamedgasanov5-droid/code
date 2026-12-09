@@ -29,7 +29,8 @@ public class UtilsQPage {
     }
 
     public int[] getSuraNumFromNumPage(int i) {
-        return string_SurAya_toArrInt(this.res.getStringArray(this.res.getIdentifier(AYAH_IN_PAGES_RES_NAME + i, "array", "ing.galgaev.quran"))[r4.length - 1]);
+        String[] ayahsInPage = this.res.getStringArray(this.res.getIdentifier(AYAH_IN_PAGES_RES_NAME + i, "array", "ing.galgaev.quran"));
+        return string_SurAya_toArrInt(ayahsInPage[ayahsInPage.length - 1]);
     }
 
     public static int[] splitSuraAya(String str) {

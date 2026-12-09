@@ -195,11 +195,7 @@ public class DB_Local_Text {
             return strArr;
         } catch (NullPointerException e) {
             StringWriter stringWriter = new StringWriter();
-            try {
-                stringWriter.append((CharSequence) (this.db_name + " Ошибка базы: " + e.getMessage()));
-            } catch (IOException e2) {
-                e2.printStackTrace();
-            }
+            stringWriter.append((CharSequence) (this.db_name + " Ошибка базы: " + e.getMessage()));
             e.printStackTrace(new PrintWriter(stringWriter));
             errorDataMsg("Ошибка: доступа к данным! " + this.db_name);
             return zatichka(i);
@@ -231,11 +227,7 @@ public class DB_Local_Text {
             return (String[][]) null;
         } catch (NullPointerException e2) {
             StringWriter stringWriter = new StringWriter();
-            try {
-                stringWriter.append((CharSequence) (this.db_name + " Ошибка базы: " + e2.getMessage()));
-            } catch (IOException e3) {
-                e3.printStackTrace();
-            }
+            stringWriter.append((CharSequence) (this.db_name + " Ошибка базы: " + e2.getMessage()));
             e2.printStackTrace(new PrintWriter(stringWriter));
             errorDataMsg("Ошибка: чтения данных!");
             return (String[][]) null;

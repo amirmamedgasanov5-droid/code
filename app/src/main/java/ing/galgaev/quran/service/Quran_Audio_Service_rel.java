@@ -1463,6 +1463,33 @@ public class Quran_Audio_Service_rel extends MediaBrowserServiceCompat implement
             this.taskDownloading = downloadInetFile;
         }
 
+        @Override // java.util.TimerTask, java.lang.Runnable
+        public void run() {
+            if (this.taskDownloading == null || this.taskDownloading.getStatus() != android.os.AsyncTask.Status.FINISHED) {
+                return;
+            }
+            cancel();
+            int i = -1;
+            try {
+                i = this.taskDownloading.get().intValue();
+            } catch (Exception unused) {
+            }
+            final int i2 = i;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+                @Override // java.lang.Runnable
+                public void run() {
+                    Quran_Audio_Service_rel.this.timerDownloadKill();
+                    if (i2 == 200 || i2 == 206) {
+                        Quran_Audio_Service_rel.this.playNOW();
+                    } else if (i2 == 404) {
+                        Quran_Audio_Service_rel.this.showToast("Такого Аята(данного чтеца) нет на сервере");
+                    } else {
+                        Quran_Audio_Service_rel.this.showToast("Не удалось загрузить файл");
+                    }
+                }
+            });
+        }
+
     }
 
     private boolean fileExist(int i) {
@@ -2005,6 +2032,30 @@ public class Quran_Audio_Service_rel extends MediaBrowserServiceCompat implement
         return Quran_Audio_Service.URL_EVERYAYA_INK + make_mp3_adress(i, i2);
     }
 
+    private void setNewFxReverValue(float f, String str) {
+        MediaPlayer mediaPlayer = this.bez_interval ? this.mediaPlayerQURAN : this.mediaPlayer;
+        if (DialogSoundFX.FX_AUX_FX_LEVEL.equals(str)) {
+            this.rvbFx_level = f;
+            if (mediaPlayer != null && this.eReverbALL != null) {
+                mediaPlayer.setAuxEffectSendLevel(f);
+            }
+        } else if (DialogSoundFX.FX_ROOM.equals(str)) {
+            this.rvbFx_Room = (int) f;
+            EnvironmentalReverb environmentalReverb = this.eReverbALL;
+            if (environmentalReverb != null) {
+                environmentalReverb.setRoomLevel((short) f);
+            }
+        }
+    }
+
+    private void setNewFxVirtValue(String str) {
+        int i = this.sPref.getInt(str, DialogSoundFX.VRTL_DEF_VALUES[0]);
+        Virtualizer virtualizer = str.equals(DialogSoundFX.FX_VIRTUALIZER_STRENGTH_QURAN) ? this.virtualizerQuran : str.equals(DialogSoundFX.FX_VIRTUALIZER_STRENGTH_TRANSLATE) ? this.rusVirtualizer : str.equals(DialogSoundFX.FX_VIRTUALIZER_STRENGTH_TAFSIR) ? this.tafVirtualizer : null;
+        if (virtualizer != null) {
+            virtualizer.setStrength((short) i);
+        }
+    }
+
     private void setVirtualizationFX(String str) {
         char c;
         int hashCode = str.hashCode();
@@ -2309,13 +2360,17 @@ public class Quran_Audio_Service_rel extends MediaBrowserServiceCompat implement
                 } while (Quran_Audio_Service_rel.this.getAyaCurrentPos() < Quran_Audio_Service_rel.this.getDurationAya() - 2000);
                 if (Quran_Audio_Service_rel.this.bez_interval) {
                     environmentalReverb.setEnabled(true);
-                    while (Quran_Audio_Service_rel.this.rever < 0) {
+                    try {
+                        while (Quran_Audio_Service_rel.this.rever < 0) {
                         Quran_Audio_Service_rel.this.rever += 1000;
                         if (environmentalReverb != null) {
                             environmentalReverb.setReverbLevel((short) Quran_Audio_Service_rel.this.rever);
                         }
                         Log.d("myLogs", "Ревербация " + Quran_Audio_Service_rel.this.rever);
                         TimeUnit.MILLISECONDS.sleep(200L);
+                        }
+                    } catch (InterruptedException e4) {
+                        e4.printStackTrace();
                     }
                 }
             }
@@ -2634,5 +2689,14 @@ public class Quran_Audio_Service_rel extends MediaBrowserServiceCompat implement
             e.printStackTrace();
             this.isNotifError = true;
         }
+    }
+
+    public void showToast(final String str) {
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                Toast.makeText(Quran_Audio_Service_rel.this.ctx, str, 1).show();
+            }
+        });
     }
 }

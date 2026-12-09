@@ -80,7 +80,7 @@
     <item type="id" name="bt_quranLoad" />
     <item type="id" name="bt_reset_prefs" />
     <item type="id" name="bt_salhash" />
-    <item type="id" name="bt_ок" />
+    <item type="id" name="bt_ok" />
     <item type="id" name="btnAdd" />
     <item type="id" name="btnAddStar" />
     <item type="id" name="btnAudio" />
@@ -809,7 +809,7 @@
     <item type="id" name="tv_stars_group_name" />
     <item type="id" name="tv_statusLoading" />
     <item type="id" name="tv_trans_cent" />
-    <item type="id" name="tvТextIndent" />
+    <item type="id" name="tvTextIndent" />
     <item type="id" name="txt_end_of_quiz" />
     <item type="id" name="txt_header_big" />
     <item type="id" name="txt_header_small" />

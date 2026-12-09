@@ -385,4 +385,36 @@ public class CommonPageObjectAdapter extends PagerAdapter {
         }
     }
 
+
+    public void resizeTVs(ViewGroup viewGroup) {
+        int i;
+        int childCount = viewGroup.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = viewGroup.getChildAt(i2);
+            if (childAt instanceof TLabel) {
+                ((TLabel) childAt).setTextSize(this.rzmArabicQuran);
+            } else if (childAt instanceof TextView) {
+                TextView textView = (TextView) childAt;
+                switch (textView.getId()) {
+                    case R.id.tvArabicAyaName /* 2131297080 */:
+                    case R.id.tv_common_discr_txt_ar /* 2131297153 */:
+                        i = this.rzmArabic;
+                        break;
+                    case R.id.tvPerevodAyaName /* 2131297119 */:
+                    case R.id.tv_common_discr_txt_ru /* 2131297154 */:
+                    case R.id.tv_name_discr_txt_cont /* 2131297165 */:
+                        i = this.rzmPerevod;
+                        break;
+                    default:
+                        i = 15;
+                        break;
+                }
+                if (i != 15) {
+                    textView.setTextSize(i);
+                }
+            } else if (childAt instanceof ViewGroup) {
+                resizeTVs((ViewGroup) childAt);
+            }
+        }
+    }
 }

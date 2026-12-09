@@ -61,7 +61,7 @@ public class BonusPlayerHelper implements DownloadSteps {
             if (BonusPlayerHelper.this.mediaPlayer == null || !BonusPlayerHelper.this.mediaPlayer.isPlaying()) {
                 return;
             }
-            BonusPlayerHelper.this.vSendBroadcast(102, r0.mediaPlayer.getCurrentPosition());
+            BonusPlayerHelper.this.vSendBroadcast(102, BonusPlayerHelper.this.mediaPlayer.getCurrentPosition());
             BonusPlayerHelper.this.mHandler.postDelayed(this, 50L);
         }
     };
@@ -235,7 +235,7 @@ public class BonusPlayerHelper implements DownloadSteps {
 
     public void sendMaksimumSeekBarValue() {
         if (this.mediaPlayer != null) {
-            vSendBroadcast(101, r0.getDuration());
+            vSendBroadcast(101, this.mediaPlayer.getDuration());
             Log.d(DB_GBookmarks.LOG_TAG, "Длительноть аудио -  " + this.mediaPlayer.getDuration());
         }
     }

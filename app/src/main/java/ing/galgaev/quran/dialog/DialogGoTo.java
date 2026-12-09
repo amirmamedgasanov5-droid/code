@@ -6,6 +6,7 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Html;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
@@ -206,5 +207,13 @@ public class DialogGoTo extends AppCompatDialogFragment implements View.OnClickL
         textView.setGravity(17);
         textView.setTypeface(Typeface.SERIF);
         return textView;
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public boolean onTouch(View view, MotionEvent motionEvent) {
+        NumberPicker numberPicker = view.getId() == R.id.viewSuraToch ? this.npSura : this.npAya;
+        this.scroll.requestDisallowInterceptTouchEvent(true);
+        numberPicker.dispatchTouchEvent(motionEvent);
+        return true;
     }
 }

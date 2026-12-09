@@ -16,7 +16,6 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatDialogFragment;
-import com.google.android.gms.auth.api.credentials.CredentialsApi;
 import ing.galgaev.quran.R;
 import ing.galgaev.quran.bookmarks.DB_GBookmarks;
 import ing.galgaev.quran.common.Log;
@@ -105,7 +104,7 @@ public class DialogSoundFX extends AppCompatDialogFragment implements View.OnCli
     SeekBar sbVirtuStrength;
     int virtu_strength;
     public static final int[] VRTL_DEF_VALUES = {520};
-    public static final int[] RVB_DEF_VALUES = {1, 16134, 20000, 1000, -3500, 700, 1000, 300, CredentialsApi.CREDENTIAL_PICKER_REQUEST_CODE, 100};
+    public static final int[] RVB_DEF_VALUES = {1, 16134, 20000, 1000, -3500, 700, 1000, 300, 2000, 100};
     final String LOG_TAG = DB_GBookmarks.LOG_TAG;
     String fx_virtualizer_on_off_univers = FX_VIRTUALIZER_ON_OFF_QUARN;
     String fx_virtualizer_strength_univers = FX_VIRTUALIZER_STRENGTH_QURAN;
@@ -536,7 +535,8 @@ public class DialogSoundFX extends AppCompatDialogFragment implements View.OnCli
         edit.apply();
         this.minEQLevel = this.mEqualizer.getBandLevelRange()[0];
         short s = this.mEqualizer.getBandLevelRange()[1];
-        for (final short s2 = 0; s2 < this.bands; s2 = (short) (s2 + 1)) {
+        for (short s2Loop = 0; s2Loop < this.bands; s2Loop = (short) (s2Loop + 1)) {
+            final short s2 = s2Loop;
             TextView textView2 = new TextView(getActivity());
             textView2.setLayoutParams(new ViewGroup.LayoutParams(-1, -2));
             textView2.setGravity(1);

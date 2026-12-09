@@ -57,7 +57,7 @@ public class DialogSelectAudioTranslate extends BottomSheetDialogFragment implem
         View inflate = layoutInflater.inflate(R.layout.dialog_choose_mushaf, viewGroup, false);
         Log.d(DB_GBookmarks.LOG_TAG, "СОЗДАНИЕ ФРАГМЕНТА  DIALOG MUSHAF");
         Bundle arguments = getArguments();
-        ((Button) inflate.findViewById(R.id.bt____res_0x7f090065)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.bt_ok)).setOnClickListener(this);
         this.prishol_Ot_Audio = arguments.getString(DialogMushaf.AUDIO_PREF_KEY);
         this.lvMain = (ListView) inflate.findViewById(R.id.lv_Check);
         this.lvMain.setChoiceMode(2);
@@ -92,7 +92,7 @@ public class DialogSelectAudioTranslate extends BottomSheetDialogFragment implem
         if (id == R.id.bt_cancel) {
             dismiss();
         } else {
-            if (id != R.id.bt____res_0x7f090065) {
+            if (id != R.id.bt_ok) {
                 return;
             }
             dismiss();

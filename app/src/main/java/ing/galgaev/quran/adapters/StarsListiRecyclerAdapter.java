@@ -15,7 +15,7 @@ import ing.galgaev.quran.objects.Stars_Type;
 import java.util.ArrayList;
 
 /* loaded from: classes.dex */
-public class StarsListiRecyclerAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class StarsListiRecyclerAdapter extends RecyclerView.Adapter<StarsListiRecyclerAdapter.ViewHolder> {
     MyAdapterClickListner clickPeredast;
     Context ctx;
     private ArrayList<Stars_Type> glavi;

@@ -11,6 +11,6 @@
     <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
         <Button android:typeface="sans" android:textStyle="bold" android:id="@id/bt_cancel" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Отмена" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
         <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="35.0dip" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" />
-        <Button android:typeface="sans" android:textStyle="bold" android:id="@id/bt_ок" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Выбрать" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+        <Button android:typeface="sans" android:textStyle="bold" android:id="@id/bt_ok" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Выбрать" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
     </LinearLayout>
 </LinearLayout>

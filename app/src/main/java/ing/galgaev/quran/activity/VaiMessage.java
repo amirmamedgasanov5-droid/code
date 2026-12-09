@@ -196,7 +196,7 @@ public class VaiMessage extends FragmentActivity {
             if (str != null && str.indexOf("google") == -1) {
                 VaiMessage.this.poslanie.setText(Html.fromHtml(this.textResult));
             }
-            super.onPostExecute((TextReadTask) r3);
+            super.onPostExecute(r3);
         }
     }
 }

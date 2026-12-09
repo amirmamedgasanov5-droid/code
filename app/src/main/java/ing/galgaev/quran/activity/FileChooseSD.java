@@ -21,19 +21,16 @@ public class FileChooseSD extends FragmentActivity {
     }
 
     public static String getExternalSdCardPath() {
-        String str;
         File file;
         Iterator it = Arrays.asList("external_sd", "ext_sd", "external", "extSdCard").iterator();
-        loop0: while (true) {
-            str = null;
-            while (it.hasNext()) {
-                File file2 = new File("/mnt/", (String) it.next());
-                if (file2.isDirectory() && file2.canWrite()) {
-                    str = file2.getAbsolutePath();
-                    File file3 = new File(str, "test_" + new SimpleDateFormat("ddMMyyyy_HHmmss").format(new Date()));
-                    if (file3.mkdirs()) {
-                        file3.delete();
-                    }
+        String str = null;
+        while (it.hasNext()) {
+            File file2 = new File("/mnt/", (String) it.next());
+            if (file2.isDirectory() && file2.canWrite()) {
+                str = file2.getAbsolutePath();
+                File file3 = new File(str, "test_" + new SimpleDateFormat("ddMMyyyy_HHmmss").format(new Date()));
+                if (file3.mkdirs()) {
+                    file3.delete();
                 }
             }
         }

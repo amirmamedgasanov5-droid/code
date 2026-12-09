@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import ing.galgaev.quran.R;
 
 /* loaded from: classes.dex */
-public class PapperMushafChooseRecyclerAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class PapperMushafChooseRecyclerAdapter extends RecyclerView.Adapter<PapperMushafChooseRecyclerAdapter.ViewHolder> {
     private ItemClickListener mClickListener;
     private int[] mData;
     private LayoutInflater mInflater;

@@ -542,7 +542,8 @@ public class Q_PaperPage extends FragmentActivity implements LoaderManager.Loade
         this.mViewPager.postDelayed(new Runnable() { // from class: ing.galgaev.quran.Q_PaperPage.4
             @Override // java.lang.Runnable
             public void run() {
-                ((ScrollView) Q_PaperPage.this.mViewPager.findViewById(R.id.scroll)).scrollTo(0, (int) (i * (r0.getChildAt(0).getHeight() / Q_PaperPage.this.pageAdapter.getImageHeight())));
+                ScrollView scrollView = (ScrollView) Q_PaperPage.this.mViewPager.findViewById(R.id.scroll);
+                scrollView.scrollTo(0, (int) (i * (scrollView.getChildAt(0).getHeight() / Q_PaperPage.this.pageAdapter.getImageHeight())));
             }
         }, 100L);
     }

@@ -12,6 +12,10 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
@@ -71,6 +75,87 @@ public class DownloadInetFile extends AsyncTask<String, Long, Integer> {
         return Integer.valueOf(newZapros(strArr));
     }
 
+
+    private Integer okHttp(String str) {
+        return Integer.valueOf(download(str));
+    }
+
+    private int newZapros(String... strArr) {
+        return download(strArr[0]);
+    }
+
+    /** Скачивает файл (с докачкой битого) и возвращает HTTP-код ответа. */
+    private int download(String str) {
+        HttpURLConnection httpURLConnection = null;
+        try {
+            File file = new File(this.pathToFile);
+            File parentFile = file.getParentFile();
+            if (parentFile != null && !parentFile.exists()) {
+                parentFile.mkdirs();
+            }
+            long j = this.isBrokenFile.booleanValue() ? this.currentFileSize : 0L;
+            httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+            httpURLConnection.setConnectTimeout(15000);
+            httpURLConnection.setReadTimeout(20000);
+            if (j > 0) {
+                httpURLConnection.setRequestProperty("Range", "bytes=" + j + "-");
+            }
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode != 200 && responseCode != 206) {
+                return responseCode;
+            }
+            boolean z = responseCode == 206;
+            long contentLength = httpURLConnection.getContentLength();
+            long j2 = z ? j : 0L;
+            if (contentLength > 0) {
+                contentLength += j2;
+            }
+            InputStream inputStream = httpURLConnection.getInputStream();
+            FileOutputStream fileOutputStream = new FileOutputStream(file, z);
+            try {
+                byte[] bArr = new byte[8192];
+                long j3 = -1;
+                while (true) {
+                    int read = inputStream.read(bArr);
+                    if (read == -1) {
+                        break;
+                    }
+                    if (isCancelled()) {
+                        return -1;
+                    }
+                    fileOutputStream.write(bArr, 0, read);
+                    j2 += read;
+                    if (contentLength > 0) {
+                        long j4 = (j2 * 100) / contentLength;
+                        if (j4 != j3) {
+                            publishProgress(Long.valueOf(j4));
+                            j3 = j4;
+                        }
+                    }
+                }
+                fileOutputStream.flush();
+                fileOutputStream.close();
+                inputStream.close();
+                if (!isFileSizeNormally(contentLength, j2)) {
+                    return -1;
+                }
+                if (this.pathToFile.endsWith(".zip")) {
+                    unZip(this.pathToFile);
+                }
+                return responseCode;
+            } finally {
+                fileOutputStream.close();
+                inputStream.close();
+            }
+        } catch (IOException e) {
+            Log.d("myLogs", "Ошибка загрузки: " + e.getMessage());
+            return -1;
+        } finally {
+            if (httpURLConnection != null) {
+                httpURLConnection.disconnect();
+            }
+        }
+    }
 
     private boolean isFileSizeNormally(long j, long j2) {
         if ((!this.isDB.booleanValue()) & (j > 0)) {
@@ -142,9 +227,10 @@ public class DownloadInetFile extends AsyncTask<String, Long, Integer> {
                 byte[] bArr = new byte[1024];
                 while (true) {
                     int read = zipInputStream.read(bArr, 0, 1024);
-                    if (read >= 0) {
-                        bufferedOutputStream.write(bArr, 0, read);
+                    if (read < 0) {
+                        break;
                     }
+                    bufferedOutputStream.write(bArr, 0, read);
                 }
                 zipInputStream.closeEntry();
                 bufferedOutputStream.close();
@@ -156,7 +242,9 @@ public class DownloadInetFile extends AsyncTask<String, Long, Integer> {
             if (this.isComeFromActivity.booleanValue()) {
                 return;
             }
-            ((Quran_Audio_Service) this.ctx).playNOW();
+            if (this.ctx instanceof Quran_Audio_Service) {
+                ((Quran_Audio_Service) this.ctx).playNOW();
+            }
         } catch (Exception e) {
             Log.d("Decompress", "unzip " + e.getMessage());
         }

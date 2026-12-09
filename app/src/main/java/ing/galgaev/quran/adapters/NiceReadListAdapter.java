@@ -15,7 +15,7 @@ import ing.galgaev.quran.menu.MenuF_Fonts;
 import ing.galgaev.quran.saview.VaiToast;
 
 /* loaded from: classes.dex */
-public class NiceReadListAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class NiceReadListAdapter extends RecyclerView.Adapter<NiceReadListAdapter.ViewHolder> {
     MyAdapterClickListner clickPeredast;
     Context ctx;
     private String[] glavi;

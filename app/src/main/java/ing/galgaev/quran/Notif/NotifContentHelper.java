@@ -19,7 +19,8 @@ public class NotifContentHelper {
 
     private static String getQuranRes(Context context) {
         int[] intArray = context.getResources().getIntArray(R.array.kol_ayatov);
-        return (getRandomInt(113) + 1) + "," + getRandomInt(intArray[r0 - 1] - 1);
+        int suraNumber = getRandomInt(113) + 1;
+        return suraNumber + "," + getRandomInt(intArray[suraNumber - 1] - 1);
     }
 
     public static int[] getRandomQuranNums(Context context) {

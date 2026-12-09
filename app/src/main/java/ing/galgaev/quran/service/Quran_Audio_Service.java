@@ -43,7 +43,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.media.MediaBrowserServiceCompat;
-import androidx.media.app.NotificationCompat;
 import androidx.media.session.MediaButtonReceiver;
 import ing.galgaev.quran.MyApp;
 import ing.galgaev.quran.Q_ListMiX;
@@ -1531,6 +1530,33 @@ public class Quran_Audio_Service extends MediaBrowserServiceCompat implements Sh
             this.taskDownloading = downloadInetFile;
         }
 
+        @Override // java.util.TimerTask, java.lang.Runnable
+        public void run() {
+            if (this.taskDownloading == null || this.taskDownloading.getStatus() != android.os.AsyncTask.Status.FINISHED) {
+                return;
+            }
+            cancel();
+            int i = -1;
+            try {
+                i = this.taskDownloading.get().intValue();
+            } catch (Exception unused) {
+            }
+            final int i2 = i;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+                @Override // java.lang.Runnable
+                public void run() {
+                    Quran_Audio_Service.this.timerDownloadKill();
+                    if (i2 == 200 || i2 == 206) {
+                        Quran_Audio_Service.this.playNOW();
+                    } else if (i2 == 404) {
+                        Quran_Audio_Service.this.showToast("Такого Аята(данного чтеца) нет на сервере");
+                    } else {
+                        Quran_Audio_Service.this.showToast("Не удалось загрузить файл");
+                    }
+                }
+            });
+        }
+
     }
 
     private boolean fileExist(int i) {
@@ -2135,6 +2161,30 @@ public class Quran_Audio_Service extends MediaBrowserServiceCompat implements Sh
         return URL_EVERYAYA_INK + make_mp3_adress(i, i2);
     }
 
+    private void setNewFxReverValue(float f, String str) {
+        MediaPlayer mediaPlayer = this.bez_interval ? this.mediaPlayerQURAN : this.mediaPlayer;
+        if (DialogSoundFX.FX_AUX_FX_LEVEL.equals(str)) {
+            this.rvbFx_level = f;
+            if (mediaPlayer != null && this.eReverbALL != null) {
+                mediaPlayer.setAuxEffectSendLevel(f);
+            }
+        } else if (DialogSoundFX.FX_ROOM.equals(str)) {
+            this.rvbFx_Room = (int) f;
+            EnvironmentalReverb environmentalReverb = this.eReverbALL;
+            if (environmentalReverb != null) {
+                environmentalReverb.setRoomLevel((short) f);
+            }
+        }
+    }
+
+    private void setNewFxVirtValue(String str) {
+        int i = this.sPref.getInt(str, DialogSoundFX.VRTL_DEF_VALUES[0]);
+        Virtualizer virtualizer = str.equals(DialogSoundFX.FX_VIRTUALIZER_STRENGTH_QURAN) ? this.virtualizerQuran : str.equals(DialogSoundFX.FX_VIRTUALIZER_STRENGTH_TRANSLATE) ? this.rusVirtualizer : str.equals(DialogSoundFX.FX_VIRTUALIZER_STRENGTH_TAFSIR) ? this.tafVirtualizer : null;
+        if (virtualizer != null) {
+            virtualizer.setStrength((short) i);
+        }
+    }
+
     private void setVirtualizationFX(String str) {
         char c;
         int hashCode = str.hashCode();
@@ -2439,13 +2489,17 @@ public class Quran_Audio_Service extends MediaBrowserServiceCompat implements Sh
                 } while (Quran_Audio_Service.this.getAyaCurrentPos() < Quran_Audio_Service.this.getDurationAya() - 2000);
                 if (Quran_Audio_Service.this.bez_interval) {
                     environmentalReverb.setEnabled(true);
-                    while (Quran_Audio_Service.this.rever < 0) {
+                    try {
+                        while (Quran_Audio_Service.this.rever < 0) {
                         Quran_Audio_Service.this.rever += 1000;
                         if (environmentalReverb != null) {
                             environmentalReverb.setReverbLevel((short) Quran_Audio_Service.this.rever);
                         }
                         Log.d("myLogs", "Ревербация " + Quran_Audio_Service.this.rever);
                         TimeUnit.MILLISECONDS.sleep(200L);
+                        }
+                    } catch (InterruptedException e4) {
+                        e4.printStackTrace();
                     }
                 }
             }
@@ -2755,7 +2809,7 @@ public class Quran_Audio_Service extends MediaBrowserServiceCompat implements Sh
                     this.mNotificationManager.createNotificationChannel(notificationChannel);
                 }
                 this.mNotificationBuilder = new NotificationCompat.Builder(this.appContext, CHANEL_ID);
-                this.mNotificationBuilder.setSmallIcon(R.drawable.ic_stat_icon_notif).setColor(this.mNotificationColor).setOngoing(true).setContentTitle(getString(R.string.app_name)).setContentIntent(this.pi).setVisibility(1).addAction(R.drawable.ic_player_notif_back, "Назад", this.previousIntent).addAction(R.drawable.ic_player_notif_pause, "Пауза", this.pause_play_Intent).addAction(R.drawable.ic_player_notif_next, "Вперед", this.nextIntent).addAction(R.drawable.ic_player_notif_stop, "стоп", this.stopIntent).setShowWhen(false).setWhen(0L).setLargeIcon(this.mNotificationIcon).setStyle(new NotificationCompat.MediaStyle().setShowActionsInCompactView(0, 1, 2, 3).setMediaSession(this.mMediaSessionCompat.getSessionToken()));
+                this.mNotificationBuilder.setSmallIcon(R.drawable.ic_stat_icon_notif).setColor(this.mNotificationColor).setOngoing(true).setContentTitle(getString(R.string.app_name)).setContentIntent(this.pi).setVisibility(1).addAction(R.drawable.ic_player_notif_back, "Назад", this.previousIntent).addAction(R.drawable.ic_player_notif_pause, "Пауза", this.pause_play_Intent).addAction(R.drawable.ic_player_notif_next, "Вперед", this.nextIntent).addAction(R.drawable.ic_player_notif_stop, "стоп", this.stopIntent).setShowWhen(false).setWhen(0L).setLargeIcon(this.mNotificationIcon).setStyle(new androidx.media.app.NotificationCompat.MediaStyle().setShowActionsInCompactView(0, 1, 2, 3).setMediaSession(this.mMediaSessionCompat.getSessionToken()));
             }
             this.mNotificationBuilder.setTicker("Хвала Аллаху");
             this.mNotificationBuilder.setContentText("Хвала Аллаху");
@@ -2766,7 +2820,7 @@ public class Quran_Audio_Service extends MediaBrowserServiceCompat implements Sh
                     notificationChannel2.enableVibration(false);
                     this.mNotificationManager.createNotificationChannel(notificationChannel2);
                 }
-                this.mPausedNotificationBuilder.setSmallIcon(R.drawable.ic_stat_icon_notif).setColor(this.mNotificationColor).setOngoing(true).setContentTitle(getString(R.string.app_name)).setContentIntent(this.pi).setVisibility(1).addAction(R.drawable.ic_player_notif_settings, Panel_Construction.SETTINGS, this.settingsIntent).addAction(R.drawable.ic_player_notif_play, getString(R.string.play), this.pause_play_Intent).addAction(R.drawable.ic_player_notif_stop, "стоп", this.stopIntent).setShowWhen(false).setWhen(0L).setLargeIcon(this.mNotificationIcon).setStyle(new NotificationCompat.MediaStyle().setShowActionsInCompactView(0, 1, 2).setMediaSession(this.mMediaSessionCompat.getSessionToken()));
+                this.mPausedNotificationBuilder.setSmallIcon(R.drawable.ic_stat_icon_notif).setColor(this.mNotificationColor).setOngoing(true).setContentTitle(getString(R.string.app_name)).setContentIntent(this.pi).setVisibility(1).addAction(R.drawable.ic_player_notif_settings, Panel_Construction.SETTINGS, this.settingsIntent).addAction(R.drawable.ic_player_notif_play, getString(R.string.play), this.pause_play_Intent).addAction(R.drawable.ic_player_notif_stop, "стоп", this.stopIntent).setShowWhen(false).setWhen(0L).setLargeIcon(this.mNotificationIcon).setStyle(new androidx.media.app.NotificationCompat.MediaStyle().setShowActionsInCompactView(0, 1, 2).setMediaSession(this.mMediaSessionCompat.getSessionToken()));
             }
             this.mPausedNotificationBuilder.setTicker("Хвала Аллаху");
             this.mPausedNotificationBuilder.setContentText("Хвала Аллаху");

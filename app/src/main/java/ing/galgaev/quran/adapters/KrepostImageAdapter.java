@@ -53,7 +53,7 @@ public class KrepostImageAdapter extends BaseAdapter {
             viewHolder = (ViewHolder) view.getTag();
         }
         viewHolder.imageView.setImageResource(PIC_TITLES[(i * 2) + 1]);
-        viewHolder.textView.setText(Html.fromHtml(this.glaviShort[PIC_TITLES[r5] - 1]));
+        viewHolder.textView.setText(Html.fromHtml(this.glaviShort[PIC_TITLES[i * 2] - 1]));
         return view2;
     }
 

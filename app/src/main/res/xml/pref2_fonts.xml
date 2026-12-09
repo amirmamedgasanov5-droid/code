@@ -11,7 +11,7 @@
     <PreferenceCategory />
     <PreferenceCategory />
     <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/Perevod">
-        <ListPreference android:entries="@array/fonts_names_сyrillic" android:title="@string/ChooseFont_title" android:key="ChooseFont_Perevod" android:summary="@string/ChooseFont_summary" android:defaultValue="" android:entryValues="@array/fonts_values_ru" />
+        <ListPreference android:entries="@array/fonts_names_cyrillic" android:title="@string/ChooseFont_title" android:key="ChooseFont_Perevod" android:summary="@string/ChooseFont_summary" android:defaultValue="" android:entryValues="@array/fonts_values_ru" />
         <SwitchPreference android:title="@string/Perevod" android:key="PerevodCentreBOOLEAN" android:summary="@string/textCentre" android:defaultValue="false" android:switchTextOn="@string/yes" android:switchTextOff="@string/no" />
         <com.robobunny.SeekBarPreference android:max="50" android:key="sizeFont_Perevod" android:defaultValue="16" robobunny:min="10" robobunny:unitsLeft="смысловой перевод  - " robobunny:unitsRight="  размер" />
         <com.robobunny.SeekBarPreference android:max="25" android:key="sizeInterval_Perevod" android:defaultValue="10" robobunny:min="5" robobunny:unitsLeft="межстрочный интервал - " robobunny:unitsRight="" />
@@ -19,7 +19,7 @@
     <PreferenceCategory />
     <PreferenceCategory />
     <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/Tafsir">
-        <ListPreference android:entries="@array/fonts_names_сyrillic" android:title="@string/ChooseFont_title" android:key="ChooseFont_Tafsir" android:summary="@string/ChooseFont_summary" android:defaultValue="" android:entryValues="@array/fonts_values_ru" />
+        <ListPreference android:entries="@array/fonts_names_cyrillic" android:title="@string/ChooseFont_title" android:key="ChooseFont_Tafsir" android:summary="@string/ChooseFont_summary" android:defaultValue="" android:entryValues="@array/fonts_values_ru" />
         <SwitchPreference android:title="@string/Tafsir" android:key="TransCentreBOOLEAN" android:summary="@string/textCentre" android:defaultValue="false" android:switchTextOn="@string/yes" android:switchTextOff="@string/no" />
         <com.robobunny.SeekBarPreference android:max="50" android:key="sizeFont_Trans" android:defaultValue="17" robobunny:min="10" robobunny:unitsLeft="толкование  - " robobunny:unitsRight="  размер" />
         <com.robobunny.SeekBarPreference android:max="25" android:key="sizeInterval_Trans" android:defaultValue="10" robobunny:min="5" robobunny:unitsLeft="межстрочный интервал - " robobunny:unitsRight="" />

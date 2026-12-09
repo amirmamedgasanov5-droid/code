@@ -67,7 +67,7 @@ public class DialogDuaEditTextPart extends DialogFragment implements View.OnClic
         } else {
             button.setVisibility(8);
         }
-        Button button2 = (Button) inflate.findViewById(R.id.bt____res_0x7f090065);
+        Button button2 = (Button) inflate.findViewById(R.id.bt_ok);
         Button button3 = (Button) inflate.findViewById(R.id.bt_cancel);
         button2.setOnClickListener(this);
         button3.setOnClickListener(this);
@@ -86,7 +86,7 @@ public class DialogDuaEditTextPart extends DialogFragment implements View.OnClic
             getTargetFragment().onActivityResult(this.textVer, 0, intent);
             dismiss();
         } else {
-            if (id != R.id.bt____res_0x7f090065) {
+            if (id != R.id.bt_ok) {
                 return;
             }
             intent.putExtra(TXT_CONT_KEY, this.etText.getText().toString());

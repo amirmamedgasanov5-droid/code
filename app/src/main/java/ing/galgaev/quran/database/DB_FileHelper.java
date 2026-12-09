@@ -43,7 +43,7 @@ public class DB_FileHelper {
         SQLiteDatabase sQLiteDatabase = null;
         try {
             sQLiteDatabase = SQLiteDatabase.openDatabase(str, null, 1);
-        } catch (SQLiteCantOpenDatabaseException | SQLiteException unused) {
+        } catch (SQLiteException unused) {
         }
         if (sQLiteDatabase != null) {
             sQLiteDatabase.close();
@@ -109,9 +109,10 @@ public class DB_FileHelper {
                 byte[] bArr = new byte[1024];
                 while (true) {
                     int read = zipInputStream.read(bArr, 0, 1024);
-                    if (read >= 0) {
-                        bufferedOutputStream.write(bArr, 0, read);
+                    if (read < 0) {
+                        break;
                     }
+                    bufferedOutputStream.write(bArr, 0, read);
                 }
                 zipInputStream.closeEntry();
                 bufferedOutputStream.close();

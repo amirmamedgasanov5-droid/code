@@ -54,7 +54,7 @@ public class DialogChooseRange extends BottomSheetDialogFragment implements View
         getDialog().setTitle("Выберите диапазон");
         View inflate = layoutInflater.inflate(R.layout.quran_zubri_range, viewGroup, false);
         this.sPref = PreferenceManager.getDefaultSharedPreferences(getActivity());
-        Button button = (Button) inflate.findViewById(R.id.bt____res_0x7f090065);
+        Button button = (Button) inflate.findViewById(R.id.bt_ok);
         Button button2 = (Button) inflate.findViewById(R.id.bt_cancel);
         this.etBegin = (EditText) inflate.findViewById(R.id.et_start);
         this.etEnd = (EditText) inflate.findViewById(R.id.et_end);
@@ -146,7 +146,7 @@ public class DialogChooseRange extends BottomSheetDialogFragment implements View
         if (id == R.id.bt_cancel) {
             dismiss();
         } else {
-            if (id != R.id.bt____res_0x7f090065) {
+            if (id != R.id.bt_ok) {
                 return;
             }
             returnRangeToActivity();

@@ -13,7 +13,7 @@ import ing.galgaev.quran.intrface.MyAdapterClickListner;
 import ing.galgaev.quran.menu.MenuF_Fonts;
 
 /* loaded from: classes.dex */
-public class CommonListGlaviRecyclerAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class CommonListGlaviRecyclerAdapter extends RecyclerView.Adapter<CommonListGlaviRecyclerAdapter.ViewHolder> {
     MyAdapterClickListner clickPeredast;
     Context ctx;
     private String[] glavi;

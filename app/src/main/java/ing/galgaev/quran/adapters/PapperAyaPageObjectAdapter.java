@@ -260,23 +260,17 @@ public class PapperAyaPageObjectAdapter extends PagerAdapter {
     }
 
     public static Bitmap decodeSampledBitmapFromResource(String str, int i, int i2) {
-        Bitmap bitmap;
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inJustDecodeBounds = true;
         options.inPreferredConfig = Bitmap.Config.ARGB_8888;
         options.inMutable = true;
+        Bitmap bitmap = null;
         try {
             bitmap = BitmapFactory.decodeStream(new FileInputStream(str), null, options);
-        } catch (FileNotFoundException e) {
-            e = e;
-            bitmap = null;
-        }
-        try {
             options.inSampleSize = calculateInSampleSize(options, i, i2);
             options.inJustDecodeBounds = false;
             return BitmapFactory.decodeStream(new FileInputStream(str), null, options);
-        } catch (FileNotFoundException e2) {
-            e = e2;
+        } catch (FileNotFoundException e) {
             e.printStackTrace();
             return bitmap;
         }

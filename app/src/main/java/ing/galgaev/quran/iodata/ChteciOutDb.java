@@ -151,21 +151,16 @@ public class ChteciOutDb {
             Collections.sort(arrayList, new Comparator<JSONObject>() { // from class: ing.galgaev.quran.iodata.ChteciOutDb.1
                 @Override // java.util.Comparator
                 public int compare(JSONObject jSONObject, JSONObject jSONObject2) {
-                    int i2;
+                    int i2 = 0;
                     try {
-                        int compareTo = Integer.valueOf(((Integer) jSONObject.get("surah")).intValue()).compareTo(Integer.valueOf(((Integer) jSONObject2.get("surah")).intValue()));
-                        if (compareTo != 0) {
-                            return compareTo;
-                        }
-                        try {
-                            return Integer.valueOf(((Integer) jSONObject.get("ayah")).intValue()).compareTo(Integer.valueOf(((Integer) jSONObject2.get("ayah")).intValue()));
-                        } catch (JSONException unused) {
-                            i2 = compareTo;
-                            Log.d(DB_GBookmarks.LOG_TAG, "ошибка fff");
+                        i2 = Integer.valueOf(((Integer) jSONObject.get("surah")).intValue()).compareTo(Integer.valueOf(((Integer) jSONObject2.get("surah")).intValue()));
+                        if (i2 != 0) {
                             return i2;
                         }
-                    } catch (JSONException unused2) {
-                        i2 = 0;
+                        return Integer.valueOf(((Integer) jSONObject.get("ayah")).intValue()).compareTo(Integer.valueOf(((Integer) jSONObject2.get("ayah")).intValue()));
+                    } catch (JSONException unused) {
+                        Log.d(DB_GBookmarks.LOG_TAG, "ошибка fff");
+                        return i2;
                     }
                 }
             });

@@ -20,12 +20,12 @@ public class FABScrollAwareBehavior extends FloatingActionButton.Behavior {
 
     @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, View view, View view2, int i) {
-        return i == 2 || super.onStartNestedScroll(coordinatorLayout, (CoordinatorLayout) floatingActionButton, view, view2, i);
+        return i == 2 || super.onStartNestedScroll(coordinatorLayout, floatingActionButton, view, view2, i);
     }
 
     @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public void onNestedScroll(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(coordinatorLayout, (CoordinatorLayout) floatingActionButton, view, i, i2, i3, i4);
+        super.onNestedScroll(coordinatorLayout, floatingActionButton, view, i, i2, i3, i4);
         if (i2 > 0 && !this.mIsAnimatingOut && floatingActionButton.getVisibility() == 0) {
             animateOut(floatingActionButton);
         } else {

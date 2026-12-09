@@ -234631,7 +234631,7 @@
         <item>تغيير الخط 10</item>
         <item>تغيير الخط 11</item>
     </string-array>
-    <string-array name="fonts_names_сyrillic">
+    <string-array name="fonts_names_cyrillic">
         <item>По умолчанию</item>
         <item>Шрифт 1</item>
         <item>Шрифт 2</item>

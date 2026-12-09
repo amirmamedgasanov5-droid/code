@@ -143,31 +143,18 @@ public class DB_Local_Timings {
                 sb.append(" AND kalyama = ");
                 sb.append(split[2]);
                 int i = -1;
-                Cursor cursor = null;
+                Cursor query = this.mDB.query("kalyama", this.columns, this.selection.toString(), null, null, null, null);
                 try {
-                    Cursor query = this.mDB.query("kalyama", this.columns, this.selection.toString(), null, null, null, null);
-                    if (query != null) {
-                        try {
-                            if (query.moveToFirst()) {
-                                i = query.getInt(0);
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            cursor = query;
-                            if (cursor != null) {
-                                cursor.close();
-                            }
-                            throw th;
-                        }
+                    if (query != null && query.moveToFirst()) {
+                        i = query.getInt(0);
                     }
+                } finally {
                     if (query != null) {
                         query.close();
                     }
-                    Log.d(DB_GBookmarks.LOG_TAG, "-!!!- id row  = " + i);
-                    this.mDB.update(DB_TABLE_RU, contentValues, "tag_id = " + i, null);
-                } catch (Throwable th2) {
-                    th = th2;
                 }
+                Log.d(DB_GBookmarks.LOG_TAG, "-!!!- id row  = " + i);
+                this.mDB.update(DB_TABLE_RU, contentValues, "tag_id = " + i, null);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -181,7 +168,6 @@ public class DB_Local_Timings {
     }
 
     public void updateFromDB_DataInWordsTable() {
-        Cursor cursor;
         update();
         Cursor dB_StructureAcademyApp = new DB_Local_Text(this.ctx).setDB_StructureAcademyApp("quran_words_ing.db");
         if (dB_StructureAcademyApp.moveToFirst()) {
@@ -197,47 +183,30 @@ public class DB_Local_Timings {
                 sb.append(" AND kalyama = ");
                 sb.append(dB_StructureAcademyApp.getInt(2));
                 int i2 = -1;
+                Cursor cursor = this.mDB.query("kalyama", this.columns, this.selection.toString(), null, null, null, null);
                 try {
-                    cursor = this.mDB.query("kalyama", this.columns, this.selection.toString(), null, null, null, null);
-                    if (cursor != null) {
-                        try {
-                            if (cursor.moveToFirst()) {
-                                i2 = cursor.getInt(0);
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            if (cursor != null) {
-                                cursor.close();
-                            }
-                            throw th;
-                        }
+                    if (cursor != null && cursor.moveToFirst()) {
+                        i2 = cursor.getInt(0);
                     }
                     ContentValues contentValues = new ContentValues();
                     contentValues.put("tag_id", Integer.valueOf(i2));
                     contentValues.put(COLUMN_ENG, dB_StructureAcademyApp.getString(3));
                     this.mDB.insert(DB_TABLE_ENG, null, contentValues);
+                } finally {
                     if (cursor != null) {
                         cursor.close();
                     }
-                    if (i > 1000) {
-                        Log.d(DB_GBookmarks.LOG_TAG, "-!!!- save text  = " + dB_StructureAcademyApp.getString(3));
-                        Log.d(DB_GBookmarks.LOG_TAG, "-!!!- id row  = " + i2);
-                        i = 0;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    cursor = null;
+                }
+                if (i > 1000) {
+                    Log.d(DB_GBookmarks.LOG_TAG, "-!!!- save text  = " + dB_StructureAcademyApp.getString(3));
+                    Log.d(DB_GBookmarks.LOG_TAG, "-!!!- id row  = " + i2);
+                    i = 0;
                 }
             } while (dB_StructureAcademyApp.moveToNext());
         }
         dB_StructureAcademyApp.close();
         endWrite();
         Log.d(DB_GBookmarks.LOG_TAG, "-!!!- Запись Базы Окончена окончена ");
-        try {
-            copyDB_AfterUpdate();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     public void copyDB_AfterUpdate() throws IOException {

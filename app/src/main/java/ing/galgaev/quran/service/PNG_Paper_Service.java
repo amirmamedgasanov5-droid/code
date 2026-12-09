@@ -185,6 +185,52 @@ public class PNG_Paper_Service extends Service {
             }
         }
 
+        /** Скачивает одну страницу мусхафа, если её ещё нет на устройстве. */
+        private void newZapros() {
+            File target = new File(PNG_Paper_Service.this.vaiFolder + PNG_Paper_Service.makeFileName(this.indxPotok));
+            if (target.exists() && target.length() > 0) {
+                PNG_Paper_Service.this.oneFileReady();
+                return;
+            }
+            File part = new File(target.getPath() + ".part");
+            java.net.HttpURLConnection connection = null;
+            try {
+                connection = (java.net.HttpURLConnection) new java.net.URL(PNG_Paper_Service.makeUrlDownload(PNG_Paper_Service.this.mushaf_ver, this.indxPotok)).openConnection();
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(20000);
+                if (connection.getResponseCode() != 200) {
+                    return;
+                }
+                java.io.InputStream in = connection.getInputStream();
+                java.io.FileOutputStream out = new java.io.FileOutputStream(part);
+                try {
+                    byte[] buffer = new byte[8192];
+                    while (true) {
+                        int read = in.read(buffer);
+                        if (read == -1) {
+                            break;
+                        }
+                        if (PNG_Paper_Service.this.isCancelExecutor) {
+                            return;
+                        }
+                        out.write(buffer, 0, read);
+                    }
+                } finally {
+                    out.close();
+                    in.close();
+                }
+                if (part.renameTo(target)) {
+                    PNG_Paper_Service.this.oneFileReady();
+                }
+            } catch (java.io.IOException e) {
+                Log.d(PNG_Paper_Service.this.LOG_TAG, "Страница " + this.indxPotok + ": " + e.getMessage());
+            } finally {
+                if (connection != null) {
+                    connection.disconnect();
+                }
+            }
+        }
+
     }
 
     public void oneFileReady() {

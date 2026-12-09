@@ -16,7 +16,7 @@ import ing.galgaev.quran.activity.Hadis_Zubri_Activity;
 import ing.galgaev.quran.menu.MenuF_Fonts;
 
 /* loaded from: classes.dex */
-public class HadisGlaviEffAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class HadisGlaviEffAdapter extends RecyclerView.Adapter<HadisGlaviEffAdapter.ViewHolder> {
     Context ctx;
     private String[] glavi;
     private int mBackground;

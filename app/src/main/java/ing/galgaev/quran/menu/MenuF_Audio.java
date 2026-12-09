@@ -100,7 +100,8 @@ public class MenuF_Audio extends PreferenceFragment {
         ((CheckBoxPreference) getPreferenceManager().findPreference("PWR_Player_ON")).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() { // from class: ing.galgaev.quran.menu.MenuF_Audio.2
             @Override // android.preference.Preference.OnPreferenceClickListener
             public boolean onPreferenceClick(Preference preference) {
-                MenuF_Audio.this.getActivity().getSharedPreferences("pref_Quran_Zubri", 0).edit().putBoolean("PWR_Player_ON", !r4.getBoolean("PWR_Player_ON", true)).apply();
+                android.content.SharedPreferences zubriPrefs = MenuF_Audio.this.getActivity().getSharedPreferences("pref_Quran_Zubri", 0);
+                zubriPrefs.edit().putBoolean("PWR_Player_ON", !zubriPrefs.getBoolean("PWR_Player_ON", true)).apply();
                 return true;
             }
         });

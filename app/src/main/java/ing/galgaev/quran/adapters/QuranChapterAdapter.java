@@ -19,7 +19,7 @@ import ing.galgaev.quran.menu.MenuF_Fonts;
 import ing.galgaev.quran.objects.QuranSort_Objs;
 
 /* loaded from: classes.dex */
-public class QuranChapterAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class QuranChapterAdapter extends RecyclerView.Adapter<QuranChapterAdapter.ViewHolder> {
     MyAdapterClickListner clickPeredast;
     Context ctx;
     final BitmapFactory.Options options = new BitmapFactory.Options();

@@ -336,7 +336,7 @@ public class PlayQuran_Zubri implements SeekBar.OnSeekBarChangeListener, Downloa
             @Override // java.lang.Runnable
             public void run() {
                 PlayQuran_Zubri.this.setGreyBackAllListItems();
-                PlayQuran_Zubri.this.coloringListItem(r0.posAya - 1);
+                PlayQuran_Zubri.this.coloringListItem(PlayQuran_Zubri.this.posAya - 1);
             }
         };
         this.onPlayPauseClickListener = new View.OnClickListener() { // from class: ing.galgaev.quran.common.PlayQuran_Zubri.21
@@ -556,7 +556,7 @@ public class PlayQuran_Zubri implements SeekBar.OnSeekBarChangeListener, Downloa
             @Override // java.lang.Runnable
             public void run() {
                 PlayQuran_Zubri.this.setGreyBackAllListItems();
-                PlayQuran_Zubri.this.coloringListItem(r0.posAya - 1);
+                PlayQuran_Zubri.this.coloringListItem(PlayQuran_Zubri.this.posAya - 1);
             }
         };
         this.onPlayPauseClickListener = new View.OnClickListener() { // from class: ing.galgaev.quran.common.PlayQuran_Zubri.21
@@ -988,8 +988,9 @@ public class PlayQuran_Zubri implements SeekBar.OnSeekBarChangeListener, Downloa
         playAYA_superPWR(i, i2);
     }
 
-    protected void playAYA_superPWR(int i, final int i2) {
+    protected void playAYA_superPWR(int i, int i2) {
         int size;
+        final int ayaNumber = i2;
         this.posAya = i2;
         if (this.isZakladkiPlay) {
             int[] oneZakladkaNums = getOneZakladkaNums(this.posAya);
@@ -1026,13 +1027,13 @@ public class PlayQuran_Zubri implements SeekBar.OnSeekBarChangeListener, Downloa
             public void run() {
                 Log.d(DB_GBookmarks.LOG_TAG, "1111 PLAY Длинна  - " + PlayQuran_Zubri.this.getDuration() + " dur field " + PlayQuran_Zubri.this.prDurationSeconds);
                 PlayQuran_Zubri.this.seekBarStart();
-                PlayQuran_Zubri.this.adapter.setPlayingAyaNow(i2);
-                PlayQuran_Zubri.this.coloringListItem(i2 + (-1));
+                PlayQuran_Zubri.this.adapter.setPlayingAyaNow(ayaNumber);
+                PlayQuran_Zubri.this.coloringListItem(ayaNumber + (-1));
                 PlayQuran_Zubri playQuran_Zubri = PlayQuran_Zubri.this;
                 playQuran_Zubri.lastWords = playQuran_Zubri.words;
                 PlayQuran_Zubri.this.statePlay();
                 if (PlayQuran_Zubri.this.iSledovatZaChtec) {
-                    PlayQuran_Zubri.this.scrolLV(r0.posAya - 1);
+                    PlayQuran_Zubri.this.scrolLV(PlayQuran_Zubri.this.posAya - 1);
                 }
             }
         });
@@ -1417,6 +1418,7 @@ public class PlayQuran_Zubri implements SeekBar.OnSeekBarChangeListener, Downloa
 
     private void uvelichitCounter(int i) {
         int counter = this.quranCounterArray.get(i).getCounter();
+        int r2 = counter;
         if (counter < 99999) {
             int i2 = counter + this.counterQuantity;
             r2 = ((i2 < 99999 ? 1 : 0) & (i2 > 100 ? 1 : 0)) != 0 ? this.counterQuantity : i2;
@@ -1427,6 +1429,7 @@ public class PlayQuran_Zubri implements SeekBar.OnSeekBarChangeListener, Downloa
 
     private void uvelichitRecycleCounter(int i) {
         int counter = this.quranRecycleCounterArray.get(i).getCounter();
+        int r2 = counter;
         if (counter < 99999) {
             int i2 = counter + this.counterQuantity;
             r2 = ((i2 < 99999 ? 1 : 0) & (i2 > 100 ? 1 : 0)) != 0 ? this.counterQuantity : i2;

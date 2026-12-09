@@ -186,6 +186,74 @@ public class KrepostAddDuaAdapter extends RecyclerView.Adapter<RecyclerView.View
         DialogDuaAddingOne.newInstance(modelDua).show(((AppCompatActivity) this.ctx).getSupportFragmentManager(), "DialogDuaAddingOne");
     }
 
+    /** Добавляет дуа в список в порядке даты; при необходимости вставляет заголовок раздела. */
+    public void addDua(ModelDua modelDua, boolean z) {
+        int i = -1;
+        ModelDuaSeparator modelDuaSeparator = null;
+        for (int i2 = 0; i2 < getItemCount(); i2++) {
+            if (getItem(i2).isDua() && modelDua.getDate() < ((ModelDua) getItem(i2)).getDate()) {
+                i = i2;
+                break;
+            }
+        }
+        if (modelDua.getDate() != 0) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(modelDua.getDate());
+            Calendar calendar2 = Calendar.getInstance();
+            int i3 = (calendar.get(1) * 1000) + calendar.get(6);
+            int i4 = (calendar2.get(1) * 1000) + calendar2.get(6);
+            if (i3 < i4) {
+                modelDua.setDateStatus(ModelDuaSeparator.TYPE_OVERDUE);
+                if (!this.containsSeparatorOverdue) {
+                    this.containsSeparatorOverdue = true;
+                    modelDuaSeparator = new ModelDuaSeparator(ModelDuaSeparator.TYPE_OVERDUE);
+                }
+            } else if (i3 == i4) {
+                modelDua.setDateStatus(ModelDuaSeparator.TYPE_TODAY);
+                if (!this.containsSeparatorToday) {
+                    this.containsSeparatorToday = true;
+                    modelDuaSeparator = new ModelDuaSeparator(ModelDuaSeparator.TYPE_TODAY);
+                }
+            } else if (i3 == i4 + 1) {
+                modelDua.setDateStatus(ModelDuaSeparator.TYPE_TOMORROW);
+                if (!this.containsSeparatorTomorrow) {
+                    this.containsSeparatorTomorrow = true;
+                    modelDuaSeparator = new ModelDuaSeparator(ModelDuaSeparator.TYPE_TOMORROW);
+                }
+            } else {
+                modelDua.setDateStatus(ModelDuaSeparator.TYPE_FUTURE);
+                if (!this.containsSeparatorFuture) {
+                    this.containsSeparatorFuture = true;
+                    modelDuaSeparator = new ModelDuaSeparator(ModelDuaSeparator.TYPE_FUTURE);
+                }
+            }
+        }
+        if (i != -1) {
+            if (i > 0 && !getItem(i - 1).isDua()) {
+                if (i - 2 >= 0 && getItem(i - 2).isDua()) {
+                    if (((ModelDua) getItem(i - 2)).getDateStatus() == modelDua.getDateStatus()) {
+                        i--;
+                    }
+                } else if (i - 2 < 0 && modelDua.getDate() == 0) {
+                    i--;
+                }
+            }
+            if (modelDuaSeparator != null) {
+                addItem(Math.max(i - 1, 0), modelDuaSeparator);
+                i++;
+            }
+            addItem(Math.min(i, getItemCount()), modelDua);
+        } else {
+            if (modelDuaSeparator != null) {
+                addItem(modelDuaSeparator);
+            }
+            addItem(modelDua);
+        }
+        if (z) {
+            this.db_add_dua.saveDua(modelDua);
+        }
+    }
+
     public void updateDua(ModelDua modelDua) {
         for (int i = 0; i < getItemCount(); i++) {
             if (getItem(i).isDua()) {

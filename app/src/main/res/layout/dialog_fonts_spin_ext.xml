@@ -15,7 +15,7 @@
             <SeekBar android:id="@id/seekLineSpace" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="20" />
             <TextView android:textSize="17.0sp" android:layout_gravity="center_horizontal" android:id="@id/tvTextSize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Размер Текста" android:lineSpacingMultiplier="1.0" />
             <SeekBar android:layout_gravity="center_horizontal" android:id="@id/sbTextSize" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="62" />
-            <TextView android:textSize="17.0sp" android:layout_gravity="center_horizontal" android:id="@id/tvТextIndent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Отступ Текста" android:lineSpacingMultiplier="1.0" />
+            <TextView android:textSize="17.0sp" android:layout_gravity="center_horizontal" android:id="@id/tvTextIndent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Отступ Текста" android:lineSpacingMultiplier="1.0" />
             <SeekBar android:layout_gravity="center_horizontal" android:id="@id/sbTextIndent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="7.0dip" android:max="100" />
         </LinearLayout>
     </LinearLayout>

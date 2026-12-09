@@ -155,13 +155,9 @@ public class NamesQuizActivity extends Activity {
                     for (String str5 : NamesQuizActivity.this.namesRussia[i].split(",")) {
                         String str6 = NamesQuizActivity.this.namesArabic[i] + "," + NamesQuizActivity.this.namesArabic[i] + "," + str5.trim();
                         for (int i2 = 0; i2 < 3; i2++) {
-                            Object obj = arrayList2.get(random.nextInt(arrayList2.size()));
-                            while (true) {
-                                str2 = (String) obj;
-                                if (str6.contains(str2)) {
-                                    obj = arrayList2.get(random.nextInt(arrayList2.size()));
-                                }
-                            }
+                            do {
+                                str2 = (String) arrayList2.get(random.nextInt(arrayList2.size()));
+                            } while (str6.contains(str2));
                             str6 = str6 + "," + str2;
                         }
                         arrayList.add(str6);
@@ -169,13 +165,9 @@ public class NamesQuizActivity extends Activity {
                 } else {
                     String str7 = NamesQuizActivity.this.namesArabic[i] + "," + NamesQuizActivity.this.namesArabic[i] + "," + NamesQuizActivity.this.namesRussia[i];
                     for (int i3 = 0; i3 < 3; i3++) {
-                        Object obj2 = arrayList2.get(random.nextInt(arrayList2.size()));
-                        while (true) {
-                            str = (String) obj2;
-                            if (str7.contains(str)) {
-                                obj2 = arrayList2.get(random.nextInt(arrayList2.size()));
-                            }
-                        }
+                        do {
+                            str = (String) arrayList2.get(random.nextInt(arrayList2.size()));
+                        } while (str7.contains(str));
                         str7 = str7 + "," + str;
                     }
                     arrayList.add(str7);
@@ -184,7 +176,8 @@ public class NamesQuizActivity extends Activity {
             Collections.shuffle(arrayList, new Random(NamesQuizActivity.this.seed));
             if (NamesQuizActivity.this.numberOfQuestions < arrayList.size()) {
                 NamesQuizActivity.this.questions = new ArrayList();
-                for (String str8 : arrayList.subList(0, NamesQuizActivity.this.numberOfQuestions)) {
+                for (Object str8Obj : arrayList.subList(0, NamesQuizActivity.this.numberOfQuestions)) {
+                    String str8 = (String) str8Obj;
                     try {
                         NamesQuizActivity.this.questions.add(NamesQuizQuestion.parse(str8));
                     } catch (IllegalArgumentException unused) {

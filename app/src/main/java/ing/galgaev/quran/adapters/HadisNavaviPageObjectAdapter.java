@@ -17,6 +17,7 @@ import androidx.core.widget.NestedScrollView;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import ing.galgaev.quran.R;
+import ing.galgaev.quran.text.TLabel;
 import ing.galgaev.quran.activity.Hadis_Navavi_Activity;
 import ing.galgaev.quran.activity.PrefFastBack;
 import ing.galgaev.quran.activity.PrefFastFonts;
@@ -323,13 +324,18 @@ public class HadisNavaviPageObjectAdapter extends PagerAdapter {
         int childCount = viewGroup.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             View childAt = viewGroup.getChildAt(i2);
-            if (childAt instanceof TextView) {
+            if (childAt instanceof TLabel) {
+                ((TLabel) childAt).setTextSize(this.rzmArabic);
+            } else if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
                 switch (textView.getId()) {
+                    case R.id.tvArabicAyaName /* 2131297080 */:
                     case R.id.tv_common_discr_txt_ar /* 2131297153 */:
                         i = this.rzmArabic;
                         break;
+                    case R.id.tvPerevodAyaName /* 2131297119 */:
                     case R.id.tv_common_discr_txt_ru /* 2131297154 */:
+                    case R.id.tv_name_discr_txt_cont /* 2131297165 */:
                         i = this.rzmPerevod;
                         break;
                     default:

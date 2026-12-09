@@ -158,8 +158,8 @@ public class DialogMushaf extends AppCompatDialogFragment implements View.OnClic
     }
 
     public static boolean isLocalTextData(String str) {
-        int i = AnonymousClass2.$SwitchMap$ing$galgaev$quran$dialog$DialogMushaf$Mushaf[Mushaf.getByKey(str).ordinal()];
-        if (i == 12 || i == 13) {
+        Mushaf byKey = Mushaf.getByKey(str);
+        if (byKey == Mushaf.P_KULIEV_OLD || byKey == Mushaf.P_ADEL) {
             return true;
         }
         return isTextFromRes(str);
@@ -179,34 +179,8 @@ public class DialogMushaf extends AppCompatDialogFragment implements View.OnClic
     }
 
     public static boolean isArabicText(String str) {
-        int i = AnonymousClass2.$SwitchMap$ing$galgaev$quran$dialog$DialogMushaf$Mushaf[Mushaf.getByKey(str).ordinal()];
-        switch (i) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-                return true;
-            default:
-                switch (i) {
-                    case 18:
-                    case 19:
-                    case 20:
-                    case 21:
-                    case 22:
-                    case 23:
-                    case 24:
-                    case 25:
-                    case 26:
-                    case 27:
-                        return true;
-                    default:
-                        return false;
-                }
-        }
+        int ordinal = Mushaf.getByKey(str).ordinal();
+        return ordinal <= Mushaf.QW_WORDS_TJVD.ordinal() || ordinal >= Mushaf.T_SAADI_RU.ordinal();
     }
 
     @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
@@ -249,7 +223,7 @@ public class DialogMushaf extends AppCompatDialogFragment implements View.OnClic
         if (!file.exists()) {
             file.mkdirs();
         }
-        ((Button) inflate.findViewById(R.id.bt____res_0x7f090065)).setOnClickListener(this);
+        ((Button) inflate.findViewById(R.id.bt_ok)).setOnClickListener(this);
         this.prishol_Ot = arguments.getString(StartQuranMode.WHAT_QURAN_KEY);
         this.prishol_Ot_Audio = arguments.getString(AUDIO_PREF_KEY);
         this.whatTextChoose = arguments.getString(TEXT_CHANGE_VER, "Choose_Quran_text");
@@ -343,7 +317,7 @@ public class DialogMushaf extends AppCompatDialogFragment implements View.OnClic
         if (id == R.id.bt_cancel) {
             dismiss();
         } else {
-            if (id != R.id.bt____res_0x7f090065) {
+            if (id != R.id.bt_ok) {
                 return;
             }
             dismiss();

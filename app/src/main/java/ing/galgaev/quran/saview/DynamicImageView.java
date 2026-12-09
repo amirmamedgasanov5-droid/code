@@ -14,7 +14,9 @@ public class DynamicImageView extends ImageView {
     @Override // android.widget.ImageView, android.view.View
     protected void onMeasure(int i, int i2) {
         if (getDrawable() != null) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), (int) Math.ceil((r3 * r0.getIntrinsicHeight()) / r0.getIntrinsicWidth()));
+            int width = View.MeasureSpec.getSize(i);
+            android.graphics.drawable.Drawable drawable = getDrawable();
+            setMeasuredDimension(width, (int) Math.ceil((width * drawable.getIntrinsicHeight()) / (float) drawable.getIntrinsicWidth()));
         } else {
             super.onMeasure(i, i2);
         }

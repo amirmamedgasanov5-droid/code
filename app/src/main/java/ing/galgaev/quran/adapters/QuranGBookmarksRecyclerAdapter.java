@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class QuranGBookmarksRecyclerAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class QuranGBookmarksRecyclerAdapter extends RecyclerView.Adapter<QuranGBookmarksRecyclerAdapter.ViewHolder> {
     static int ArabInCentre = 0;
     static Boolean ArabReshape = null;
     static Boolean ArabVisibility = null;

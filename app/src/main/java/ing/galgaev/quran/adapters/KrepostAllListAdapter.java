@@ -19,7 +19,7 @@ import ing.galgaev.quran.saview.VaiToast;
 import java.util.Set;
 
 /* loaded from: classes.dex */
-public class KrepostAllListAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class KrepostAllListAdapter extends RecyclerView.Adapter<KrepostAllListAdapter.ViewHolder> {
     Context ctx;
     private String[] glavi;
     private String[] glaviFullName;

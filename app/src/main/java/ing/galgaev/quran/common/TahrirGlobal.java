@@ -80,42 +80,27 @@ public class TahrirGlobal {
     }
 
     private File copyAsset(String str) throws IOException {
-        FileOutputStream fileOutputStream;
-        String str2 = this.ctx.getFilesDir().getAbsolutePath() + File.separator + str;
-        if (!new File(str2).exists()) {
-            Closeable closeable = null;
+        String path = this.ctx.getFilesDir().getAbsolutePath() + File.separator + str;
+        if (!new File(path).exists()) {
+            InputStream in = null;
+            FileOutputStream out = null;
             try {
-                InputStream open = this.ctx.getAssets().open("fonts/" + str);
-                try {
-                    fileOutputStream = new FileOutputStream(str2);
-                    try {
-                        byte[] bArr = new byte[1024];
-                        while (true) {
-                            int read = open.read(bArr);
-                            if (read <= 0) {
-                                break;
-                            }
-                            fileOutputStream.write(bArr, 0, read);
-                        }
-                        closeSilently(open);
-                        closeSilently(fileOutputStream);
-                    } catch (Throwable th) {
-                        th = th;
-                        closeable = open;
-                        closeSilently(closeable);
-                        closeSilently(fileOutputStream);
-                        throw th;
+                in = this.ctx.getAssets().open("fonts/" + str);
+                out = new FileOutputStream(path);
+                byte[] buffer = new byte[1024];
+                while (true) {
+                    int read = in.read(buffer);
+                    if (read <= 0) {
+                        break;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
-                    fileOutputStream = null;
+                    out.write(buffer, 0, read);
                 }
-            } catch (Throwable th3) {
-                th = th3;
-                fileOutputStream = null;
+            } finally {
+                closeSilently(in);
+                closeSilently(out);
             }
         }
-        return new File(str2);
+        return new File(path);
     }
 
     private void closeSilently(Closeable closeable) {
