@@ -23,7 +23,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     }
 
     private static final int INDICATOR_HEIGHT_DP = 3;
-    private static final int DEFAULT_INDICATOR = 0xFF2DD4BF;
+    private static final int DEFAULT_INDICATOR = 0x66FF8A65;
 
     private final LinearLayout strip;
     private final Paint indicatorPaint = new Paint();
@@ -116,8 +116,8 @@ public class SlidingTabLayout extends HorizontalScrollView {
             TextView tab = new TextView(getContext());
             tab.setGravity(Gravity.CENTER);
             tab.setText(adapter.getPageTitle(i));
-            tab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-            tab.setAllCaps(true);
+            tab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+            tab.setAllCaps(false);
             tab.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
             tab.setTextColor(0xFFFFFFFF);
             int pad = (int) (14 * density);
@@ -158,6 +158,8 @@ public class SlidingTabLayout extends HorizontalScrollView {
             right = (int) (offset * next.getRight() + (1f - offset) * right);
         }
         indicatorPaint.setColor(color);
-        canvas.drawRect(left, getHeight() - INDICATOR_HEIGHT_DP * density, right, getHeight(), indicatorPaint);
+        float m = 6 * density;
+        indicatorPaint.setAntiAlias(true);
+        canvas.drawRoundRect(new android.graphics.RectF(left + m, m, right - m, getHeight() - m), 24 * density, 24 * density, indicatorPaint);
     }
 }

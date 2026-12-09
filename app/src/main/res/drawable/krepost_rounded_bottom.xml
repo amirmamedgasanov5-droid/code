@@ -1,11 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="oval">
-            <stroke android:width="1.0dip" android:color="#7f672524" />
-            <solid android:color="#144e0df2" />
-            <size android:height="150.0dip" android:width="150.0dip" />
-        </shape>
-    </item>
-</selector>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval"><solid android:color="#ffff8a65"/></shape>

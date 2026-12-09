@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@id/w_653" android:layout_width="fill_parent" android:layout_height="fill_parent">
-    <LinearLayout android:orientation="horizontal" android:id="@id/w_591" android:layout_width="fill_parent" android:layout_height="36.0dip" android:layout_alignParentTop="true">
+    <LinearLayout android:orientation="horizontal" android:id="@id/w_591" android:layout_width="fill_parent" android:background="@drawable/toolbar_card" android:elevation="8dp" android:layout_height="52dp" android:layout_marginLeft="14dp" android:layout_marginRight="14dp" android:layout_marginBottom="12dp" android:layout_alignParentBottom="true">
         <ImageButton android:id="@id/w_581" android:background="@drawable/krepost_groups_bottom_states" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" app:srcCompat="@drawable/ic_menu_quran3_white_24dp" style="@style/choose_box_names"/>
-    <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip"/>
+    
         <Button android:textStyle="bold" android:id="@id/w_7db" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Образ" android:layout_weight="1.0" style="@style/choose_box_names"/>
-        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip"/>
+        
         <Button android:textStyle="bold" android:id="@id/w_794" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Группы" android:layout_weight="1.0" style="@style/choose_box_names"/>
-        <View android:background="?android:dividerVertical" android:layout_width="1.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.2dip" android:layout_marginBottom="5.2dip"/>
+        
         <Button android:textStyle="bold" android:id="@id/w_689" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Все" android:layout_weight="1.0" style="@style/choose_box_names"/>
         </LinearLayout>
-    <View android:id="@id/w_6f7" android:background="@drawable/main_shadow50" android:layout_width="fill_parent" android:layout_height="5.0dip" android:layout_below="@id/w_591"/>
-    <FrameLayout android:id="@id/w_6b0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/w_591" android:layout_alignParentLeft="true"/>
-    <View android:id="@id/w_600" android:background="@drawable/main_shadow20_theme_color" android:layout_width="fill_parent" android:layout_height="3.0dip" android:layout_below="@id/w_591"/>
+    
+    <FrameLayout android:id="@id/w_6b0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_above="@id/w_591"/>
+    
 </RelativeLayout>

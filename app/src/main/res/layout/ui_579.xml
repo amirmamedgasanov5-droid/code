@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:id="@id/w_5b3" android:background="@drawable/face_activity_chapter_states_shapes" android:layout_width="fill_parent" android:layout_height="wrap_content">
-    <TextView android:textSize="12.0sp" android:typeface="serif" android:gravity="center" android:id="@id/w_772" android:background="@drawable/krepost_all_counter_back" android:layout_width="25.0dip" android:layout_height="25.0dip" android:layout_marginLeft="7.8dip" android:layout_marginRight="14.3dip" android:text="114" android:includeFontPadding="false" android:layout_centerVertical="true" style="?themeMainTextStyle"/>
-    <TextView android:textSize="20.0sp" android:id="@id/w_6cc" android:paddingTop="6.5dip" android:paddingBottom="6.5dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Коротко" android:layout_toRightOf="@id/w_772" android:layout_centerVertical="true" style="?themeMainTextStyle"/>
-</RelativeLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@id/w_5b3" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginRight="10dp" android:layout_marginTop="5dp" android:layout_marginBottom="5dp">
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:padding="12dp" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/w_772" android:background="@drawable/krepost_all_counter_back" android:layout_width="38dp" android:layout_height="38dp" android:text="114" android:includeFontPadding="false"/>
+        <TextView android:textSize="18sp" android:id="@id/w_6cc" android:layout_width="0dp" android:layout_weight="1.0" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:text="Коротко" style="?themeMainTextStyle"/>
+    </LinearLayout>
+</FrameLayout>
