@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noodle — design & development studio</title>
-<meta name="description" content="Noodle — studio for products, websites, apps and design in Figma.">
+<meta name="description" content="Noodle — a small studio making products, websites and apps. Designed in Figma, built in code.">
 <meta name="google" content="notranslate">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>
   try {
@@ -22,18 +22,16 @@
 <body>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Noodle">
-    <span class="mark"><i></i><i></i></span>
-  </a>
+  <a class="brand" href="#top">Noodle</a>
   <nav class="links">
+    <a href="#work" data-i18n="nav_work">Work</a>
     <a href="#services" data-i18n="nav_services">Services</a>
     <a href="#process" data-i18n="nav_process">Process</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
   </nav>
-  <div class="status-pill"><span class="dot"></span><span data-i18n="status">Open for projects</span></div>
   <div class="actions">
     <button class="round" id="lang" aria-label="Language">RU</button>
-    <button class="round" id="theme" aria-label="Theme"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.25"/><path d="M8 2.75v10.5" /><path d="M8 2.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor"/></svg></button>
+    <button class="round" id="theme" aria-label="Theme"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.25"/><path d="M8 2.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor"/></svg></button>
     <a class="btn btn-dark" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_tg">Telegram</a>
   </div>
 </header>
@@ -41,98 +39,57 @@
 <main id="top">
 
   <section class="hero">
-    <canvas id="dots" aria-hidden="true"></canvas>
-    <h1 data-split data-i18n="hero">Design and development studio for digital products</h1>
-    <p class="lead" data-html data-i18n="lead">We create <b>products, websites and apps</b>. Designed in <b>Figma</b>, built in clean code, ready to launch.</p>
-    <div class="tools-row" aria-label="Tools">
-      <span class="tool">Fg</span><span class="tool">&lt;/&gt;</span><span class="tool">{ }</span><span class="tool">Js</span>
+    <div class="hero-text">
+      <h1 data-split data-i18n="hero">We design and build things people enjoy using</h1>
+      <p class="lead" data-i18n="lead">Noodle is a small studio. Products, websites and apps, designed in Figma and built in code.</p>
+      <div class="cta">
+        <a class="btn btn-dark btn-lg" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_start">Start a project</a>
+        <button class="btn btn-light btn-lg" data-copy="amirmamedgasanov5@gmail.com">
+          <span class="swap a" data-i18n="btn_copy">Copy email</span>
+          <span class="swap b" data-i18n="btn_copied">Copied</span>
+        </button>
+      </div>
     </div>
+    <div class="fan" id="work"><div class="fan-in" id="fan"></div></div>
+  </section>
+
+  <section class="statement" id="about">
+    <p id="statement" data-i18n="statement">We design interfaces in Figma and build them in code. Products, websites and apps, from the first sketch to the day they go live.</p>
+  </section>
+
+  <section class="block" id="services">
+    <header class="block-head reveal"><h2 data-i18n="nav_services">Services</h2></header>
+    <div class="services">
+      <article class="svc reveal"><span class="num">01</span><h3 data-i18n="s1">Products</h3><p data-i18n="s1d">From the first idea to a working product people come back to.</p><i class="go">↗</i></article>
+      <article class="svc reveal"><span class="num">02</span><h3 data-i18n="s2">Websites</h3><p data-i18n="s2d">Landing pages, portfolios and company sites that load fast and look sharp.</p><i class="go">↗</i></article>
+      <article class="svc reveal"><span class="num">03</span><h3 data-i18n="s3">Apps</h3><p data-i18n="s3d">Clear, comfortable interfaces for web and mobile applications.</p><i class="go">↗</i></article>
+      <article class="svc reveal"><span class="num">04</span><h3 data-i18n="s4">Design in Figma</h3><p data-i18n="s4d">Interfaces, design systems and prototypes, ready for development.</p><i class="go">↗</i></article>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <header class="block-head reveal"><h2 data-i18n="nav_process">Process</h2></header>
+    <div class="steps">
+      <div class="step reveal"><span class="num">01</span><h3 data-i18n="p1">Brief</h3><p data-i18n="p1d">We talk about your goal, audience and scope, then agree on a plan.</p></div>
+      <div class="step reveal"><span class="num">02</span><h3 data-i18n="p2">Design</h3><p data-i18n="p2d">Structure and interface in Figma, with review rounds along the way.</p></div>
+      <div class="step reveal"><span class="num">03</span><h3 data-i18n="p3">Build</h3><p data-i18n="p3d">Clean, fast code that matches the design to the pixel.</p></div>
+      <div class="step reveal"><span class="num">04</span><h3 data-i18n="p4">Launch</h3><p data-i18n="p4d">Release, handover and support once it is live.</p></div>
+    </div>
+  </section>
+
+  <section class="contact reveal" id="contact">
+    <h2 data-i18n="cta_title">Have an idea? Let’s talk.</h2>
+    <p data-i18n="cta_text">Tell us what you are building. We usually reply within a day.</p>
+    <a class="mail" href="mailto:amirmamedgasanov5@gmail.com">amirmamedgasanov5@gmail.com</a>
     <div class="cta">
-      <a class="btn btn-dark btn-lg" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_start">Start a project</a>
-      <button class="btn btn-light btn-lg" data-copy="amirmamedgasanov5@gmail.com">
+      <a class="btn btn-light btn-lg" href="https://t.me/nuzyt" target="_blank" rel="noopener">Telegram @nuzyt</a>
+      <button class="btn btn-ghost btn-lg" data-copy="amirmamedgasanov5@gmail.com">
         <span class="swap a" data-i18n="btn_copy">Copy email</span>
         <span class="swap b" data-i18n="btn_copied">Copied</span>
       </button>
     </div>
-    <p class="kicker" data-i18n="kicker">What we make</p>
-    <div class="wordmarks">
-      <span data-i18n="s1">Products</span><span data-i18n="s2">Websites</span><span data-i18n="s3">Apps</span><span data-i18n="s4">Figma design</span>
-    </div>
   </section>
 
-  <section class="grid" id="services">
-
-    <article class="card reveal" id="card-web">
-      <div class="stage" id="stage-web">
-        <div class="browser">
-          <div class="bar"><i></i><i></i><i></i><span class="url">noodle.studio/your-site</span></div>
-          <div class="view"><div class="page" id="page">
-            <div class="sk hero-sk"><b class="l w60"></b><b class="l w40"></b><b class="l s w50"></b><b class="pill"></b></div>
-            <div class="sk img"></div>
-            <div class="sk trio"><b></b><b></b><b></b></div>
-            <div class="sk"><b class="l w50"></b><b class="l s w80"></b><b class="l s w70"></b></div>
-            <div class="sk img sm"></div>
-            <div class="sk trio"><b></b><b></b><b></b></div>
-          </div></div>
-        </div>
-      </div>
-      <div class="caption"><h3 data-i18n="s2">Websites</h3><p data-i18n="s2d">Landing pages, portfolios and company sites. Move your mouse over the card.</p></div>
-    </article>
-
-    <article class="card reveal" id="card-app">
-      <div class="stage">
-        <div class="phone" id="phone">
-          <div class="phone-top"><span data-i18n="app_title">Settings</span><span class="chip" id="vol-out">60</span></div>
-          <div class="row"><span data-i18n="app_a">Notifications</span><button class="sw is-on" role="switch" aria-checked="true"></button></div>
-          <div class="row"><span data-i18n="app_b">Dark mode</span><button class="sw" id="sw-dark" role="switch" aria-checked="false"></button></div>
-          <div class="row"><span data-i18n="app_c">Haptics</span><button class="sw is-on" role="switch" aria-checked="true"></button></div>
-          <div class="row col"><span data-i18n="app_d">Volume</span><input type="range" id="vol" min="0" max="100" value="60"></div>
-        </div>
-      </div>
-      <div class="caption"><h3 data-i18n="s3">Apps</h3><p data-i18n="s3d">Interfaces for web and mobile apps. Try the switches.</p></div>
-    </article>
-
-    <article class="card reveal" id="card-fig">
-      <div class="stage" id="stage-fig">
-        <div class="frame f1" data-drag><span class="flabel">Frame</span><div class="fbody"><b class="l w60"></b><b class="l s w80"></b><b class="l s w50"></b></div><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i></div>
-        <div class="frame f2" data-drag><span class="flabel">Button</span><div class="fbody pillbody"><span data-i18n="fig_btn">Get started</span></div><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i></div>
-        <div class="frame f3" data-drag><span class="flabel">Card</span><div class="fbody"><b class="sq"></b><b class="l s w70"></b></div><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i></div>
-      </div>
-      <div class="caption"><h3 data-i18n="s4">Design in Figma</h3><p data-i18n="s4d">Interfaces, design systems and prototypes. Drag the frames.</p></div>
-    </article>
-
-    <article class="card card-wide reveal" id="process">
-      <div class="process">
-        <div class="steps" id="steps" role="tablist">
-          <button class="step is-active" role="tab"><span class="n">01</span><span data-i18n="p1">Brief</span></button>
-          <button class="step" role="tab"><span class="n">02</span><span data-i18n="p2">Design</span></button>
-          <button class="step" role="tab"><span class="n">03</span><span data-i18n="p3">Build</span></button>
-          <button class="step" role="tab"><span class="n">04</span><span data-i18n="p4">Launch</span></button>
-        </div>
-        <div class="panel" id="panel">
-          <div class="panel-in" id="panel-in">
-            <h3 id="panel-title"></h3>
-            <p id="panel-text"></p>
-            <div class="chips" id="panel-chips"></div>
-          </div>
-          <div class="prog"><i></i><i></i><i></i><i></i></div>
-        </div>
-      </div>
-      <div class="caption"><h3 data-i18n="nav_process">Process</h3><p data-i18n="process_d">Four steps from the first message to launch.</p></div>
-    </article>
-
-    <article class="card card-dark reveal" id="contact">
-      <div class="contact-in">
-        <h3 data-i18n="cta_title">Let’s talk about your project</h3>
-        <p data-i18n="cta_text">Tell us what you are building. We reply within a day.</p>
-        <div class="links-col">
-          <a class="pill-link" href="https://t.me/nuzyt" target="_blank" rel="noopener"><span>Telegram</span><b>@nuzyt</b><em>↗</em></a>
-          <a class="pill-link" href="mailto:amirmamedgasanov5@gmail.com"><span data-i18n="mail">Email</span><b>amirmamedgasanov5@gmail.com</b><em>↗</em></a>
-        </div>
-      </div>
-    </article>
-
-  </section>
 </main>
 
 <footer class="footer">

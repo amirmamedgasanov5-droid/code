@@ -1,67 +1,100 @@
 (function () {
   var root = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = matchMedia('(hover:hover)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  /* ---------- WORK ----------
+     These cards are concept previews. Replace them with real projects:
+     { kind: 'web', name: {en:'Project', ru:'Проект'}, tag: {en:'Website', ru:'Сайт'}, year: '2026',
+       img: 'images/project.jpg'  // optional screenshot, shown instead of the sketch
+       url: 'https://...' }       // optional link
+     kinds: web, app, dash, folio, system */
+  var WORK = [
+    { kind: 'folio',  name: { en: 'Portfolio',     ru: 'Портфолио' },    tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
+    { kind: 'app',    name: { en: 'Mobile app',    ru: 'Приложение' },   tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
+    { kind: 'web',    name: { en: 'Landing page',  ru: 'Лендинг' },      tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
+    { kind: 'dash',   name: { en: 'Dashboard',     ru: 'Дашборд' },      tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' },
+    { kind: 'system', name: { en: 'Design system', ru: 'Дизайн-система' }, tag: { en: 'Concept', ru: 'Концепт' }, year: '2026' }
+  ];
+  var SHOTS = {
+    web:   '<b class="l" style="width:70%"></b><b class="l" style="width:46%"></b><b class="l s" style="width:60%"></b><b class="p"></b><b class="big"></b>',
+    app:   '<div class="ring"></div><div class="item"><i></i><b></b></div><div class="item"><i></i><b></b></div><div class="item"><i></i><b></b></div>',
+    dash:  '<b class="l" style="width:40%"></b><div class="bars"><b style="height:35%"></b><b style="height:60%"></b><b style="height:45%"></b><b style="height:85%"></b><b style="height:55%"></b><b style="height:70%"></b></div><b class="l s" style="width:55%"></b>',
+    folio: '<b class="l" style="width:52%"></b><div class="mosaic"><b></b><b></b><b></b></div>',
+    system:'<div class="swatches"><i></i><i></i><i></i></div><div class="btns"><i></i><i></i></div><b class="l" style="width:70%"></b><b class="l s" style="width:50%"></b><b class="big"></b>'
+  };
+
   /* ---------- i18n ---------- */
   var RU = {
-    nav_services: 'Услуги', nav_process: 'Процесс', nav_contact: 'Контакты', status: 'Открыты для проектов',
+    nav_work: 'Работы', nav_services: 'Услуги', nav_process: 'Процесс', nav_contact: 'Контакты',
     btn_tg: 'Telegram', btn_start: 'Начать проект', btn_copy: 'Скопировать почту', btn_copied: 'Скопировано',
-    hero: 'Студия дизайна и разработки цифровых продуктов',
-    lead: 'Создаём <b>продукты, сайты и приложения</b>. Проектируем в <b>Figma</b>, пишем чистый код и запускаем.',
-    kicker: 'Что мы делаем',
-    s1: 'Продукты', s2: 'Сайты', s3: 'Приложения', s4: 'Дизайн в Figma',
-    s2d: 'Лендинги, портфолио и сайты компаний. Подвигайте мышью по карточке.',
-    s3d: 'Интерфейсы веб и мобильных приложений. Попробуйте переключатели.',
-    s4d: 'Интерфейсы, дизайн-системы и прототипы. Потяните фреймы.',
-    app_title: 'Настройки', app_a: 'Уведомления', app_b: 'Тёмная тема', app_c: 'Вибро', app_d: 'Громкость',
-    fig_btn: 'Начать',
-    process_d: 'Четыре шага от первого сообщения до запуска.',
-    p1: 'Бриф', p2: 'Дизайн', p3: 'Разработка', p4: 'Запуск',
-    cta_title: 'Обсудим ваш проект', cta_text: 'Расскажите, что вы создаёте. Отвечаем в течение дня.',
-    mail: 'Почта', top: 'Наверх'
-  };
-  var STEPS = {
-    en: [
-      ['Brief', 'We discuss the goal, audience and scope, then agree on a plan and timeline.', ['Goals', 'Audience', 'Scope', 'Timeline']],
-      ['Design', 'Structure and interface in Figma, with review rounds until it feels right.', ['Wireframes', 'UI design', 'Prototype', 'Design system']],
-      ['Build', 'Clean, fast code that matches the design to the pixel.', ['HTML & CSS', 'JavaScript', 'Responsive', 'Animations']],
-      ['Launch', 'Release, handover and support after the launch.', ['Testing', 'Release', 'Handover', 'Support']]
-    ],
-    ru: [
-      ['Бриф', 'Обсуждаем цель, аудиторию и объём работ, затем согласуем план и сроки.', ['Цели', 'Аудитория', 'Объём', 'Сроки']],
-      ['Дизайн', 'Структура и интерфейс в Figma, с правками, пока всё не станет идеально.', ['Прототип', 'UI-дизайн', 'Анимация', 'Дизайн-система']],
-      ['Разработка', 'Чистый быстрый код, точно как в макете.', ['HTML и CSS', 'JavaScript', 'Адаптив', 'Анимации']],
-      ['Запуск', 'Релиз, передача проекта и поддержка после запуска.', ['Тесты', 'Релиз', 'Передача', 'Поддержка']]
-    ]
+    hero: 'Делаем то, чем людям приятно пользоваться',
+    lead: 'Noodle — небольшая студия. Продукты, сайты и приложения: проектируем в Figma, собираем в коде.',
+    statement: 'Мы проектируем интерфейсы в Figma и собираем их в коде. Продукты, сайты и приложения, от первого наброска до дня запуска.',
+    s1: 'Продукты', s1d: 'От первой идеи до рабочего продукта, к которому возвращаются.',
+    s2: 'Сайты', s2d: 'Лендинги, портфолио и сайты компаний: быстрые и аккуратные.',
+    s3: 'Приложения', s3d: 'Понятные и удобные интерфейсы для веб и мобильных приложений.',
+    s4: 'Дизайн в Figma', s4d: 'Интерфейсы, дизайн-системы и прототипы, готовые к разработке.',
+    p1: 'Бриф', p1d: 'Обсуждаем цель, аудиторию и объём, затем согласуем план.',
+    p2: 'Дизайн', p2d: 'Структура и интерфейс в Figma, с правками по ходу работы.',
+    p3: 'Разработка', p3d: 'Чистый быстрый код, точно как в макете.',
+    p4: 'Запуск', p4d: 'Релиз, передача проекта и поддержка после запуска.',
+    cta_title: 'Есть идея? Давайте обсудим.', cta_text: 'Расскажите, что вы создаёте. Обычно отвечаем в течение дня.',
+    top: 'Наверх'
   };
   var EN = {};
-  $$('[data-i18n]').forEach(function (el) { EN[el.dataset.i18n] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent; });
+  $$('[data-i18n]').forEach(function (el) { EN[el.dataset.i18n] = el.textContent; });
   var lang = 'en';
   try { lang = localStorage.getItem('noodle-lang') || (/^ru/i.test(navigator.language) ? 'ru' : 'en'); } catch (e) {}
 
-  function splitWords(el, text) {
+  function splitWords(el, text, cls) {
     el.textContent = '';
     text.split(' ').forEach(function (word, i, arr) {
-      var w = document.createElement('span'); w.className = 'w';
-      var s = document.createElement('span'); s.style.setProperty('--i', i); s.textContent = word;
-      w.appendChild(s); el.appendChild(w);
+      var w = document.createElement('span');
+      if (cls === 'scroll') { w.className = 'sw'; w.textContent = word; el.appendChild(w); }
+      else {
+        w.className = 'w'; var s = document.createElement('span'); s.style.setProperty('--i', i); s.textContent = word; w.appendChild(s); el.appendChild(w);
+      }
       if (i < arr.length - 1) el.appendChild(document.createTextNode(' '));
     });
+  }
+  var words = [];
+  function renderWork() {
+    var fan = $('#fan'), n = WORK.length, mid = (n - 1) / 2, narrow = innerWidth < 640;
+    var step = narrow ? 96 : Math.min(232, (innerWidth - 80) / n);
+    fan.innerHTML = '';
+    WORK.forEach(function (w, i) {
+      var d = i - mid, el = document.createElement(w.url ? 'a' : 'div');
+      el.className = 'work'; if (w.url) { el.href = w.url; el.target = '_blank'; el.rel = 'noopener'; }
+      el.style.setProperty('--i', i);
+      el.style.setProperty('--x', Math.round(d * step) + 'px');
+      el.style.setProperty('--y', Math.round(Math.abs(d) * Math.abs(d) * 14 + 40) + 'px');
+      el.style.setProperty('--r', (d * 4) + 'deg');
+      el.style.zIndex = n - Math.abs(Math.round(d));
+      el.innerHTML = '<div class="work-in"><div class="work-top"><span></span><span></span></div><div class="shot"></div></div>';
+      var t = $$('.work-top span', el);
+      t[0].textContent = w.name[lang]; t[1].textContent = w.tag[lang] + ' · ' + w.year;
+      var shot = $('.shot', el);
+      if (w.img) shot.innerHTML = '<img alt="" src="' + w.img + '">';
+      else { shot.className = 'shot ' + (w.kind === 'app' ? 'app' : ''); shot.innerHTML = SHOTS[w.kind] || SHOTS.web; }
+      fan.appendChild(el);
+    });
+    setTimeout(function () { $$('.work', fan).forEach(function (e) { e.classList.add('settled'); }); }, 500 + n * 90 + 1500);
   }
   function applyLang() {
     var d = lang === 'ru' ? RU : EN;
     $$('[data-i18n]').forEach(function (el) {
       var t = d[el.dataset.i18n];
       if (el.hasAttribute('data-split')) splitWords(el, t);
-      else if (el.hasAttribute('data-html')) el.innerHTML = t;
+      else if (el.id === 'statement') { splitWords(el, t, 'scroll'); words = $$('.sw', el); onScroll(); }
       else el.textContent = t;
     });
     root.lang = lang;
     $('#lang').textContent = lang === 'ru' ? 'EN' : 'RU';
-    renderStep(false);
+    var wasReady = !!$('.work.settled');
+    renderWork();
+    if (document.body.classList.contains('ready')) { $$('.work').forEach(function (e) { e.style.transitionDelay = '0s'; }); }
     try { localStorage.setItem('noodle-lang', lang); } catch (e) {}
   }
   $('#lang').addEventListener('click', function () { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); });
@@ -87,124 +120,35 @@
     });
   });
 
-  /* ---------- reveal ---------- */
+  /* ---------- reveal on scroll ---------- */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .12 });
   $$('.reveal').forEach(function (el) { io.observe(el); });
 
-  /* ---------- dot grid hero background ---------- */
-  var cv = $('#dots'), ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2);
-  var mx = -999, my = -999, STEP = 22;
-  function sizeCanvas() {
-    var r = cv.parentNode.getBoundingClientRect(); W = r.width; H = r.height;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* ---------- scroll: statement words light up, fan parallax ---------- */
+  var stmt = $('#statement'), fanIn = $('#fan');
+  function onScroll() {
+    if (!words.length) return;
+    var r = stmt.getBoundingClientRect(), vh = innerHeight;
+    var p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .55 + r.height * .6)));
+    var n = Math.round(p * words.length);
+    words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
   }
-  function drawDots(t) {
-    ctx.clearRect(0, 0, W, H);
-    var rgb = getComputedStyle(root).getPropertyValue('--dot').trim() || '0,0,0';
-    var cx = W / 2, rect = cv.getBoundingClientRect();
-    var px = mx - rect.left, py = my - rect.top;
-    for (var x = STEP / 2; x < W; x += STEP) {
-      // dots live on the sides, fading toward the centre and the bottom
-      var side = Math.min(1, Math.max(0, (Math.abs(x - cx) - W * .18) / (W * .2)));
-      if (side <= 0) continue;
-      for (var y = STEP / 2; y < H * .8; y += STEP) {
-        var fy = 1 - y / (H * .8);
-        var d = Math.hypot(x - px, y - py), near = Math.max(0, 1 - d / 140);
-        var wave = reduce ? 0 : (Math.sin(x * .02 + y * .02 + t / 1200) + 1) * .5;
-        var a = side * fy * (.14 + wave * .1) + near * .5;
-        var r = 1 + near * 2.2;
-        ctx.fillStyle = 'rgba(' + rgb + ',' + Math.min(a, .8) + ')';
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
-      }
-    }
-  }
-  sizeCanvas(); addEventListener('resize', sizeCanvas);
-  addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
-  var heroEl = $('.hero'), heroVisible = true;
-  new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; }).observe(heroEl);
-  (function loop(t) { if (heroVisible) drawDots(t); requestAnimationFrame(loop); })(0);
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', function () { renderWork(); $$('.work').forEach(function (e) { e.style.transitionDelay = '0s'; }); onScroll(); });
 
-  /* ---------- website demo: page scrolls with the mouse ---------- */
-  var web = $('#card-web'), page = $('#page'), view = $('.view', web);
-  var wy = 0, wTarget = 0, wHover = false;
-  web.addEventListener('mouseenter', function () { wHover = true; });
-  web.addEventListener('mouseleave', function () { wHover = false; });
-  web.addEventListener('mousemove', function (e) {
-    var r = web.getBoundingClientRect(); wTarget = Math.max(0, Math.min(1, (e.clientY - r.top) / (r.height * .7)));
-  });
-  (function webLoop(t) {
-    var max = Math.max(0, page.scrollHeight - view.clientHeight);
-    var target = wHover ? wTarget : (reduce ? 0 : (Math.sin(t / 2400) + 1) / 2);
-    wy += (target - wy) * .08;
-    page.style.transform = 'translateY(' + (-wy * max) + 'px)';
-    requestAnimationFrame(webLoop);
-  })(0);
-
-  /* ---------- app demo ---------- */
-  $$('.sw').forEach(function (s) {
-    s.addEventListener('click', function () {
-      var on = s.classList.toggle('is-on'); s.setAttribute('aria-checked', on);
-      if (s.id === 'sw-dark') $('#phone').classList.toggle('dark', on);
+  // cards lean toward the pointer a little
+  var fanEl = $('.fan');
+  if (matchMedia('(hover:hover)').matches && !reduce) {
+    addEventListener('mousemove', function (e) {
+      var k = (e.clientX / innerWidth - .5);
+      fanIn.style.transform = 'translateX(' + (k * -24) + 'px)';
     });
-  });
-  var vol = $('#vol'), volOut = $('#vol-out');
-  function syncVol() { vol.style.setProperty('--v', vol.value + '%'); volOut.textContent = vol.value; }
-  vol.addEventListener('input', syncVol); syncVol();
-
-  /* ---------- figma demo: draggable frames ---------- */
-  var stage = $('#stage-fig'), frames = $$('.frame', stage);
-  var INIT = [[.1, .18], [.52, .62], [.5, .12]];
-  function place(f, px, py) {
-    var sr = stage.getBoundingClientRect();
-    px = Math.max(8, Math.min(sr.width - f.offsetWidth - 8, px));
-    py = Math.max(24, Math.min(sr.height - f.offsetHeight - 8, py));
-    f._x = px; f._y = py; f.style.transform = 'translate(' + px + 'px,' + py + 'px)';
+    fanIn.style.transition = 'transform .8s cubic-bezier(.16,1,.3,1)';
   }
-  function layout() {
-    var sr = stage.getBoundingClientRect();
-    frames.forEach(function (f, i) {
-      if (f._x == null) place(f, sr.width * INIT[i][0], sr.height * INIT[i][1]); else place(f, f._x, f._y);
-    });
-  }
-  frames.forEach(function (f) {
-    f.addEventListener('pointerdown', function (e) {
-      f.setPointerCapture(e.pointerId); f.classList.add('drag');
-      var ox = e.clientX - f._x, oy = e.clientY - f._y;
-      frames.forEach(function (o) { o.style.zIndex = 1; }); f.style.zIndex = 5;
-      var move = function (ev) { place(f, ev.clientX - ox, ev.clientY - oy); };
-      var up = function () { f.classList.remove('drag'); f.removeEventListener('pointermove', move); f.removeEventListener('pointerup', up); f.removeEventListener('pointercancel', up); };
-      f.addEventListener('pointermove', move); f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
-    });
-  });
-  addEventListener('resize', layout);
-
-  /* ---------- process tabs ---------- */
-  var stepBtns = $$('.step'), segs = $$('.prog i'), idx = 0, timer = null, DUR = 4200;
-  function renderStep(animate) {
-    var s = STEPS[lang][idx], pin = $('#panel-in');
-    var fill = function () {
-      $('#panel-title').textContent = s[0]; $('#panel-text').textContent = s[1];
-      $('#panel-chips').innerHTML = s[2].map(function (c) { return '<span>' + c + '</span>'; }).join('');
-      pin.classList.remove('swap-out');
-    };
-    stepBtns.forEach(function (b, i) { b.classList.toggle('is-active', i === idx); b.setAttribute('aria-selected', i === idx); });
-    segs.forEach(function (sg, i) {
-      sg.className = i < idx ? 'done' : '';
-      sg.style.setProperty('--dur', DUR + 'ms');
-    });
-    void segs[idx].offsetWidth; segs[idx].classList.add('run');
-    if (animate && !reduce) { pin.classList.add('swap-out'); setTimeout(fill, 220); } else fill();
-  }
-  function go(i, animate) { idx = i; renderStep(animate); schedule(); }
-  function schedule() { clearTimeout(timer); timer = setTimeout(function () { go((idx + 1) % 4, true); }, DUR); }
-  stepBtns.forEach(function (b, i) { b.addEventListener('click', function () { go(i, true); }); });
-  var procCard = $('#process');
-  new IntersectionObserver(function (e) { if (e[0].isIntersecting) schedule(); else clearTimeout(timer); }, { threshold: .3 }).observe(procCard);
 
   /* ---------- start ---------- */
   applyLang();
-  layout();
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('ready'); }); });
 })();
