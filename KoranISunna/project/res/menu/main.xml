@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_menu_rotate" android:id="@id/item_main_theme" android:title="@string/MainTheme_title">
+        <menu>
+            <group>
+                <item android:id="@id/main_theme_start" android:title="@string/main_page_theme_base" />
+                <item android:id="@id/main_theme_night" android:title="@string/main_page_theme_night" />
+            </group>
+        </menu>
+    </item>
+    <item android:icon="@drawable/ic_menu_books_white_24dp" android:id="@id/item_main_quran_mode" android:title="@string/MainQuranMode_title">
+        <menu>
+            <group>
+                <item android:id="@id/main_mode_read" android:title="@string/quran_mode_read" />
+                <item android:id="@id/main_mode_memorize" android:title="@string/quran_mode_memorizing" />
+                <item android:id="@id/main_mode_player" android:title="@string/quran_mode_player" />
+                <item android:id="@id/main_mode_page" android:title="@string/quran_mode_page" />
+            </group>
+        </menu>
+    </item>
+    <item android:id="@id/item_help" android:title="@string/menu_item_help" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_action_share" android:id="@id/item_share_prog" android:title="@string/menu_item_share_prog" app:showAsAction="collapseActionView" />
+</menu>

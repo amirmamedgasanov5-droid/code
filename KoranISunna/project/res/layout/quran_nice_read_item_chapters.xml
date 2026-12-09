@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="horizontal" android:id="@id/RelativeLayoutNames" android:background="@drawable/face_activity_chapter_states_shapes" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="12.0sp" android:typeface="serif" android:gravity="center" android:id="@id/tvChapNumber" android:background="@drawable/krepost_all_counter_back" android:layout_width="25.0dip" android:layout_height="25.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="10.0dip" android:text="114" android:includeFontPadding="false" android:layout_centerVertical="true" style="?themeMainTextStyle" />
+    <TextView android:textSize="20.0sp" android:id="@id/tvKrepostChapShort" android:paddingTop="5.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="0.0dip" android:text="Коротко" android:layout_toRightOf="@id/tvChapNumber" android:layout_centerVertical="true" style="?themeMainTextStyle" />
+</RelativeLayout>

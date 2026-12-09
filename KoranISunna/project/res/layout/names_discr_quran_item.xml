@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="horizontal" android:background="@drawable/name_content_quran" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="3.0dip">
+        <com.mta.tehreer.widget.TLabel android:id="@id/tvArabicAyaName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginTop="5.0dip" android:layout_marginRight="5.0dip" app:text="TLabel" app:textSize="28.0sp" app:typeface="@id/typeface_Quran_11" />
+        <TextView android:textStyle="bold" android:id="@id/tvPerevodAyaName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginRight="7.0dip" android:text="RUS" android:layout_below="@id/tvArabicAyaName" />
+        <TextView android:textSize="11.0sp" android:typeface="serif" android:textStyle="italic" android:textColor="@color/titleSuraAyaChap" android:id="@id/zagolovok" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:layout_marginRight="3.0dip" android:text="SurAyaNames" android:layout_below="@id/tvPerevodAyaName" android:layout_alignParentRight="true" style="@android:style/Widget.Holo.Spinner" />
+    </RelativeLayout>
+</FrameLayout>

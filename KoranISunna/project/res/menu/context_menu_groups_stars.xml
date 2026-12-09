@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/cntx_menu_group_update" android:title="Изменить" />
+    <item android:id="@id/cntx_menu_stars_delete" android:title="Удалить" />
+</menu>

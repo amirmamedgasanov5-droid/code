@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:paddingTop="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+            <TextView android:typeface="serif" android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:id="@id/tvSuraNameChoose" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Название суры" android:layout_centerHorizontal="true" />
+            <RelativeLayout android:id="@id/rlPicler" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_below="@id/tvSuraNameChoose">
+                <NumberPicker android:scrollbarStyle="insideOverlay" android:id="@id/PickerNumAya" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_weight="1.0" android:layout_centerHorizontal="true" android:overScrollMode="ifContentScrolls" />
+                <View android:id="@id/viewAyaToch" android:clickable="false" android:layout_width="40.0dip" android:layout_height="150.0dip" android:layout_marginRight="37.0dip" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:isScrollContainer="false" />
+                <View android:id="@id/vForUser2" android:background="@drawable/visual_help_display_bootoms2" android:layout_width="10.0dip" android:layout_height="160.0dip" android:layout_marginRight="50.0dip" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/black_trsprnt_15" android:id="@id/textView5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4.0dip" android:text="1" android:layout_toLeftOf="@id/vForUser2" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/black_trsprnt_20" android:id="@id/tvAyaEnd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4.0dip" android:text="END" android:layout_toLeftOf="@id/vForUser2" android:layout_below="@id/vForUser2" />
+            </RelativeLayout>
+            <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:divider="@drawable/separator" android:layout_below="@id/rlPicler" android:showDividers="middle" android:dividerPadding="3.0dip">
+                <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <Button android:typeface="serif" android:textStyle="bold" android:textColor="@color/black_trsprnt_80" android:id="@id/btnLearn" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Заучить" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+                    <View android:background="#ff777777" android:layout_width="1.0dip" android:layout_height="fill_parent" android:layout_marginTop="5.0dip" />
+                    <Button android:typeface="serif" android:textStyle="bold" android:textColor="@color/black_trsprnt_80" android:id="@id/btnRead" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Читать" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+                </LinearLayout>
+                <View android:background="#ff777777" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <Button android:typeface="serif" android:textStyle="bold" android:textColor="@color/black_trsprnt_80" android:id="@id/btnPlay" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Плеер" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+                    <View android:background="#ff777777" android:layout_width="1.0dip" android:layout_height="fill_parent" android:layout_marginBottom="5.0dip" />
+                    <Button android:typeface="serif" android:textStyle="bold" android:textColor="@color/black_trsprnt_80" android:id="@id/btnPapper" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Страница" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>

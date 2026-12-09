@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:background="@drawable/face_activity_chapter_states_shapes" android:layout_width="fill_parent" android:layout_height="wrap_content" android:baselineAligned="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="23.0sp" android:layout_gravity="center_vertical" android:id="@id/tvChapNumberName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="20.0dip" android:minWidth="25.0dip" android:text="99" style="?themeMainTextStyle" />
+    <RelativeLayout android:layout_gravity="center_vertical" android:paddingLeft="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:touchscreenBlocksFocus="false">
+        <TextView android:textSize="17.0sp" android:id="@id/tvChapPerevodName" android:paddingLeft="2.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Russian" android:layout_below="@id/tvChapTranscripName" style="?themeMainTextStyle" />
+        <TextView android:textSize="20.0sp" android:id="@id/tvChapTranscripName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:text="Transcript" style="?themeMainTextStyle" />
+    </RelativeLayout>
+    <RelativeLayout android:layout_gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <TextView android:textSize="25.0sp" android:id="@id/tvChapArabicName" android:padding="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="17.0dip" android:text="ARABIC" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="?themeMainTextStyle" />
+    </RelativeLayout>
+</LinearLayout>

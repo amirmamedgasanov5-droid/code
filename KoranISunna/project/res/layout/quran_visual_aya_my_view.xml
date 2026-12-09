@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="#ff000000" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ing.galgaev.quran.saview.SaVideoView android:id="@id/videoView" android:focusable="false" android:focusableInTouchMode="false" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" />
+    <view android:id="@id/content" android:layout_width="fill_parent" android:layout_height="fill_parent" class="ing.galgaev.quran.Q_VisualAya$Content" />
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:animateLayoutChanges="true">
+        <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/linLay_management_panel" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="17.0sp" android:textColor="#ffd1ecff" android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:id="@id/tvSeekNum" android:background="@drawable/visual_player_tv_aya_num_back" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="-5.0dip" android:text="aya" />
+            <SeekBar android:id="@id/seekbar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:gravity="center" android:id="@id/linLay_player_panel" android:background="@color/black_trsprnt_60" android:paddingBottom="3.0dip" android:clickable="true" android:layout_width="fill_parent" android:layout_height="40.0dip">
+                <ImageView android:id="@id/mp_back" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="12.0dip" android:src="@android:drawable/ic_media_previous" />
+                <ImageView android:id="@id/mp_play_pause" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:src="@android:drawable/ic_media_play" />
+                <ImageView android:id="@id/mp_next" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:src="@android:drawable/ic_media_next" />
+                <ImageView android:id="@id/mp_record" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" app:srcCompat="@drawable/ic_mp_record_white_24dp" />
+                <ImageView android:id="@id/mp_stop" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:src="@drawable/ic_media_stop" />
+                <ImageView android:layout_gravity="center_vertical" android:id="@id/mp_setting" android:background="@drawable/player_states_shapes" android:paddingBottom="6.0dip" android:layout_width="35.0sp" android:layout_height="35.0sp" android:layout_marginLeft="12.0dip" app:srcCompat="@drawable/ic_menu_chtec_white_24dp" />
+                <ImageView android:id="@id/text_switcher" android:background="@drawable/player_states_shapes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:src="@drawable/ic_menu_change_text" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_gravity="bottom|center" android:orientation="vertical" android:id="@id/linLay_loading_panel" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip">
+            <TextView android:textSize="10.0sp" android:textColor="@color/white" android:gravity="right" android:id="@id/tv_statusLoading" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginRight="10.0dip" android:layout_marginBottom="-2.0dip" android:text="Загрузка ..." />
+            <ProgressBar android:id="@id/progressBarLoading" android:layout_width="fill_parent" android:layout_height="3.0dip" android:indeterminate="false" android:progressDrawable="@drawable/progress_bar" android:alpha="0.4" style="?android:progressBarStyleHorizontal" />
+        </LinearLayout>
+    </FrameLayout>
+</RelativeLayout>

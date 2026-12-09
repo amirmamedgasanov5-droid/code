@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:maxHeight="40.0dip" android:minWidth="250.0dip" android:minHeight="40.0dip" android:updatePeriodMillis="1800000" android:initialLayout="@layout/reminder_widget_run_line" android:configure="ing.galgaev.quran.WidgetRunLineConfigureActivity" android:previewImage="@drawable/remainder_appwidget_preview" android:resizeMode="horizontal|vertical"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

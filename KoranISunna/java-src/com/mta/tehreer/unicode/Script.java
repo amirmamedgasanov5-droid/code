@@ -1,0 +1,168 @@
+package com.mta.tehreer.unicode;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* loaded from: classes.dex */
+public final class Script {
+    public static final int ADLAM = 133;
+    public static final int AHOM = 127;
+    public static final int ANATOLIAN_HIEROGLYPHS = 129;
+    public static final int ARABIC = 4;
+    public static final int ARMENIAN = 5;
+    public static final int AVESTAN = 80;
+    public static final int BALINESE = 63;
+    public static final int BAMUM = 81;
+    public static final int BASSA_VAH = 105;
+    public static final int BATAK = 94;
+    public static final int BENGALI = 6;
+    public static final int BHAIKSUKI = 134;
+    public static final int BOPOMOFO = 7;
+    public static final int BRAHMI = 95;
+    public static final int BRAILLE = 28;
+    public static final int BUGINESE = 55;
+    public static final int BUHID = 44;
+    public static final int CANADIAN_ABORIGINAL = 29;
+    public static final int CARIAN = 68;
+    public static final int CAUCASIAN_ALBANIAN = 104;
+    public static final int CHAKMA = 97;
+    public static final int CHAM = 69;
+    public static final int CHEROKEE = 30;
+    public static final int COMMON = 2;
+    public static final int COPTIC = 56;
+    public static final int CUNEIFORM = 67;
+    public static final int CYPRIOT = 48;
+    public static final int CYRILLIC = 8;
+    public static final int DESERET = 41;
+    public static final int DEVANAGARI = 9;
+    public static final int DOGRA = 143;
+    public static final int DUPLOYAN = 106;
+    public static final int EGYPTIAN_HIEROGLYPHS = 82;
+    public static final int ELBASAN = 107;
+    public static final int ETHIOPIC = 31;
+    public static final int GEORGIAN = 10;
+    public static final int GLAGOLITIC = 57;
+    public static final int GOTHIC = 42;
+    public static final int GRANTHA = 108;
+    public static final int GREEK = 11;
+    public static final int GUJARATI = 12;
+    public static final int GUNJALA_GONDI = 144;
+    public static final int GURMUKHI = 13;
+    public static final int HAN = 15;
+    public static final int HANGUL = 14;
+    public static final int HANIFI_ROHINGYA = 147;
+    public static final int HANUNOO = 45;
+    public static final int HATRAN = 128;
+    public static final int HEBREW = 16;
+    public static final int HIRAGANA = 17;
+    public static final int IMPERIAL_ARAMAIC = 79;
+    public static final int INHERITED = 1;
+    public static final int INSCRIPTIONAL_PAHLAVI = 89;
+    public static final int INSCRIPTIONAL_PARTHIAN = 90;
+    public static final int JAVANESE = 83;
+    public static final int KAITHI = 84;
+    public static final int KANNADA = 19;
+    public static final int KATAKANA = 18;
+    public static final int KAYAH_LI = 70;
+    public static final int KHAROSHTHI = 58;
+    public static final int KHMER = 32;
+    public static final int KHOJKI = 110;
+    public static final int KHUDAWADI = 124;
+    public static final int LAO = 20;
+    public static final int LATIN = 21;
+    public static final int LEPCHA = 71;
+    public static final int LIMBU = 49;
+    public static final int LINEAR_A = 111;
+    public static final int LINEAR_B = 50;
+    public static final int LISU = 86;
+    public static final int LYCIAN = 72;
+    public static final int LYDIAN = 73;
+    public static final int MAHAJANI = 112;
+    public static final int MAKASAR = 145;
+    public static final int MALAYALAM = 22;
+    public static final int MANDAIC = 96;
+    public static final int MANICHAEAN = 113;
+    public static final int MARCHEN = 135;
+    public static final int MASARAM_GONDI = 139;
+    public static final int MEDEFAIDRIN = 146;
+    public static final int MEETEI_MAYEK = 87;
+    public static final int MENDE_KIKAKUI = 114;
+    public static final int MEROITIC_CURSIVE = 98;
+    public static final int MEROITIC_HIEROGLYPHS = 99;
+    public static final int MIAO = 100;
+    public static final int MODI = 115;
+    public static final int MONGOLIAN = 33;
+    public static final int MRO = 116;
+    public static final int MULTANI = 131;
+    public static final int MYANMAR = 34;
+    public static final int NABATAEAN = 118;
+    public static final int NEWA = 136;
+    public static final int NEW_TAI_LUE = 60;
+    public static final int NKO = 64;
+    public static final int NUSHU = 140;
+    public static final int OGHAM = 35;
+    public static final int OLD_HUNGARIAN = 130;
+    public static final int OLD_ITALIC = 43;
+    public static final int OLD_NORTH_ARABIAN = 117;
+    public static final int OLD_PERMIC = 121;
+    public static final int OLD_PERSIAN = 62;
+    public static final int OLD_SOGDIAN = 149;
+    public static final int OLD_SOUTH_ARABIAN = 92;
+    public static final int OLD_TURKIC = 88;
+    public static final int OL_CHIKI = 74;
+    public static final int ORIYA = 23;
+    public static final int OSAGE = 137;
+    public static final int OSMANYA = 51;
+    public static final int PAHAWH_HMONG = 109;
+    public static final int PALMYRENE = 119;
+    public static final int PAU_CIN_HAU = 120;
+    public static final int PHAGS_PA = 65;
+    public static final int PHOENICIAN = 66;
+    public static final int PSALTER_PAHLAVI = 122;
+    public static final int REJANG = 75;
+    public static final int RUNIC = 36;
+    public static final int SAMARITAN = 91;
+    public static final int SAURASHTRA = 76;
+    public static final int SHARADA = 101;
+    public static final int SHAVIAN = 52;
+    public static final int SIDDHAM = 123;
+    public static final int SIGNWRITING = 132;
+    public static final int SINHALA = 37;
+    public static final int SOGDIAN = 148;
+    public static final int SORA_SOMPENG = 102;
+    public static final int SOYOMBO = 141;
+    public static final int SUNDANESE = 77;
+    public static final int SYLOTI_NAGRI = 59;
+    public static final int SYRIAC = 38;
+    public static final int TAGALOG = 47;
+    public static final int TAGBANWA = 46;
+    public static final int TAI_LE = 53;
+    public static final int TAI_THAM = 85;
+    public static final int TAI_VIET = 93;
+    public static final int TAKRI = 103;
+    public static final int TAMIL = 24;
+    public static final int TANGUT = 138;
+    public static final int TELUGU = 25;
+    public static final int THAANA = 39;
+    public static final int THAI = 26;
+    public static final int TIBETAN = 27;
+    public static final int TIFINAGH = 61;
+    public static final int TIRHUTA = 125;
+    public static final int UGARITIC = 54;
+    public static final int UNKNOWN = 3;
+    public static final int VAI = 78;
+    public static final int WARANG_CITI = 126;
+    public static final int YI = 40;
+    public static final int ZANABAZAR_SQUARE = 142;
+
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface Value {
+    }
+
+    private Script() {
+    }
+
+    public static int getOpenTypeTag(int i) {
+        return Unicode.getScriptOpenTypeTag(i);
+    }
+}
