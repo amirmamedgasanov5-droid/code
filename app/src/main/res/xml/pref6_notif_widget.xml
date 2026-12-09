@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/NotifCategory_Screen_title">
+    <app.sakina.reader.settings.PrefCategory android:title="@string/NotifCategory_Screen_title">
         <SwitchPreference android:title="@string/Screen_Reminder_On_Off_Title" android:key="screen_reminder_ON_OFF" android:summary="@string/Screen_Reminder_On_Off_Summary" android:defaultValue="false" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
+    </app.sakina.reader.settings.PrefCategory>
     <PreferenceCategory />
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/NotifCategory_One_title">
+    <app.sakina.reader.settings.PrefCategory android:title="@string/NotifCategory_One_title">
         <SwitchPreference android:title="@string/Notif_On_Off" android:key="notif_reminder_ON_OFF_1" android:defaultValue="true" />
-        <ing.galgaev.quran.menu.TimePreference android:title="@string/Notif_Title" android:key="notif_TIME_1" android:summary="@string/Notif_One_Summary" android:dependency="notif_reminder_ON_OFF_1" android:defaultValue="10:00" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/NotifCategory_Two_title">
+        <app.sakina.reader.settings.TimePreference android:title="@string/Notif_Title" android:key="notif_TIME_1" android:summary="@string/Notif_One_Summary" android:dependency="notif_reminder_ON_OFF_1" android:defaultValue="10:00" />
+    </app.sakina.reader.settings.PrefCategory>
+    <app.sakina.reader.settings.PrefCategory android:title="@string/NotifCategory_Two_title">
         <SwitchPreference android:title="@string/Notif_On_Off" android:key="notif_reminder_ON_OFF_2" android:defaultValue="true" />
-        <ing.galgaev.quran.menu.TimePreference android:title="@string/Notif_Title" android:key="notif_TIME_2" android:summary="@string/Notif_Two_Summary" android:dependency="notif_reminder_ON_OFF_2" android:defaultValue="18:00" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
+        <app.sakina.reader.settings.TimePreference android:title="@string/Notif_Title" android:key="notif_TIME_2" android:summary="@string/Notif_Two_Summary" android:dependency="notif_reminder_ON_OFF_2" android:defaultValue="18:00" />
+    </app.sakina.reader.settings.PrefCategory>
     <PreferenceCategory />
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/More_Options">
+    <app.sakina.reader.settings.PrefCategory android:title="@string/More_Options">
         <CheckBoxPreference android:enabled="false" android:title="Звуковое уведомление" android:key="alarm_sound" android:summary="Уведомление сопровождается звуком" android:defaultValue="true" />
         <CheckBoxPreference android:enabled="false" android:key="alarm_vibro" android:summary="Уведомление сопровождается вибрацией" android:defaultValue="false" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
+    </app.sakina.reader.settings.PrefCategory>
 </PreferenceScreen>

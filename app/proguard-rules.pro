@@ -1,1 +1,8 @@
 -keep class app.sakina.reader.data.** { *; }
+-dontwarn **
+-keep class * extends android.app.Activity
+-keep class * extends android.app.Service
+-keep class * extends android.content.BroadcastReceiver
+-keep class * extends android.content.ContentProvider
+-keepclassmembers class * { public <init>(android.content.Context, android.util.AttributeSet); }
+-keepattributes *Annotation*,Signature

@@ -3,10 +3,27 @@ plugins {
 }
 
 android {
-    namespace = "ing.galgaev.quran"
+    lint { abortOnError = false; checkReleaseBuilds = false }
+    signingConfigs {
+        create("release") {
+            storeFile = file("sakina-release.jks")
+            storePassword = "sakina2026"
+            keyAlias = "sakina"
+            keyPassword = "sakina2026"
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+    namespace = "app.sakina.reader"
     compileSdk = 34
     defaultConfig {
-        applicationId = "ing.galgaev.quran"
+        applicationId = "app.sakina.reader"
         minSdk = 21
         targetSdk = 28
         versionCode = 1

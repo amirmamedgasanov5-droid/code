@@ -16,12 +16,12 @@
     <PreferenceCategory android:title="Offline">
         <CheckBoxPreference android:title="@string/Superpower_offline_summary" android:key="offlineDecode" android:defaultValue="false" />
     </PreferenceCategory>
-    <ing.galgaev.quran.menu.MyPrefCategory />
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="Обнулить Настройки">
+    <app.sakina.reader.settings.PrefCategory />
+    <app.sakina.reader.settings.PrefCategory android:title="Обнулить Настройки">
         <PreferenceScreen android:title="Сбросить ВСЕ настройки" android:key="pref_delete_all" />
         <PreferenceScreen android:title="Сбросить - Режим Плеер" android:key="pref_delete_player" />
         <PreferenceScreen android:title="Сбросить - Режим Чтения" android:key="pref_delete_read" />
         <PreferenceScreen android:title="Сбросить - Режим Страница" android:key="pref_delete_page" />
         <PreferenceScreen android:title="Сбросить - Режим Заучить" android:key="pref_delete_zubri" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
+    </app.sakina.reader.settings.PrefCategory>
 </PreferenceScreen>

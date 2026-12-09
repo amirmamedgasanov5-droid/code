@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryPreFind_FindIn">
+    <app.sakina.reader.settings.PrefCategory android:title="@string/categoryPreFind_FindIn">
         <PreferenceScreen android:title="Искать в следующих текстах" android:key="pref_select_bottom_text" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryPreFind_Parametr">
+    </app.sakina.reader.settings.PrefCategory>
+    <app.sakina.reader.settings.PrefCategory android:title="@string/categoryPreFind_Parametr">
         <CheckBoxPreference android:enabled="false" android:title="@string/FindPrefParam1_title" android:key="RegistrUchitivai" android:summary="@string/FindPrefParam1_summary" android:defaultValue="true" />
         <CheckBoxPreference android:title="@string/FindPrefParam2_title" android:key="SlovoCelikom" android:summary="@string/FindPrefParam2_summary" android:defaultValue="false" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
+    </app.sakina.reader.settings.PrefCategory>
 </PreferenceScreen>

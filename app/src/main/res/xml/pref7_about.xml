@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen android:key="preference_screen"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryMailTo">
+    <app.sakina.reader.settings.PrefCategory android:title="@string/categoryMailTo">
         <Preference android:title="@string/mail_title" android:key="mail_to_me_buttom" android:summary="@string/mail_summary" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
-    <ing.galgaev.quran.menu.MyPrefCategory android:title="@string/categoryAdr">
+    </app.sakina.reader.settings.PrefCategory>
+    <app.sakina.reader.settings.PrefCategory android:title="@string/categoryAdr">
         <PreferenceScreen android:title="Приверженцы хадиса" android:summary="ahlulhadis.ru">
             <intent android:action="android.intent.action.VIEW" android:data="http://miraathru.com/" />
         </PreferenceScreen>
@@ -23,9 +23,9 @@
         <PreferenceScreen android:title="Происхождение жизни" android:summary="Позновательный, документальный фильм">
             <intent android:action="android.intent.action.VIEW" android:data="https://youtu.be/9psYqQMSfLU" />
         </PreferenceScreen>
-    </ing.galgaev.quran.menu.MyPrefCategory>
+    </app.sakina.reader.settings.PrefCategory>
     <PreferenceCategory />
-    <ing.galgaev.quran.menu.MyPrefCategory>
+    <app.sakina.reader.settings.PrefCategory>
         <PreferenceScreen android:title="Версия 1.хх" android:key="pref_version_buttom" />
-    </ing.galgaev.quran.menu.MyPrefCategory>
+    </app.sakina.reader.settings.PrefCategory>
 </PreferenceScreen>

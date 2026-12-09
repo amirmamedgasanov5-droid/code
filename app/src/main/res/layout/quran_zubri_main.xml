@@ -19,7 +19,7 @@
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-            <ing.galgaev.quran.saview.VerticalSeekBar android:id="@id/sbTempo" android:layout_width="wrap_content" android:layout_height="100.0dip" android:layout_marginLeft="15.0dip" android:max="50" android:progress="0" android:layout_centerVertical="true" />
+            <app.sakina.reader.widgets.VerticalSeekBar android:id="@id/sbTempo" android:layout_width="wrap_content" android:layout_height="100.0dip" android:layout_marginLeft="15.0dip" android:max="50" android:progress="0" android:layout_centerVertical="true" />
         </RelativeLayout>
         <RelativeLayout android:id="@id/sec_panel_main_part" android:paddingBottom="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
             <ImageView android:id="@id/mp_size_panel" android:background="@drawable/player_states_shapes" android:layout_width="30.0dip" android:layout_height="30.0dip" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:layout_centerVertical="true" app:srcCompat="@drawable/ic_zoom_white_24dp" />

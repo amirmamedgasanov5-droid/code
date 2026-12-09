@@ -156,14 +156,14 @@
     <string name="all_stars">Все Закладки</string>
     <string name="answer_correct">верно!</string>
     <string name="answer_incorrect">ошибка!</string>
-    <string name="app_name">Коран Тафсир</string>
+    <string name="app_name">Сакина</string>
     <string name="appwidget_text">Напоминай, ибо напоминание приносит пользу верующим.</string>
     <string name="basmaLlah_Audio_summary">Выбор чтеца/версии</string>
     <string name="basmaLlah_Audio_title">Басмалла</string>
     <string name="cancel">Отмена</string>
     <string name="categoryAdr">Полезные ссылки</string>
     <string name="categoryKoranTextChoose">Формат Корана</string>
-    <string name="categoryMailTo">Связаться с разработчиком</string>
+    <string name="categoryMailTo">Обратная связь</string>
     <string name="categoryPreAudio_Chtec">Декламация</string>
     <string name="categoryPreFind_FindIn">Искать в ..</string>
     <string name="categoryPreFind_Parametr">Параметры</string>
@@ -232,7 +232,7 @@
     <string name="link_summary_on">Ссылки реагируют на нажатие</string>
     <string name="link_title">Ссылки в тафсире</string>
     <string name="mail_summary">Выберите тему письма.</string>
-    <string name="mail_title">Написать разработчику</string>
+    <string name="mail_title">Написать нам</string>
     <string name="main_Quran_default">mode_quran_read</string>
     <string name="main_page_theme_base">Светлая (День)</string>
     <string name="main_page_theme_night">Темная (Ночь)</string>

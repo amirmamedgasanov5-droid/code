@@ -11,9 +11,9 @@
                     <SeekBar android:id="@id/slowdownTempo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="20.0dip" android:max="50" android:progress="0" />
                     <Switch android:layout_gravity="center_horizontal" android:id="@id/switchEQ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="-15.0dip" android:text="@string/on_off" />
                     <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
-                        <ing.galgaev.quran.saview.VerticalSeekBar android:id="@id/sbEQlow" android:layout_width="wrap_content" android:layout_height="200.0dip" android:max="200" android:progress="0" />
-                        <ing.galgaev.quran.saview.VerticalSeekBar android:id="@id/sbEQmid" android:layout_width="wrap_content" android:layout_height="200.0dip" android:layout_marginLeft="30.0dip" android:layout_marginRight="30.0dip" android:max="200" android:progress="0" />
-                        <ing.galgaev.quran.saview.VerticalSeekBar android:id="@id/sbEQhigh" android:layout_width="wrap_content" android:layout_height="200.0dip" android:max="200" android:progress="0" />
+                        <app.sakina.reader.widgets.VerticalSeekBar android:id="@id/sbEQlow" android:layout_width="wrap_content" android:layout_height="200.0dip" android:max="200" android:progress="0" />
+                        <app.sakina.reader.widgets.VerticalSeekBar android:id="@id/sbEQmid" android:layout_width="wrap_content" android:layout_height="200.0dip" android:layout_marginLeft="30.0dip" android:layout_marginRight="30.0dip" android:max="200" android:progress="0" />
+                        <app.sakina.reader.widgets.VerticalSeekBar android:id="@id/sbEQhigh" android:layout_width="wrap_content" android:layout_height="200.0dip" android:max="200" android:progress="0" />
                     </LinearLayout>
                 </LinearLayout>
                 <LinearLayout android:orientation="vertical" android:id="@id/tab2" android:layout_width="fill_parent" android:layout_height="fill_parent">

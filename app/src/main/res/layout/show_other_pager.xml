@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout android:id="@id/flBack" android:background="@drawable/show_other_back" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="23.0dip" android:layout_marginBottom="21.0dip"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <view android:id="@id/saPager" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" class="ing.galgaev.quran.saview.SaViewPager" />
+    <view android:id="@id/saPager" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" class="app.sakina.reader.widgets.SwipePager" />
     <ImageView android:layout_gravity="right" android:id="@id/shother_settings" android:clickable="false" android:layout_width="23.0sp" android:layout_height="23.0sp" android:layout_marginTop="4.0dip" android:layout_marginRight="4.0dip" app:srcCompat="@drawable/ic_menu_settings_gears2_show_other_24dp" />
     <ImageView android:layout_gravity="right" android:id="@id/shother_settings_click" android:layout_width="40.0dip" android:layout_height="35.0dip" />
     <RelativeLayout android:gravity="center" android:layout_gravity="bottom" android:background="@drawable/show_other_panel_bottom" android:clickable="true" android:layout_width="fill_parent" android:layout_height="40.0dip">

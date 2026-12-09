@@ -11,116 +11,116 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission-sdk-23 android:name="android.permission.FOREGROUND_SERVICE"/>
-    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:icon="@drawable/icon_last" android:label="Коран и Сунна" android:name="ing.galgaev.quran.MyApp" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/MyMaterialTheme.Start">
-        <activity android:name="ing.galgaev.quran.First_Main_Activity">
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:icon="@drawable/icon_last" android:label="@string/app_name" android:name="app.sakina.reader.ReaderApp" android:networkSecurityConfig="@xml/network_security_config" android:theme="@style/MyMaterialTheme.Start">
+        <activity android:name="app.sakina.reader.HomeActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <meta-data android:name="android.app.default_searchable" android:value="ing.galgaev.quran.find.QSearchAll"/>
+            <meta-data android:name="android.app.default_searchable" android:value="app.sakina.reader.search.QuranSearchAll"/>
         </activity>
-        <activity android:name="ing.galgaev.quran.Q_ListMiX" android:theme="@style/ListMixTheme">
+        <activity android:name="app.sakina.reader.SurahListScreen" android:theme="@style/ListMixTheme">
             <intent-filter>
                 <data android:host="list_quran" android:scheme="sura-activity"/>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <meta-data android:name="android.app.default_searchable" android:value="ing.galgaev.quran.find.QSearchAll"/>
+            <meta-data android:name="android.app.default_searchable" android:value="app.sakina.reader.search.QuranSearchAll"/>
         </activity>
-        <activity android:name="ing.galgaev.quran.Q_PaperPage" android:theme="@android:style/Theme.DeviceDefault.Light.DarkActionBar">
+        <activity android:name="app.sakina.reader.MushafPageScreen" android:theme="@android:style/Theme.DeviceDefault.Light.DarkActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:scheme="quran"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.Q_Naizust"/>
-        <activity android:label="Хвала Аллаху" android:launchMode="singleTask" android:name="ing.galgaev.quran.Q_VisualAya" android:screenOrientation="sensorLandscape" android:theme="@style/VisualPlayerTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.HelpVisual" android:theme="@style/Theme.CustomTranslucent"/>
-        <activity android:name="ing.galgaev.quran.menu.MenuMAIN">
+        <activity android:name="app.sakina.reader.MemorizeScreen"/>
+        <activity android:label="Хвала Аллаху" android:launchMode="singleTask" android:name="app.sakina.reader.ImmersiveScreen" android:screenOrientation="sensorLandscape" android:theme="@style/VisualPlayerTheme"/>
+        <activity android:name="app.sakina.reader.screens.HelpVisual" android:theme="@style/Theme.CustomTranslucent"/>
+        <activity android:name="app.sakina.reader.settings.SettingsMain">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.menu.MenuSoundActivity">
+        <activity android:name="app.sakina.reader.settings.SettingsSoundActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.find.QSearchAll" android:theme="@android:style/Theme.Holo.DialogWhenLarge.NoActionBar">
+        <activity android:name="app.sakina.reader.search.QuranSearchAll" android:theme="@android:style/Theme.Holo.DialogWhenLarge.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.SEARCH"/>
             </intent-filter>
             <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
         </activity>
-        <activity android:label="Поиск Динамичный" android:name="ing.galgaev.quran.find.NewSearch">
+        <activity android:label="Поиск Динамичный" android:name="app.sakina.reader.search.NewSearch">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.Quran_Text_Page_Activity">
+        <activity android:name="app.sakina.reader.screens.TextPageActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.FileManager">
+        <activity android:name="app.sakina.reader.screens.FileManager">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.FileChooseSD">
+        <activity android:name="app.sakina.reader.screens.FileChooseSD">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:label="@string/names_of_God" android:launchMode="singleTop" android:name="ing.galgaev.quran.activity.Names_Activity">
+        <activity android:label="@string/names_of_God" android:launchMode="singleTop" android:name="app.sakina.reader.screens.NamesActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:label="@string/quiz_names_name" android:name="ing.galgaev.quran.activity.NamesQuizHomeActivity">
+        <activity android:label="@string/quiz_names_name" android:name="app.sakina.reader.screens.NamesQuizHomeActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:label="@string/quiz_names_name" android:name="ing.galgaev.quran.activity.NamesQuizActivity"/>
-        <activity android:label="@string/quiz_names_name" android:name="ing.galgaev.quran.activity.NamesQuizEndActivity"/>
-        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.Krepost_Activity">
+        <activity android:label="@string/quiz_names_name" android:name="app.sakina.reader.screens.NamesQuizActivity"/>
+        <activity android:label="@string/quiz_names_name" android:name="app.sakina.reader.screens.NamesQuizEndActivity"/>
+        <activity android:launchMode="singleTask" android:name="app.sakina.reader.screens.AzkarActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.Krepost_UserContentActivity">
+        <activity android:launchMode="singleTask" android:name="app.sakina.reader.screens.AzkarUserContentActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.Hadis_Zubri_Activity"/>
-        <activity android:name="ing.galgaev.quran.activity.Hadis_Navavi_Activity">
+        <activity android:name="app.sakina.reader.screens.HadithPlayerActivity"/>
+        <activity android:name="app.sakina.reader.screens.NawawiHadithActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.Common_Page_Activity">
+        <activity android:name="app.sakina.reader.screens.ArticlePageActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.ShowInZagolovokCommon" android:theme="@style/HintDlgTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.BookmarkDlg_Activity" android:theme="@android:style/Theme.Holo.Dialog.NoActionBar.MinWidth"/>
-        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.AudioDlg_Activity" android:theme="@style/ChteciDlgTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.FragBox_vPager_Books"/>
-        <activity android:name="ing.galgaev.quran.activity.Frag_One_Box"/>
-        <activity android:name="ing.galgaev.quran.activity.Quran_Groups_Content_Activity">
+        <activity android:name="app.sakina.reader.screens.TitleBarHelper" android:theme="@style/HintDlgTheme"/>
+        <activity android:name="app.sakina.reader.screens.BookmarkDialogActivity" android:theme="@android:style/Theme.Holo.Dialog.NoActionBar.MinWidth"/>
+        <activity android:launchMode="singleTask" android:name="app.sakina.reader.screens.AudioDialogActivity" android:theme="@style/ChteciDlgTheme"/>
+        <activity android:name="app.sakina.reader.screens.BoxPagerActivity"/>
+        <activity android:name="app.sakina.reader.screens.SingleBoxFragment"/>
+        <activity android:name="app.sakina.reader.screens.AyahGroupsActivity">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:launchMode="singleTask" android:name="ing.galgaev.quran.activity.VaiMessage" android:theme="@style/VaiMessageTheme"/>
-        <activity android:name="ing.galgaev.quran.download.Frag_box_Download"/>
-        <activity android:name="ing.galgaev.quran.activity.FragBox_Main_Activity"/>
-        <activity android:name="ing.galgaev.quran.activity.Hint" android:theme="@style/HintDlgTheme">
+        <activity android:launchMode="singleTask" android:name="app.sakina.reader.screens.MessageScreen" android:theme="@style/VaiMessageTheme"/>
+        <activity android:name="app.sakina.reader.network.DownloadBoxFragment"/>
+        <activity android:name="app.sakina.reader.screens.BoxHostActivity"/>
+        <activity android:name="app.sakina.reader.screens.HintScreen" android:theme="@style/HintDlgTheme">
             <intent-filter>
                 <data android:host="dialog_quran" android:scheme="sura-adialog"/>
                 <action android:name="android.intent.action.VIEW"/>
@@ -128,8 +128,8 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.JuzeExt" android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth"/>
-        <activity android:name="ing.galgaev.quran.activity.Snoska" android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth">
+        <activity android:name="app.sakina.reader.screens.JuzDetailsActivity" android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth"/>
+        <activity android:name="app.sakina.reader.screens.FootnoteScreen" android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth">
             <intent-filter>
                 <data android:host="dialog_snoski" android:scheme="footnote"/>
                 <action android:name="android.intent.action.VIEW"/>
@@ -137,27 +137,27 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:launchMode="singleTop" android:name="ing.galgaev.quran.dialog.DialogSoundPWRFX" android:theme="@style/ChteciDlgTheme">
+        <activity android:launchMode="singleTop" android:name="app.sakina.reader.dialogs.DialogSoundPWRFX" android:theme="@style/ChteciDlgTheme">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.Frag_One_Box_Mini" android:theme="@style/ShowOtherTheme">
+        <activity android:name="app.sakina.reader.screens.MiniBoxFragment" android:theme="@style/ShowOtherTheme">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.UlyamaSaid_Actitvity" android:theme="@style/ShowOtherTheme">
+        <activity android:name="app.sakina.reader.screens.ScholarsSayingsActivity" android:theme="@style/ShowOtherTheme">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.ShowOther" android:theme="@style/ShowOtherTheme">
+        <activity android:name="app.sakina.reader.screens.ShowOther" android:theme="@style/ShowOtherTheme">
             <intent-filter>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.ShowOtherWords" android:theme="@style/ShowOtherTheme">
+        <activity android:name="app.sakina.reader.screens.ShowOtherWords" android:theme="@style/ShowOtherTheme">
             <intent-filter>
                 <data android:host="zubri_quran" android:scheme="each-word"/>
                 <action android:name="android.intent.action.VIEW"/>
@@ -165,74 +165,74 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name="ing.galgaev.quran.activity.PrefFastFonts" android:theme="@style/PrefFontsTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.PrefColorChoose" android:theme="@style/ShowOtherTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.PreferThemeList" android:theme="@style/VaiMessageTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.PrefFastBack" android:theme="@style/VaiMessageTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.quran_zubri_pref" android:theme="@style/PrefBackgroundTheme"/>
-        <activity android:name="ing.galgaev.quran.activity.Show_other_pref" android:theme="@style/HintDlgTheme"/>
-        <activity android:label="Напомнить" android:name="ing.galgaev.quran.activity.ReminderAll_List_Activity"/>
-        <activity android:label="Напомнить" android:name="ing.galgaev.quran.activity.ReminderAdd_One_Activity" android:theme="@style/ShowOtherTheme"/>
-        <activity android:label="Добавить Ду'a" android:name="ing.galgaev.quran.activity.KrepostAddDua_Activity"/>
+        <activity android:name="app.sakina.reader.screens.QuickFontsActivity" android:theme="@style/PrefFontsTheme"/>
+        <activity android:name="app.sakina.reader.screens.ColorChooserActivity" android:theme="@style/ShowOtherTheme"/>
+        <activity android:name="app.sakina.reader.screens.ThemeListActivity" android:theme="@style/VaiMessageTheme"/>
+        <activity android:name="app.sakina.reader.screens.QuickBackgroundActivity" android:theme="@style/VaiMessageTheme"/>
+        <activity android:name="app.sakina.reader.screens.RecitationPrefsActivity" android:theme="@style/PrefBackgroundTheme"/>
+        <activity android:name="app.sakina.reader.screens.ExtraPrefsActivity" android:theme="@style/HintDlgTheme"/>
+        <activity android:label="Напомнить" android:name="app.sakina.reader.screens.ReminderAllListActivity"/>
+        <activity android:label="Напомнить" android:name="app.sakina.reader.screens.ReminderAddOneActivity" android:theme="@style/ShowOtherTheme"/>
+        <activity android:label="Добавить Ду'a" android:name="app.sakina.reader.screens.AzkarAddDuaActivity"/>
         <receiver android:name="androidx.media.session.MediaButtonReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON"/>
                 <action android:name="android.media.AUDIO_BECOMING_NOISY"/>
             </intent-filter>
         </receiver>
-        <service android:exported="true" android:name="ing.galgaev.quran.service.Quran_Audio_Service">
+        <service android:exported="true" android:name="app.sakina.reader.services.RecitationService">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON"/>
                 <action android:name="android.media.AUDIO_BECOMING_NOISY"/>
                 <action android:name="android.media.browse.MediaBrowserService"/>
-                <action android:name="ing.galgaev.quran.service.Quran_Audio_Service"/>
+                <action android:name="app.sakina.reader.services.RecitationService"/>
             </intent-filter>
         </service>
-        <service android:name="ing.galgaev.quran.service.PNG_Aya_Broadcast_Service">
+        <service android:name="app.sakina.reader.services.AyahImageService">
             <intent-filter>
-                <action android:name="ing.galgaev.quran.service.pngService_Broadcast"/>
+                <action android:name="app.sakina.reader.services.pngService_Broadcast"/>
             </intent-filter>
         </service>
-        <service android:name="ing.galgaev.quran.service.Audio_everyAya_Service">
+        <service android:name="app.sakina.reader.services.AyahAudioDownloadService">
             <intent-filter>
-                <action android:name="ing.galgaev.quran.service.declamationDownload_Service"/>
+                <action android:name="app.sakina.reader.services.declamationDownload_Service"/>
             </intent-filter>
         </service>
-        <service android:name="ing.galgaev.quran.service.PNG_Paper_Service">
+        <service android:name="app.sakina.reader.services.PageImageService">
             <intent-filter>
-                <action android:name="ing.galgaev.quran.service.PNG_Paper_Broadcast_Service"/>
+                <action android:name="app.sakina.reader.services.PNG_Paper_Broadcast_Service"/>
             </intent-filter>
         </service>
-        <service android:name="ing.galgaev.quran.service.Other_Audio_Broadcast_Service">
+        <service android:name="app.sakina.reader.services.ExtraAudioService">
             <intent-filter>
-                <action android:name="ing.galgaev.quran.service.Other_Audio_Broadcast_Service"/>
+                <action android:name="app.sakina.reader.services.ExtraAudioService"/>
             </intent-filter>
         </service>
-        <receiver android:name="ing.galgaev.quran.Widget">
+        <receiver android:name="app.sakina.reader.ReminderWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/reminder_widget_info"/>
         </receiver>
-        <activity android:name="ing.galgaev.quran.WidgetConfigureActivity">
+        <activity android:name="app.sakina.reader.ReminderWidgetSetupActivity">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
             </intent-filter>
         </activity>
-        <service android:name="ing.galgaev.quran.service.WidgetList_Service" android:permission="android.permission.BIND_REMOTEVIEWS"/>
-        <activity android:name="ing.galgaev.quran.WidgetRunLineConfigureActivity">
+        <service android:name="app.sakina.reader.services.WidgetListService" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <activity android:name="app.sakina.reader.TickerWidgetSetupActivity">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
             </intent-filter>
         </activity>
-        <receiver android:name="ing.galgaev.quran.WidgetRunLine">
+        <receiver android:name="app.sakina.reader.TickerWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/reminder_widget_run_line_info"/>
         </receiver>
-        <receiver android:name="ing.galgaev.quran.Notif.AlarmReceiver" android:process=":remote"/>
-        <receiver android:enabled="true" android:exported="true" android:name="ing.galgaev.quran.MyBroadReceivStartOS">
+        <receiver android:name="app.sakina.reader.notifications.AlarmReceiver" android:process=":remote"/>
+        <receiver android:enabled="true" android:exported="true" android:name="app.sakina.reader.BootReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
@@ -240,14 +240,14 @@
                 <action android:name="android.intent.action.REBOOT"/>
             </intent-filter>
         </receiver>
-        <service android:enabled="true" android:exported="true" android:name="ing.galgaev.quran.service.BonusPlayerService">
+        <service android:enabled="true" android:exported="true" android:name="app.sakina.reader.services.ExtraPlayerService">
             <intent-filter>
-                <action android:name="ing.galgaev.quran.service.BonusPlayerService"/>
+                <action android:name="app.sakina.reader.services.ExtraPlayerService"/>
             </intent-filter>
         </service>
-        <service android:enabled="true" android:exported="true" android:name="ing.galgaev.quran.service.RecordService"/>
-        <service android:name="ing.galgaev.quran.ScreenStateService" android:stopWithTask="false"/>
-        <receiver android:name="ing.galgaev.quran.ScreenReceiver">
+        <service android:enabled="true" android:exported="true" android:name="app.sakina.reader.services.RecordService"/>
+        <service android:name="app.sakina.reader.ScreenStateService" android:stopWithTask="false"/>
+        <receiver android:name="app.sakina.reader.ScreenStateReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.SCREEN_OFF"/>
                 <action android:name="android.intent.action.SCREEN_ON"/>

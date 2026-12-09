@@ -1,0 +1,58 @@
+package app.sakina.reader.adapters;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
+import app.sakina.reader.R;
+import app.sakina.reader.core.UtilsTime;
+import app.sakina.reader.models.SelectableRow;
+import java.util.ArrayList;
+
+public class QuranDownloadSurahsAdapter extends ArrayAdapter<SelectableRow> {
+    View.OnClickListener cb_click_listner;
+    private Context ctx;
+    public ArrayList<SelectableRow> loadsurList;
+
+    public QuranDownloadSurahsAdapter(Context context, int i, ArrayList<SelectableRow> arrayList) {
+        super(context, i, arrayList);
+        this.cb_click_listner = new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                CheckBox checkBox = (CheckBox) view;
+                ((SelectableRow) checkBox.getTag()).setSelected(checkBox.isChecked());
+            }
+        };
+        this.ctx = context;
+        this.loadsurList = new ArrayList<>();
+        this.loadsurList.addAll(arrayList);
+    }
+
+    private class ViewHolder {
+        CheckBox cb_name;
+
+        private ViewHolder() {
+        }
+    }
+
+    @Override
+    public View getView(int i, View view, ViewGroup viewGroup) {
+        ViewHolder viewHolder;
+        if (view == null) {
+            view = ((LayoutInflater) this.ctx.getSystemService("layout_inflater")).inflate(R.layout.quran_download_audio_sura_item, (ViewGroup) null);
+            viewHolder = new ViewHolder();
+            viewHolder.cb_name = (CheckBox) view.findViewById(R.id.checkBox1);
+            view.setTag(viewHolder);
+            viewHolder.cb_name.setOnClickListener(this.cb_click_listner);
+        } else {
+            viewHolder = (ViewHolder) view.getTag();
+        }
+        SelectableRow selectableRow_Obj = this.loadsurList.get(i);
+        viewHolder.cb_name.setText((selectableRow_Obj.getPos() + 1) + UtilsTime.PROBEL + selectableRow_Obj.getName());
+        viewHolder.cb_name.setChecked(selectableRow_Obj.isSelected());
+        viewHolder.cb_name.setTag(selectableRow_Obj);
+        return view;
+    }
+}

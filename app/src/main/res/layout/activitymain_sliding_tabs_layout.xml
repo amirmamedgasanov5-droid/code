@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <ing.galgaev.quran.tabs.SlidingTabLayout android:id="@id/sliding_tabs" android:background="?themeMainTabsBackColor" android:layout_width="fill_parent" android:layout_height="30.0dip" android:layout_alignParentTop="true" />
+    <app.sakina.reader.tabs.SlidingTabLayout android:id="@id/sliding_tabs" android:background="?themeMainTabsBackColor" android:layout_width="fill_parent" android:layout_height="30.0dip" android:layout_alignParentTop="true" />
     <View android:id="@id/ViewLongShadow" android:background="@drawable/main_shadow20" android:layout_width="fill_parent" android:layout_height="8.0dip" android:layout_below="@id/sliding_tabs" />
     <androidx.viewpager.widget.ViewPager android:id="@id/viewpager" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/sliding_tabs" />
     <View android:id="@id/ViewShortShadow" android:background="@color/aslan_theme_color_trsprnt_20" android:layout_width="fill_parent" android:layout_height="2.0dip" android:layout_below="@id/sliding_tabs" />
