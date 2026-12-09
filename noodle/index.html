@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noodle — design & development studio</title>
-<meta name="description" content="Noodle is a small studio. We design interfaces in Figma and build them in code: products, websites and apps.">
+<meta name="description" content="Noodle is a small studio. We design in Figma and build in code: products, websites and apps.">
 <meta name="google" content="notranslate">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,92 +21,130 @@
 </head>
 <body>
 
-<header class="head">
+<header class="nav">
   <a class="brand" href="#top" aria-label="Noodle"><span class="mark"><i></i><i></i></span></a>
-  <nav class="nav">
+  <nav class="links">
     <a href="#work" data-i18n="nav_work">Work</a>
     <a href="#services" data-i18n="nav_services">Services</a>
     <a href="#process" data-i18n="nav_process">Process</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
   </nav>
-  <div class="tools">
-    <button id="lang" class="mono">RU</button>
-    <button id="theme" class="mono" data-i18n="theme_dark">Dark</button>
+  <div class="actions">
+    <button class="round" id="lang" aria-label="Language">RU</button>
+    <button class="round" id="theme" aria-label="Theme"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.25"/><path d="M8 2.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor"/></svg></button>
+    <a class="btn btn-dark" href="https://t.me/nuzyt" target="_blank" rel="noopener">Telegram</a>
   </div>
 </header>
 
 <main id="top">
 
   <section class="hero">
-    <p class="mono tag" data-i18n="tag">Noodle — design &amp; development studio</p>
-    <h1 data-split data-i18n="hero">We design interfaces and *build* them.</h1>
-    <div class="hero-foot">
-      <div class="intro-wrap">
-      <p class="intro" data-i18n="intro">Noodle is a small studio. We make products, websites and apps. We design them in Figma and build them ourselves, so what you approve is what ships.</p>
-      <div class="cta">
-        <a class="btn btn-dark" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_start">Start a project</a>
-        <button class="btn btn-light" data-copy="amirmamedgasanov5@gmail.com"><span class="swap a" data-i18n="btn_copy2">Copy email</span><span class="swap b" data-i18n="btn_copied">Copied</span></button>
-      </div>
-      </div>
-      <div class="hero-col">
-        <p class="mono k" data-i18n="k_do">What we do</p>
-        <ul><li data-i18n="s1">Products</li><li data-i18n="s2">Websites</li><li data-i18n="s3">Apps</li><li data-i18n="s4">Design in Figma</li></ul>
-      </div>
-      <div class="hero-col">
-        <p class="mono k" data-i18n="k_say">Say hello</p>
-        <ul>
-          <li><a class="ul" href="https://t.me/nuzyt" target="_blank" rel="noopener">Telegram ↗</a></li>
-          <li><a class="ul" href="mailto:amirmamedgasanov5@gmail.com" data-i18n="mail">Email ↗</a></li>
-        </ul>
-      </div>
+    <h1 data-split data-i18n="hero">Design and development studio</h1>
+    <p class="lead" data-i18n="lead">We design interfaces in Figma and build them in code. Products, websites and apps.</p>
+    <div class="cta">
+      <a class="btn btn-dark btn-lg" href="https://t.me/nuzyt" target="_blank" rel="noopener" data-i18n="btn_start">Start a project</a>
+      <button class="btn btn-light btn-lg" data-copy="amirmamedgasanov5@gmail.com"><span class="swap a" data-i18n="btn_copy">Copy email</span><span class="swap b" data-i18n="btn_copied">Copied</span></button>
     </div>
   </section>
 
-  <section class="sec" id="work">
-    <p class="mono label" data-i18n="l_work">(01) Work</p>
-    <div class="sec-body">
-      <p class="note" id="work-note" data-i18n="work_note">Case studies are coming soon.</p>
-      <div class="rows" id="work-rows"></div>
+  <section class="section" id="work">
+    <div class="head">
+      <h2 data-i18n="work_title">Selected work</h2>
+      <p data-i18n="work_sub">Concept projects from our own practice.</p>
+    </div>
+    <div class="works">
+
+      <article class="work rv">
+        <div class="shot">
+          <div class="phone">
+            <div class="ph-top"><span class="muted">Good morning, Anna</span><i class="avatar">A</i></div>
+            <p class="ph-label">Total balance</p>
+            <p class="ph-sum">$12,480<span>.50</span></p>
+            <div class="ph-bars">
+              <div><b style="height:38%"></b><span>M</span></div><div><b style="height:62%"></b><span>T</span></div><div><b style="height:44%"></b><span>W</span></div><div><b class="hi" style="height:88%"></b><span>T</span></div><div><b style="height:56%"></b><span>F</span></div><div><b style="height:30%"></b><span>S</span></div><div><b style="height:48%"></b><span>S</span></div>
+            </div>
+            <div class="ph-row"><span>Salary</span><b>+$3,200.00</b></div>
+            <div class="ph-row"><span>Spotify</span><b>−$9.99</b></div>
+          </div>
+        </div>
+        <div class="cap"><h3>Meridian</h3><p><span data-i18n="w1">Banking app</span> · <span data-i18n="concept">Concept</span></p></div>
+      </article>
+
+      <article class="work rv">
+        <div class="shot">
+          <div class="site">
+            <div class="st-bar"><i></i><i></i><i></i><span>oakandash.coffee</span></div>
+            <div class="st-nav"><b>Oak &amp; Ash</b><span>Beans</span><span>Brew</span><span>About</span></div>
+            <div class="st-hero">
+              <h4>Coffee,<br>roasted slowly.</h4>
+              <span class="st-btn">Shop beans</span>
+            </div>
+            <div class="st-prod"><i class="bean"></i><div><b>Ethiopia Guji</b><span>Light roast · 250 g</span></div><em>$18</em></div>
+          </div>
+        </div>
+        <div class="cap"><h3>Oak &amp; Ash</h3><p><span data-i18n="w2">Website</span> · <span data-i18n="concept">Concept</span></p></div>
+      </article>
+
+      <article class="work rv">
+        <div class="shot">
+          <div class="folio">
+            <div class="fo-top"><b>Folio</b><span>Selected work (6)</span></div>
+            <div class="fo-grid">
+              <div class="t t1"><span>Lumen</span></div>
+              <div class="t t2"><span>Ink</span></div>
+              <div class="t t3"><span>Terra</span></div>
+              <div class="t t4"><span>Northside</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><h3>Folio</h3><p><span data-i18n="w3">Portfolio site</span> · <span data-i18n="concept">Concept</span></p></div>
+      </article>
+
     </div>
   </section>
 
-  <section class="sec" id="services">
-    <p class="mono label" data-i18n="l_services">(02) Services</p>
-    <div class="sec-body">
-      <div class="rows">
-        <div class="row rv"><span class="mono n">01</span><h3 data-i18n="s1">Products</h3><p data-i18n="s1d">Apps and web products. We help work out what to build, then design it and build it.</p></div>
-        <div class="row rv"><span class="mono n">02</span><h3 data-i18n="s2">Websites</h3><p data-i18n="s2d">Sites for studios, companies and people. Quick to load, easy to edit, nothing templated.</p></div>
-        <div class="row rv"><span class="mono n">03</span><h3 data-i18n="s3">Apps</h3><p data-i18n="s3d">Interfaces for iOS, Android and the web, with clear flows and careful details.</p></div>
-        <div class="row rv"><span class="mono n">04</span><h3 data-i18n="s4">Design in Figma</h3><p data-i18n="s4d">Interface design, design systems and prototypes any developer can pick up.</p></div>
-      </div>
+  <section class="section" id="services">
+    <div class="head">
+      <h2 data-i18n="srv_title">What we do</h2>
+      <p data-i18n="srv_sub">Four things, done carefully.</p>
+    </div>
+    <div class="list">
+      <div class="item rv"><h3 data-i18n="s1">Products</h3><p data-i18n="s1d">Apps and web products. We help work out what to build, then design it and build it.</p></div>
+      <div class="item rv"><h3 data-i18n="s2">Websites</h3><p data-i18n="s2d">Sites for studios, companies and people. Quick to load, easy to edit, nothing templated.</p></div>
+      <div class="item rv"><h3 data-i18n="s3">Apps</h3><p data-i18n="s3d">Interfaces for iOS, Android and the web, with clear flows and careful details.</p></div>
+      <div class="item rv"><h3 data-i18n="s4">Design in Figma</h3><p data-i18n="s4d">Interface design, design systems and prototypes any developer can pick up.</p></div>
     </div>
   </section>
 
-  <section class="sec" id="process">
-    <p class="mono label" data-i18n="l_process">(03) Process</p>
-    <div class="sec-body">
-      <p class="story rv" data-html data-i18n="story">First we <em>talk<sup>1</sup></em> about what you need and who it is for. Then we <em>design<sup>2</sup></em> it in Figma and show you everything early. Then we <em>build<sup>3</sup></em> it in clean code that matches the design to the pixel. Then we <em>launch<sup>4</sup></em> it and stay close afterwards.</p>
+  <section class="section" id="process">
+    <div class="head">
+      <h2 data-i18n="pr_title">How we work</h2>
+      <p data-i18n="pr_sub">Four steps from first message to launch.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="num">1</span><h3 data-i18n="p1">Brief</h3><p data-i18n="p1d">We talk about what you need and who it is for, then agree on a plan.</p></div>
+      <div class="step rv"><span class="num">2</span><h3 data-i18n="p2">Design</h3><p data-i18n="p2d">Structure and interface in Figma. You see everything early.</p></div>
+      <div class="step rv"><span class="num">3</span><h3 data-i18n="p3">Build</h3><p data-i18n="p3d">Clean code that matches the design to the pixel.</p></div>
+      <div class="step rv"><span class="num">4</span><h3 data-i18n="p4">Launch</h3><p data-i18n="p4d">Release, handover, and support after launch.</p></div>
+    </div>
+  </section>
+
+  <section class="contact rv" id="contact">
+    <h2 data-i18n="cta_title">Got a project? Let’s talk.</h2>
+    <p data-i18n="cta_text">Tell us what you are building. We usually reply within a day.</p>
+    <a class="mail" href="mailto:amirmamedgasanov5@gmail.com">amirmamedgasanov5@gmail.com</a>
+    <div class="cta">
+      <a class="btn btn-white btn-lg" href="https://t.me/nuzyt" target="_blank" rel="noopener">Telegram @nuzyt</a>
+      <button class="btn btn-ghost btn-lg" data-copy="amirmamedgasanov5@gmail.com"><span class="swap a" data-i18n="btn_copy">Copy email</span><span class="swap b" data-i18n="btn_copied">Copied</span></button>
     </div>
   </section>
 
 </main>
 
-<footer class="foot" id="contact">
-  <p class="mono label" data-i18n="l_contact">(04) Contact</p>
-  <h2 data-split data-i18n="cta">Got a project? Let’s *talk.*</h2>
-  <div class="mailrow">
-    <a class="mail" href="mailto:amirmamedgasanov5@gmail.com">amirmamedgasanov5@gmail.com</a>
-    <button class="mono copy" id="copy" data-copy="amirmamedgasanov5@gmail.com"><span class="swap a" data-i18n="btn_copy">Copy</span><span class="swap b" data-i18n="btn_copied">Copied</span></button>
-  </div>
-  <a class="tg" href="https://t.me/nuzyt" target="_blank" rel="noopener">Telegram @nuzyt ↗</a>
-  <div class="foot-bar mono">
-    <span>© 2026 Noodle</span>
-    <span><span data-i18n="time">Local time</span> <b id="clock">—</b></span>
-    <a href="#top" data-i18n="top">Back to top ↑</a>
-  </div>
+<footer class="footer">
+  <span>© 2026 Noodle</span>
+  <a href="#top" data-i18n="top">Back to top</a>
 </footer>
-
-<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
 <script src="script.js"></script>
 </body>
