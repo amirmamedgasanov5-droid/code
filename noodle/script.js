@@ -69,7 +69,7 @@
       el.className = 'work'; if (w.url) { el.href = w.url; el.target = '_blank'; el.rel = 'noopener'; }
       el.style.setProperty('--i', i);
       el.style.setProperty('--x', Math.round(d * step) + 'px');
-      el.style.setProperty('--y', Math.round(Math.abs(d) * Math.abs(d) * 14 + 40) + 'px');
+      el.style.setProperty('--y', Math.round(d * d * 10) + 'px');
       el.style.setProperty('--r', (d * 4) + 'deg');
       el.style.zIndex = n - Math.abs(Math.round(d));
       el.innerHTML = '<div class="work-in"><div class="work-top"><span></span><span></span></div><div class="shot"></div></div>';
@@ -147,6 +147,11 @@
     });
     fanIn.style.transition = 'transform .8s cubic-bezier(.16,1,.3,1)';
   }
+
+  /* process rows light up near the middle of the screen */
+  $$('.prow').forEach(function (r) {
+    new IntersectionObserver(function (es) { r.classList.toggle('on', es[0].isIntersecting); }, { rootMargin: '-42% 0px -42% 0px' }).observe(r);
+  });
 
   /* ---------- start ---------- */
   applyLang();
