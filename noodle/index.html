@@ -19,33 +19,43 @@
   } catch (e) {}
 </script>
 </head>
-<body>
+<body class="loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <span class="loader-name">Noodle</span>
+  <span class="loader-count" id="count">0</span>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <header class="header">
-  <a class="logo" href="#top">Noodle</a>
+  <a class="logo" href="#top" data-roll>Noodle</a>
   <nav class="menu">
-    <a href="#work" data-i18n="nav_work">Work</a>
-    <a href="#services" data-i18n="nav_services">Services</a>
-    <a href="#process" data-i18n="nav_process">Process</a>
-    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="#work" data-roll data-i18n="nav_work">Work</a>
+    <a href="#services" data-roll data-i18n="nav_services">Services</a>
+    <a href="#process" data-roll data-i18n="nav_process">Process</a>
+    <a href="#contact" data-roll data-i18n="nav_contact">Contact</a>
   </nav>
   <div class="tools">
-    <button id="lang" aria-label="Language">RU</button>
-    <button id="theme" aria-label="Theme">Dark</button>
+    <button id="lang" data-roll aria-label="Language">RU</button>
+    <button id="theme" data-roll aria-label="Theme">Dark</button>
   </div>
 </header>
 
 <main id="top">
 
   <section class="hero">
-    <h1 data-i18n="hero">Noodle is a studio that designs and builds products, websites and apps.</h1>
-    <dl class="meta">
+    <h1 class="display" data-split data-i18n="hero">We design and build products, websites and apps.</h1>
+    <dl class="meta" data-stagger>
       <div><dt data-i18n="m1">Focus</dt><dd data-i18n="m1v">Product, web, mobile</dd></div>
       <div><dt data-i18n="m2">Tools</dt><dd data-i18n="m2v">Figma, HTML, CSS, JavaScript</dd></div>
-      <div><dt data-i18n="m3">Status</dt><dd data-i18n="m3v">Open for new projects</dd></div>
+      <div><dt data-i18n="m3">Status</dt><dd class="status" data-i18n="m3v">Open for new projects</dd></div>
       <div><dt data-i18n="m4">Local time</dt><dd id="clock">—</dd></div>
     </dl>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
   <section class="section" id="work">
     <h2 data-i18n="nav_work">Work</h2>
@@ -57,7 +67,7 @@
   <section class="section" id="services">
     <h2 data-i18n="nav_services">Services</h2>
     <div class="body">
-      <ul class="list">
+      <ul class="list hoverdim">
         <li><span class="idx">01</span><span class="title" data-i18n="s1">Products</span><span class="desc" data-i18n="s1d">From the first idea to a working product.</span></li>
         <li><span class="idx">02</span><span class="title" data-i18n="s2">Websites</span><span class="desc" data-i18n="s2d">Landing pages, portfolios and company sites.</span></li>
         <li><span class="idx">03</span><span class="title" data-i18n="s3">Apps</span><span class="desc" data-i18n="s3d">Interfaces for web and mobile applications.</span></li>
@@ -69,7 +79,7 @@
   <section class="section" id="process">
     <h2 data-i18n="nav_process">Process</h2>
     <div class="body">
-      <ul class="list">
+      <ul class="list hoverdim">
         <li><span class="idx">01</span><span class="title" data-i18n="p1">Brief</span><span class="desc" data-i18n="p1d">We discuss the goal, audience and scope.</span></li>
         <li><span class="idx">02</span><span class="title" data-i18n="p2">Design</span><span class="desc" data-i18n="p2d">Structure and interface in Figma, with reviews.</span></li>
         <li><span class="idx">03</span><span class="title" data-i18n="p3">Build</span><span class="desc" data-i18n="p3d">Clean, fast code that matches the design to the pixel.</span></li>
@@ -78,14 +88,15 @@
     </div>
   </section>
 
-  <section class="section" id="contact">
+  <section class="section contact" id="contact">
     <h2 data-i18n="nav_contact">Contact</h2>
     <div class="body">
-      <ul class="list">
-        <li><a class="row-link" href="https://t.me/nuzyt" target="_blank" rel="noopener"><span class="title">Telegram</span><span class="desc">@nuzyt</span><span class="arrow">↗</span></a></li>
-        <li><a class="row-link" href="mailto:amirmamedgasanov5@gmail.com"><span class="title" data-i18n="mail">Email</span><span class="desc">amirmamedgasanov5@gmail.com</span><span class="arrow">↗</span></a></li>
+      <h3 class="display" data-split data-i18n="cta">Let’s make something good.</h3>
+      <ul class="list hoverdim">
+        <li><a class="big-link" href="https://t.me/nuzyt" target="_blank" rel="noopener"><span class="label">Telegram</span><span class="value" data-roll>@nuzyt</span><span class="arrow">↗</span></a></li>
+        <li><a class="big-link" href="mailto:amirmamedgasanov5@gmail.com"><span class="label" data-i18n="mail">Email</span><span class="value" data-roll>amirmamedgasanov5@gmail.com</span><span class="arrow">↗</span></a></li>
       </ul>
-      <button class="btn" id="copy" data-copy="amirmamedgasanov5@gmail.com">
+      <button class="btn" id="copy" data-copy="amirmamedgasanov5@gmail.com" data-magnetic>
         <span class="swap a" data-i18n="btn_copy">Copy email</span>
         <span class="swap b" data-i18n="btn_copied">Copied</span>
       </button>
@@ -95,8 +106,11 @@
 </main>
 
 <footer class="footer">
-  <span>© 2026 Noodle</span>
-  <a href="#top" data-i18n="top">Back to top</a>
+  <div class="footer-row">
+    <span>© 2026 Noodle</span>
+    <a href="#top" data-roll data-i18n="top">Back to top</a>
+  </div>
+  <div class="wordmark" id="wordmark" aria-hidden="true">Noodle</div>
 </footer>
 
 <script src="script.js"></script>
