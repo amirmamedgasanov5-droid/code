@@ -4,7 +4,7 @@
         <ImageView android:id="@id/w_719" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="41.6dip" android:src="@drawable/icon_last" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" android:contentDescription="@string/search_hint"/>
         <TextView android:textAppearance="?android:textAppearanceMedium" android:gravity="center_horizontal" android:id="@id/w_740" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.5dip" android:text="Имя" android:layout_below="@id/w_719" android:layout_centerHorizontal="true"/>
         <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="390.0dip" android:layout_centerInParent="true">
-            <TextView android:textAppearance="?android:textAppearanceSmall" android:textSize="16.0sp" android:typeface="serif" android:id="@id/w_7e9" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_marginTop="33.8dip" android:layout_marginRight="13.0dip" android:text="Описание"/>
+            <TextView android:textAppearance="?android:textAppearanceSmall" android:textSize="16.0sp" android:id="@id/w_7e9" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_marginTop="33.8dip" android:layout_marginRight="13.0dip" android:text="Описание"/>
         </RelativeLayout>
     </RelativeLayout>
 </ScrollView>

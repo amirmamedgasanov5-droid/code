@@ -112,4 +112,6 @@
     <color name="whiteblue">#ffbfbfbf</color>
     <color name="windowBackground">#ffffffff</color>
     <color name="windowBackgroundNight">#ff000000</color>
+    <color name="app_surface">#fff6f8f5</color>
+    <color name="app_surface_night">#ff101713</color>
 </resources>

@@ -16,6 +16,6 @@
         <Button android:enabled="false" android:id="@id/w_5dd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="26.0dip" android:text="Скачать"/>
     </LinearLayout>
     <ScrollView android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="32.5dip" android:fillViewport="true">
-        <TextView android:textStyle="italic" android:id="@id/w_6d0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="2.6dip" android:layout_marginRight="2.6dip" android:text="@string/png_infa" android:layout_weight="1.0"/>
+        <TextView android:id="@id/w_6d0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="2.6dip" android:layout_marginRight="2.6dip" android:text="@string/png_infa" android:layout_weight="1.0"/>
     </ScrollView>
 </LinearLayout>

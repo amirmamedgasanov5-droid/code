@@ -8,7 +8,7 @@
         </RadioGroup>
         <Switch android:layout_gravity="center_horizontal" android:id="@id/w_58b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="13.0dip" android:textOn="Да" android:textOff="Нет" android:text="Показывать :"/>
         <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/w_532" android:layout_width="fill_parent" android:layout_height="wrap_content">
-            <TextView android:textSize="18.0sp" android:typeface="serif" android:textStyle="italic" android:layout_gravity="center_horizontal" android:id="@id/w_7a9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.4dip" android:text="Выбрать шрифт"/>
+            <TextView android:textSize="18.0sp" android:layout_gravity="center_horizontal" android:id="@id/w_7a9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.4dip" android:text="Выбрать шрифт"/>
             <RadioGroup android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/w_6ca" android:layout_width="wrap_content" android:layout_height="wrap_content">
                 <RadioButton android:id="@id/w_655" android:text="1" style="@style/radio_bt_choose_fonts_style"/>
                 <RadioButton android:id="@id/w_810" android:text="2" style="@style/radio_bt_choose_fonts_style"/>

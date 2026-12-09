@@ -4,7 +4,7 @@
         <ListView android:id="@id/w_5c8" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:divider="@android:color/transparent" android:dividerHeight="8dp" android:clipToPadding="false" android:paddingLeft="10dp"/>
     </LinearLayout>
     <LinearLayout android:orientation="vertical" android:id="@id/w_5ba" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="8.0">
-        <TextView android:textSize="13.0sp" android:typeface="serif" android:textStyle="italic" android:textColor="@color/grey_bar" android:gravity="center_horizontal" android:id="@id/w_73a" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="джуз"/>
+        <TextView android:textSize="13.0sp" android:textColor="@color/grey_bar" android:gravity="center_horizontal" android:id="@id/w_73a" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="джуз"/>
         <ExpandableListView android:id="@id/w_84e" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:groupIndicator="@null" android:divider="@null" android:dividerHeight="0.0dip" android:clipToPadding="false" android:paddingLeft="10dp"/>
     </LinearLayout>
 </LinearLayout>
