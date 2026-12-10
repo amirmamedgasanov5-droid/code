@@ -400,7 +400,7 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
     var query by rememberSaveable { mutableStateOf("") }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
+            listOf("Все", "Группы", "Картинки", "Дуа из Корана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
             Pill("Мои азкары", false) { nav.navigate("azkarMine") }
         }
         when (mode) {
