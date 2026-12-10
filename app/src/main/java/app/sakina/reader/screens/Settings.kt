@@ -97,7 +97,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Text("Удерживайте аят при чтении, чтобы начать слушать с него. Быстрые переключатели — в плеере внизу.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("Голос для перевода и тафсира", Modifier.padding(top = 10.dp), fontWeight = FontWeight.SemiBold)
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Голос диктора, как в «Коран и Сунна» (русский, нужен интернет)", Modifier.weight(1f)); Switch(p.recordedVoice, p::setRecordedVoice) }
-                Text("Живая запись перевода Кулиева и тафсира ас-Саади. Каждый аят читается по порядку: арабский → перевод → тафсир (в порядке, как вы включили). Нужен интернет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Живая запись перевода Кулиева и тафсира ас-Саади. Каждый аят читается по порядку: арабский → перевод → тафсир. Нужен интернет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Хороший голос (Яндекс и т.п.): читать текст как есть", Modifier.weight(1f)); Switch(p.goodVoice, p::setGoodVoice) }
                 var engines by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
                 LaunchedEffect(Unit) { c.listen.engines { engines = it } }
