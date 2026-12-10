@@ -1,6 +1,13 @@
 package app.sakina.reader.data
 
-data class Dua(val index: Int, val title: String, val translation: String, val arabic: String, val transcription: String, val counter: Int)
+sealed class DuaBlock {
+    /** kind: 'P' translation, 'A' Arabic, 'T' transcription */
+    data class Text(val kind: Char, val text: String) : DuaBlock()
+    data class Verse(val sura: Int, val aya: Int, val first: Boolean) : DuaBlock()
+    object Divider : DuaBlock()
+}
+
+data class Dua(val index: Int, val title: String, val translation: String, val arabic: String, val transcription: String, val counter: Int, val blocks: List<DuaBlock> = emptyList())
 
 data class DuaGroup(val title: String, val chapters: List<Int>)
 
@@ -41,7 +48,29 @@ object Content {
             if (item.isEmpty()) break
             val idx = duaKeys.indexOf(key)
             val c = if (idx >= 0) duaCounters.getOrNull(idx)?.toIntOrNull() ?: -1 else -1
-            out.add(Dua(k, duaChapterShort.getOrElse(chapter - 1) { "" }, item.getOrElse(0) { "" }, item.getOrElse(1) { "" }, item.getOrElse(2) { "" }, c))
+            val recipe = Db.list(key + "_razbivka").ifEmpty { listOf("Arabic", "Transcrip", "Perevod").let { listOf("Perevod", "Arabic", "Transcrip") } }
+            val blocks = ArrayList<DuaBlock>()
+            var firstVerse = true
+            val default = recipe == listOf("Perevod", "Arabic", "Transcrip")
+            recipe.forEachIndexed { i, r ->
+                when {
+                    r == "Perevod" -> item.getOrNull(i)?.let { blocks.add(DuaBlock.Text('P', it)) }
+                    r == "Arabic" -> item.getOrNull(i)?.let { blocks.add(DuaBlock.Text('A', it)) }
+                    r == "Transcrip" -> item.getOrNull(i)?.let { blocks.add(DuaBlock.Text('T', it)) }
+                    r == "Divider" -> blocks.add(DuaBlock.Divider)
+                    r.contains(',') -> Quran.refOrNull(r)?.let { blocks.add(DuaBlock.Verse(it.sura, it.aya, firstVerse)); firstVerse = false }
+                }
+            }
+            if (default) {
+                // Arabic first, then translation: easier to read than the original order.
+                val a = blocks.filterIsInstance<DuaBlock.Text>()
+                blocks.clear()
+                blocks.addAll(a.filter { it.kind == 'A' } + a.filter { it.kind == 'T' } + a.filter { it.kind == 'P' })
+            }
+            val texts = blocks.filterIsInstance<DuaBlock.Text>()
+            out.add(Dua(k, duaChapterShort.getOrElse(chapter - 1) { "" },
+                texts.firstOrNull { it.kind == 'P' }?.text ?: "", texts.firstOrNull { it.kind == 'A' }?.text ?: "",
+                texts.firstOrNull { it.kind == 'T' }?.text ?: "", c, blocks))
             k++
         }
         return out

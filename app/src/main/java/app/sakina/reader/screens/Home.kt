@@ -265,12 +265,13 @@ private fun TodayTab(c: AppContainer, nav: NavController) {
         }
         item {
             val ch = remember { (day % Content.duaChapterTitles.size) + 1 }
-            val dua = remember(ch) { Content.duas(ch).firstOrNull() }
+            val dua = remember(ch) { Content.duas(ch).firstOrNull { it.arabic.isNotBlank() } ?: Content.duas(ch).firstOrNull { it.blocks.any { b -> b is DuaBlock.Verse } } }
             if (dua != null) SCard(onClick = { nav.navigate("azkar/$ch") }) {
                 Text("Мольба дня", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
                 Text(Content.duaChapterTitles.getOrElse(ch - 1) { "" }, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(6.dp))
-                RtlText(RichText.parse(dua.arabic, link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 22.sp, lineHeight = 38.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
+                val verse0 = dua.blocks.filterIsInstance<DuaBlock.Verse>().firstOrNull()
+                RtlText(RichText.parse(if (dua.arabic.isNotBlank()) dua.arabic else verse0?.let { Quran.arabic(Script.Uthmani, it.sura, it.aya) } ?: "", link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 22.sp, lineHeight = 38.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
             }
         }
     }

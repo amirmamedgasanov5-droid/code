@@ -25,24 +25,43 @@ import app.sakina.reader.data.*
 import app.sakina.reader.ui.*
 
 @Composable
-private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String, text: String, translit: String, target: Int, links: LinkHandler) {
+private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String, text: String, translit: String, target: Int, links: LinkHandler, blocks: List<DuaBlock> = emptyList()) {
     val link = MaterialTheme.colorScheme.primary
     var count by remember(key) { mutableIntStateOf(c.prefs.counter(key)) }
     val ctx = LocalContext.current
     var showTranslit by remember { mutableStateOf(false) }
     val done = target > 0 && count >= target
-    SCard {
-        if (title.isNotBlank()) Text(title, style = MaterialTheme.typography.labelLarge, color = link)
-        Spacer(Modifier.height(8.dp))
-        RtlText(RichText.parse(arabic, link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 2).sp, lineHeight = (c.prefs.arabicSize * 1.8f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
-        if (translit.isNotBlank()) {
-            Spacer(Modifier.height(8.dp))
-            TextButton({ showTranslit = !showTranslit }, contentPadding = PaddingValues(0.dp)) { Text(if (showTranslit) "Скрыть транскрипцию" else "Транскрипция") }
-            if (showTranslit) Text(RichText.parse(translit, link), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val parts = blocks.ifEmpty {
+        buildList {
+            if (arabic.isNotBlank()) add(DuaBlock.Text('A', arabic))
+            if (translit.isNotBlank()) add(DuaBlock.Text('T', translit))
+            if (text.isNotBlank()) add(DuaBlock.Text('P', text))
         }
-        Spacer(Modifier.height(8.dp))
-        RichLinkText(RichText.parse(text, link), style = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp), onLink = links::open)
-        Spacer(Modifier.height(12.dp))
+    }
+    val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 2).sp, lineHeight = (c.prefs.arabicSize * 1.7f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface)
+    val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp)
+    SCard {
+        if (title.isNotBlank()) { Text(title, style = MaterialTheme.typography.labelLarge, color = link); Spacer(Modifier.height(8.dp)) }
+        parts.forEach { b ->
+            when (b) {
+                is DuaBlock.Text -> when (b.kind) {
+                    'A' -> { RtlText(RichText.parse(b.text, link), style = arabicStyle); Spacer(Modifier.height(8.dp)) }
+                    'T' -> {
+                        TextButton({ showTranslit = !showTranslit }, contentPadding = PaddingValues(0.dp)) { Text(if (showTranslit) "Скрыть транскрипцию" else "Транскрипция") }
+                        if (showTranslit) { Text(RichText.parse(b.text, link), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.height(8.dp)) }
+                    }
+                    else -> { RichLinkText(RichText.parse(b.text, link), style = bodyStyle, onLink = links::open); Spacer(Modifier.height(8.dp)) }
+                }
+                is DuaBlock.Verse -> {
+                    if (b.first) Text("${Quran.sura(b.sura).transcription}, ${b.sura}:${b.aya}", style = MaterialTheme.typography.labelLarge, color = link)
+                    RtlText(RichText.parse(Quran.arabic(Script.Uthmani, b.sura, b.aya), link) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), style = arabicStyle)
+                    Spacer(Modifier.height(4.dp))
+                    RichLinkText(RichText.parse(Quran.translated(Translation.Kuliev, b.sura, b.aya), link), style = bodyStyle, onLink = links::open)
+                    Spacer(Modifier.height(10.dp))
+                }
+                DuaBlock.Divider -> HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outline)
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (target > 0) {
                 FilledTonalButton({ count++; c.prefs.setCounter(key, count) }, colors = if (done) ButtonDefaults.filledTonalButtonColors(containerColor = link, contentColor = MaterialTheme.colorScheme.onPrimary) else ButtonDefaults.filledTonalButtonColors()) {
@@ -52,7 +71,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
             }
             Spacer(Modifier.weight(1f))
             IconButton({
-                val s = RichText.plain(arabic) + "\n\n" + RichText.plain(text)
+                val s = parts.joinToString("\n\n") { b -> when (b) { is DuaBlock.Text -> if (b.kind == 'T') "" else RichText.plain(b.text); is DuaBlock.Verse -> RichText.plain(Quran.arabic(Script.Uthmani, b.sura, b.aya)) + "\n" + RichText.plain(Quran.translated(Translation.Kuliev, b.sura, b.aya)); else -> "" } }.trim()
                 ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), "Поделиться"))
             }) { Icon(Icons.Rounded.Share, "Поделиться") }
         }
@@ -66,7 +85,7 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(Content.duaChapterShort.getOrElse(chapter - 1) { "Азкары" }, onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, style = MaterialTheme.typography.titleMedium) }
-            itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links) }
+            itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
         }
     }
     FootnoteDialog(links)
