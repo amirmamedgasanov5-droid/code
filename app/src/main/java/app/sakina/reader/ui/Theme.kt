@@ -30,7 +30,8 @@ private fun scheme(seed: Color, dark: Boolean) =
         primaryContainer = lerp(seed, Color.Black, 0.45f),
         onPrimaryContainer = lerp(seed, Color.White, 0.8f),
         secondary = lerp(seed, Color.White, 0.6f),
-        background = Color(0xFF0F1512),
+        background = Color(0xFF0E1311),
+        surfaceContainer = Color(0xFF171E1A), surfaceContainerHigh = Color(0xFF1D2621), surfaceContainerLow = Color(0xFF131A16),
         onBackground = Color(0xFFE4EAE5),
         surface = Color(0xFF151C18),
         onSurface = Color(0xFFE4EAE5),
@@ -43,13 +44,14 @@ private fun scheme(seed: Color, dark: Boolean) =
         primaryContainer = lerp(seed, Color.White, 0.82f),
         onPrimaryContainer = lerp(seed, Color.Black, 0.55f),
         secondary = lerp(seed, Color.Black, 0.25f),
-        background = Color(0xFFF7F9F7),
+        background = Color(0xFFF4F6F3),
+        surfaceContainer = Color(0xFFEDF1EC), surfaceContainerHigh = Color(0xFFE6ECE6), surfaceContainerLow = Color(0xFFF8FAF7),
         onBackground = Color(0xFF16201A),
         surface = Color.White,
         onSurface = Color(0xFF16201A),
         surfaceVariant = Color(0xFFE8EEE9),
         onSurfaceVariant = Color(0xFF58665D),
-        outline = Color(0xFFE3E9E4),
+        outline = Color(0xFFDDE4DE), outlineVariant = Color(0xFFE8EEE9),
     )
 
 private val type = Typography().run {
@@ -59,8 +61,8 @@ private val type = Typography().run {
         headlineLarge = headlineLarge.ui(), headlineMedium = headlineMedium.ui().copy(fontWeight = FontWeight.Bold),
         headlineSmall = headlineSmall.ui().copy(fontWeight = FontWeight.Bold),
         titleLarge = titleLarge.ui().copy(fontWeight = FontWeight.Bold), titleMedium = titleMedium.ui().copy(fontWeight = FontWeight.SemiBold),
-        titleSmall = titleSmall.ui(), bodyLarge = bodyLarge.ui().copy(lineHeight = 26.sp), bodyMedium = bodyMedium.ui().copy(lineHeight = 22.sp),
-        bodySmall = bodySmall.ui(), labelLarge = labelLarge.ui(), labelMedium = labelMedium.ui(), labelSmall = labelSmall.ui(),
+        titleSmall = titleSmall.ui(), bodyLarge = bodyLarge.ui().copy(fontSize = 16.sp, lineHeight = 26.sp), bodyMedium = bodyMedium.ui().copy(fontSize = 14.sp, lineHeight = 22.sp),
+        bodySmall = bodySmall.ui(), labelLarge = labelLarge.ui().copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp), labelMedium = labelMedium.ui().copy(fontWeight = FontWeight.Medium), labelSmall = labelSmall.ui().copy(fontWeight = FontWeight.Medium),
     )
 }
 
@@ -75,7 +77,7 @@ fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Un
         colorScheme = scheme(Color(palette.seed), dark),
         typography = type,
         shapes = Shapes(
-            small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(24.dp),
+            extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(28.dp),
         ),
         content = content,
     )

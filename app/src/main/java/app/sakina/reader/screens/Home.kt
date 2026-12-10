@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -571,10 +572,17 @@ private fun RoundAction(icon: ImageVector, label: String, onClick: () -> Unit) {
 
 @Composable
 private fun GridTile(icon: ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface).clickable(onClick = onClick).padding(vertical = 16.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(icon, label, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(38.dp))
+    Column(
+        modifier.heightIn(min = 104.dp).clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f), RoundedCornerShape(20.dp))
+            .clickable(onClick = onClick).padding(vertical = 14.dp, horizontal = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Box(Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+        }
         Spacer(Modifier.height(8.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
@@ -599,14 +607,27 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Triple(Icons.Rounded.NightsStay, "Рамадан") { nav.navigate("ramadan") },
     )
     Column {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(44.dp))
-            Text(hijriLabel(), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                RoundAction(Icons.Rounded.StarBorder, "Закладки") { nav.navigate("bookmarks") }
-                RoundAction(Icons.Rounded.Search, "Поиск") { nav.navigate("search") }
-                RoundAction(Icons.Rounded.PlayCircle, "Продолжить") { nav.navigate("reader/${c.prefs.lastSura}/${c.prefs.lastAya}") }
+        Box(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(barColor(), MaterialTheme.colorScheme.secondary)))
+                .clickable { nav.navigate("reader/${c.prefs.lastSura}/${c.prefs.lastAya}") }.padding(20.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(hijriLabel(), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f))
+                    Spacer(Modifier.height(10.dp))
+                    Text("Продолжить чтение", style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.85f))
+                    Text("${Quran.sura(c.prefs.lastSura).transcription}, аят ${c.prefs.lastAya}", style = MaterialTheme.typography.titleLarge, color = Color.White)
+                }
+                Box(Modifier.size(52.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.PlayArrow, "Продолжить", tint = Color.White, modifier = Modifier.size(30.dp))
+                }
             }
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+            RoundAction(Icons.Rounded.StarBorder, "Закладки") { nav.navigate("bookmarks") }
+            RoundAction(Icons.Rounded.Search, "Поиск") { nav.navigate("search") }
+            RoundAction(Icons.Rounded.Settings, "Настройки") { nav.navigate("settings") }
         }
         Spacer(Modifier.height(12.dp))
         main.chunked(3).forEach { row ->

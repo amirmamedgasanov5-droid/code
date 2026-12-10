@@ -30,7 +30,7 @@ import app.sakina.reader.data.LINK_TAG
 @Composable
 fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}) {
     TopAppBar(
-        title = { Text(title, maxLines = 1, fontWeight = FontWeight.Bold) },
+        title = { Text(title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge) },
         navigationIcon = {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Назад") }
         },
@@ -43,7 +43,7 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
 fun SCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     val m = modifier.fillMaxWidth()
     val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
     if (onClick != null) {
         androidx.compose.material3.Card(onClick, m, colors = colors, border = border) { Column(Modifier.padding(16.dp), content = content) }
     } else {
@@ -94,7 +94,7 @@ fun RtlText(text: String, modifier: Modifier = Modifier, style: TextStyle) = Rtl
 
 @Composable
 fun Pill(text: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(selected = selected, onClick = onClick, label = { Text(text) })
+    FilterChip(selected = selected, onClick = onClick, label = { Text(text, style = MaterialTheme.typography.labelLarge) }, shape = androidx.compose.foundation.shape.RoundedCornerShape(50), colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primaryContainer, selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer), border = FilterChipDefaults.filterChipBorder(enabled = true, selected = selected, borderColor = MaterialTheme.colorScheme.outline, selectedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)))
 }
 
 fun Modifier.tappable(onClick: () -> Unit) = clickable(onClick = onClick)
