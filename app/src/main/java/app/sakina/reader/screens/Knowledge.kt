@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.Text
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn

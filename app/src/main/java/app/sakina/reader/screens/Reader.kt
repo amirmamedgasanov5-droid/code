@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.Text
+
 import android.content.Intent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -126,7 +128,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
                     RichLinkText(RichText.parse(Quran.translated(t, sura, aya), link), style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.4f).sp), onLink = links::open)
                 }
             }
-            if (prefs.showTafsir) {
+            if (prefs.showTafsir && prefs.tafsirAvailable) {
                 val tafsir = remember(sura, aya) { Quran.tafsir(sura, aya) }
                 if (tafsir.isNotBlank()) {
                     var expanded by remember { mutableStateOf(false) }
@@ -186,7 +188,7 @@ private fun AyahSheet(c: AppContainer, sura: Int, aya: Int, onPlay: () -> Unit, 
                     }
                 }
             }
-            if (tafsir.isNotBlank()) {
+            if (tafsir.isNotBlank() && prefs.tafsirAvailable) {
                 SectionLabel("Тафсир ас-Саади")
                 Text(tafsir, style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp))
             }
@@ -256,9 +258,9 @@ fun DisplaySheet(prefs: Prefs, onDismiss: () -> Unit) {
             }
             @OptIn(ExperimentalLayoutApi::class)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Translation.entries.forEach { t -> FilterChip(t in prefs.translations, { prefs.toggleTranslation(t) }, { Text(t.title) }) }
+                TranslationPicker(prefs)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (prefs.tafsirAvailable) Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Показывать тафсир под аятом", Modifier.weight(1f)); Switch(prefs.showTafsir, prefs::setShowTafsir)
             }
             SectionLabel("Размер арабского: ${prefs.arabicSize}")

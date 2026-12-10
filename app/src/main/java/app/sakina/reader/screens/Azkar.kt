@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.Text
+
 import android.content.Intent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -56,7 +58,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                     if (b.first) Text("${Quran.sura(b.sura).transcription}, ${b.sura}:${b.aya}", style = MaterialTheme.typography.labelLarge, color = link)
                     RtlText(RichText.parse(Quran.arabic(Script.Uthmani, b.sura, b.aya), link) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), style = arabicStyle)
                     Spacer(Modifier.height(4.dp))
-                    RichLinkText(RichText.parse(Quran.translated(Translation.Kuliev, b.sura, b.aya), link), style = bodyStyle, onLink = links::open)
+                    RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya), link), style = bodyStyle, onLink = links::open)
                     Spacer(Modifier.height(10.dp))
                 }
                 DuaBlock.Divider -> HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outline)
@@ -71,7 +73,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
             }
             Spacer(Modifier.weight(1f))
             IconButton({
-                val s = parts.joinToString("\n\n") { b -> when (b) { is DuaBlock.Text -> if (b.kind == 'T') "" else RichText.plain(b.text); is DuaBlock.Verse -> RichText.plain(Quran.arabic(Script.Uthmani, b.sura, b.aya)) + "\n" + RichText.plain(Quran.translated(Translation.Kuliev, b.sura, b.aya)); else -> "" } }.trim()
+                val s = parts.joinToString("\n\n") { b -> when (b) { is DuaBlock.Text -> if (b.kind == 'T') "" else RichText.plain(b.text); is DuaBlock.Verse -> RichText.plain(Quran.arabic(Script.Uthmani, b.sura, b.aya)) + "\n" + RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)); else -> "" } }.trim()
                 ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), "Поделиться"))
             }) { Icon(Icons.Rounded.Share, "Поделиться") }
         }

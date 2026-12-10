@@ -3,6 +3,10 @@ package app.sakina.reader
 import android.Manifest
 import android.os.Build
 import android.os.Bundle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -30,7 +34,10 @@ class MainActivity : ComponentActivity() {
                 if (prefs.keepScreenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             }
-            SakinaTheme(prefs.themeMode, prefs.palette) { AppNav(container) }
+            SakinaTheme(prefs.themeMode, prefs.palette) {
+                var chosen by remember { mutableStateOf(prefs.language.isNotEmpty()) }
+                if (chosen) AppNav(container) else app.sakina.reader.screens.LanguageScreen(prefs) { chosen = true }
+            }
         }
     }
 

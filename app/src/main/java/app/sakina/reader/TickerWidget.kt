@@ -22,7 +22,7 @@ class TickerWidget : AppWidgetProvider() {
         val views = RemoteViews(context.packageName, R.layout.widget_ayah)
         views.setTextViewText(R.id.title, "${Quran.sura(ref.sura).transcription}, ${ref.sura}:${ref.aya}")
         views.setTextViewText(R.id.arabic, RichText.plain(Quran.arabic(Script.Uthmani, ref.sura, ref.aya)))
-        views.setTextViewText(R.id.text, RichText.plain(Quran.translated(Translation.Kuliev, ref.sura, ref.aya)))
+        views.setTextViewText(R.id.text, RichText.plain(Quran.translated((context.applicationContext as SakinaApp).container.prefs.mainTranslation, ref.sura, ref.aya)))
         val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         views.setOnClickPendingIntent(R.id.root, open)
         ids.forEach { manager.updateAppWidget(it, views) }

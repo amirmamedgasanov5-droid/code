@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.Text
+
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Context
@@ -229,6 +231,59 @@ fun ImportScreen(c: AppContainer, nav: NavController) {
                 }
             }
             item { Text("Своя резервная копия (закладки, группы, свои азкары) делается и восстанавливается в «Настройки → Мои данные».", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+    }
+}
+
+
+// ---------------------------------------------------------------------------------------------
+// Languages and translations
+// ---------------------------------------------------------------------------------------------
+
+private val langTitles = mapOf(
+    "ru" to "Русский", "en" to "English", "tr" to "Türkçe", "uz" to "Oʻzbekcha", "id" to "Indonesia", "fr" to "Français", "de" to "Deutsch",
+    "es" to "Español", "ur" to "اردو", "fa" to "فارسی", "tt" to "Татарча", "kk" to "Қазақша", "az" to "Azərbaycanca", "tg" to "Тоҷикӣ",
+    "bn" to "বাংলা", "hi" to "हिन्दी", "zh" to "中文", "ms" to "Melayu",
+)
+
+/** All bundled translations, grouped by language; the chosen language comes first. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TranslationPicker(prefs: Prefs) {
+    var all by remember { mutableStateOf(false) }
+    val mine = prefs.language.ifEmpty { "ru" }
+    val groups = Translation.entries.groupBy { it.lang }
+    val order = listOf(mine) + groups.keys.filter { it != mine }
+    order.forEach { lang ->
+        val items = groups[lang] ?: return@forEach
+        if (lang == mine || all) {
+            Text(langTitles[lang] ?: lang, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { items.forEach { t -> FilterChip(t in prefs.translations, { prefs.toggleTranslation(t) }, { Text(t.title) }) } }
+        }
+    }
+    TextButton({ all = !all }) { Text(if (all) "Свернуть" else "Переводы на других языках") }
+}
+
+/** Shown once on first launch. */
+@Composable
+fun LanguageScreen(prefs: Prefs, onDone: () -> Unit) {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background) { pad ->
+        LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item {
+                Column(Modifier.padding(vertical = 16.dp)) {
+                    Text("Сакина", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+                    androidx.compose.material3.Text("Выберите язык  ·  Choose your language", style = MaterialTheme.typography.titleMedium)
+                    androidx.compose.material3.Text("Перевод Корана и язык интерфейса можно изменить позже в настройках.\nThe Quran translation and interface language can be changed later in Settings.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            items(Languages.all) { l ->
+                SCard(onClick = { prefs.setLanguage(l.code); onDone() }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(l.native, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        androidx.compose.material3.Text(l.translation.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
         }
     }
 }

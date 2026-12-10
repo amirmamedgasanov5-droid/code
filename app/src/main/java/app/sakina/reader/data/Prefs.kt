@@ -78,6 +78,26 @@ class Prefs(context: Context) {
         translations = if (t in translations) translations - t else translations + t
         sp.edit().putStringSet("translations", translations.map { it.name }.toSet()).apply()
     }
+    @set:JvmName("_language")
+    var language by mutableStateOf(sp.getString("language", "") ?: "")
+        private set
+
+    init { app.sakina.reader.ui.UiLang.code = if (language == "" || language == "ru") "ru" else "en" }
+
+    /** Tafsir text is bundled in Russian only. */
+    val tafsirAvailable: Boolean get() = language == "" || language == "ru"
+
+    val mainTranslation: Translation get() = translations.minByOrNull { it.ordinal } ?: Translation.Kuliev
+
+    /** First-launch choice: interface language and the default translation for it. */
+    fun setLanguage(code: String) {
+        val l = Languages.byCode(code) ?: return
+        language = code
+        app.sakina.reader.ui.UiLang.code = if (code == "ru") "ru" else "en"
+        translations = setOf(l.translation)
+        sp.edit().putString("language", code).putStringSet("translations", setOf(l.translation.name)).apply()
+    }
+
     fun setShowTranslation(v: Boolean) { showTranslation = v; sp.edit().putBoolean("showTranslation", v).apply() }
     fun setArabicSize(v: Int) { arabicSize = v; sp.edit().putInt("arabicSize", v).apply() }
     fun setTextSize(v: Int) { textSize = v; sp.edit().putInt("textSize", v).apply() }

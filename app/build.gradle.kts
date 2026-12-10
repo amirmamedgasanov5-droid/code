@@ -12,8 +12,8 @@ android {
         applicationId = "app.sakina.reader"
         minSdk = 26
         targetSdk = 34
-        versionCode = 11
-        versionName = "2.7.0"
+        versionCode = 12
+        versionName = "2.8.0"
     }
 
     signingConfigs {
@@ -41,7 +41,6 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
-    androidResources { noCompress += "db" }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
 

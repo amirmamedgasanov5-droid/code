@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.Text
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -243,12 +245,12 @@ private fun TodayTab(c: AppContainer, nav: NavController) {
             SCard {
                 RtlText(RichText.parse(Quran.arabic(Script.Tajweed, verse.sura, verse.aya), link), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
                 Spacer(Modifier.height(8.dp))
-                Text(RichText.plain(Quran.translated(Translation.Kuliev, verse.sura, verse.aya)))
+                Text(RichText.plain(Quran.translated(prefs.mainTranslation, verse.sura, verse.aya)))
                 Spacer(Modifier.height(6.dp))
                 Text("${Quran.sura(verse.sura).transcription} ${verse.sura}:${verse.aya}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     IconButton({
-                        val t = RichText.plain(Quran.arabic(Script.Uthmani, verse.sura, verse.aya)) + "\n\n" + RichText.plain(Quran.translated(Translation.Kuliev, verse.sura, verse.aya)) + "\n— ${verse.sura}:${verse.aya}"
+                        val t = RichText.plain(Quran.arabic(Script.Uthmani, verse.sura, verse.aya)) + "\n\n" + RichText.plain(Quran.translated(prefs.mainTranslation, verse.sura, verse.aya)) + "\n— ${verse.sura}:${verse.aya}"
                         ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, t), "Поделиться"))
                     }) { Icon(Icons.Rounded.Share, "Поделиться") }
                     IconButton({ nav.navigate("reader/${verse.sura}/${verse.aya}") }) { Icon(Icons.Rounded.OpenInNew, "Открыть") }
@@ -287,7 +289,7 @@ private fun days(n: Int): String {
 private fun WeekCard(prefs: Prefs) {
     val goal = (prefs.goalMinutes * 60).coerceAtLeast(60)
     val labels = remember {
-        val all = listOf("В", "П", "В", "С", "Ч", "П", "С")
+        val all = if (UiLang.isRu) listOf("В", "П", "В", "С", "Ч", "П", "С") else listOf("S", "M", "T", "W", "T", "F", "S")
         val c = Calendar.getInstance(); c.add(Calendar.DAY_OF_YEAR, -6)
         List(7) { val l = all[c.get(Calendar.DAY_OF_WEEK) - 1]; c.add(Calendar.DAY_OF_YEAR, 1); l }
     }

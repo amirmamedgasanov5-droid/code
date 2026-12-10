@@ -9,22 +9,44 @@ enum class Script(val key: String, val title: String) {
     UthmaniMe("SuraUthmaniMe", "Усмани (Ме)"),
 }
 
-enum class Translation(val key: String, val title: String) {
-    Kuliev("ru_kuliev", "Э. Кулиев"),
-    KulievNew("ru_kuliev_new", "Э. Кулиев (нов.)"),
-    Adel("ru_adel", "Абу Адель"),
+enum class Translation(val key: String, val title: String, val lang: String) {
+    Kuliev("ru_kuliev", "Э. Кулиев", "ru"),
+    KulievNew("ru_kuliev_new", "Э. Кулиев (нов.)", "ru"),
+    Adel("ru_adel", "Абу Адель", "ru"),
+    Awqaf("tr78_", "Министерство вакфов Египта", "ru"),
+    EnSahih("tr20_", "Saheeh International", "en"),
+    EnHaleem("tr85_", "Abdel Haleem", "en"),
+    Tr("tr77_", "Diyanet İşleri", "tr"),
+    Uz("tr55_", "Muhammad Sodiq (lotin)", "uz"),
+    Id("tr33_", "Kemenag", "id"),
+    Fr("tr31_", "Hamidullah", "fr"),
+    De("tr27_", "Bubenheim & Elyas", "de"),
+    Ur("tr234_", "Jalandhari", "ur"),
+    Es("tr83_", "Isa García", "es"),
+    Tt("tr53_", "Татарча", "tt"),
+    Kk("tr222_", "Халифа Алтай", "kk"),
+    Az("tr75_", "Musayev", "az"),
+    Tg("tr74_", "Ayati", "tg"),
+    Fa("tr29_", "Taji Kal Dari", "fa"),
+    Bn("tr161_", "Taisirul Quran", "bn"),
+    Hi("tr122_", "Azizul Haque", "hi"),
+    Zh("tr56_", "Ma Jian", "zh"),
+    Ms("tr39_", "Basmeih", "ms");
 }
 
 data class SuraInfo(
     val number: Int,
     val arabic: String,
-    val meaning: String,
-    val transcription: String,
+    val ruMeaning: String,
+    val ruTranscription: String,
     val ayahCount: Int,
     val meccan: Boolean,
     val revelationOrder: Int,
     val ruku: Int,
-)
+) {
+    val meaning: String get() = if (app.sakina.reader.ui.UiLang.isRu) ruMeaning else app.sakina.reader.ui.EnglishSuraNames.getOrNull(number - 1)?.second ?: ruMeaning
+    val transcription: String get() = if (app.sakina.reader.ui.UiLang.isRu) ruTranscription else app.sakina.reader.ui.EnglishSuraNames.getOrNull(number - 1)?.first ?: ruTranscription
+}
 
 data class AyahRef(val sura: Int, val aya: Int) {
     val id: String get() = "$sura:$aya"
@@ -44,8 +66,8 @@ object Quran {
             SuraInfo(
                 number = it + 1,
                 arabic = ar.getOrElse(it) { "" },
-                meaning = ru.getOrElse(it) { "" }.trim('«', '»'),
-                transcription = tr.getOrElse(it) { "" },
+                ruMeaning = ru.getOrElse(it) { "" }.trim('«', '»'),
+                ruTranscription = tr.getOrElse(it) { "" },
                 ayahCount = cnt.getOrElse(it) { 0 },
                 meccan = mk.getOrElse(it) { "" }.startsWith("Мекк"),
                 revelationOrder = ord.getOrElse(it) { 0 },

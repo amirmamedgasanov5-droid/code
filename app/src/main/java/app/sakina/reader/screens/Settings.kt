@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.Text
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -40,6 +42,11 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Настройки", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             SCard {
+                SectionLabel("Язык / Language")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Languages.all.forEach { l -> Pill(l.native, p.language == l.code) { p.setLanguage(l.code) } } }
+                Text(if (UiLang.isRu) "Выбор языка меняет интерфейс и перевод Корана по умолчанию." else "The language sets the interface and the default Quran translation.", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            SCard {
                 SectionLabel("Оформление")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { ThemeMode.entries.forEach { Pill(it.title, p.themeMode == it) { p.setThemeMode(it) } } }
                 Spacer(Modifier.height(12.dp))
@@ -61,7 +68,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Script.entries.forEach { Pill(it.title, p.script == it) { p.setScript(it) } } }
                 Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Показывать перевод", Modifier.weight(1f)); Switch(p.showTranslation, p::setShowTranslation) }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Translation.entries.forEach { t -> FilterChip(t in p.translations, { p.toggleTranslation(t) }, { Text(t.title) }) } }
+                TranslationPicker(p)
                 Spacer(Modifier.height(8.dp))
                 Text("Размер арабского: ${p.arabicSize}")
                 Slider(p.arabicSize.toFloat(), { p.setArabicSize(it.toInt()) }, valueRange = 20f..52f)

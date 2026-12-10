@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.Text
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -88,7 +90,7 @@ fun BookmarksScreen(c: AppContainer, nav: NavController) {
                             IconButton({ user.toggleBookmark(b.sura, b.aya) }) { Icon(Icons.Rounded.Delete, "Удалить") }
                         }
                         Spacer(Modifier.height(6.dp))
-                        Text(RichText.plain(Quran.translated(Translation.Kuliev, b.sura, b.aya)), maxLines = 3, style = MaterialTheme.typography.bodyMedium)
+                        Text(RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)), maxLines = 3, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
