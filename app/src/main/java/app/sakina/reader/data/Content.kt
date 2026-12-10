@@ -41,9 +41,33 @@ object Content {
 
     /** Invocations belonging to a chapter (1-based). */
     const val MORE_CHAPTER = 133
+    /** Pseudo-chapter: the supplications quoted in the Quran, one verse per page. */
+    const val QURAN_CHAPTER = 134
+
+    val quranDuas: List<Dua> by lazy {
+        val out = ArrayList<Dua>()
+        val sets = listOf(
+            Triple("dua_Prorokov_chap", "dua_Prorokov_cont", "Пророки"),
+            Triple("dua_Musulman_chap", "dua_Musulman_cont", "Мусульмане"),
+            Triple("dua_Other_chap", "dua_Other_cont", "Остальные"),
+        )
+        for ((chap, cont, group) in sets) {
+            Db.list(chap).forEachIndexed { ci, name ->
+                for (x in Db.list(cont + (ci + 1))) {
+                    val r = refOrNull(x.trim()) ?: continue
+                    val title = RichText.plain("$group · $name")
+                    out.add(Dua(out.size + 1, title, "", "", "", -1, listOf(DuaBlock.Verse(r.sura, r.aya, true))))
+                }
+            }
+        }
+        out
+    }
+
+    private fun refOrNull(s: String): AyahRef? = Quran.refOrNull(s)
 
     fun duas(chapter: Int): List<Dua> {
         if (chapter == MORE_CHAPTER) return moreDuas
+        if (chapter == QURAN_CHAPTER) return quranDuas
         val out = ArrayList<Dua>()
         var k = 1
         while (true) {

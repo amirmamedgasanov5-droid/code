@@ -96,7 +96,7 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
     val pager = androidx.compose.foundation.pager.rememberPagerState { duas.size }
     val scope = rememberCoroutineScope()
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
-        TopBar(Content.duaChapterShort.getOrElse(chapter - 1) { "Азкары" }, onBack = { nav.popBackStack() }) {
+        TopBar(if (chapter == Content.QURAN_CHAPTER) "Дуа из Корана" else Content.duaChapterShort.getOrElse(chapter - 1) { "Азкары" }, onBack = { nav.popBackStack() }) {
             if (duas.size > 1) IconButton({ c.prefs.setAzkarPager(!c.prefs.azkarPager) }) {
                 Icon(if (paged) Icons.AutoMirrored.Rounded.ViewList else Icons.Rounded.ViewCarousel, if (paged) "Списком" else "Листать")
             }
@@ -104,7 +104,7 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
     }) { pad ->
         if (paged) {
             Column(Modifier.padding(pad)) {
-                Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 3)
+                Text(if (chapter == Content.QURAN_CHAPTER) "Мольбы, приведённые в Коране (${duas.size})" else Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 3)
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton({ scope.launch { pager.animateScrollToPage((pager.currentPage - 1).coerceAtLeast(0)) } }, enabled = pager.currentPage > 0) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Назад") }
                     LinearProgressIndicator({ (pager.currentPage + 1f) / duas.size }, Modifier.weight(1f).height(4.dp))
@@ -114,7 +114,7 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
                 androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.weight(1f), beyondBoundsPageCount = 1) { i ->
                     val d = duas[i]
                     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks)
+                        DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks)
                         Text("Листайте влево и вправо", Modifier.fillMaxWidth().padding(top = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -122,7 +122,7 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
         } else {
             LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item { Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, style = MaterialTheme.typography.titleMedium) }
-                itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
+                itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
             }
         }
     }

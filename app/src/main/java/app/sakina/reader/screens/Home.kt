@@ -69,6 +69,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     DrawerRow("Слова учёных", Icons.Rounded.FormatQuote) { go("sayings") }
                     DrawerRow("Хадисы о Рамадане", Icons.Rounded.NightsStay) { go("ramadan") }
                     DrawerRow("Мои азкары", Icons.Rounded.EditNote) { go("azkarMine") }
+                    DrawerRow("Дуа из Корана", Icons.Rounded.MenuBook) { go("azkar/${Content.QURAN_CHAPTER}") }
                     DrawerRow("Мои напоминания", Icons.Rounded.Alarm) { go("tasks") }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     DrawerRow("Настройки", Icons.Rounded.Settings) { go("settings") }
@@ -400,7 +401,8 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
     var query by rememberSaveable { mutableStateOf("") }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Все", "Группы", "Картинки", "Дуа из Корана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
+            listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
+            Pill("Дуа из Корана", false) { nav.navigate("azkar/${Content.QURAN_CHAPTER}") }
             Pill("Мои азкары", false) { nav.navigate("azkarMine") }
         }
         when (mode) {
