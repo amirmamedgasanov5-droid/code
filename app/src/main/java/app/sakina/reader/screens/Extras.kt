@@ -186,7 +186,7 @@ object Speaker {
 private data class KnownApp(val pkg: String, val title: String, val how: String)
 
 private val knownApps = listOf(
-    KnownApp("ing.galgaev.quran", "Коран и Сунна (прежнее приложение)", "Откройте его → Закладки/Настройки → «Резервная копия». Файл появится в папке vaiQuran (файл GBookmarks.vai)."),
+    KnownApp("ing.galgaev.quran", "Коран и Сунна", "Откройте его → Закладки/Настройки → «Резервная копия». Файл появится в папке vaiQuran (файл GBookmarks.vai)."),
     KnownApp("com.quran.labs.androidquran", "Quran Android", "Закладки → меню → «Экспорт» (файл с закладками)."),
     KnownApp("com.greentech.quran", "Al Quran (Greentech)", "Закладки → меню → «Резервная копия»."),
     KnownApp("com.bitsmedia.android.muslimpro", "Muslim Pro", "Профиль → «Резервное копирование»."),
@@ -207,8 +207,40 @@ fun ImportScreen(c: AppContainer, nav: NavController) {
             }
         }
     }
+    var scanning by remember { mutableStateOf(false) }
+    fun autoScan() {
+        scanning = true
+        var found = 0; var groups = 0; var files = 0
+        for (f in Importer.scan()) {
+            val r = try { Importer.import(ctx, android.net.Uri.fromFile(f), c.user) } catch (_: Exception) { null } ?: continue
+            if (r.bookmarks > 0) { found += r.bookmarks; groups += r.groups; files++ }
+        }
+        scanning = false
+        message = if (files == 0) "Файлов с закладками на устройстве не найдено. Сначала сделайте резервную копию в другом приложении или выберите файл вручную."
+        else "Найдено файлов: $files. Перенесено закладок: $found" + (if (groups > 0) ", новых групп: $groups" else "") + "."
+    }
+    fun askAccess() {
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            val i = android.content.Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, android.net.Uri.parse("package:" + ctx.packageName))
+            try { ctx.startActivity(i) } catch (_: Exception) { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+        }
+    }
+    val legacyPerm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok -> if (ok) autoScan() }
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Перенос данных", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                SCard {
+                    Text("Автоматический поиск", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(6.dp))
+                    Text("С вашего разрешения Сакина просмотрит память телефона и найдёт резервные копии и экспорты закладок других приложений, в том числе «Коран и Сунна» (папка vaiQuran), и перенесёт их. Файлы только читаются, ничего не удаляется и не отправляется в интернет.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                    Button({
+                        if (Importer.hasStorageAccess(ctx)) autoScan()
+                        else if (android.os.Build.VERSION.SDK_INT >= 30) { message = "Разрешите доступ ко всем файлам, вернитесь и нажмите кнопку ещё раз."; askAccess() }
+                        else legacyPerm.launch(android.Manifest.permission.READ_EXTERNAL_STORAGE)
+                    }, Modifier.fillMaxWidth(), enabled = !scanning) { Text(if (scanning) "Поиск…" else "Найти закладки автоматически") }
+                }
+            }
             item {
                 SCard {
                     Text("Как это работает", style = MaterialTheme.typography.titleMedium)

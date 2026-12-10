@@ -40,6 +40,31 @@ object Importer {
         return Result(added, user.groups.size - groupsBefore, kind)
     }
 
+    fun hasStorageAccess(ctx: Context): Boolean =
+        if (android.os.Build.VERSION.SDK_INT >= 30) android.os.Environment.isExternalStorageManager()
+        else androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.READ_EXTERNAL_STORAGE) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    /** Looks through shared storage for exports and backups left there by other Quran apps. */
+    @Suppress("DEPRECATION")
+    fun scan(): List<File> {
+        val root = android.os.Environment.getExternalStorageDirectory() ?: return emptyList()
+        val out = ArrayList<File>()
+        val ext = setOf("vai", "db", "sqlite", "sqlite3", "json", "txt", "bak", "backup")
+        val hint = Regex("quran|коран|bookmark|закладк|vai|backup|sunna|сунна|muslim|hafiz|ayah", RegexOption.IGNORE_CASE)
+        fun walk(d: File, depth: Int, inHinted: Boolean) {
+            val list = try { d.listFiles() } catch (_: Exception) { null } ?: return
+            for (f in list) {
+                if (f.name.startsWith(".")) continue
+                if (f.isDirectory) {
+                    if (depth < 3 && f.name != "Android" && f.name != "DCIM" && f.name != "Pictures" && f.name != "Movies" && f.name != "Music")
+                        walk(f, depth + 1, inHinted || hint.containsMatchIn(f.name))
+                } else if (f.length() in 20..120_000_000 && f.extension.lowercase() in ext && (inHinted || hint.containsMatchIn(f.name))) out.add(f)
+            }
+        }
+        walk(root, 0, false)
+        return out.sortedByDescending { it.lastModified() }.take(40)
+    }
+
     private fun valid(sura: Int, aya: Int) = sura in 1..114 && aya >= 1 && aya <= Quran.sura(sura).ayahCount
 
     private fun fromSqlite(ctx: Context, bytes: ByteArray, user: UserData): Int {
