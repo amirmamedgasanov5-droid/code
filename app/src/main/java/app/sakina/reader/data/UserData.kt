@@ -41,6 +41,8 @@ class UserData(context: Context) {
         sp.edit().putString("bookmarks", b.toString()).putString("groups", g.toString()).putString("duas", d.toString()).apply()
     }
 
+    fun bookmarkOf(sura: Int, aya: Int) = bookmarks.firstOrNull { it.sura == sura && it.aya == aya }
+
     fun isBookmarked(sura: Int, aya: Int) = bookmarks.any { it.sura == sura && it.aya == aya }
 
     fun toggleBookmark(sura: Int, aya: Int, group: String = DEFAULT_GROUP) {
@@ -75,7 +77,11 @@ class UserData(context: Context) {
 
     /** Adds a bookmark unless it already exists; creates the group when needed. Returns true if added. */
     fun addBookmark(sura: Int, aya: Int, group: String, note: String, time: Long): Boolean {
-        if (isBookmarked(sura, aya)) return false
+        val ex = bookmarks.indexOfFirst { it.sura == sura && it.aya == aya }
+        if (ex >= 0) {
+            if (note.isNotBlank() && bookmarks[ex].note.isBlank()) { bookmarks[ex] = bookmarks[ex].copy(note = note); save() }
+            return false
+        }
         val g = group.trim().ifEmpty { DEFAULT_GROUP }
         if (g !in groups) groups.add(g)
         bookmarks.add(Bookmark(sura, aya, g, note, if (time > 0) time else System.currentTimeMillis()))

@@ -90,15 +90,18 @@ object Importer {
                     val sc = cols.getOrNull(low.indexOfFirst { it in suraNames }) ?: continue
                     val ac = cols.getOrNull(low.indexOfFirst { it in ayaNames }) ?: continue
                     val idc = cols.getOrNull(low.indexOfFirst { it == "_id" || it == "id" })
-                    val nc = cols.getOrNull(low.indexOfFirst { it == "note" || it == "comment" || it == "text" })
+                    val nc = cols.getOrNull(low.indexOfFirst { it == "comment" })
+                    val nc2 = cols.getOrNull(low.indexOfFirst { it == "note" || it == "text" || it == "notes" || it == "memo" })
                     val dc = cols.getOrNull(low.indexOfFirst { it.contains("date") || it.contains("time") })
-                    val sel = listOfNotNull(sc, ac, idc, nc, dc).joinToString(",") { "\"$it\"" }
+                    val sel = listOfNotNull(sc, ac, idc, nc, nc2, dc).joinToString(",") { "\"$it\"" }
                     d.rawQuery("select $sel from \"$t\"", null).use { c ->
                         while (c.moveToNext()) {
                             var i = 0
                             val s = c.getInt(i++); val a = c.getInt(i++)
                             val id = if (idc != null) c.getLong(i++) else -1L
-                            val note = if (nc != null) (c.getString(i++) ?: "") else ""
+                            val n1 = if (nc != null) (c.getString(i++) ?: "") else ""
+                            val n2 = if (nc2 != null) (c.getString(i++) ?: "") else ""
+                            val note = listOf(n1, n2).map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString("\n")
                             if (dc != null) i++
                             if (valid(s, a) && user.addBookmark(s, a, tagOf[id] ?: "", note, 0)) added++
                         }
@@ -121,7 +124,7 @@ object Importer {
                     val ak = ayaNames.firstNotNullOfOrNull { keys[it] }
                     if (sk != null && ak != null) {
                         val s = x.optInt(sk); val a = x.optInt(ak)
-                        val note = listOf("note", "comment", "text").firstNotNullOfOrNull { keys[it] }?.let { x.optString(it) } ?: ""
+                        val note = listOf("comment", "note", "notes", "text", "memo").mapNotNull { keys[it]?.let { k -> x.optString(k).trim() } }.filter { it.isNotEmpty() }.distinct().joinToString("\n")
                         val group = listOf("tag", "group", "folder", "category").firstNotNullOfOrNull { keys[it] }?.let { x.optString(it) } ?: ""
                         if (valid(s, a) && user.addBookmark(s, a, group, note, 0)) added++
                     } else keys.values.forEach { walk(x.opt(it)) }

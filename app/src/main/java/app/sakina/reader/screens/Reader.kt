@@ -135,12 +135,15 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
                     Spacer(Modifier.height(10.dp))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                     Spacer(Modifier.height(8.dp))
-                    Text("Тафсир ас-Саади", style = MaterialTheme.typography.labelMedium, color = link)
+                    Text(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади", style = MaterialTheme.typography.labelMedium, color = link)
                     Text(tafsir, maxLines = if (expanded) Int.MAX_VALUE else 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 1).sp, lineHeight = ((prefs.textSize - 1) * 1.4f).sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     TextButton({ expanded = !expanded }, contentPadding = PaddingValues(0.dp)) { Text(if (expanded) "Свернуть" else "Читать полностью") }
                 }
             }
-            if (bookmarked) Icon(Icons.Rounded.Bookmark, null, tint = link, modifier = Modifier.padding(top = 6.dp).size(18.dp))
+            if (bookmarked) {
+                Icon(Icons.Rounded.Bookmark, null, tint = link, modifier = Modifier.padding(top = 6.dp).size(18.dp))
+                c.user.bookmarkOf(sura, aya)?.note?.takeIf { it.isNotBlank() }?.let { Text("✎ $it", style = MaterialTheme.typography.bodySmall, color = link) }
+            }
         }
     }
     if (sheet) AyahSheet(c, sura, aya, onPlay) { sheet = false }
@@ -174,22 +177,28 @@ private fun AyahSheet(c: AppContainer, sura: Int, aya: Int, onPlay: () -> Unit, 
                     ctx.startActivity(Intent.createChooser(i, "Поделиться"))
                 }) { Icon(Icons.Rounded.Share, "Поделиться") }
             }
+            if (bookmarked) {
+                var note by remember(sura, aya) { mutableStateOf(user.bookmarkOf(sura, aya)?.note ?: "") }
+                OutlinedTextField(note, { note = it; user.bookmarkOf(sura, aya)?.let { b -> user.update(b, b.group, it) } }, Modifier.fillMaxWidth().padding(vertical = 8.dp), label = { Text("Заметка к закладке") }, minLines = 2)
+            }
             HorizontalDivider(color = MaterialTheme.colorScheme.outline)
             SectionLabel("По словам")
             TextButton({ WordAudio.playAll(sura, aya, words.size) }) { Icon(Icons.Rounded.VolumeUp, null); Spacer(Modifier.width(6.dp)); Text("Прослушать по словам") }
-            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 words.forEachIndexed { n, w ->
                     Surface(onClick = { WordAudio.play(sura, aya, n + 1) }, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
                         Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(RichText.parse(w, link, prefs.script == Script.Tajweed), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize - 4).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
+                            Text(RichText.parse(w, link, prefs.script == Script.Tajweed), maxLines = 1, softWrap = false, style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize - 4).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
                             tr.getOrNull(n)?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = link) }
                             mean.getOrNull(n)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
                     }
                 }
             }
+            }
             if (tafsir.isNotBlank() && prefs.tafsirAvailable) {
-                SectionLabel("Тафсир ас-Саади")
+                SectionLabel(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади")
                 Text(tafsir, style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp))
             }
         }

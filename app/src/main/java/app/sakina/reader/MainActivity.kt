@@ -36,7 +36,17 @@ class MainActivity : ComponentActivity() {
             }
             SakinaTheme(prefs.themeMode, prefs.palette) {
                 var chosen by remember { mutableStateOf(prefs.language.isNotEmpty()) }
-                if (chosen) AppNav(container) else app.sakina.reader.screens.LanguageScreen(prefs) { chosen = true }
+                val appCtx = this@MainActivity.applicationContext
+                LaunchedEffect(chosen) {
+                    if (chosen) {
+                        val a = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.sakina.reader.screens.Broadcast.fetch() }
+                        if (a != null && !app.sakina.reader.screens.Broadcast.seen(appCtx, a.id) && app.sakina.reader.screens.Broadcast.pending == null) app.sakina.reader.screens.Broadcast.pending = a
+                    }
+                }
+                androidx.compose.foundation.layout.Box {
+                    if (chosen) AppNav(container) else app.sakina.reader.screens.LanguageScreen(prefs) { chosen = true }
+                    app.sakina.reader.screens.BroadcastOverlay()
+                }
             }
         }
     }

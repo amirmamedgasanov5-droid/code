@@ -32,6 +32,9 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
     val p = c.prefs
     val ctx = LocalContext.current
     var reciters by remember { mutableStateOf(false) }
+    var codeDialog by remember { mutableStateOf(false) }
+    var passDialog by remember { mutableStateOf(false) }
+    var taps by remember { mutableIntStateOf(0) }
     val restore = rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             val text = try { ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.readText() } catch (_: Exception) { null }
@@ -117,12 +120,26 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 OutlinedButton({ nav.navigate("import") }, Modifier.fillMaxWidth()) { Text("Перенести из другого приложения") }
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton({ restore.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) { Text("Восстановить из файла") }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton({ codeDialog = true }, Modifier.fillMaxWidth()) { Text("Ввести код сообщения") }
             }
             SCard {
                 SectionLabel("О приложении")
-                Text("Сакина 2.0 — чтение Корана, азкары, имена Аллаха, хадисы и книги. Аудио потоком с everyayah.com; тексты хранятся в приложении.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (Broadcast.isAdmin(ctx)) OutlinedButton({ nav.navigate("admin") }, Modifier.fillMaxWidth()) { Text("Панель администратора") }
+                Text("Сакина 2.0 — чтение Корана, азкары, имена Аллаха, хадисы и книги. Аудио потоком с everyayah.com; тексты хранятся в приложении.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clickable {
+                    taps++
+                    if (taps >= 7) { taps = 0; if (Broadcast.isAdmin(ctx)) nav.navigate("admin") else passDialog = true }
+                })
             }
         }
+    }
+    if (codeDialog) MessageCodeDialog { codeDialog = false }
+    if (passDialog) {
+        var pass by remember { mutableStateOf("") }
+        AlertDialog(onDismissRequest = { passDialog = false }, title = { Text("Режим администратора") },
+            text = { OutlinedTextField(pass, { pass = it }, label = { Text("Пароль") }, singleLine = true, visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation()) },
+            confirmButton = { TextButton({ if (Broadcast.unlock(ctx, pass)) { passDialog = false; nav.navigate("admin") } else pass = "" }) { Text("Войти") } },
+            dismissButton = { TextButton({ passDialog = false }) { Text("Отмена") } })
     }
     if (reciters) ReciterDialog(p) { reciters = false }
 }
