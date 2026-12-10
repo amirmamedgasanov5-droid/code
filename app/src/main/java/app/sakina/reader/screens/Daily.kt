@@ -75,7 +75,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
     val dark = MaterialTheme.colorScheme.background.let { (it.red + it.green + it.blue) / 3f < 0.5f }
     val paper = if (dark) MaterialTheme.colorScheme.background else Color(0xFFF3F1EC)
     val title = if (evening) "Вечером" else "Утром"
-    val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 4).sp, lineHeight = (c.prefs.arabicSize * 2.2f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, textDirection = TextDirection.Rtl)
+    val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 2).sp, lineHeight = (c.prefs.arabicSize * 2.3f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, textDirection = TextDirection.Rtl)
     val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp, textAlign = TextAlign.Center)
     Scaffold(containerColor = paper, topBar = { TopBar("Азкары · ${title.lowercase()}", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
@@ -93,14 +93,14 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
                     items[page].forEachIndexed { i, b ->
                         when (b) {
                             is DuaBlock.Text -> when (b.kind) {
-                                'A' -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Text(RichText.parse(b.text.airy(), link), Modifier.fillMaxWidth(), style = arabicStyle) }
+                                'A' -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Text(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = arabicStyle) }
                                 'T' -> Text(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = bodyStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 else -> RichLinkText(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = bodyStyle, onLink = links::open)
                             }
                             is DuaBlock.Verse -> {
-                                if (b.first) Text("${Quran.sura(b.sura).transcription} - ${Quran.sura(b.sura).meaning}" + (if (b.sura == 2 || b.sura >= 112) " : ${b.aya}" else ""), Modifier.fillMaxWidth().padding(vertical = 6.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = link, fontWeight = FontWeight.SemiBold)
+                                if (b.first) Text("${Quran.sura(b.sura).transcription} - ${Quran.sura(b.sura).meaning}" + (if (b.sura < 112) " : ${b.aya}" else ""), Modifier.fillMaxWidth().padding(vertical = 6.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = link, fontWeight = FontWeight.SemiBold)
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                                    Text(RichText.parse(Quran.arabic(Script.Tajweed, b.sura, b.aya).airy(), link, true) + AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), Modifier.fillMaxWidth(), style = arabicStyle)
+                                    Text(RichText.parse(Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), Modifier.fillMaxWidth(), style = arabicStyle)
                                 }
                                 Spacer(Modifier.height(4.dp))
                                 Text(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya), link), Modifier.fillMaxWidth(), style = bodyStyle)
@@ -120,5 +120,4 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
     }
 }
 
-/** Увеличивает пробелы между арабскими словами (вне HTML-тегов), чтобы слова не слипались. */
-private fun String.airy() = replace(Regex(" (?![^<]*>)"), " \u2009\u2009")
+fun ayahTitle(sura: Int, aya: Int) = "${Quran.sura(sura).transcription} - ${Quran.sura(sura).meaning} : $aya"

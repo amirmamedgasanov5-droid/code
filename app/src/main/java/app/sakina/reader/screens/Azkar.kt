@@ -75,7 +75,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                     else -> { RichLinkText(RichText.parse(b.text, link), style = bodyStyle, onLink = links::open); Spacer(Modifier.height(8.dp)) }
                 }
                 is DuaBlock.Verse -> {
-                    if (b.first) Text("${Quran.sura(b.sura).transcription}, ${b.sura}:${b.aya}", style = MaterialTheme.typography.labelLarge, color = link)
+                    if (b.first) Text(ayahTitle(b.sura, b.aya), style = MaterialTheme.typography.labelLarge, color = link)
                     RtlText(RichText.parse(if (isQuran) DuaCut.arabic(b.sura, b.aya) else Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), style = arabicStyle)
                     Spacer(Modifier.height(4.dp))
                     RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya).let { if (isQuran && c.prefs.mainTranslation.lang == "ru") DuaCut.translation(it, b.sura, b.aya) else it }, link), style = bodyStyle, onLink = links::open)

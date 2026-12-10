@@ -250,7 +250,7 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
                 Spacer(Modifier.height(8.dp))
                 Text(RichText.plain(Quran.translated(prefs.mainTranslation, verse.sura, verse.aya)))
                 Spacer(Modifier.height(6.dp))
-                Text("${Quran.sura(verse.sura).transcription} ${verse.sura}:${verse.aya}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ayahTitle(verse.sura, verse.aya), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     IconButton({
                         val t = RichText.plain(Quran.arabic(Script.Uthmani, verse.sura, verse.aya)) + "\n\n" + RichText.plain(Quran.translated(prefs.mainTranslation, verse.sura, verse.aya)) + "\n— ${verse.sura}:${verse.aya}"
