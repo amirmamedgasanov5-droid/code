@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -64,17 +65,39 @@ fun BookmarksScreen(c: AppContainer, nav: NavController) {
     var group by rememberSaveable { mutableStateOf(ALL) }
     var newGroup by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Bookmark?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var period by rememberSaveable { mutableStateOf(0) }
+    var newestFirst by rememberSaveable { mutableStateOf(false) }
+    val now = System.currentTimeMillis()
+    val day = 24L * 3600 * 1000
+    val since = when (period) { 1 -> now - day; 2 -> now - 7 * day; 3 -> now - 30 * day; else -> 0L }
+    val q = query.trim().lowercase()
     val items = when (group) {
         ALL -> user.bookmarks.distinctBy { it.sura to it.aya }
         NOTES -> user.bookmarks.filter { it.note.isNotBlank() }.distinctBy { it.sura to it.aya }
         else -> user.bookmarks.filter { it.group == group }
-    }.sortedWith(compareBy({ it.sura }, { it.aya }))
+    }.filter { b ->
+        (since == 0L || b.time >= since) && (q.isEmpty() ||
+            b.note.lowercase().contains(q) || b.group.lowercase().contains(q) ||
+            "${b.sura}:${b.aya}" == q || Quran.sura(b.sura).transcription.lowercase().contains(q) || Quran.sura(b.sura).arabic.contains(q) ||
+            RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)).lowercase().contains(q))
+    }.let { l -> if (newestFirst) l.sortedByDescending { it.time } else l.sortedWith(compareBy({ it.sura }, { it.aya })) }
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopBar("Закладки", onBack = { nav.popBackStack() }) {
             TextButton({ newGroup = true }) { Text("Новая группа") }
         }
     }) { pad ->
         Column(Modifier.padding(pad)) {
+            OutlinedTextField(
+                query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), singleLine = true,
+                placeholder = { Text("Поиск: слово, заметка, сура, 2:255") }, leadingIcon = { Icon(Icons.Rounded.Search, null) },
+                trailingIcon = { if (query.isNotEmpty()) IconButton({ query = "" }) { Icon(Icons.Rounded.Close, "Очистить") } },
+            )
+            androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Всё время", "Сегодня", "Неделя", "Месяц").forEachIndexed { i, n -> item { Pill(n, period == i) { period = i } } }
+                item { Pill(if (newestFirst) "Новые сверху" else "По порядку Корана", true) { newestFirst = !newestFirst } }
+            }
+            Spacer(Modifier.height(6.dp))
             androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 item { Pill("Все (${user.bookmarks.distinctBy { it.sura to it.aya }.size})", group == ALL) { group = ALL } }
                 val withNotes = user.bookmarks.count { it.note.isNotBlank() }

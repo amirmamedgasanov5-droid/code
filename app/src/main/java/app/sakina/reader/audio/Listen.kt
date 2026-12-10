@@ -37,7 +37,14 @@ class Listen(private val ctx: Context, private val rec: Recitation, private val 
     /** True when the current switches need more than plain recitation. */
     val needsSequencer get() = !prefs.listenArabic || prefs.listenTranslation || prefs.listenTafsir
 
+    private val russian get() = prefs.language == "" || prefs.language == "ru"
+
     fun play(sura: Int, from: Int, to: Int = Quran.sura(sura).ayahCount) {
+        if (prefs.recordedVoice && russian && needsSequencer) {
+            stop()
+            rec.playMixed(prefs.reciter, sura, from, prefs.listenArabic, prefs.listenTranslation, prefs.listenTafsir)
+            return
+        }
         if (!needsSequencer) { stop(); rec.play(prefs.reciter, sura, from, to); return }
         stop()
         this.sura = sura; aya = from; last = to

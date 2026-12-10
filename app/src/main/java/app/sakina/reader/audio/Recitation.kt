@@ -157,6 +157,27 @@ class Recitation(private val context: Context) {
         }
     }
 
+    private fun voiceItem(id: String, url: String, title: String): MediaItem =
+        MediaItem.Builder().setMediaId(id).setUri(Uri.parse(url))
+            .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist("Сакина").build()).build()
+
+    /** Recitation per ayah, then the recorded translation of the sura, then the recorded tafsir covering the passage. */
+    fun playMixed(reciter: String, sura: Int, from: Int, arabic: Boolean, translation: Boolean, tafsir: Boolean) {
+        ensure {
+            val items = ArrayList<MediaItem>()
+            val name = Quran.sura(sura).transcription
+            if (arabic) for (a in from..Quran.sura(sura).ayahCount) items.add(item(reciter, sura, a))
+            if (translation) items.add(voiceItem("$sura:1", VoiceAudio.translationUrl(sura), "$name — перевод"))
+            if (tafsir) VoiceAudio.tafsir(context, sura).filter { it.to >= from }.forEach {
+                items.add(voiceItem("$sura:${maxOf(it.from, from)}", it.url, "$name — тафсир ас-Саади"))
+            }
+            if (items.isEmpty()) return@ensure
+            ContextCompat.startForegroundService(context, android.content.Intent(context, PlaybackService::class.java))
+            controller?.run { setMediaItems(items); prepare(); play() }
+            current = AyahRef(sura, from)
+        }
+    }
+
     fun toggle() { controller?.let { if (it.isPlaying) it.pause() else it.play() } }
     fun next() { controller?.seekToNextMediaItem() }
     fun previous() { controller?.seekToPreviousMediaItem() }

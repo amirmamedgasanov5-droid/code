@@ -133,6 +133,10 @@ class Prefs(context: Context) {
     @set:JvmName("_listenTafsir")
     var listenTafsir by mutableStateOf(sp.getBoolean("listenTafsir", false)); private set
     fun setListenTafsir(v: Boolean) { listenTafsir = v; sp.edit().putBoolean("listenTafsir", v).apply() }
+    /** Use the recorded narrator voice (as in the previous app) for translation and tafsir where it exists. */
+    @set:JvmName("_recordedVoice")
+    var recordedVoice by mutableStateOf(sp.getBoolean("recordedVoice", true)); private set
+    fun setRecordedVoice(v: Boolean) { recordedVoice = v; sp.edit().putBoolean("recordedVoice", v).apply() }
     @set:JvmName("_ttsRate")
     var ttsRate by mutableStateOf(sp.getFloat("ttsRate", 0.9f)); private set
     fun setTtsRate(v: Float) { ttsRate = v; sp.edit().putFloat("ttsRate", v).apply() }
