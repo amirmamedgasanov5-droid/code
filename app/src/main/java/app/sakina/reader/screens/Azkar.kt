@@ -41,7 +41,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
             if (showTranslit) Text(RichText.parse(translit, link), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(8.dp))
-        RichLinkText(RichText.parse(text, link), style = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp), onLink = links::open)
+        RichLinkText(RichText.parse(text, link), style = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp), onLink = links::open)
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (target > 0) {
