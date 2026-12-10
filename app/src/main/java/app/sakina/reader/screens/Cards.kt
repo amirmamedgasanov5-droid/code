@@ -124,13 +124,15 @@ object Cards {
             else -> null
         }
         if (logoBmp != null) {
-            val s = 190f
+            val k0 = minOf(460f / logoBmp.width, 190f / logoBmp.height)
+            val lw = logoBmp.width * k0; val lh = logoBmp.height * k0
             val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
             if (spec.logo == 1) p.colorFilter = PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN)
-            c.drawBitmap(logoBmp, null, RectF(W / 2 - s / 2, top, W / 2 + s / 2, top + s), p)
+            c.drawBitmap(logoBmp, null, RectF(W / 2 - lw / 2, top + (190f - lh) / 2, W / 2 + lw / 2, top + (190f - lh) / 2 + lh), p)
             line.strokeWidth = 2f; line.alpha = 150
-            c.drawLine(120f, top + s / 2, W / 2 - s / 2 - 30, top + s / 2, line)
-            c.drawLine(W / 2 + s / 2 + 30, top + s / 2, W - 120, top + s / 2, line)
+            c.drawLine(120f, top + 95f, W / 2 - lw / 2 - 30, top + 95f, line)
+            c.drawLine(W / 2 + lw / 2 + 30, top + 95f, W - 120, top + 95f, line)
+            val s = 190f
             top += s + 50
         } else top += 50
 
