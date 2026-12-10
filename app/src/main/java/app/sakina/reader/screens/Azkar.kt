@@ -74,11 +74,16 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
 
 @Composable
 fun MoreDuasScreen(c: AppContainer, nav: NavController) {
-    val links = rememberLinks(nav)
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мольбы пророков ﷺ", onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(Content.moreDuas) { d -> DuaCard(c, "m${d.index}", "№ ${d.index}", d.arabic, d.translation, d.transcription, -1, links) }
-        }
+        Box(Modifier.padding(pad)) { MoreDuasList(c, nav) }
+    }
+}
+
+@Composable
+fun MoreDuasList(c: AppContainer, nav: NavController) {
+    val links = rememberLinks(nav)
+    LazyColumn(Modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        items(Content.moreDuas) { d -> DuaCard(c, "m${d.index}", "№ ${d.index}", d.arabic, d.translation, d.transcription, -1, links) }
     }
     FootnoteDialog(links)
 }

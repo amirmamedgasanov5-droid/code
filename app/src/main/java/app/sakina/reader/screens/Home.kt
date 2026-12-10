@@ -3,6 +3,10 @@ package app.sakina.reader.screens
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.verticalScroll
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,47 +34,86 @@ import app.sakina.reader.data.*
 import app.sakina.reader.ui.*
 import java.util.Calendar
 
-private data class Tab(val title: String, val icon: ImageVector)
+private val tabTitles = listOf("Сегодня", "Коран", "Азкары", "Имена", "Хадис")
 
-private val tabs = listOf(
-    Tab("Сегодня", Icons.Rounded.Today),
-    Tab("Коран", Icons.Rounded.MenuBook),
-    Tab("Азкары", Icons.Rounded.WbSunny),
-    Tab("Знания", Icons.Rounded.AutoStories),
-)
-
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun HomeScreen(c: AppContainer, nav: NavController) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopBar(
-                title = tabs[tab].title,
-                actions = {
-                    IconButton({ nav.navigate("search") }) { Icon(Icons.Rounded.Search, "Поиск") }
-                    IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.BookmarkBorder, "Закладки") }
-                    IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Tune, "Настройки") }
-                },
-            )
-        },
-        bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                tabs.forEachIndexed { i, t ->
-                    NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Icon(t.icon, t.title) }, label = { Text(t.title) })
+    val pager = rememberPagerState(initialPage = 0) { tabTitles.size }
+    val drawer = rememberDrawerState(DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    fun tab(i: Int) = scope.launch { drawer.close(); pager.animateScrollToPage(i) }
+    fun go(route: String) = scope.launch { drawer.close(); nav.navigate(route) }
+    ModalNavigationDrawer(
+        drawerState = drawer,
+        drawerContent = {
+            ModalDrawerSheet {
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 12.dp)) {
+                    Text("Сакина", Modifier.padding(horizontal = 28.dp, vertical = 14.dp), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    DrawerRow("Главная", Icons.Rounded.Home) { tab(0) }
+                    DrawerRow("Коран", Icons.Rounded.MenuBook) { tab(1) }
+                    DrawerRow("Имена Аллаха", Icons.Rounded.Star) { tab(3) }
+                    DrawerRow("Крепость Мусульманина", Icons.Rounded.WbSunny) { tab(2) }
+                    DrawerRow("40 хадисов", Icons.Rounded.Book) { tab(4) }
+                    DrawerRow("Закладки", Icons.Rounded.BookmarkBorder) { go("bookmarks") }
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    DrawerRow("Красивое чтение", Icons.Rounded.GraphicEq) { go("selections") }
+                    DrawerRow("Все книги", Icons.Rounded.LibraryBooks) { go("books") }
+                    DrawerRow("Слова учёных", Icons.Rounded.FormatQuote) { go("sayings") }
+                    DrawerRow("Хадисы о Рамадане", Icons.Rounded.NightsStay) { go("ramadan") }
+                    DrawerRow("Мои азкары", Icons.Rounded.EditNote) { go("azkarMine") }
+                    DrawerRow("Мои напоминания", Icons.Rounded.Alarm) { go("tasks") }
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    DrawerRow("Настройки", Icons.Rounded.Settings) { go("settings") }
+                    DrawerRow("О программе", Icons.Rounded.Info) { go("settings") }
                 }
             }
         },
-    ) { pad ->
-        Box(Modifier.padding(pad)) {
-            when (tab) {
-                0 -> TodayTab(c, nav)
-                1 -> QuranTab(c, nav)
-                2 -> AzkarTab(nav)
-                else -> KnowledgeTab(nav)
+    ) {
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            topBar = {
+                Column {
+                    TopAppBar(
+                        title = { Text("Сакина", fontWeight = FontWeight.Bold) },
+                        navigationIcon = { IconButton({ scope.launch { drawer.open() } }) { Icon(Icons.Rounded.Menu, "Меню") } },
+                        actions = {
+                            IconButton({ nav.navigate("search") }) { Icon(Icons.Rounded.Search, "Поиск") }
+                            IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.StarBorder, "Закладки") }
+                            IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Settings, "Настройки") }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary, titleContentColor = MaterialTheme.colorScheme.onPrimary, navigationIconContentColor = MaterialTheme.colorScheme.onPrimary, actionIconContentColor = MaterialTheme.colorScheme.onPrimary),
+                    )
+                    TabRow(
+                        selectedTabIndex = pager.currentPage,
+                        containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary,
+                    ) {
+                        tabTitles.forEachIndexed { i, t ->
+                            Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelLarge) })
+                        }
+                    }
+                }
+            },
+        ) { pad ->
+            HorizontalPager(pager, Modifier.padding(pad).fillMaxSize(), beyondBoundsPageCount = 1) { page ->
+                when (page) {
+                    0 -> TodayTab(c, nav)
+                    1 -> QuranTab(c, nav)
+                    2 -> AzkarTab(c, nav)
+                    3 -> NamesList(nav)
+                    else -> HadithList(nav)
+                }
             }
         }
     }
+}
+
+@Composable
+private fun DrawerRow(title: String, icon: ImageVector, onClick: () -> Unit) {
+    NavigationDrawerItem(
+        label = { Text(title) }, icon = { Icon(icon, null) }, selected = false, onClick = onClick,
+        modifier = Modifier.padding(horizontal = 12.dp),
+    )
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -252,35 +295,69 @@ fun ayahWord(n: Int): String {
 // Invocations & knowledge
 // ---------------------------------------------------------------------------------------------
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AzkarTab(nav: NavController) {
+private fun AzkarTab(c: AppContainer, nav: NavController) {
+    var mode by rememberSaveable { mutableIntStateOf(1) }
     val open = remember { mutableStateMapOf<Int, Boolean>() }
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Card(Modifier.weight(1f), onClick = { nav.navigate("azkarMine") }) { Icon(Icons.Rounded.EditNote, null, tint = MaterialTheme.colorScheme.primary); Text("Мои азкары", fontWeight = FontWeight.SemiBold) }
-                Card(Modifier.weight(1f), onClick = { nav.navigate("azkarMore") }) { Icon(Icons.Rounded.Stars, null, tint = MaterialTheme.colorScheme.primary); Text("Мольбы пророков", fontWeight = FontWeight.SemiBold) }
-            }
+    var query by rememberSaveable { mutableStateOf("") }
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
+            Pill("Мои азкары", false) { nav.navigate("azkarMine") }
         }
-        Content.duaGroups.forEachIndexed { gi, g ->
-            item {
-                Card(onClick = { open[gi] = !(open[gi] ?: false) }) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(g.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                        Text("${g.chapters.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Icon(if (open[gi] == true) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
-                    }
-                    if (open[gi] == true) {
-                        Spacer(Modifier.height(8.dp))
-                        g.chapters.forEach { ch ->
-                            Text(
-                                Content.duaChapterShort.getOrElse(ch - 1) { "" },
-                                Modifier.fillMaxWidth().clickable { nav.navigate("azkar/$ch") }.padding(vertical = 10.dp),
-                            )
+        when (mode) {
+            0 -> {
+                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), placeholder = { Text("Поиск по названиям") }, singleLine = true, leadingIcon = { Icon(Icons.Rounded.Search, null) })
+                val all = Content.duaChapterShort.mapIndexed { i, t -> i + 1 to t }.filter { query.isBlank() || it.second.contains(query, ignoreCase = true) }
+                LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(all) { (n, t) ->
+                        Card(onClick = { nav.navigate("azkar/$n") }) {
+                            Row(verticalAlignment = Alignment.CenterVertically) { NumberBadge(n); Text(t, Modifier.padding(start = 14.dp)) }
                         }
                     }
                 }
             }
+            1 -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Content.duaGroups.forEachIndexed { gi, g ->
+                    item {
+                        Card(onClick = { open[gi] = !(open[gi] ?: false) }) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                NumberBadge(gi + 1)
+                                Text(g.title, Modifier.weight(1f).padding(horizontal = 14.dp), style = MaterialTheme.typography.titleMedium)
+                                Text("${g.chapters.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(if (open[gi] == true) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+                            }
+                            if (open[gi] == true) {
+                                Spacer(Modifier.height(8.dp))
+                                g.chapters.forEach { ch ->
+                                    Text(Content.duaChapterShort.getOrElse(ch - 1) { "" }, Modifier.fillMaxWidth().clickable { nav.navigate("azkar/$ch") }.padding(vertical = 10.dp, horizontal = 4.dp))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            2 -> {
+                val tints = listOf(0xFFE8F5E9, 0xFFFFF3E0, 0xFFE3F2FD, 0xFFF3E5F5, 0xFFFFEBEE, 0xFFE0F7FA).map { androidx.compose.ui.graphics.Color(it) }
+                androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                    androidx.compose.foundation.lazy.grid.GridCells.Fixed(2), contentPadding = PaddingValues(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(Content.duaChapterShort.size) { i ->
+                        Surface(
+                            onClick = { nav.navigate("azkar/${i + 1}") }, shape = MaterialTheme.shapes.large, color = tints[i % tints.size],
+                            modifier = Modifier.fillMaxWidth().height(110.dp),
+                        ) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                                Text("${i + 1}", style = MaterialTheme.typography.headlineSmall, color = androidx.compose.ui.graphics.Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
+                                Text(Content.duaChapterShort[i], maxLines = 3, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFF263238))
+                            }
+                        }
+                    }
+                }
+            }
+            else -> MoreDuasList(c, nav)
         }
     }
 }

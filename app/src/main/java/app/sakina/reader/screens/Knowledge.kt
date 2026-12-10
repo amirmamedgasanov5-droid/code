@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -52,9 +54,22 @@ fun MixedContent(items: List<String>, nav: NavController, links: LinkHandler, c:
 
 @Composable
 fun NamesScreen(nav: NavController) {
-    val link = MaterialTheme.colorScheme.primary
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("99 имён Аллаха", onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.padding(pad)) { NamesList(nav) }
+    }
+}
+
+@Composable
+fun NamesList(nav: NavController) {
+    val link = MaterialTheme.colorScheme.primary
+    run {
+        LazyColumn(Modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Card(Modifier.weight(1f), onClick = { nav.navigate("quiz") }) { Icon(Icons.Rounded.Quiz, null, tint = link); Text("Викторина", fontWeight = FontWeight.SemiBold) }
+                    Card(Modifier.weight(1f), onClick = { nav.navigate("name/1") }) { Icon(Icons.Rounded.Star, null, tint = link); Text("Читать по порядку", fontWeight = FontWeight.SemiBold) }
+                }
+            }
             items(Content.names) { n ->
                 Card(onClick = { nav.navigate("name/${n.index}") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -155,7 +170,14 @@ fun QuizScreen(nav: NavController) {
 @Composable
 fun HadithListScreen(nav: NavController) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сорок хадисов", onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.padding(pad)) { HadithList(nav) }
+    }
+}
+
+@Composable
+fun HadithList(nav: NavController) {
+    run {
+        LazyColumn(Modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(Content.hadiths) { h ->
                 Card(onClick = { nav.navigate("hadith/${h.index}") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
