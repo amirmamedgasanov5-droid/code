@@ -82,11 +82,11 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                             IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.StarBorder, "Закладки") }
                             IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Settings, "Настройки") }
                         },
-                        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary, titleContentColor = MaterialTheme.colorScheme.onPrimary, navigationIconContentColor = MaterialTheme.colorScheme.onPrimary, actionIconContentColor = MaterialTheme.colorScheme.onPrimary),
+                        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface, titleContentColor = MaterialTheme.colorScheme.onSurface, navigationIconContentColor = MaterialTheme.colorScheme.onSurface, actionIconContentColor = MaterialTheme.colorScheme.onSurface),
                     )
                     TabRow(
                         selectedTabIndex = pager.currentPage,
-                        containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary,
+                        containerColor = MaterialTheme.colorScheme.surface, contentColor = MaterialTheme.colorScheme.primary,
                     ) {
                         tabTitles.forEachIndexed { i, t ->
                             Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelLarge) })
@@ -94,14 +94,19 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     }
                 }
             },
+            bottomBar = { MiniPlayer(c, nav) },
         ) { pad ->
             HorizontalPager(pager, Modifier.padding(pad).fillMaxSize(), beyondBoundsPageCount = 1) { page ->
-                when (page) {
-                    0 -> TodayTab(c, nav)
-                    1 -> QuranTab(c, nav)
-                    2 -> AzkarTab(c, nav)
-                    3 -> NamesList(nav)
-                    else -> HadithList(nav)
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                    Box(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
+                        when (page) {
+                            0 -> TodayTab(c, nav)
+                            1 -> QuranTab(c, nav)
+                            2 -> AzkarTab(c, nav)
+                            3 -> NamesList(nav)
+                            else -> HadithList(nav)
+                        }
+                    }
                 }
             }
         }
@@ -158,14 +163,14 @@ private fun TodayTab(c: AppContainer, nav: NavController) {
             }
         }
         item {
-            Card(onClick = { nav.navigate("reader/${prefs.lastSura}/${prefs.lastAya}") }) {
+            SCard(onClick = { nav.navigate("reader/${prefs.lastSura}/${prefs.lastAya}") }) {
                 Text("Продолжить чтение", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
                 Text("${Quran.sura(prefs.lastSura).transcription}, аят ${prefs.lastAya}", style = MaterialTheme.typography.titleLarge)
                 Text(Quran.sura(prefs.lastSura).meaning, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         item {
-            Card(onClick = { nav.navigate("reader/${verse.sura}/${verse.aya}") }) {
+            SCard(onClick = { nav.navigate("reader/${verse.sura}/${verse.aya}") }) {
                 Text("Аят дня · ${verse.sura}:${verse.aya}", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
                 Spacer(Modifier.height(8.dp))
                 RtlText(RichText.parse(Quran.arabic(Script.Tajweed, verse.sura, verse.aya), link), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
@@ -176,7 +181,7 @@ private fun TodayTab(c: AppContainer, nav: NavController) {
         item {
             val ch = remember { (day % Content.duaChapterTitles.size) + 1 }
             val dua = remember(ch) { Content.duas(ch).firstOrNull() }
-            if (dua != null) Card(onClick = { nav.navigate("azkar/$ch") }) {
+            if (dua != null) SCard(onClick = { nav.navigate("azkar/$ch") }) {
                 Text("Мольба дня", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
                 Text(Content.duaChapterTitles.getOrElse(ch - 1) { "" }, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(6.dp))
@@ -238,7 +243,7 @@ private fun QuranTab(c: AppContainer, nav: NavController) {
         when (mode) {
             0, 4 -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(if (mode == 4) chrono else Quran.suras) { s ->
-                    Card(onClick = { nav.navigate("reader/${s.number}/1") }) {
+                    SCard(onClick = { nav.navigate("reader/${s.number}/1") }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             NumberBadge(s.number)
                             Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
@@ -246,6 +251,7 @@ private fun QuranTab(c: AppContainer, nav: NavController) {
                                 Text("${s.meaning} · ${s.ayahCount} ${ayahWord(s.ayahCount)} · ${if (s.meccan) "Мекка" else "Медина"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Text(s.arabic, fontFamily = ArabicFont, fontSize = 22.sp, color = MaterialTheme.colorScheme.primary)
+                            IconButton({ c.recitation.play(c.prefs.reciter, s.number, 1) }) { Icon(Icons.Rounded.PlayCircle, "Слушать", tint = MaterialTheme.colorScheme.primary) }
                         }
                     }
                 }
@@ -255,7 +261,7 @@ private fun QuranTab(c: AppContainer, nav: NavController) {
             else -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(Quran.pageStarts.size) { p ->
                     val st = Quran.pageStarts[p]
-                    Card(onClick = { nav.navigate("mushaf/${p + 1}") }) {
+                    SCard(onClick = { nav.navigate("mushaf/${p + 1}") }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             NumberBadge(p + 1)
                             Text("${Quran.sura(st.sura).transcription}, аят ${st.aya}", Modifier.padding(start = 14.dp))
@@ -272,7 +278,7 @@ private fun DivisionList(list: List<Quran.Division>, nav: NavController) {
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         items(list.size) { i ->
             val d = list[i]
-            Card(onClick = { nav.navigate("reader/${d.start.sura}/${d.start.aya}") }) {
+            SCard(onClick = { nav.navigate("reader/${d.start.sura}/${d.start.aya}") }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     NumberBadge(i + 1)
                     Column(Modifier.padding(start = 14.dp)) {
@@ -312,7 +318,7 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
                 val all = Content.duaChapterShort.mapIndexed { i, t -> i + 1 to t }.filter { query.isBlank() || it.second.contains(query, ignoreCase = true) }
                 LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(all) { (n, t) ->
-                        Card(onClick = { nav.navigate("azkar/$n") }) {
+                        SCard(onClick = { nav.navigate("azkar/$n") }) {
                             Row(verticalAlignment = Alignment.CenterVertically) { NumberBadge(n); Text(t, Modifier.padding(start = 14.dp)) }
                         }
                     }
@@ -321,7 +327,7 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
             1 -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Content.duaGroups.forEachIndexed { gi, g ->
                     item {
-                        Card(onClick = { open[gi] = !(open[gi] ?: false) }) {
+                        SCard(onClick = { open[gi] = !(open[gi] ?: false) }) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 NumberBadge(gi + 1)
                                 Text(g.title, Modifier.weight(1f).padding(horizontal = 14.dp), style = MaterialTheme.typography.titleMedium)
@@ -347,11 +353,12 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
                     items(Content.duaChapterShort.size) { i ->
                         Surface(
                             onClick = { nav.navigate("azkar/${i + 1}") }, shape = MaterialTheme.shapes.large, color = tints[i % tints.size],
-                            modifier = Modifier.fillMaxWidth().height(110.dp),
+                            modifier = Modifier.fillMaxWidth().height(130.dp),
                         ) {
-                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                                Text("${i + 1}", style = MaterialTheme.typography.headlineSmall, color = androidx.compose.ui.graphics.Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
-                                Text(Content.duaChapterShort[i], maxLines = 3, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFF263238))
+                            Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                DrawableImage("krep_svg_" + (AzkarPictures[i + 1] ?: "dua"), Modifier.size(56.dp))
+                                Spacer(Modifier.height(6.dp))
+                                Text(Content.duaChapterShort[i], maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color(0xFF263238))
                             }
                         }
                     }
@@ -377,7 +384,7 @@ private fun KnowledgeTab(nav: NavController) {
     )
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items(entries) { e ->
-            Card(onClick = { nav.navigate(e.route) }) {
+            SCard(onClick = { nav.navigate(e.route) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(e.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
                     Column(Modifier.padding(start = 14.dp)) {
@@ -386,6 +393,25 @@ private fun KnowledgeTab(nav: NavController) {
                     }
                 }
             }
+        }
+    }
+}
+
+
+@Composable
+private fun MiniPlayer(c: AppContainer, nav: NavController) {
+    val rec = c.recitation
+    val cur = rec.current ?: return
+    Surface(tonalElevation = 6.dp, color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
+        Row(Modifier.fillMaxWidth().clickable { nav.navigate("reader/${cur.sura}/${cur.aya}") }.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("${Quran.sura(cur.sura).transcription}, аят ${cur.aya}", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(Content.reciters.firstOrNull { it.folder == c.prefs.reciter }?.title ?: c.prefs.reciter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
+            IconButton(rec::previous) { Icon(Icons.Rounded.SkipPrevious, "Назад") }
+            FilledIconButton(rec::toggle) { Icon(if (rec.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Пауза") }
+            IconButton(rec::next) { Icon(Icons.Rounded.SkipNext, "Вперёд") }
+            IconButton(rec::stop) { Icon(Icons.Rounded.Close, "Стоп") }
         }
     }
 }

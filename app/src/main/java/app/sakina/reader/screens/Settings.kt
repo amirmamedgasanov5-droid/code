@@ -77,6 +77,9 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                         Text(Content.reciters.firstOrNull { it.folder == p.reciter }?.title ?: p.reciter, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+                Text("Скорость чтения", Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                var speed by remember { mutableStateOf(1f) }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0.75f, 1f, 1.25f, 1.5f).forEach { v -> Pill("${v}×", speed == v) { speed = v; c.recitation.setSpeed(v) } } }
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Прокручивать за чтецом", Modifier.weight(1f)); Switch(p.followAudio, p::setFollowAudio) }
             }
             Card {
@@ -97,6 +100,12 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                     val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, c.user.export())
                     ctx.startActivity(Intent.createChooser(i, "Сохранить копию"))
                 }, Modifier.fillMaxWidth()) { Text("Резервная копия: закладки и мои азкары") }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton({
+                    val m = android.appwidget.AppWidgetManager.getInstance(ctx)
+                    val ok = m.isRequestPinAppWidgetSupported && m.requestPinAppWidget(android.content.ComponentName(ctx, app.sakina.reader.TickerWidget::class.java), null, null)
+                    if (!ok) android.widget.Toast.makeText(ctx, "Задержите палец на рабочем столе → Виджеты → Сакина", android.widget.Toast.LENGTH_LONG).show()
+                }, Modifier.fillMaxWidth()) { Text("Добавить виджет «Аят дня» на экран") }
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton({ restore.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) { Text("Восстановить из файла") }
             }

@@ -45,7 +45,7 @@ fun SearchScreen(c: AppContainer, nav: NavController) {
             if (query.length >= 2) Text("Найдено: ${results.size}${if (results.size >= 200) "+" else ""}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 8.dp)) {
                 items(results) { h ->
-                    Card(onClick = { nav.navigate("reader/${h.ref.sura}/${h.ref.aya}") }) {
+                    SCard(onClick = { nav.navigate("reader/${h.ref.sura}/${h.ref.aya}") }) {
                         Text("${Quran.sura(h.ref.sura).transcription} · ${h.ref.sura}:${h.ref.aya}", style = MaterialTheme.typography.labelLarge, color = link)
                         Spacer(Modifier.height(6.dp))
                         Text(RichText.plain(h.translation))
@@ -78,7 +78,7 @@ fun BookmarksScreen(c: AppContainer, nav: NavController) {
             if (items.isEmpty()) Empty("В этой группе пока пусто. Нажмите на закладку у аята при чтении.")
             LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(items) { b ->
-                    Card(onClick = { nav.navigate("reader/${b.sura}/${b.aya}") }) {
+                    SCard(onClick = { nav.navigate("reader/${b.sura}/${b.aya}") }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text("${Quran.sura(b.sura).transcription}, аят ${b.aya}", style = MaterialTheme.typography.titleMedium)

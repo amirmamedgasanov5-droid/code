@@ -35,7 +35,7 @@ fun MixedContent(items: List<String>, nav: NavController, links: LinkHandler, c:
             if (m != null) {
                 val s = m.groupValues[1].toInt(); val a = m.groupValues[2].toInt()
                 if (s in 1..114 && a in 1..Quran.sura(s).ayahCount) {
-                    Card(onClick = { nav.navigate("reader/$s/$a") }) {
+                    SCard(onClick = { nav.navigate("reader/$s/$a") }) {
                         Text("${Quran.sura(s).transcription} · $s:$a", style = MaterialTheme.typography.labelLarge, color = link)
                         Spacer(Modifier.height(6.dp))
                         RtlText(RichText.parse(Quran.arabic(script, s, a), link, script == Script.Tajweed), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
@@ -66,12 +66,12 @@ fun NamesList(nav: NavController) {
         LazyColumn(Modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Card(Modifier.weight(1f), onClick = { nav.navigate("quiz") }) { Icon(Icons.Rounded.Quiz, null, tint = link); Text("Викторина", fontWeight = FontWeight.SemiBold) }
-                    Card(Modifier.weight(1f), onClick = { nav.navigate("name/1") }) { Icon(Icons.Rounded.Star, null, tint = link); Text("Читать по порядку", fontWeight = FontWeight.SemiBold) }
+                    SCard(Modifier.weight(1f), onClick = { nav.navigate("quiz") }) { Icon(Icons.Rounded.Quiz, null, tint = link); Text("Викторина", fontWeight = FontWeight.SemiBold) }
+                    SCard(Modifier.weight(1f), onClick = { nav.navigate("name/1") }) { Icon(Icons.Rounded.Star, null, tint = link); Text("Читать по порядку", fontWeight = FontWeight.SemiBold) }
                 }
             }
             items(Content.names) { n ->
-                Card(onClick = { nav.navigate("name/${n.index}") }) {
+                SCard(onClick = { nav.navigate("name/${n.index}") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         NumberBadge(n.index)
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
@@ -79,6 +79,8 @@ fun NamesList(nav: NavController) {
                             Text(n.meaning, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Text(n.arabic, fontFamily = ArabicFont, fontSize = 26.sp, color = link)
+                        val ctx = androidx.compose.ui.platform.LocalContext.current
+                        IconButton({ NameAudio.play(ctx, n.index) }) { Icon(Icons.Rounded.VolumeUp, "Произношение", tint = link) }
                     }
                 }
             }
@@ -94,9 +96,11 @@ fun NameScreen(c: AppContainer, nav: NavController, index: Int) {
     val body = remember(index) { Content.nameContent(index) }
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(n.meaning, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad)) {
-            Card(Modifier.padding(16.dp)) {
+            SCard(Modifier.padding(16.dp)) {
                 Text(n.arabic, Modifier.fillMaxWidth(), fontFamily = ArabicFont, fontSize = 48.sp, color = link, textAlign = TextAlign.Center)
                 Text(RichText.parse(n.translit, link), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                OutlinedButton({ NameAudio.play(ctx, index) }, Modifier.align(Alignment.CenterHorizontally)) { Icon(Icons.Rounded.VolumeUp, null); Spacer(Modifier.width(8.dp)); Text("Послушать имя") }
             }
             MixedContent(body.map { it.replace(',', ',') }, nav, links, c)
         }
@@ -179,7 +183,7 @@ fun HadithList(nav: NavController) {
     run {
         LazyColumn(Modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(Content.hadiths) { h ->
-                Card(onClick = { nav.navigate("hadith/${h.index}") }) {
+                SCard(onClick = { nav.navigate("hadith/${h.index}") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         NumberBadge(h.index)
                         Text(RichText.plain(h.title).substringAfter(". "), Modifier.padding(start = 14.dp), fontWeight = FontWeight.Medium)
@@ -216,7 +220,7 @@ fun HadithScreen(nav: NavController, index: Int) {
             } else {
                 items(fragments.size) { i ->
                     val (ar, ru) = fragments[i]
-                    Card(onClick = { revealed = if (i in revealed) revealed - i else revealed + i }) {
+                    SCard(onClick = { revealed = if (i in revealed) revealed - i else revealed + i }) {
                         RtlText(RichText.parse(ar, link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
                         if (i in revealed) { Spacer(Modifier.height(8.dp)); Text(RichText.parse(ru, link)) }
                         else Text("Нажмите, чтобы увидеть перевод", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -260,7 +264,7 @@ fun SelectionsScreen(c: AppContainer, nav: NavController) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Красивое чтение", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(Content.selections) { s ->
-                Card(onClick = {
+                SCard(onClick = {
                     rec.play(s.reciter.takeIf { r -> Content.reciters.any { it.folder == r } } ?: c.prefs.reciter, s.sura, s.from, s.to)
                     nav.navigate("reader/${s.sura}/${s.from}")
                 }) {
@@ -280,7 +284,7 @@ fun BooksScreen(nav: NavController) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Книги и статьи", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(Content.books) { b ->
-                Card(onClick = { nav.navigate("book/${b.id}") }) {
+                SCard(onClick = { nav.navigate("book/${b.id}") }) {
                     Text(b.title, style = MaterialTheme.typography.titleMedium)
                     Text("${b.chapters.size} разделов", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
@@ -296,7 +300,7 @@ fun BookScreen(nav: NavController, id: String) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(book.title, onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             itemsIndexed(book.chapters) { i, ch ->
-                Card(onClick = { nav.navigate("bookRead/$id/$i") }) {
+                SCard(onClick = { nav.navigate("bookRead/$id/$i") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         NumberBadge(i + 1)
                         Text(RichText.parse(ch, link), Modifier.padding(start = 14.dp))
