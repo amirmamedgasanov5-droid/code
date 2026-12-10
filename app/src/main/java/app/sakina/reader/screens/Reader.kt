@@ -126,6 +126,18 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
                     RichLinkText(RichText.parse(Quran.translated(t, sura, aya), link), style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.4f).sp), onLink = links::open)
                 }
             }
+            if (prefs.showTafsir) {
+                val tafsir = remember(sura, aya) { Quran.tafsir(sura, aya) }
+                if (tafsir.isNotBlank()) {
+                    var expanded by remember { mutableStateOf(false) }
+                    Spacer(Modifier.height(10.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                    Spacer(Modifier.height(8.dp))
+                    Text("Тафсир ас-Саади", style = MaterialTheme.typography.labelMedium, color = link)
+                    Text(tafsir, maxLines = if (expanded) Int.MAX_VALUE else 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 1).sp, lineHeight = ((prefs.textSize - 1) * 1.4f).sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TextButton({ expanded = !expanded }, contentPadding = PaddingValues(0.dp)) { Text(if (expanded) "Свернуть" else "Читать полностью") }
+                }
+            }
             if (bookmarked) Icon(Icons.Rounded.Bookmark, null, tint = link, modifier = Modifier.padding(top = 6.dp).size(18.dp))
         }
     }
@@ -245,6 +257,9 @@ fun DisplaySheet(prefs: Prefs, onDismiss: () -> Unit) {
             @OptIn(ExperimentalLayoutApi::class)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Translation.entries.forEach { t -> FilterChip(t in prefs.translations, { prefs.toggleTranslation(t) }, { Text(t.title) }) }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Показывать тафсир под аятом", Modifier.weight(1f)); Switch(prefs.showTafsir, prefs::setShowTafsir)
             }
             SectionLabel("Размер арабского: ${prefs.arabicSize}")
             Slider(prefs.arabicSize.toFloat(), { prefs.setArabicSize(it.toInt()) }, valueRange = 20f..52f)

@@ -60,7 +60,17 @@ object Quran {
 
     fun translation(t: Translation, sura: Int): List<String> = Db.list("${t.key}$sura")
 
-    fun arabic(script: Script, sura: Int, aya: Int): String = text(script, sura).getOrElse(aya - 1) { "" }
+    private val basmalaClean = "بسم الله الرحمن الرحيم"
+
+    /** Ayah text; the bundled first ayah of most suras carries the basmala in front, which is shown separately. */
+    fun arabic(script: Script, sura: Int, aya: Int): String {
+        val t = text(script, sura).getOrElse(aya - 1) { "" }
+        if (aya != 1 || sura == 1 || sura == 9) return t
+        val br = Regex("<br\\s*/?>").find(t)
+        if (br != null) return t.substring(br.range.last + 1).trim()
+        if (t.startsWith(basmalaClean)) return t.removePrefix(basmalaClean).trim()
+        return t
+    }
 
     fun translated(t: Translation, sura: Int, aya: Int): String =
         translation(t, sura).getOrElse(aya - 1) { "" }
