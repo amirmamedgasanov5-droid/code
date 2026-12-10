@@ -10,6 +10,7 @@ import app.sakina.reader.data.UserData
 class AppContainer(context: Context) {
     val prefs = Prefs(context)
     val user = UserData(context)
+    val tasks = app.sakina.reader.data.Tasks(context)
     val recitation = Recitation(context)
 
     init {

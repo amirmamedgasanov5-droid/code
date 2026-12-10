@@ -73,5 +73,22 @@ class UserData(context: Context) {
 
     fun removeDua(id: Long) { duas.removeAll { it.id == id }; save() }
 
+    /** Everything the user created, as one JSON text (for backup). */
+    fun export(): String = JSONObject().put("bookmarks", sp.getString("bookmarks", "[]")).put("groups", sp.getString("groups", "[]")).put("duas", sp.getString("duas", "[]")).toString()
+
+    /** Merges a backup produced by [export]; returns false if the text is not a backup. */
+    fun import(text: String): Boolean = try {
+        val o = JSONObject(text)
+        val b = JSONArray(o.getString("bookmarks"))
+        for (i in 0 until b.length()) b.getJSONObject(i).let {
+            val s = it.getInt("s"); val a = it.getInt("a")
+            if (!isBookmarked(s, a)) bookmarks.add(Bookmark(s, a, it.optString("g", DEFAULT_GROUP), it.optString("n"), it.optLong("t")))
+        }
+        val g = JSONArray(o.getString("groups")); for (i in 0 until g.length()) if (g.getString(i) !in groups) groups.add(g.getString(i))
+        val d = JSONArray(o.getString("duas"))
+        for (i in 0 until d.length()) d.getJSONObject(i).let { x -> if (duas.none { it.id == x.getLong("id") }) duas.add(UserDua(x.getLong("id"), x.getString("title"), x.optString("ar"), x.optString("tx"))) }
+        save(); true
+    } catch (_: Exception) { false }
+
     companion object { const val DEFAULT_GROUP = "Избранное" }
 }

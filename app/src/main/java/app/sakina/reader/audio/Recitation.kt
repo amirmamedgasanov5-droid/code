@@ -27,8 +27,6 @@ class Recitation(private val context: Context) {
         private set
     var isBuffering by mutableStateOf(false)
         private set
-    var repeatLeft by mutableStateOf(0)
-        private set
 
     private val listener = object : Player.Listener {
         override fun onIsPlayingChanged(playing: Boolean) { isPlaying = playing }
@@ -62,8 +60,63 @@ class Recitation(private val context: Context) {
 
     private var connecting = false
 
-    private fun url(reciter: String, sura: Int, aya: Int) =
-        "https://everyayah.com/data/$reciter/%03d%03d.mp3".format(sura, aya)
+    private fun file(reciter: String, sura: Int, aya: Int) =
+        java.io.File(context.filesDir, "audio/$reciter/%03d%03d.mp3".format(sura, aya))
+
+    private fun url(reciter: String, sura: Int, aya: Int): String {
+        val f = file(reciter, sura, aya)
+        return if (f.length() > 0) Uri.fromFile(f).toString() else "https://everyayah.com/data/$reciter/%03d%03d.mp3".format(sura, aya)
+    }
+
+    /** True when every ayah of the sura is stored on the device for this reciter. */
+    fun isDownloaded(reciter: String, sura: Int) = (1..Quran.sura(sura).ayahCount).all { file(reciter, sura, it).length() > 0 }
+
+    /** Download progress 0..100 of the sura being saved, or -1 when idle. */
+    var downloadProgress by mutableStateOf(-1)
+        private set
+
+    fun download(reciter: String, sura: Int, onDone: (Boolean) -> Unit) {
+        if (downloadProgress >= 0) return
+        downloadProgress = 0
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        Thread {
+            var ok = true
+            val n = Quran.sura(sura).ayahCount
+            try {
+                for (a in 1..n) {
+                    val f = file(reciter, sura, a)
+                    if (f.length() == 0L) {
+                        f.parentFile?.mkdirs()
+                        val tmp = java.io.File(f.path + ".part")
+                        java.net.URL("https://everyayah.com/data/$reciter/%03d%03d.mp3".format(sura, a)).openStream().use { i -> tmp.outputStream().use { i.copyTo(it) } }
+                        tmp.renameTo(f)
+                    }
+                    handler.post { downloadProgress = a * 100 / n }
+                }
+            } catch (_: Exception) { ok = false }
+            handler.post { downloadProgress = -1; onDone(ok) }
+        }.start()
+    }
+
+    fun deleteDownloaded(reciter: String, sura: Int) { (1..Quran.sura(sura).ayahCount).forEach { file(reciter, sura, it).delete() } }
+
+    /** Minutes left on the sleep timer, 0 when off. */
+    var sleepMinutes by mutableStateOf(0)
+        private set
+    private val sleepHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val tick = object : Runnable {
+        override fun run() {
+            if (sleepMinutes <= 0) return
+            sleepMinutes -= 1
+            if (sleepMinutes == 0) stop() else sleepHandler.postDelayed(this, 60_000)
+        }
+    }
+
+    fun setSleepTimer(minutes: Int) {
+        sleepHandler.removeCallbacks(tick)
+        sleepMinutes = minutes
+        if (minutes > 0) sleepHandler.postDelayed(tick, 60_000)
+    }
 
     private fun item(reciter: String, sura: Int, aya: Int): MediaItem =
         MediaItem.Builder()

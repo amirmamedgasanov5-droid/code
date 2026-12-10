@@ -7,6 +7,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,6 +30,12 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
     val p = c.prefs
     val ctx = LocalContext.current
     var reciters by remember { mutableStateOf(false) }
+    val restore = rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val text = try { ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.readText() } catch (_: Exception) { null }
+            android.widget.Toast.makeText(ctx, if (text != null && c.user.import(text)) "Данные восстановлены" else "Файл не подходит", android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
     fun reschedule() = Reminders.scheduleAll(ctx, p)
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Настройки", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -80,6 +88,17 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Утренние азкары (6:00)", Modifier.weight(1f)); Switch(p.remindMorning, { p.setRemindMorning(it); reschedule() }) }
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Вечерние азкары (17:00)", Modifier.weight(1f)); Switch(p.remindEvening, { p.setRemindEvening(it); reschedule() }) }
+            }
+            Card {
+                SectionLabel("Мои данные")
+                OutlinedButton({ nav.navigate("tasks") }, Modifier.fillMaxWidth()) { Text("Мои напоминания") }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton({
+                    val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, c.user.export())
+                    ctx.startActivity(Intent.createChooser(i, "Сохранить копию"))
+                }, Modifier.fillMaxWidth()) { Text("Резервная копия: закладки и мои азкары") }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton({ restore.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) { Text("Восстановить из файла") }
             }
             Card {
                 SectionLabel("О приложении")

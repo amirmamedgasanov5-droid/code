@@ -125,6 +125,8 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
                 IconButton(onPlay) { Icon(Icons.Rounded.PlayArrow, "Слушать") }
                 IconButton({ user.toggleBookmark(sura, aya) }) { Icon(if (bookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, "Закладка", tint = if (bookmarked) link else MaterialTheme.colorScheme.onSurfaceVariant) }
                 IconButton({ words = !words }) { Icon(Icons.Rounded.ViewWeek, "По словам", tint = if (words) link else MaterialTheme.colorScheme.onSurfaceVariant) }
+                IconButton({ Speaker.speak(ctx, RichText.plain(Quran.translated(prefs.translations.minByOrNull { it.ordinal } ?: Translation.Kuliev, sura, aya))) }) { Icon(Icons.Rounded.RecordVoiceOver, "Озвучить перевод") }
+                IconButton({ shareAyahImage(ctx, prefs, sura, aya) }) { Icon(Icons.Rounded.Image, "Картинкой") }
                 IconButton({ tafsir = true }) { Icon(Icons.Rounded.MenuBook, "Тафсир") }
                 IconButton({ clip.setText(AnnotatedString(shareText(prefs, sura, aya))) }) { Icon(Icons.Rounded.ContentCopy, "Копировать") }
                 IconButton({
@@ -193,6 +195,16 @@ fun PlayerBar(c: AppContainer, sura: Int, onMemorize: () -> Unit, onReciter: () 
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
                 Text(if (cur != null) "${Quran.sura(cur.sura).transcription}, аят ${cur.aya}" else "Слушать суру", fontWeight = FontWeight.SemiBold, maxLines = 1)
                 Text(Content.reciters.firstOrNull { it.folder == c.prefs.reciter }?.title ?: c.prefs.reciter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val saved = rec.isDownloaded(c.prefs.reciter, sura)
+            if (rec.downloadProgress >= 0) Text("${rec.downloadProgress}%", style = MaterialTheme.typography.labelMedium)
+            else IconButton({
+                if (saved) { rec.deleteDownloaded(c.prefs.reciter, sura); android.widget.Toast.makeText(ctx, "Скачанное аудио удалено", android.widget.Toast.LENGTH_SHORT).show() }
+                else rec.download(c.prefs.reciter, sura) { ok -> android.widget.Toast.makeText(ctx, if (ok) "Сура сохранена для офлайна" else "Не удалось скачать", android.widget.Toast.LENGTH_SHORT).show() }
+            }) { Icon(if (saved) Icons.Rounded.DownloadDone else Icons.Rounded.Download, "Скачать") }
+            IconButton({ rec.setSleepTimer(when (rec.sleepMinutes) { 0 -> 15; in 1..15 -> 30; in 16..30 -> 60; else -> 0 }) }) {
+                Icon(Icons.Rounded.Bedtime, "Таймер сна", tint = if (rec.sleepMinutes > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
             IconButton(onReciter) { Icon(Icons.Rounded.RecordVoiceOver, "Чтец") }
             IconButton(onMemorize) { Icon(Icons.Rounded.Repeat, "Заучивание") }

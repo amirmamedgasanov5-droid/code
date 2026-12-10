@@ -2,6 +2,8 @@ package app.sakina.reader.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -182,13 +184,17 @@ private fun WeekChart(prefs: Prefs) {
 @Composable
 private fun QuranTab(c: AppContainer, nav: NavController) {
     var mode by rememberSaveable { mutableIntStateOf(0) }
+    var goTo by remember { mutableStateOf(false) }
+    val chrono = remember { Db.ints("poryadok_snisposlaniya").mapNotNull { n -> Quran.suras.getOrNull(n - 1) } }
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Суры", "Джузы", "Хизбы", "Страницы").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
+        Row(Modifier.padding(horizontal = 16.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Pill("Перейти…", false) { goTo = true }
+            listOf("Суры", "Джузы", "Хизбы", "Страницы", "По нисхождению").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
         }
+        if (goTo) GoToDialog(nav) { goTo = false }
         when (mode) {
-            0 -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(Quran.suras) { s ->
+            0, 4 -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(if (mode == 4) chrono else Quran.suras) { s ->
                     Card(onClick = { nav.navigate("reader/${s.number}/1") }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             NumberBadge(s.number)
@@ -288,6 +294,7 @@ private fun KnowledgeTab(nav: NavController) {
         Entry("Сорок хадисов ан-Навави", "Арабский текст, перевод, заучивание", Icons.Rounded.Book, "hadiths"),
         Entry("Красивое чтение", "Подборка отрывков с чтецами", Icons.Rounded.GraphicEq, "selections"),
         Entry("Книги и статьи", "Таухид, сира, рукъя, мольбы", Icons.Rounded.LibraryBooks, "books"),
+        Entry("Мои напоминания", "Свои заметки со временем", Icons.Rounded.Alarm, "tasks"),
         Entry("Слова учёных", "Изречения богословов", Icons.Rounded.FormatQuote, "sayings"),
         Entry("Хадисы о Рамадане", "Из «Сахиха» аль-Бухари", Icons.Rounded.NightsStay, "ramadan"),
     )

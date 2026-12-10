@@ -23,6 +23,7 @@ fun AppNav(c: AppContainer) {
         }
         composable("search") { SearchScreen(c, nav) }
         composable("bookmarks") { BookmarksScreen(c, nav) }
+        composable("tasks") { TasksScreen(c, nav) }
         composable("settings") { SettingsScreen(c, nav) }
         composable("azkar/{chapter}", listOf(int("chapter"))) { AzkarScreen(c, nav, it.arguments!!.getInt("chapter")) }
         composable("azkarMore") { MoreDuasScreen(c, nav) }
