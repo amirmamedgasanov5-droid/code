@@ -164,19 +164,26 @@ class Recitation(private val context: Context) {
         }
     }
 
-    private fun voiceItem(id: String, url: String, title: String): MediaItem =
-        MediaItem.Builder().setMediaId(id).setUri(Uri.parse(url))
+    private fun clipItem(id: String, clip: VoiceAudio.Clip, title: String): MediaItem {
+        val cc = MediaItem.ClippingConfiguration.Builder().setStartPositionMs(clip.start)
+        if (clip.end != androidx.media3.common.C.TIME_END_OF_SOURCE) cc.setEndPositionMs(clip.end)
+        return MediaItem.Builder().setMediaId(id).setUri(Uri.parse(clip.url)).setClippingConfiguration(cc.build())
             .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist("Сакина").build()).build()
+    }
 
-    /** Plays the recorded narrator voice for the chosen parts ('T' translation, 'F' tafsir) in the given order. */
-    fun playMixed(reciter: String, sura: Int, from: Int, parts: List<Char>) {
+    /**
+     * Plays [from]..[to] ayah by ayah; for each ayah the chosen parts follow in the given order:
+     * 'A' recitation, 'T' recorded translation, 'F' recorded tafsir (each cut out of the narrator's files).
+     */
+    fun playMixed(reciter: String, sura: Int, from: Int, to: Int, parts: List<Char>) {
         ensure {
             val items = ArrayList<MediaItem>()
             val name = Quran.sura(sura).transcription
-            parts.forEach { k ->
-                if (k == 'T') items.add(voiceItem("$sura:1", VoiceAudio.translationUrl(sura), "$name — перевод"))
-                if (k == 'F') VoiceAudio.tafsir(context, sura).filter { it.to >= from }.forEach {
-                    items.add(voiceItem("$sura:${maxOf(it.from, from)}", it.url, "$name — тафсир ас-Саади"))
+            for (a in from..to) parts.forEach { k ->
+                when (k) {
+                    'A' -> items.add(item(reciter, sura, a))
+                    'T' -> VoiceAudio.translationClip(sura, a)?.let { items.add(clipItem("$sura:$a", it, "$name, $a — перевод")) }
+                    'F' -> VoiceAudio.tafsirClip(context, sura, a)?.let { items.add(clipItem("$sura:$a", it, "$name, $a — тафсир ас-Саади")) }
                 }
             }
             if (items.isEmpty()) return@ensure

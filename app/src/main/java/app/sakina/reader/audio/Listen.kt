@@ -40,10 +40,10 @@ class Listen(private val ctx: Context, private val rec: Recitation, private val 
     private val russian get() = prefs.language == "" || prefs.language == "ru"
 
     fun play(sura: Int, from: Int, to: Int = Quran.sura(sura).ayahCount) {
-        // The recorded narrator files cannot be cut per ayah, so they are used only when Arabic is not mixed in.
-        if (prefs.recordedVoice && russian && needsSequencer && !prefs.listenArabic) {
+        // Recorded narrator voice (Russian): each ayah is cut out of the translation and tafsir recordings.
+        if (prefs.recordedVoice && russian && needsSequencer) {
             stop()
-            rec.playMixed(prefs.reciter, sura, from, prefs.listenParts().filter { it != 'A' })
+            rec.playMixed(prefs.reciter, sura, from, to, prefs.listenParts())
             return
         }
         if (!needsSequencer) { stop(); rec.play(prefs.reciter, sura, from, to); return }
