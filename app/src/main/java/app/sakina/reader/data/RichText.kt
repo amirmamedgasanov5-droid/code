@@ -34,7 +34,7 @@ object RichText {
     }
 
     private fun convert(html: String, linkColor: Color, colors: Boolean): AnnotatedString {
-        val cleaned = html.replace("&nbsp;", " ")
+        val cleaned = Quran.clean(html).replace("&nbsp;", " ")
         val spanned: Spanned = Html.fromHtml(cleaned, Html.FROM_HTML_MODE_LEGACY)
         val text = spanned.toString().trim('\n')
         val offset = spanned.toString().indexOf(text).coerceAtLeast(0)
