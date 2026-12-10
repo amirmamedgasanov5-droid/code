@@ -35,7 +35,7 @@ class Prefs(context: Context) {
     var showTranslation by mutableStateOf(sp.getBoolean("showTranslation", true))
         private set
     @set:JvmName("_arabicSize")
-    var arabicSize by mutableStateOf(sp.getInt("arabicSize", 30))
+    var arabicSize by mutableStateOf(sp.getInt("arabicSize", 28))
         private set
     @set:JvmName("_textSize")
     var textSize by mutableStateOf(sp.getInt("textSize", 16))

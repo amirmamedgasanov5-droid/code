@@ -73,7 +73,7 @@ fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) 
     ) { pad ->
         LazyColumn(
             Modifier.padding(pad), state = listState,
-            contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             item(key = "head") { SuraHeader(info) }
             if (hasBasmala) item(key = "basmala") {
@@ -95,13 +95,14 @@ fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) 
 
 @Composable
 private fun SuraHeader(info: SuraInfo) {
-    SCard {
-        Text(info.arabic, fontFamily = ArabicFont, fontSize = 34.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-        Text(info.meaning, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
-        Text(
-            "${if (info.meccan) "Мекканская" else "Мединская"} · ${info.ayahCount} ${ayahWord(info.ayahCount)} · ниспослана ${info.revelationOrder}-й",
-            Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    val green = androidx.compose.ui.graphics.Color(0xFF4CAF7A)
+    Column(Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth(0.62f).height(2.dp).background(green))
+        Spacer(Modifier.height(3.dp))
+        Text("${info.transcription} - ${info.meaning}", Modifier.padding(vertical = 4.dp), style = androidx.compose.ui.text.TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontWeight = FontWeight.Bold, fontSize = 16.sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Box(Modifier.fillMaxWidth(0.62f).height(2.dp).background(green))
+        Text(info.arabic, Modifier.padding(top = 8.dp), fontFamily = ArabicFont, fontSize = 30.sp, color = MaterialTheme.colorScheme.primary)
+        Text("${if (info.meccan) "Мекканская" else "Мединская"} · ${info.ayahCount} ${ayahWord(info.ayahCount)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -115,43 +116,41 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     val bookmarked = c.user.isBookmarked(sura, aya)
     val arabic = remember(sura, aya, prefs.script) { Quran.arabic(prefs.script, sura, aya) }
-    val bg = if (highlighted) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
-    Surface(
-        shape = MaterialTheme.shapes.medium, color = bg,
-        border = androidx.compose.foundation.BorderStroke(1.dp, if (highlighted) link else MaterialTheme.colorScheme.outline),
-        modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).combinedClickable(
+    val hl = if (highlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f) else androidx.compose.ui.graphics.Color.Transparent
+    Column(
+        Modifier.fillMaxWidth().background(hl).combinedClickable(
             onClick = { sheet = true },
             onLongClick = { haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); onPlay() },
-        ),
+        ).padding(horizontal = 5.dp),
     ) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
-            RtlText(
-                RichText.parse(arabic, link, prefs.script == Script.Tajweed) + AnnotatedString("  ﴿${arabicNumber(aya)}﴾"),
-                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = prefs.arabicSize.sp, lineHeight = (prefs.arabicSize * 1.75f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface),
-            )
-            if (prefs.showTranslation) {
-                prefs.translations.sortedBy { it.ordinal }.forEach { t ->
-                    Spacer(Modifier.height(8.dp))
-                    RichLinkText(RichText.parse(Quran.translated(t, sura, aya), link), style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.4f).sp), onLink = links::open)
-                }
-            }
-            if (prefs.showTafsir && prefs.tafsirAvailable) {
-                val tafsir = remember(sura, aya) { Quran.tafsir(sura, aya) }
-                if (tafsir.isNotBlank()) {
-                    var expanded by remember { mutableStateOf(false) }
-                    Spacer(Modifier.height(10.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-                    Spacer(Modifier.height(8.dp))
-                    Text(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади", style = MaterialTheme.typography.labelMedium, color = link)
-                    Text(tafsir, maxLines = if (expanded) Int.MAX_VALUE else 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 1).sp, lineHeight = ((prefs.textSize - 1) * 1.4f).sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton({ expanded = !expanded }, contentPadding = PaddingValues(0.dp)) { Text(if (expanded) "Свернуть" else "Читать полностью") }
-                }
-            }
-            if (bookmarked) {
-                Icon(Icons.Rounded.Bookmark, null, tint = link, modifier = Modifier.padding(top = 6.dp).size(18.dp))
-                c.user.bookmarkOf(sura, aya)?.note?.takeIf { it.isNotBlank() }?.let { Spacer(Modifier.height(6.dp)); NoteBox(it) }
+        Row(Modifier.fillMaxWidth().padding(start = 2.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("${sura}:${aya}", style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (bookmarked) Icon(Icons.Rounded.Bookmark, null, tint = link, modifier = Modifier.padding(start = 6.dp).size(14.dp))
+        }
+        RtlText(
+            RichText.parse(arabic, link, prefs.script == Script.Tajweed) + AnnotatedString("  ﴿${arabicNumber(aya)}﴾"),
+            Modifier.padding(horizontal = 5.dp, vertical = 4.dp),
+            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = prefs.arabicSize.sp, lineHeight = (prefs.arabicSize * 1.9f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface),
+        )
+        if (prefs.showTranslation) {
+            prefs.translations.sortedBy { it.ordinal }.forEach { t ->
+                RichLinkText(
+                    RichText.parse(Quran.translated(t, sura, aya), link), Modifier.padding(start = 15.dp, end = 10.dp, bottom = 8.dp),
+                    style = androidx.compose.ui.text.TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Default, fontWeight = FontWeight.Bold, fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.35f).sp),
+                    onLink = links::open,
+                )
             }
         }
+        if (prefs.showTafsir && prefs.tafsirAvailable) {
+            val tafsir = remember(sura, aya) { Quran.tafsir(sura, aya) }
+            if (tafsir.isNotBlank()) {
+                var expanded by remember { mutableStateOf(false) }
+                Text(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади", Modifier.padding(start = 15.dp, top = 2.dp), style = MaterialTheme.typography.labelMedium, color = link)
+                Text(tafsir, Modifier.padding(start = 15.dp, end = 10.dp).clickable { expanded = !expanded }, maxLines = if (expanded) Int.MAX_VALUE else 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 2).sp, lineHeight = ((prefs.textSize - 2) * 1.4f).sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        c.user.bookmarkOf(sura, aya)?.note?.takeIf { it.isNotBlank() }?.let { Box(Modifier.padding(start = 15.dp, end = 10.dp, bottom = 6.dp)) { NoteBox(it) } }
+        Spacer(Modifier.height(10.dp))
     }
     if (sheet) AyahSheet(c, sura, aya, onPlay) { sheet = false }
 }
