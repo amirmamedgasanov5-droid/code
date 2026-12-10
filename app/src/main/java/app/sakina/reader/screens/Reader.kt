@@ -177,7 +177,7 @@ fun AyahSheet(c: AppContainer, sura: Int, aya: Int, onPlay: () -> Unit, onDismis
                 IconButton({ onPlay(); onDismiss() }) { Icon(Icons.Rounded.PlayArrow, "Слушать") }
                 IconButton({ user.toggleBookmark(sura, aya); bookmarked = !bookmarked }) { Icon(if (bookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, "Закладка", tint = if (bookmarked) link else MaterialTheme.colorScheme.onSurfaceVariant) }
                 IconButton({ Speaker.speak(ctx, RichText.plain(Quran.translated(prefs.translations.minByOrNull { it.ordinal } ?: Translation.Kuliev, sura, aya))) }) { Icon(Icons.Rounded.RecordVoiceOver, "Озвучить перевод") }
-                IconButton({ shareAyahImage(ctx, prefs, sura, aya) }) { Icon(Icons.Rounded.Image, "Картинкой") }
+                IconButton({ Cards.open(CardContent(RichText.plain(Quran.translated(prefs.mainTranslation, sura, aya)).trim(), RichText.plain(Quran.arabic(Script.Uthmani, sura, aya)), ayahTitle(sura, aya))); onDismiss() }) { Icon(Icons.Rounded.Palette, "Карточка") }
                 IconButton({ clip.setText(AnnotatedString(shareText(prefs, sura, aya))) }) { Icon(Icons.Rounded.ContentCopy, "Копировать") }
                 IconButton({
                     val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText(prefs, sura, aya))

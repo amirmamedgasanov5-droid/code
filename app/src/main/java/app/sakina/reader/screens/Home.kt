@@ -258,6 +258,7 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
                         ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, t), "Поделиться"))
                     }) { Icon(Icons.Rounded.Share, "Поделиться") }
                     IconButton({ nav.navigate("reader/${verse.sura}/${verse.aya}") }) { Icon(Icons.Rounded.OpenInNew, "Открыть") }
+                    IconButton({ Cards.open(CardContent(RichText.plain(Quran.translated(prefs.mainTranslation, verse.sura, verse.aya)).trim(), RichText.plain(Quran.arabic(Script.Uthmani, verse.sura, verse.aya)), ayahTitle(verse.sura, verse.aya))) }) { Icon(Icons.Rounded.Palette, "Карточка") }
                     IconButton({ shift += 1 }) { Icon(Icons.Rounded.Refresh, "Другой аят") }
                 }
             }
@@ -603,7 +604,9 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Triple(Icons.Rounded.Quiz, "Викторина") { nav.navigate("quiz") },
         Triple(Icons.Rounded.LibraryBooks, "Книги") { nav.navigate("books") },
         Triple(Icons.Rounded.GraphicEq, "Красивое чтение") { nav.navigate("selections") },
-        Triple(Icons.Rounded.FormatQuote, "Слова учёных") { nav.navigate("sayings") },
+        Triple(Icons.Rounded.FormatQuote, "Мудрость") { nav.navigate("wisdom") },
+        Triple(Icons.Rounded.Palette, "Своя карточка") { Cards.open(CardContent("")) },
+        Triple(Icons.Rounded.Notes, "Слова учёных") { nav.navigate("sayings") },
         Triple(Icons.Rounded.NightsStay, "Рамадан") { nav.navigate("ramadan") },
     )
     Column {

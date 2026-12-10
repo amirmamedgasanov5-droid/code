@@ -182,4 +182,8 @@ class Prefs(context: Context) {
 
     fun counter(key: String): Int = sp.getInt("c_${dayKey(0)}_$key", 0)
     fun setCounter(key: String, v: Int) { sp.edit().putInt("c_${dayKey(0)}_$key", v).apply() }
+
+    // Карточки (цитаты, аяты): оформление по умолчанию
+    fun intOf(key: String, def: Int): Int = sp.getInt(key, def)
+    fun putInt(key: String, v: Int) { sp.edit().putInt(key, v).apply() }
 }

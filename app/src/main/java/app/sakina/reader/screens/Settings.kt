@@ -50,6 +50,25 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Text(if (UiLang.isRu) "Выбор языка меняет интерфейс и перевод Корана по умолчанию." else "The language sets the interface and the default Quran translation.", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             SCard {
+                SectionLabel("Карточки")
+                val pickLogo = rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { uri ->
+                    if (uri != null && Cards.importImage(ctx, uri, Cards.logoFile(ctx), 512, true)) { p.putInt("card_logo", 2); android.widget.Toast.makeText(ctx, "Логотип добавлен на карточки", android.widget.Toast.LENGTH_SHORT).show() }
+                }
+                var logoMode by remember { mutableIntStateOf(p.intOf("card_logo", 1)) }
+                Text("Логотип на карточках", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("Нет", logoMode == 0) { logoMode = 0; p.putInt("card_logo", 0) }
+                    Pill("Сакина", logoMode == 1) { logoMode = 1; p.putInt("card_logo", 1) }
+                    if (Cards.logoFile(ctx).exists()) Pill("Мой", logoMode == 2) { logoMode = 2; p.putInt("card_logo", 2) }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton({ pickLogo.launch("image/*") }) { Text("Загрузить свой логотип") }
+                    if (Cards.logoFile(ctx).exists()) TextButton({ Cards.logoFile(ctx).delete(); logoMode = 1; p.putInt("card_logo", 1) }) { Text("Удалить") }
+                }
+                Text("Лучше всего подходит PNG с прозрачным фоном.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            SCard {
                 SectionLabel("Оформление")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { ThemeMode.entries.forEach { Pill(it.title, p.themeMode == it) { p.setThemeMode(it) } } }
                 Spacer(Modifier.height(12.dp))

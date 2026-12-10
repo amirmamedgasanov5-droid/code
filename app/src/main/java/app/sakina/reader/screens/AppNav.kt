@@ -11,6 +11,7 @@ import app.sakina.reader.AppContainer
 @Composable
 fun AppNav(c: AppContainer) {
     val nav = rememberNavController()
+    Cards.nav = nav
     val int = { n: String -> navArgument(n) { type = NavType.IntType } }
     NavHost(nav, startDestination = "home") {
         composable("home") { HomeScreen(c, nav) }
@@ -33,6 +34,8 @@ fun AppNav(c: AppContainer) {
         composable("names") { NamesScreen(nav) }
         composable("name/{i}", listOf(int("i"))) { NameScreen(c, nav, it.arguments!!.getInt("i")) }
         composable("daily/{e}", listOf(int("e"))) { DailyAzkarScreen(c, nav, it.arguments!!.getInt("e") == 1) }
+        composable("card") { CardEditorScreen(c, nav) }
+        composable("wisdom") { WisdomScreen(c, nav) }
         composable("guide") { GuideScreen(c, nav) }
         composable("prophet/{i}", listOf(int("i"))) { ProphetScreen(c, nav, it.arguments!!.getInt("i")) }
         composable("alphabet") { AlphabetScreen(nav) }
