@@ -33,6 +33,8 @@ object RichText {
         return result
     }
 
+    private fun isMark(c: Char) = Character.getType(c).let { it == Character.NON_SPACING_MARK.toInt() || it == Character.ENCLOSING_MARK.toInt() }
+
     private fun convert(html: String, linkColor: Color, colors: Boolean): AnnotatedString {
         val cleaned = Quran.clean(html).replace("&nbsp;", " ")
         val spanned: Spanned = Html.fromHtml(cleaned, Html.FROM_HTML_MODE_LEGACY)
@@ -41,9 +43,14 @@ object RichText {
         return buildAnnotatedString {
             append(text)
             for (span in spanned.getSpans(0, spanned.length, Any::class.java)) {
-                val s = (spanned.getSpanStart(span) - offset).coerceIn(0, text.length)
-                val e = (spanned.getSpanEnd(span) - offset).coerceIn(0, text.length)
+                var s = (spanned.getSpanStart(span) - offset).coerceIn(0, text.length)
+                var e = (spanned.getSpanEnd(span) - offset).coerceIn(0, text.length)
                 if (e <= s) continue
+                if (span is ForegroundColorSpan) {
+                    // A style boundary between a letter and its vowel marks breaks shaping (vowel lands on the wrong letter): keep them together.
+                    while (s > 0 && s < text.length && isMark(text[s])) s--
+                    while (e < text.length && isMark(text[e])) e++
+                }
                 when (span) {
                     is StyleSpan -> addStyle(
                         SpanStyle(
