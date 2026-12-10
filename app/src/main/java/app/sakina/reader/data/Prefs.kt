@@ -125,6 +125,10 @@ class Prefs(context: Context) {
 
     // ---- listening mode: what to read aloud ----
     /** Letters A (Arabic), T (translation), F (tafsir) in the order the user switched them on. */
+    /** Azkar are shown as swipeable pages (like the previous app) instead of one long list. */
+    @set:JvmName("_azkarPager")
+    var azkarPager by mutableStateOf(sp.getBoolean("azkarPager", true)); private set
+    fun setAzkarPager(v: Boolean) { azkarPager = v; sp.edit().putBoolean("azkarPager", v).apply() }
     @set:JvmName("_listenOrder")
     var listenOrder by mutableStateOf(sp.getString("listenOrder", "ATF") ?: "ATF"); private set
     fun setListenOrder(v: String) { listenOrder = v; sp.edit().putString("listenOrder", v).apply() }

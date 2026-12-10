@@ -35,11 +35,15 @@ object Content {
             "kr_namaz", "kr_molba", "kr_hadzh_umra", "kr_pravila", "kr_priroda", "kr_bolezn_smert",
         )
         val g = keys.mapIndexed { i, k -> DuaGroup(titles.getOrElse(i) { k }, Db.ints(k)) }
-        g
+        // the last group of the old app: the collection "Мольбы пророка ﷺ" (opened as chapter 133)
+        g + DuaGroup(titles.getOrElse(keys.size) { "Мольбы пророка ﷺ" }, listOf(MORE_CHAPTER))
     }
 
     /** Invocations belonging to a chapter (1-based). */
+    const val MORE_CHAPTER = 133
+
     fun duas(chapter: Int): List<Dua> {
+        if (chapter == MORE_CHAPTER) return moreDuas
         val out = ArrayList<Dua>()
         var k = 1
         while (true) {
@@ -163,6 +167,7 @@ object Content {
             book("duaprophets", "Мольбы пророков", "dua_Prorokov_chap", "dua_Prorokov_cont_names"),
             book("duamuslim", "Мольбы верующих", "dua_Musulman_chap", "dua_Musulman_cont_names"),
             book("duaother", "Другие мольбы", "dua_Other_chap", "dua_Other_cont_names"),
+            book("shirkdua", "Дуа не к Аллаху", "shirk_dua_chap", "shirk_dua_res_cont_names"),
             book("tolk", "Толкование имён Аллаха", "tolkovanie_names_chap", "tolkovanie_names_res_cont_names"),
             book("author", "Об авторе тафсира", "about_avtor_chap", "about_avtor_res_cont_names"),
         ).filter { it.chapters.isNotEmpty() }

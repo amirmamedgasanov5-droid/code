@@ -9,6 +9,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.ViewCarousel
+import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
@@ -81,13 +88,42 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
 }
 
 @Composable
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
     val duas = remember(chapter) { Content.duas(chapter) }
     val links = rememberLinks(nav)
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(Content.duaChapterShort.getOrElse(chapter - 1) { "Азкары" }, onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, style = MaterialTheme.typography.titleMedium) }
-            itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
+    val paged = c.prefs.azkarPager && duas.size > 1
+    val pager = androidx.compose.foundation.pager.rememberPagerState { duas.size }
+    val scope = rememberCoroutineScope()
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
+        TopBar(Content.duaChapterShort.getOrElse(chapter - 1) { "Азкары" }, onBack = { nav.popBackStack() }) {
+            if (duas.size > 1) IconButton({ c.prefs.setAzkarPager(!c.prefs.azkarPager) }) {
+                Icon(if (paged) Icons.AutoMirrored.Rounded.ViewList else Icons.Rounded.ViewCarousel, if (paged) "Списком" else "Листать")
+            }
+        }
+    }) { pad ->
+        if (paged) {
+            Column(Modifier.padding(pad)) {
+                Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 3)
+                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton({ scope.launch { pager.animateScrollToPage((pager.currentPage - 1).coerceAtLeast(0)) } }, enabled = pager.currentPage > 0) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Назад") }
+                    LinearProgressIndicator({ (pager.currentPage + 1f) / duas.size }, Modifier.weight(1f).height(4.dp))
+                    Text("  ${pager.currentPage + 1} / ${duas.size}", style = MaterialTheme.typography.labelLarge)
+                    IconButton({ scope.launch { pager.animateScrollToPage((pager.currentPage + 1).coerceAtMost(duas.size - 1)) } }, enabled = pager.currentPage < duas.size - 1) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Дальше") }
+                }
+                androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.weight(1f), beyondBoundsPageCount = 1) { i ->
+                    val d = duas[i]
+                    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
+                        DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks)
+                        Text("Листайте влево и вправо", Modifier.fillMaxWidth().padding(top = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        } else {
+            LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                item { Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, style = MaterialTheme.typography.titleMedium) }
+                itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
+            }
         }
     }
     FootnoteDialog(links)
