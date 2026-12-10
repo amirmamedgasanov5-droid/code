@@ -39,7 +39,7 @@ import app.sakina.reader.data.*
 import app.sakina.reader.ui.*
 import java.util.Calendar
 
-private val tabTitles = listOf("Сегодня", "Коран", "Азкары", "Имена", "Хадис")
+private val tabTitles = listOf("Главная", "Коран", "Азкары", "Имена", "Хадис")
 private val tabIcons = listOf(Icons.Rounded.BarChart, Icons.Rounded.MenuBook, Icons.Rounded.WbSunny, Icons.Rounded.Star, Icons.Rounded.Book)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -63,6 +63,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     DrawerRow("Крепость Мусульманина", Icons.Rounded.WbSunny) { pick(2) }
                     DrawerRow("40 хадисов", Icons.Rounded.Book) { pick(4) }
                     DrawerRow("Закладки", Icons.Rounded.BookmarkBorder) { go("bookmarks") }
+                    DrawerRow("Указатели", Icons.Rounded.Explore) { go("guide") }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     DrawerRow("Красивое чтение", Icons.Rounded.GraphicEq) { go("selections") }
                     DrawerRow("Все книги", Icons.Rounded.LibraryBooks) { go("books") }
@@ -100,7 +101,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     containerColor = MaterialTheme.colorScheme.background,
                     topBar = {
                         TopAppBar(
-                            title = { Text(if (tab == 0) "Статистика" else tabTitles[tab], fontWeight = FontWeight.Bold) },
+                            title = { Text(if (tab == 0) "Сакина" else tabTitles[tab], fontWeight = FontWeight.Bold) },
                             navigationIcon = { IconButton({ scope.launch { drawer.open() } }) { Icon(Icons.Rounded.Menu, "Меню") } },
                             actions = {
                                 IconButton({ nav.navigate("search") }) { Icon(Icons.Rounded.Search, "Поиск") }
@@ -124,7 +125,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         Box(Modifier.widthIn(max = 820.dp).fillMaxSize()) {
                             when (tab) {
-                                0 -> TodayTab(c, nav)
+                                0 -> TodayTab(c, nav) { tab = it }
                                 1 -> QuranTab(c, nav)
                                 2 -> AzkarTab(c, nav)
                                 3 -> NamesList(nav)
@@ -159,7 +160,7 @@ private fun SectionTitle(text: String, action: String? = null, onAction: () -> U
 }
 
 @Composable
-private fun TodayTab(c: AppContainer, nav: NavController) {
+private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) {
     val prefs = c.prefs
     val ctx = LocalContext.current
     val day = remember { Calendar.getInstance().get(Calendar.DAY_OF_YEAR) + Calendar.getInstance().get(Calendar.YEAR) * 400 }
@@ -171,6 +172,7 @@ private fun TodayTab(c: AppContainer, nav: NavController) {
     val streak = prefs.streak()
     val goalMet = seconds >= prefs.goalMinutes * 60L
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
+        item { HomeGrid(c, nav, onTab) }
         item { SectionTitle("Ежедневное чтение") }
         item {
             SCard {
@@ -540,6 +542,81 @@ fun RabbanaTab(nav: NavController) {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+
+private fun hijriLabel(): String {
+    val months = listOf("Мухаррам", "Сафар", "Раби аль-авваль", "Раби ас-сани", "Джумада аль-уля", "Джумада ас-сания", "Раджаб", "Шаабан", "Рамадан", "Шавваль", "Зуль-каада", "Зуль-хиджа")
+    return try {
+        val h = java.time.chrono.HijrahDate.now()
+        "${h.get(java.time.temporal.ChronoField.YEAR)} г.х. | ${months[h.get(java.time.temporal.ChronoField.MONTH_OF_YEAR) - 1]} ${h.get(java.time.temporal.ChronoField.DAY_OF_MONTH)}"
+    } catch (e: Throwable) { "" }
+}
+
+@Composable
+private fun RoundAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Column(Modifier.clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(52.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+            Icon(icon, label, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun GridTile(icon: ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
+    Column(modifier.clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface).clickable(onClick = onClick).padding(vertical = 16.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(icon, label, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(38.dp))
+        Spacer(Modifier.height(8.dp))
+        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    }
+}
+
+@Composable
+private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) {
+    val main = listOf<Triple<ImageVector, String, () -> Unit>>(
+        Triple(Icons.Rounded.Star, "Имена") { onTab(3) },
+        Triple(Icons.Rounded.MenuBook, "Коран") { onTab(1) },
+        Triple(Icons.Rounded.Shield, "Крепость") { onTab(2) },
+        Triple(Icons.Rounded.Book, "40 хадисов") { onTab(4) },
+        Triple(Icons.Rounded.Explore, "Указатели") { nav.navigate("guide") },
+        Triple(Icons.Rounded.AutoStories, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
+    )
+    val extra = listOf<Triple<ImageVector, String, () -> Unit>>(
+        Triple(Icons.Rounded.SortByAlpha, "Алфавит") { nav.navigate("alphabet") },
+        Triple(Icons.Rounded.Quiz, "Викторина") { nav.navigate("quiz") },
+        Triple(Icons.Rounded.LibraryBooks, "Книги") { nav.navigate("books") },
+        Triple(Icons.Rounded.GraphicEq, "Красивое чтение") { nav.navigate("selections") },
+        Triple(Icons.Rounded.FormatQuote, "Слова учёных") { nav.navigate("sayings") },
+        Triple(Icons.Rounded.NightsStay, "Рамадан") { nav.navigate("ramadan") },
+    )
+    Column {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(44.dp))
+            Text(hijriLabel(), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                RoundAction(Icons.Rounded.StarBorder, "Закладки") { nav.navigate("bookmarks") }
+                RoundAction(Icons.Rounded.Search, "Поиск") { nav.navigate("search") }
+                RoundAction(Icons.Rounded.PlayCircle, "Продолжить") { nav.navigate("reader/${c.prefs.lastSura}/${c.prefs.lastAya}") }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        main.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { (i, l, f) -> GridTile(i, l, Modifier.weight(1f), f) }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+        SectionTitle("Дополнительно")
+        Spacer(Modifier.height(6.dp))
+        extra.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { (i, l, f) -> GridTile(i, l, Modifier.weight(1f), f) }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
