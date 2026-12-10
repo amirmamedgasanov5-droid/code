@@ -455,7 +455,7 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
                     }
                 }
             }
-            else -> MoreDuasList(c, nav)
+            else -> RabbanaTab(nav)
         }
     }
 }
@@ -503,6 +503,42 @@ private fun MiniPlayer(c: AppContainer, nav: NavController) {
             FilledIconButton(rec::toggle) { Icon(if (rec.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Пауза") }
             IconButton(rec::next) { Icon(Icons.Rounded.SkipNext, "Вперёд") }
             IconButton(rec::stop) { Icon(Icons.Rounded.Close, "Стоп") }
+        }
+    }
+}
+
+
+/** The old app's "Раббана" tab: supplications of the prophets, believers and others, mostly from the Quran. */
+@Composable
+fun RabbanaTab(nav: NavController) {
+    val link = MaterialTheme.colorScheme.primary
+    val open = remember { mutableStateMapOf<Int, Boolean>() }
+    val groups = listOf(
+        "Мольбы пророка ﷺ" to "azkar/${Content.MORE_CHAPTER}",
+        "Пророки" to "duaprophets",
+        "Мусульмане" to "duamuslim",
+        "Остальные" to "duaother",
+        "Дуа не к Аллаху" to "shirkdua",
+    )
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        groups.forEachIndexed { gi, (title, target) ->
+            val book = Content.books.firstOrNull { it.id == target }
+            item {
+                SCard(onClick = { if (book == null) nav.navigate(target) else open[gi] = !(open[gi] ?: false) }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        NumberBadge(gi + 1)
+                        Text(title, Modifier.weight(1f).padding(horizontal = 14.dp), style = MaterialTheme.typography.titleMedium)
+                        Text(if (book == null) "${Content.moreDuas.size}" else "${book.chapters.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (book != null) Icon(if (open[gi] == true) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+                    }
+                    if (book != null && open[gi] == true) {
+                        Spacer(Modifier.height(8.dp))
+                        book.chapters.forEachIndexed { i, ch ->
+                            Text(RichText.parse(ch, link), Modifier.fillMaxWidth().clickable { nav.navigate("bookRead/${book.id}/$i") }.padding(vertical = 10.dp, horizontal = 4.dp))
+                        }
+                    }
+                }
+            }
         }
     }
 }
