@@ -7,6 +7,8 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -79,7 +81,7 @@ fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) 
             }
             itemsIndexed(List(info.ayahCount) { it + 1 }, key = { _, a -> a }) { _, aya ->
                 AyahCard(c, sura, aya, highlighted = playing?.sura == sura && playing.aya == aya, links = links, onPlay = {
-                    rec.play(prefs.reciter, sura, aya)
+                    c.listen.play(sura, aya)
                 })
             }
             item { Spacer(Modifier.height(24.dp)) }
@@ -104,18 +106,23 @@ private fun SuraHeader(info: SuraInfo) {
 }
 
 /** Compact reading row: the ayah as plain text with its translation. Tap for words, tafsir and actions. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: LinkHandler, onPlay: () -> Unit) {
     val prefs = c.prefs
     val link = MaterialTheme.colorScheme.primary
     var sheet by remember { mutableStateOf(false) }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     val bookmarked = c.user.isBookmarked(sura, aya)
     val arabic = remember(sura, aya, prefs.script) { Quran.arabic(prefs.script, sura, aya) }
     val bg = if (highlighted) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
     Surface(
-        onClick = { sheet = true }, shape = MaterialTheme.shapes.medium, color = bg,
+        shape = MaterialTheme.shapes.medium, color = bg,
         border = androidx.compose.foundation.BorderStroke(1.dp, if (highlighted) link else MaterialTheme.colorScheme.outline),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).combinedClickable(
+            onClick = { sheet = true },
+            onLongClick = { haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); onPlay() },
+        ),
     ) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             RtlText(
@@ -142,7 +149,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
             }
             if (bookmarked) {
                 Icon(Icons.Rounded.Bookmark, null, tint = link, modifier = Modifier.padding(top = 6.dp).size(18.dp))
-                c.user.bookmarkOf(sura, aya)?.note?.takeIf { it.isNotBlank() }?.let { Text("✎ $it", style = MaterialTheme.typography.bodySmall, color = link) }
+                c.user.bookmarkOf(sura, aya)?.note?.takeIf { it.isNotBlank() }?.let { Spacer(Modifier.height(6.dp)); NoteBox(it) }
             }
         }
     }
@@ -219,8 +226,18 @@ private fun shareText(prefs: Prefs, sura: Int, aya: Int): String {
 @Composable
 fun PlayerBar(c: AppContainer, sura: Int, onMemorize: () -> Unit, onReciter: () -> Unit) {
     val rec = c.recitation
+    val L = c.listen
+    val p = c.prefs
     val cur = rec.current
+    val playingNow = if (L.active) !L.paused else rec.isPlaying
     Surface(tonalElevation = 3.dp, color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
+        Column {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Слушать:", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Pill("Арабский", p.listenArabic) { p.setListenArabic(!p.listenArabic) }
+            Pill("Перевод", p.listenTranslation) { p.setListenTranslation(!p.listenTranslation) }
+            if (p.tafsirAvailable) Pill("Тафсир", p.listenTafsir) { p.setListenTafsir(!p.listenTafsir) }
+        }
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
                 Text(if (cur != null) "${Quran.sura(cur.sura).transcription}, аят ${cur.aya}" else "Слушать суру", fontWeight = FontWeight.SemiBold, maxLines = 1)
@@ -239,16 +256,17 @@ fun PlayerBar(c: AppContainer, sura: Int, onMemorize: () -> Unit, onReciter: () 
             IconButton(onReciter) { Icon(Icons.Rounded.RecordVoiceOver, "Чтец") }
             IconButton(onMemorize) { Icon(Icons.Rounded.Repeat, "Заучивание") }
             if (cur != null) {
-                IconButton(rec::previous) { Icon(Icons.Rounded.SkipPrevious, "Назад") }
-                FilledIconButton(rec::toggle) {
-                    if (rec.isBuffering) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
-                    else Icon(if (rec.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Пауза")
+                IconButton({ if (L.active) L.previous() else rec.previous() }) { Icon(Icons.Rounded.SkipPrevious, "Назад") }
+                FilledIconButton({ if (L.active) L.toggle() else rec.toggle() }) {
+                    if (rec.isBuffering && !L.active) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+                    else Icon(if (playingNow) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Пауза")
                 }
-                IconButton(rec::next) { Icon(Icons.Rounded.SkipNext, "Вперёд") }
-                IconButton(rec::stop) { Icon(Icons.Rounded.Close, "Стоп") }
+                IconButton({ if (L.active) L.next() else rec.next() }) { Icon(Icons.Rounded.SkipNext, "Вперёд") }
+                IconButton({ L.stop() }) { Icon(Icons.Rounded.Close, "Стоп") }
             } else {
-                FilledIconButton({ rec.play(c.prefs.reciter, sura, 1) }) { Icon(Icons.Rounded.PlayArrow, "Слушать") }
+                FilledIconButton({ L.play(sura, 1) }) { Icon(Icons.Rounded.PlayArrow, "Слушать") }
             }
+        }
         }
     }
 }

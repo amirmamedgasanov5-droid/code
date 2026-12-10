@@ -98,3 +98,18 @@ fun Pill(text: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 fun Modifier.tappable(onClick: () -> Unit) = clickable(onClick = onClick)
+
+
+/** A user's note, set apart from the text with a tinted box and an accent bar. */
+@Composable
+fun NoteBox(note: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)).height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+    ) {
+        Box(Modifier.width(4.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary))
+        Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Text("Заметка", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+            Text(note, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}

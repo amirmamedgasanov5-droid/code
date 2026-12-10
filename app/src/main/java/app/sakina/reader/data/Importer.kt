@@ -65,6 +65,9 @@ object Importer {
         return out.sortedByDescending { it.lastModified() }.take(40)
     }
 
+    private val special = setOf("no_tag", "dua_tag", "rukia_tag", "нажмите и держите")
+    private fun realTag(n: String) = n.isNotBlank() && n.trim().lowercase() !in special
+
     private fun valid(sura: Int, aya: Int) = sura in 1..114 && aya >= 1 && aya <= Quran.sura(sura).ayahCount
 
     private fun fromSqlite(ctx: Context, bytes: ByteArray, user: UserData): Int {
@@ -77,11 +80,11 @@ object Importer {
                 val tables = ArrayList<String>()
                 d.rawQuery("select name from sqlite_master where type='table'", null).use { while (it.moveToNext()) tables.add(it.getString(0)) }
                 // tag names: tags(_ID, name) joined through bookmark_tag(bookmark_id, tag_id)
-                val tagOf = HashMap<Long, String>()
+                val tagOf = HashMap<Long, MutableList<String>>()
                 if ("tags" in tables && "bookmark_tag" in tables) {
                     val names = HashMap<Long, String>()
                     d.rawQuery("select _ID, name from tags", null).use { while (it.moveToNext()) names[it.getLong(0)] = it.getString(1) ?: "" }
-                    d.rawQuery("select bookmark_id, tag_id from bookmark_tag", null).use { while (it.moveToNext()) names[it.getLong(1)]?.let { n -> tagOf.putIfAbsent(it.getLong(0), n) } }
+                    d.rawQuery("select bookmark_id, tag_id from bookmark_tag", null).use { while (it.moveToNext()) names[it.getLong(1)]?.let { n -> if (realTag(n)) tagOf.getOrPut(it.getLong(0)) { ArrayList() }.add(n.trim()) } }
                 }
                 for (t in tables) {
                     val cols = ArrayList<String>()
@@ -93,7 +96,7 @@ object Importer {
                     val nc = cols.getOrNull(low.indexOfFirst { it == "comment" })
                     val nc2 = cols.getOrNull(low.indexOfFirst { it == "note" || it == "text" || it == "notes" || it == "memo" })
                     val dc = cols.getOrNull(low.indexOfFirst { it.contains("date") || it.contains("time") })
-                    val sel = listOfNotNull(sc, ac, idc, nc, nc2, dc).joinToString(",") { "\"$it\"" }
+                    val sel = listOfNotNull(sc, ac, idc, nc, nc2).joinToString(",") { "\"$it\"" } + (if (dc != null) ",strftime('%s',\"$dc\")" else "")
                     d.rawQuery("select $sel from \"$t\"", null).use { c ->
                         while (c.moveToNext()) {
                             var i = 0
@@ -102,8 +105,13 @@ object Importer {
                             val n1 = if (nc != null) (c.getString(i++) ?: "") else ""
                             val n2 = if (nc2 != null) (c.getString(i++) ?: "") else ""
                             val note = listOf(n1, n2).map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString("\n")
-                            if (dc != null) i++
-                            if (valid(s, a) && user.addBookmark(s, a, tagOf[id] ?: "", note, 0)) added++
+                            val ts = if (dc != null) c.getLong(i++) * 1000 else 0L
+                            if (valid(s, a)) {
+                                val gs = tagOf[id]?.distinct() ?: listOf("")
+                                var any = false
+                                gs.forEach { g -> if (user.addBookmark(s, a, g, note, ts)) any = true }
+                                if (any) added++
+                            }
                         }
                     }
                 }

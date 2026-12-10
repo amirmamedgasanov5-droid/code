@@ -12,6 +12,7 @@ class AppContainer(context: Context) {
     val user = UserData(context)
     val tasks = app.sakina.reader.data.Tasks(context)
     val recitation = Recitation(context)
+    val listen = app.sakina.reader.audio.Listen(context, recitation, prefs)
 
     init {
         @Suppress("DEPRECATION")

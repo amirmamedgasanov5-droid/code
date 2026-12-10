@@ -47,7 +47,7 @@ class UserData(context: Context) {
 
     fun toggleBookmark(sura: Int, aya: Int, group: String = DEFAULT_GROUP) {
         val existing = bookmarks.indexOfFirst { it.sura == sura && it.aya == aya }
-        if (existing >= 0) bookmarks.removeAt(existing) else bookmarks.add(0, Bookmark(sura, aya, group, "", System.currentTimeMillis()))
+        if (existing >= 0) bookmarks.removeAll { it.sura == sura && it.aya == aya } else bookmarks.add(0, Bookmark(sura, aya, group, "", System.currentTimeMillis()))
         save()
     }
 
@@ -77,12 +77,12 @@ class UserData(context: Context) {
 
     /** Adds a bookmark unless it already exists; creates the group when needed. Returns true if added. */
     fun addBookmark(sura: Int, aya: Int, group: String, note: String, time: Long): Boolean {
-        val ex = bookmarks.indexOfFirst { it.sura == sura && it.aya == aya }
+        val g = group.trim().ifEmpty { DEFAULT_GROUP }
+        val ex = bookmarks.indexOfFirst { it.sura == sura && it.aya == aya && it.group == g }
         if (ex >= 0) {
             if (note.isNotBlank() && bookmarks[ex].note.isBlank()) { bookmarks[ex] = bookmarks[ex].copy(note = note); save() }
             return false
         }
-        val g = group.trim().ifEmpty { DEFAULT_GROUP }
         if (g !in groups) groups.add(g)
         bookmarks.add(Bookmark(sura, aya, g, note, if (time > 0) time else System.currentTimeMillis()))
         save()

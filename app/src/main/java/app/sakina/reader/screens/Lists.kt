@@ -61,10 +61,14 @@ fun SearchScreen(c: AppContainer, nav: NavController) {
 @Composable
 fun BookmarksScreen(c: AppContainer, nav: NavController) {
     val user = c.user
-    var group by rememberSaveable { mutableStateOf(UserData.DEFAULT_GROUP) }
+    var group by rememberSaveable { mutableStateOf(ALL) }
     var newGroup by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Bookmark?>(null) }
-    val items = user.bookmarks.filter { it.group == group }
+    val items = when (group) {
+        ALL -> user.bookmarks.distinctBy { it.sura to it.aya }
+        NOTES -> user.bookmarks.filter { it.note.isNotBlank() }.distinctBy { it.sura to it.aya }
+        else -> user.bookmarks.filter { it.group == group }
+    }.sortedWith(compareBy({ it.sura }, { it.aya }))
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopBar("Закладки", onBack = { nav.popBackStack() }) {
             TextButton({ newGroup = true }) { Text("Новая группа") }
@@ -72,11 +76,14 @@ fun BookmarksScreen(c: AppContainer, nav: NavController) {
     }) { pad ->
         Column(Modifier.padding(pad)) {
             androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item { Pill("Все (${user.bookmarks.distinctBy { it.sura to it.aya }.size})", group == ALL) { group = ALL } }
+                val withNotes = user.bookmarks.count { it.note.isNotBlank() }
+                if (withNotes > 0) item { Pill("С заметками ($withNotes)", group == NOTES) { group = NOTES } }
                 items(user.groups.toList()) { g ->
-                    Pill(g, g == group) { group = g }
+                    Pill("$g (${user.bookmarks.count { it.group == g }})", g == group) { group = g }
                 }
             }
-            if (group != UserData.DEFAULT_GROUP) TextButton({ user.removeGroup(group); group = UserData.DEFAULT_GROUP }, Modifier.padding(start = 8.dp)) { Text("Удалить группу «$group»") }
+            if (group != ALL && group != NOTES && group != UserData.DEFAULT_GROUP) TextButton({ user.removeGroup(group); group = UserData.DEFAULT_GROUP }, Modifier.padding(start = 8.dp)) { Text("Удалить группу «$group»") }
             if (items.isEmpty()) Empty("В этой группе пока пусто. Нажмите на закладку у аята при чтении.")
             LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(items) { b ->
@@ -84,13 +91,17 @@ fun BookmarksScreen(c: AppContainer, nav: NavController) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text("${Quran.sura(b.sura).transcription}, аят ${b.aya}", style = MaterialTheme.typography.titleMedium)
-                                if (b.note.isNotBlank()) Text(b.note, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (group == ALL || group == NOTES) {
+                                    val gs = user.bookmarks.filter { it.sura == b.sura && it.aya == b.aya }.map { it.group }.filter { it != UserData.DEFAULT_GROUP }
+                                    if (gs.isNotEmpty()) Text(gs.joinToString(" · "), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                }
                             }
                             IconButton({ editing = b }) { Icon(Icons.Rounded.Edit, "Изменить") }
                             IconButton({ user.toggleBookmark(b.sura, b.aya) }) { Icon(Icons.Rounded.Delete, "Удалить") }
                         }
                         Spacer(Modifier.height(6.dp))
                         Text(RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)), maxLines = 3, style = MaterialTheme.typography.bodyMedium)
+                        if (b.note.isNotBlank()) { Spacer(Modifier.height(8.dp)); NoteBox(b.note) }
                     }
                 }
             }
@@ -118,3 +129,6 @@ fun BookmarksScreen(c: AppContainer, nav: NavController) {
             dismissButton = { TextButton({ editing = null }) { Text("Отмена") } })
     }
 }
+
+private const val ALL = "\u0000all"
+private const val NOTES = "\u0000notes"

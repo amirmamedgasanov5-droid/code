@@ -123,6 +123,28 @@ class Prefs(context: Context) {
         private set
     fun setShowTafsir(v: Boolean) { showTafsir = v; sp.edit().putBoolean("showTafsir", v).apply() }
 
+    // ---- listening mode: what to read aloud ----
+    @set:JvmName("_listenArabic")
+    var listenArabic by mutableStateOf(sp.getBoolean("listenArabic", true)); private set
+    fun setListenArabic(v: Boolean) { listenArabic = v; sp.edit().putBoolean("listenArabic", v).apply() }
+    @set:JvmName("_listenTranslation")
+    var listenTranslation by mutableStateOf(sp.getBoolean("listenTranslation", false)); private set
+    fun setListenTranslation(v: Boolean) { listenTranslation = v; sp.edit().putBoolean("listenTranslation", v).apply() }
+    @set:JvmName("_listenTafsir")
+    var listenTafsir by mutableStateOf(sp.getBoolean("listenTafsir", false)); private set
+    fun setListenTafsir(v: Boolean) { listenTafsir = v; sp.edit().putBoolean("listenTafsir", v).apply() }
+    @set:JvmName("_ttsRate")
+    var ttsRate by mutableStateOf(sp.getFloat("ttsRate", 0.9f)); private set
+    fun setTtsRate(v: Float) { ttsRate = v; sp.edit().putFloat("ttsRate", v).apply() }
+    /** Package of the chosen speech engine ("" = system default). */
+    @set:JvmName("_ttsEngine")
+    var ttsEngine by mutableStateOf(sp.getString("ttsEngine", "") ?: ""); private set
+    fun setTtsEngine(v: String) { ttsEngine = v; sp.edit().putString("ttsEngine", v).apply() }
+    /** The old app's switch: a good engine (e.g. Yandex) reads raw text; otherwise text is adapted for the robot voice. */
+    @set:JvmName("_goodVoice")
+    var goodVoice by mutableStateOf(sp.getBoolean("goodVoice", false)); private set
+    fun setGoodVoice(v: Boolean) { goodVoice = v; sp.edit().putBoolean("goodVoice", v).apply() }
+
     private fun dayKey(daysAgo: Int): String {
         val c = java.util.Calendar.getInstance()
         c.add(java.util.Calendar.DAY_OF_YEAR, -daysAgo)

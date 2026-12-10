@@ -32,10 +32,17 @@ class Recitation(private val context: Context) {
         override fun onIsPlayingChanged(playing: Boolean) { isPlaying = playing }
         override fun onPlaybackStateChanged(state: Int) {
             isBuffering = state == Player.STATE_BUFFERING
-            if (state == Player.STATE_ENDED) { current = null; isPlaying = false }
+            if (state == Player.STATE_ENDED) {
+                val cb = onEnded; onEnded = null
+                if (cb != null) cb() else { current = null; isPlaying = false }
+            }
         }
         override fun onMediaItemTransition(item: MediaItem?, reason: Int) { current = item?.mediaId?.toRef() }
     }
+
+    /** One-shot callback when the queued audio finishes (used by the listening sequencer). */
+    var onEnded: (() -> Unit)? = null
+    fun mark(ref: AyahRef?) { current = ref }
 
     private fun String.toRef(): AyahRef? {
         val p = split(':')
@@ -153,6 +160,6 @@ class Recitation(private val context: Context) {
     fun toggle() { controller?.let { if (it.isPlaying) it.pause() else it.play() } }
     fun next() { controller?.seekToNextMediaItem() }
     fun previous() { controller?.seekToPreviousMediaItem() }
-    fun stop() { controller?.run { stop(); clearMediaItems() }; current = null; isPlaying = false }
+    fun stop() { onEnded = null; controller?.run { stop(); clearMediaItems() }; current = null; isPlaying = false }
     fun setSpeed(speed: Float) { controller?.setPlaybackSpeed(speed) }
 }

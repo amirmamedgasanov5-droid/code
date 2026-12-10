@@ -90,6 +90,22 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Text("Скорость чтения", Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 var speed by remember { mutableStateOf(1f) }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0.75f, 1f, 1.25f, 1.5f).forEach { v -> Pill("${v}×", speed == v) { speed = v; c.recitation.setSpeed(v) } } }
+                Text("Что озвучивать", Modifier.padding(top = 12.dp), fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Арабский (чтец)", Modifier.weight(1f)); Switch(p.listenArabic, p::setListenArabic) }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Перевод (голос)", Modifier.weight(1f)); Switch(p.listenTranslation, p::setListenTranslation) }
+                if (p.tafsirAvailable) Row(verticalAlignment = Alignment.CenterVertically) { Text("Тафсир (голос)", Modifier.weight(1f)); Switch(p.listenTafsir, p::setListenTafsir) }
+                Text("Удерживайте аят при чтении, чтобы начать слушать с него. Быстрые переключатели — в плеере внизу.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Голос для перевода и тафсира", Modifier.padding(top = 10.dp), fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Хороший голос (Яндекс и т.п.): читать текст как есть", Modifier.weight(1f)); Switch(p.goodVoice, p::setGoodVoice) }
+                var engines by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
+                LaunchedEffect(Unit) { c.listen.engines { engines = it } }
+                if (engines.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("По умолчанию", p.ttsEngine.isEmpty()) { p.setTtsEngine("") }
+                    engines.forEach { (label, pkg) -> Pill(label, p.ttsEngine == pkg) { p.setTtsEngine(pkg) } }
+                }
+                Text("Скорость голоса: ${"%.2f".format(p.ttsRate)}", Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Slider(p.ttsRate, { p.setTtsRate(it) }, valueRange = 0.5f..1.5f)
+                OutlinedButton({ try { ctx.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) { } }, Modifier.fillMaxWidth()) { Text("Настройки синтеза речи Android") }
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Прокручивать за чтецом", Modifier.weight(1f)); Switch(p.followAudio, p::setFollowAudio) }
             }
             SCard {
