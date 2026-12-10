@@ -404,6 +404,8 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
+            Pill("Утро", false) { nav.navigate("daily/0") }
+            Pill("Вечер", false) { nav.navigate("daily/1") }
             Pill("Дуа из Корана", false) { nav.navigate("azkar/${Content.QURAN_CHAPTER}") }
             Pill("Мои азкары", false) { nav.navigate("azkarMine") }
         }
@@ -584,6 +586,8 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Triple(Icons.Rounded.Shield, "Крепость") { onTab(2) },
         Triple(Icons.Rounded.Book, "40 хадисов") { onTab(4) },
         Triple(Icons.Rounded.Explore, "Указатели") { nav.navigate("guide") },
+        Triple(Icons.Rounded.WbSunny, "Азкары утром") { nav.navigate("daily/0") },
+        Triple(Icons.Rounded.NightsStay, "Азкары вечером") { nav.navigate("daily/1") },
         Triple(Icons.Rounded.AutoStories, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
     )
     val extra = listOf<Triple<ImageVector, String, () -> Unit>>(

@@ -32,6 +32,7 @@ fun AppNav(c: AppContainer) {
         composable("azkarMine") { MyDuasScreen(c, nav) }
         composable("names") { NamesScreen(nav) }
         composable("name/{i}", listOf(int("i"))) { NameScreen(c, nav, it.arguments!!.getInt("i")) }
+        composable("daily/{e}", listOf(int("e"))) { DailyAzkarScreen(c, nav, it.arguments!!.getInt("e") == 1) }
         composable("guide") { GuideScreen(c, nav) }
         composable("prophet/{i}", listOf(int("i"))) { ProphetScreen(c, nav, it.arguments!!.getInt("i")) }
         composable("alphabet") { AlphabetScreen(nav) }
