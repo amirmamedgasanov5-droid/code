@@ -7,6 +7,17 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
 
+    <queries>
+        <package android:name="ing.galgaev.quran"/>
+        <package android:name="com.quran.labs.androidquran"/>
+        <package android:name="com.greentech.quran"/>
+        <package android:name="com.bitsmedia.android.muslimpro"/>
+        <package android:name="com.quran.quranaudio.online"/>
+        <package android:name="com.islam.quran"/>
+        <package android:name="com.quranreading.qibla"/>
+        <package android:name="com.hamdardpro.quran"/>
+    </queries>
+
     <application
         android:name=".SakinaApp"
         android:allowBackup="false"

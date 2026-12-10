@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.navigation.NavController
@@ -174,4 +175,60 @@ object Speaker {
     }
 
     fun stop() { tts?.stop() }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Moving data from other apps
+// ---------------------------------------------------------------------------------------------
+
+private data class KnownApp(val pkg: String, val title: String, val how: String)
+
+private val knownApps = listOf(
+    KnownApp("ing.galgaev.quran", "Коран и Сунна (прежнее приложение)", "Откройте его → Закладки/Настройки → «Резервная копия». Файл появится в папке vaiQuran (файл GBookmarks.vai)."),
+    KnownApp("com.quran.labs.androidquran", "Quran Android", "Закладки → меню → «Экспорт» (файл с закладками)."),
+    KnownApp("com.greentech.quran", "Al Quran (Greentech)", "Закладки → меню → «Резервная копия»."),
+    KnownApp("com.bitsmedia.android.muslimpro", "Muslim Pro", "Профиль → «Резервное копирование»."),
+    KnownApp("com.quran.quranaudio.online", "Quran Majeed", "Настройки → «Резервная копия»."),
+)
+
+@Composable
+fun ImportScreen(c: AppContainer, nav: NavController) {
+    val ctx = LocalContext.current
+    var message by remember { mutableStateOf<String?>(null) }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val r = try { Importer.import(ctx, uri, c.user) } catch (_: Exception) { null }
+            message = when {
+                r == null -> "Не удалось прочитать файл."
+                r.bookmarks == 0 -> "Закладок в файле не найдено (${r.kind}). Новых данных нет."
+                else -> "Перенесено закладок: ${r.bookmarks}" + (if (r.groups > 0) ", новых групп: ${r.groups}" else "") + " (${r.kind})."
+            }
+        }
+    }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Перенос данных", onBack = { nav.popBackStack() }) }) { pad ->
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                SCard {
+                    Text("Как это работает", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(6.dp))
+                    Text("Android не позволяет одному приложению читать данные другого, поэтому перенос идёт через файл: сначала сохраните копию в старом приложении, затем выберите этот файл здесь. Понимаются базы SQLite (в том числе из «Коран и Сунна»), JSON-экспорты и текстовые списки вида 2:255.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                    Button({ pick.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) { Text("Выбрать файл с закладками") }
+                    message?.let { Spacer(Modifier.height(10.dp)); Text(it, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold) }
+                }
+            }
+            item { SectionLabel("Приложения на этом устройстве") }
+            items(knownApps) { a ->
+                val intent = remember(a.pkg) { ctx.packageManager.getLaunchIntentForPackage(a.pkg) }
+                SCard {
+                    Text(a.title, style = MaterialTheme.typography.titleMedium)
+                    Text(if (intent != null) "Установлено" else "Не найдено на устройстве", style = MaterialTheme.typography.labelMedium, color = if (intent != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(4.dp))
+                    Text(a.how, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (intent != null) { Spacer(Modifier.height(8.dp)); OutlinedButton({ ctx.startActivity(intent) }) { Text("Открыть приложение") } }
+                }
+            }
+            item { Text("Своя резервная копия (закладки, группы, свои азкары) делается и восстанавливается в «Настройки → Мои данные».", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+    }
 }

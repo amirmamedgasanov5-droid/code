@@ -107,6 +107,8 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                     if (!ok) android.widget.Toast.makeText(ctx, "Задержите палец на рабочем столе → Виджеты → Сакина", android.widget.Toast.LENGTH_LONG).show()
                 }, Modifier.fillMaxWidth()) { Text("Добавить виджет «Аят дня» на экран") }
                 Spacer(Modifier.height(8.dp))
+                OutlinedButton({ nav.navigate("import") }, Modifier.fillMaxWidth()) { Text("Перенести из другого приложения") }
+                Spacer(Modifier.height(8.dp))
                 OutlinedButton({ restore.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) { Text("Восстановить из файла") }
             }
             SCard {

@@ -73,6 +73,16 @@ class UserData(context: Context) {
 
     fun removeDua(id: Long) { duas.removeAll { it.id == id }; save() }
 
+    /** Adds a bookmark unless it already exists; creates the group when needed. Returns true if added. */
+    fun addBookmark(sura: Int, aya: Int, group: String, note: String, time: Long): Boolean {
+        if (isBookmarked(sura, aya)) return false
+        val g = group.trim().ifEmpty { DEFAULT_GROUP }
+        if (g !in groups) groups.add(g)
+        bookmarks.add(Bookmark(sura, aya, g, note, if (time > 0) time else System.currentTimeMillis()))
+        save()
+        return true
+    }
+
     /** Everything the user created, as one JSON text (for backup). */
     fun export(): String = JSONObject().put("bookmarks", sp.getString("bookmarks", "[]")).put("groups", sp.getString("groups", "[]")).put("duas", sp.getString("duas", "[]")).toString()
 
