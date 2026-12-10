@@ -208,11 +208,11 @@ fun CardPreview(spec: Cards.Spec, modifier: Modifier = Modifier, onBitmap: (Bitm
     val ctx = LocalContext.current
     var bmp by remember { mutableStateOf<Bitmap?>(null) }
     LaunchedEffect(spec.content.text, spec.content.arabic, spec.content.source, spec.theme, spec.font, spec.scale, spec.logo, spec.bg) {
-        val b = withContext(Dispatchers.Default) { Cards.render(ctx, spec, 720) }
+        val b = withContext(Dispatchers.Default) { Cards.render(ctx, spec, 1080) }
         bmp = b; onBitmap(b)
     }
     Box(modifier.fillMaxWidth().aspectRatio(0.8f).clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
-        bmp?.let { Image(it.asImageBitmap(), "Карточка", Modifier.fillMaxSize()) }
+        bmp?.let { Image(it.asImageBitmap(), "Карточка", Modifier.fillMaxSize(), filterQuality = androidx.compose.ui.graphics.FilterQuality.High) }
     }
 }
 
@@ -243,11 +243,11 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
                 Row(Modifier.navigationBarsPadding().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton({
                         val b = current ?: return@OutlinedButton
-                        val big = Cards.render(ctx, spec, 1080)
+                        val big = Cards.render(ctx, spec, 2160)
                         val ok = Cards.saveToGallery(ctx, big)
                         android.widget.Toast.makeText(ctx, if (ok) "Сохранено в Pictures/Sakina" else "Сохранение доступно с Android 10 — используйте «Поделиться»", android.widget.Toast.LENGTH_LONG).show()
                     }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Download, null); Spacer(Modifier.width(8.dp)); Text("Сохранить") }
-                    Button({ Cards.share(ctx, Cards.render(ctx, spec, 1080)) }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(8.dp)); Text("Поделиться") }
+                    Button({ Cards.share(ctx, Cards.render(ctx, spec, 2160)) }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(8.dp)); Text("Поделиться") }
                 }
             }
         }) { pad ->
@@ -301,7 +301,7 @@ fun WisdomScreen(c: AppContainer, nav: NavController) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Button({ i = (i + 1 + (0..quotes.size.coerceAtLeast(2) - 2).random()) % quotes.size.coerceAtLeast(1) }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Ещё цитата") }
                 FilledTonalIconButton({ Cards.open(content) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Palette, "Настроить") }
-                FilledTonalIconButton({ Cards.share(ctx, Cards.render(ctx, spec, 1080)) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Share, "Поделиться") }
+                FilledTonalIconButton({ Cards.share(ctx, Cards.render(ctx, spec, 2160)) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Share, "Поделиться") }
             }
             Text("Нажмите на палитру, чтобы сменить тему, шрифт, фон и логотип.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
