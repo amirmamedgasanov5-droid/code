@@ -83,7 +83,12 @@ object Quran {
     fun translation(t: Translation, sura: Int): List<String> = Db.list("${t.key}$sura")
 
     /** KFGQPC draws U+06ED and a ZWNJ before stop signs as stray dotted circles; drop the former, turn the latter into a space. */
-    fun clean(t: String): String = if (t.indexOf('\u06ED') < 0 && t.indexOf('\u200C') < 0) t else t.replace("\u06ED", "").replace('\u200C', ' ')
+    private val tatweelAlef = Regex("\u0640((?:<[^>]*>)*)\u0670")
+    fun clean(t: String): String {
+        if (t.indexOf('\u06ED') < 0 && t.indexOf('\u200C') < 0 && t.indexOf('\u0640') < 0) return t
+        // The tajweed data carries a tatweel before every dagger alef (to hold the colour); KFGQPC draws it as a visible stroke that cuts the word.
+        return t.replace("\u06ED", "").replace('\u200C', ' ').replace(tatweelAlef, "$1\u0670")
+    }
 
     private val basmalaClean = "بسم الله الرحمن الرحيم"
 
