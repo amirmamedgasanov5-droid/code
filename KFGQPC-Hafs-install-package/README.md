@@ -11,6 +11,9 @@
   затем `android:fontFamily="@font/kfgqpc_uthmanic_hafs"`.
 - **Web:** `@font-face{font-family:Hafs;src:url(font/KFGQPC-UthmanicScriptHafs-Regular.otf)}`; пример — `test.html`.
 
+## Таджвид
+Файл `Quran-Tajweed-KFGQPC.html` — все 114 сур с цветным таджвидом (шрифт и данные внутри, открывается двойным кликом). Данные: Quran.com через пакет react-native-quran-tajweed (MIT).
+
 ## Доказательства (папка `proof/`)
 - `proof-2-8-screenshot-vs-fonts.png` — аят 2:8: скриншот приложения и тот же текст в трёх шрифтах.
 - `proof-rahman-rahim-closeup.png` — «ар-Рахман ар-Рахим» крупно: скриншот, KFGQPC и Amiri Quran.
