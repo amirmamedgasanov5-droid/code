@@ -21,7 +21,7 @@ import app.sakina.reader.data.Palette
 import app.sakina.reader.data.ThemeMode
 
 val UiFont = FontFamily(Font(R.font.manrope, FontWeight.Normal), Font(R.font.manrope, FontWeight.Medium), Font(R.font.manrope, FontWeight.SemiBold), Font(R.font.manrope, FontWeight.Bold))
-val ArabicFont = FontFamily(Font(R.font.amiri_quran))
+val ArabicFont = FontFamily(Font(R.font.kfgqpc_uthmanic_hafs))
 
 private fun scheme(seed: Color, dark: Boolean) =
     if (dark) darkColorScheme(

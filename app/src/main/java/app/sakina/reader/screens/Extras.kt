@@ -139,7 +139,7 @@ fun shareAyahImage(ctx: Context, prefs: Prefs, sura: Int, aya: Int) {
     val pad = 80f
     val ar = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = AColor.parseColor("#1B1B1B"); textSize = 62f
-        typeface = androidx.core.content.res.ResourcesCompat.getFont(ctx, app.sakina.reader.R.font.amiri_quran) ?: Typeface.SERIF
+        typeface = androidx.core.content.res.ResourcesCompat.getFont(ctx, app.sakina.reader.R.font.kfgqpc_uthmanic_hafs) ?: Typeface.SERIF
     }
     val tr = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = AColor.parseColor("#37474F"); textSize = 40f }
     val cap = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = AColor.parseColor("#2E7D32"); textSize = 36f; typeface = Typeface.DEFAULT_BOLD }

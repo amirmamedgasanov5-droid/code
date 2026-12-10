@@ -158,7 +158,7 @@ object Cards {
         // текст
         val boxL = 120f; val boxW = (W - 240).toInt()
         val bottomLimit = H - 250f
-        val tf = typeface(ctx, spec.font); val ar = ResourcesCompat.getFont(ctx, R.font.amiri_quran) ?: Typeface.DEFAULT
+        val tf = typeface(ctx, spec.font); val ar = ResourcesCompat.getFont(ctx, R.font.kfgqpc_uthmanic_hafs) ?: Typeface.DEFAULT
         var size = 74f * spec.scale
         var tl: StaticLayout; var al: StaticLayout? = null; var total: Float
         while (true) {
