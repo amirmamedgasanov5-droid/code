@@ -65,7 +65,7 @@ object Cards {
     )
     val fonts = listOf("Рукописный", "Современный", "Классика", "Курсив")
 
-    class Spec(val content: CardContent, val theme: Int, val font: Int, val scale: Float, val logo: Int, val bg: Boolean)
+    class Spec(val content: CardContent, val theme: Int, val font: Int, val scale: Float, val logo: Int, val bg: Boolean, val pattern: Boolean = true)
 
     fun logoFile(ctx: Context) = File(ctx.filesDir, "card_logo.png")
     fun bgFile(ctx: Context) = File(ctx.filesDir, "card_bg.jpg")
@@ -109,6 +109,25 @@ object Cards {
             bgPaint.shader = LinearGradient(0f, 0f, W * 0.3f, H, th.top, th.bottom, Shader.TileMode.CLAMP)
             c.drawRect(0f, 0f, W, H, bgPaint)
             c.drawCircle(W / 2, H * 0.3f, 520f, Paint().apply { shader = RadialGradient(W / 2, H * 0.3f, 520f, 0x22FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP) })
+        }
+        if (spec.pattern) {
+            val wm: Bitmap? = when (spec.logo) {
+                2 -> logoFile(ctx).takeIf { it.exists() }?.let { BitmapFactory.decodeFile(it.path) }
+                else -> BitmapFactory.decodeResource(ctx.resources, R.drawable.logo_mark)
+            }
+            if (wm != null) {
+                val tw = 300f; val th2 = tw * wm.height / wm.width
+                val wp = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { alpha = 22 }
+                if (spec.logo != 2) wp.colorFilter = PorterDuffColorFilter(accent, PorterDuff.Mode.SRC_IN)
+                c.save(); c.rotate(-18f, W / 2, H / 2)
+                var row = 0; var yy = -300f
+                while (yy < H + 300) {
+                    var xx = -300f - (if (row % 2 == 0) 0f else tw * 0.55f)
+                    while (xx < W + 300) { c.drawBitmap(wm, null, RectF(xx, yy, xx + tw, yy + th2), wp); xx += tw * 1.1f }
+                    yy += th2 + 70f; row++
+                }
+                c.restore()
+            }
         }
         val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; color = accent }
         line.strokeWidth = 4f; line.alpha = 210; c.drawRoundRect(40f, 40f, W - 40, H - 40, 52f, 52f, line)
@@ -209,7 +228,7 @@ object Cards {
 fun CardPreview(spec: Cards.Spec, modifier: Modifier = Modifier, onBitmap: (Bitmap) -> Unit = {}) {
     val ctx = LocalContext.current
     var bmp by remember { mutableStateOf<Bitmap?>(null) }
-    LaunchedEffect(spec.content.text, spec.content.arabic, spec.content.source, spec.theme, spec.font, spec.scale, spec.logo, spec.bg) {
+    LaunchedEffect(spec.content.text, spec.content.arabic, spec.content.source, spec.theme, spec.font, spec.scale, spec.logo, spec.bg, spec.pattern) {
         val b = withContext(Dispatchers.Default) { Cards.render(ctx, spec, 1080) }
         bmp = b; onBitmap(b)
     }
@@ -219,7 +238,7 @@ fun CardPreview(spec: Cards.Spec, modifier: Modifier = Modifier, onBitmap: (Bitm
 }
 
 private fun specFrom(p: Prefs, content: CardContent) =
-    Cards.Spec(content, p.intOf("card_theme", 0), p.intOf("card_font", 0), p.intOf("card_scale", 100) / 100f, p.intOf("card_logo", 1), p.intOf("card_bg", 0) == 1)
+    Cards.Spec(content, p.intOf("card_theme", 0), p.intOf("card_font", 0), p.intOf("card_scale", 100) / 100f, p.intOf("card_logo", 1), p.intOf("card_bg", 0) == 1, p.intOf("card_pattern", 1) == 1)
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
@@ -234,11 +253,12 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
     var scale by remember { mutableFloatStateOf(p.intOf("card_scale", 100) / 100f) }
     var logo by remember { mutableIntStateOf(p.intOf("card_logo", 1)) }
     var bg by remember { mutableStateOf(p.intOf("card_bg", 0) == 1 && Cards.bgFile(ctx).exists()) }
+    var pattern by remember { mutableStateOf(p.intOf("card_pattern", 1) == 1) }
     var current by remember { mutableStateOf<Bitmap?>(null) }
     val pickBg = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null && Cards.importImage(ctx, uri, Cards.bgFile(ctx), 1600, false)) { bg = true; p.putInt("card_bg", 1) }
     }
-    val spec = Cards.Spec(CardContent(text, arabic, source), theme, font, scale, logo, bg)
+    val spec = Cards.Spec(CardContent(text, arabic, source), theme, font, scale, logo, bg, pattern)
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Карточка", onBack = { nav.popBackStack() }) },
         bottomBar = {
             Surface(tonalElevation = 3.dp, shadowElevation = 6.dp) {
@@ -268,6 +288,10 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ pickBg.launch("image/*") }) { Icon(Icons.Rounded.Image, null); Spacer(Modifier.width(6.dp)); Text("Своё фото") }
                 if (bg) TextButton({ bg = false; p.putInt("card_bg", 0) }) { Text("Убрать фото") }
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("Узор из надписей на фоне", Modifier.weight(1f))
+                Switch(pattern, { pattern = it; p.putInt("card_pattern", if (it) 1 else 0) })
             }
             Text("Шрифт", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Cards.fonts.forEachIndexed { i, n -> Pill(n, font == i) { font = i; p.putInt("card_font", i) } } }
