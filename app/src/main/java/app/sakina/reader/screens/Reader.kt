@@ -158,7 +158,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun AyahSheet(c: AppContainer, sura: Int, aya: Int, onPlay: () -> Unit, onDismiss: () -> Unit) {
+fun AyahSheet(c: AppContainer, sura: Int, aya: Int, onPlay: () -> Unit, onDismiss: () -> Unit) {
     val prefs = c.prefs
     val user = c.user
     val ctx = LocalContext.current

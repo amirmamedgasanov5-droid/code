@@ -209,3 +209,42 @@ object Content {
         v.indices.map { Reciter(v[it], t.getOrElse(it) { v[it] }) }
     }
 }
+
+
+/**
+ * Cuts the supplication itself out of a Quranic verse, e.g. only "Господь наш, прими от нас…" without the
+ * narrative before it ("Когда Ибрахим возводил основы Дома…").
+ */
+object DuaCut {
+    private val arabicStart = mapOf("2:285" to "سمعنا", "21:87" to "لا", "2:67" to "اعوذ", "28:22" to "عسى")
+    private val ruStart = mapOf("2:285" to "Мы услышали и повинуемся", "21:87" to "Нет бога, кроме Тебя", "2:67" to "Я прибегаю к Аллаху", "28:22" to "Быть может, мой Господь")
+    private val whole = setOf("23:98")
+    private val generic = Regex("(Господь наш|Господи|Господь мой|Мой Господь|О Господь|Рабби|Раббана)")
+    private val diacritics = Regex("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
+
+    private fun norm(w: String) = w.replace(Regex("<[^>]+>"), "").replace(diacritics, "").replace('ٱ', 'ا')
+
+    /** Arabic words of the supplication (tajweed markup kept). */
+    fun arabic(sura: Int, aya: Int): String {
+        val words = Quran.words(sura, aya, true)
+        val key = "$sura:$aya"
+        if (key in whole || words.isEmpty()) return words.joinToString(" ")
+        val start = arabicStart[key]
+        val idx = if (start != null) words.indexOfFirst { val n = norm(it); if (start == "لا") n == start else n.startsWith(start) }
+        else words.indexOfFirst { val n = norm(it); n.startsWith("رب") && !n.startsWith("ربا") }
+        return words.drop(if (idx < 0) 0 else idx).joinToString(" ")
+    }
+
+    /** The supplication part of a (Russian) translation; other languages keep the whole verse. */
+    fun translation(text: String, sura: Int, aya: Int): String {
+        val key = "$sura:$aya"
+        if (key in whole) return text
+        val plain = RichText.plain(text)
+        val from = ruStart[key]?.let { plain.indexOf(it) } ?: generic.find(plain)?.range?.first ?: -1
+        if (from <= 0) return text
+        var cut = plain.substring(from).trim()
+        // drop an unmatched closing quote left from the narrative
+        while (cut.endsWith("»") && cut.count { it == '»' } > cut.count { it == '«' }) cut = cut.dropLast(1).trimEnd()
+        return cut
+    }
+}

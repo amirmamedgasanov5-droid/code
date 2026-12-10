@@ -33,6 +33,16 @@ import app.sakina.reader.AppContainer
 import app.sakina.reader.data.*
 import app.sakina.reader.ui.*
 
+private val quranDuaImages = listOf(
+    "Адам" to "adam", "Нух" to "nuh", "Ибрахим" to "ibrahim", "Лут" to "lut", "Сулейман" to "sulayman", "Закарийа" to "zakariya",
+    "Йунус" to "yunus", "Муса" to "musa", "Знания" to "knowledge", "От дьяволов" to "devils", "Прощение" to "forgive",
+    "Добро в обоих" to "both", "Последние аяты" to "baqara", "Наши сердца" to "hearts", "Не напрасно" to "creation",
+    "Мы уверовали" to "believe", "Сподвижники Исы" to "isa", "Последователи Мусы" to "musa_folk", "Приверженцы" to "prophets",
+    "пещере" to "cave",
+)
+
+private fun quranDuaImage(title: String): String = "qd_" + (quranDuaImages.firstOrNull { title.contains(it.first) }?.second ?: "default")
+
 @Composable
 private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String, text: String, translit: String, target: Int, links: LinkHandler, blocks: List<DuaBlock> = emptyList()) {
     val link = MaterialTheme.colorScheme.primary
@@ -49,8 +59,11 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
     }
     val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 2).sp, lineHeight = (c.prefs.arabicSize * 1.7f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface)
     val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp)
+    val isQuran = key.startsWith("d${Content.QURAN_CHAPTER}.")
+    var sheetFor by remember { mutableStateOf<DuaBlock.Verse?>(null) }
     SCard {
-        if (title.isNotBlank()) { Text(title, style = MaterialTheme.typography.labelLarge, color = link); Spacer(Modifier.height(8.dp)) }
+        if (isQuran) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { DrawableImage(quranDuaImage(title), Modifier.size(120.dp)) }
+        if (title.isNotBlank()) { Text(title, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelLarge, color = link, textAlign = if (isQuran) androidx.compose.ui.text.style.TextAlign.Center else null ?: androidx.compose.ui.text.style.TextAlign.Start); Spacer(Modifier.height(8.dp)) }
         parts.forEach { b ->
             when (b) {
                 is DuaBlock.Text -> when (b.kind) {
@@ -63,10 +76,28 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                 }
                 is DuaBlock.Verse -> {
                     if (b.first) Text("${Quran.sura(b.sura).transcription}, ${b.sura}:${b.aya}", style = MaterialTheme.typography.labelLarge, color = link)
-                    RtlText(RichText.parse(Quran.arabic(Script.Uthmani, b.sura, b.aya), link) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), style = arabicStyle)
+                    RtlText(RichText.parse(if (isQuran) DuaCut.arabic(b.sura, b.aya) else Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), style = arabicStyle)
                     Spacer(Modifier.height(4.dp))
-                    RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya), link), style = bodyStyle, onLink = links::open)
+                    RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya).let { if (isQuran && c.prefs.mainTranslation.lang == "ru") DuaCut.translation(it, b.sura, b.aya) else it }, link), style = bodyStyle, onLink = links::open)
                     Spacer(Modifier.height(10.dp))
+                    if (isQuran) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button({ links.open("skr-read://ayah?sura=${b.sura}&aya=${b.aya}") }) { Text("Перейти к аяту") }
+                            OutlinedButton({ sheetFor = b }) { Text("Слова и подробности") }
+                        }
+                        if (c.prefs.tafsirAvailable) {
+                            val tafsir = remember(b.sura, b.aya) { Quran.tafsir(b.sura, b.aya) }
+                            if (tafsir.isNotBlank()) {
+                                var expanded by remember { mutableStateOf(false) }
+                                Spacer(Modifier.height(10.dp))
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                                Spacer(Modifier.height(8.dp))
+                                Text("Подробности · тафсир", style = MaterialTheme.typography.labelMedium, color = link)
+                                Text(tafsir, maxLines = if (expanded) Int.MAX_VALUE else 5, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                TextButton({ expanded = !expanded }, contentPadding = PaddingValues(0.dp)) { Text(if (expanded) "Свернуть" else "Читать полностью") }
+                            }
+                        }
+                    }
                 }
                 DuaBlock.Divider -> HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outline)
             }
@@ -79,6 +110,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                 IconButton({ count = 0; c.prefs.setCounter(key, 0) }) { Icon(Icons.Rounded.Refresh, "Сбросить") }
             }
             Spacer(Modifier.weight(1f))
+            sheetFor?.let { v -> AyahSheet(c, v.sura, v.aya, { c.listen.play(v.sura, v.aya, v.aya) }) { sheetFor = null } }
             IconButton({
                 val s = parts.joinToString("\n\n") { b -> when (b) { is DuaBlock.Text -> if (b.kind == 'T') "" else RichText.plain(b.text); is DuaBlock.Verse -> RichText.plain(Quran.arabic(Script.Uthmani, b.sura, b.aya)) + "\n" + RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)); else -> "" } }.trim()
                 ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), "Поделиться"))
