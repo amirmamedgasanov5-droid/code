@@ -106,8 +106,9 @@ object Quran {
     fun wordTranslit(sura: Int, aya: Int): List<String> = Db.list("wbwtr_${sura}_$aya")
 
     /** Commentary for an ayah; ayahs explained together share the text of the first one in the group. */
+    @Volatile var tafsirLang: String = ""
     fun tafsir(sura: Int, aya: Int): String {
-        val l = Db.list("tafsir_$sura")
+        val l = Db.list("tafsir_${tafsirLang}$sura")
         var i = (aya - 1).coerceAtMost(l.size - 1)
         while (i >= 0 && l[i].isBlank()) i--
         return if (i >= 0) l[i] else ""
