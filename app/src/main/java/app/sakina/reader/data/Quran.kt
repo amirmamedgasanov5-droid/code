@@ -69,6 +69,18 @@ object Quran {
     fun words(sura: Int, aya: Int, tajweed: Boolean): List<String> =
         Db.list((if (tajweed) "S_WordsTjvd" else "S_Words") + "${sura}_$aya")
 
+    /** Word-by-word meaning and transliteration for one ayah. */
+    fun wordMeanings(sura: Int, aya: Int): List<String> = Db.list("wbw_${sura}_$aya")
+    fun wordTranslit(sura: Int, aya: Int): List<String> = Db.list("wbwtr_${sura}_$aya")
+
+    /** Commentary for an ayah; ayahs explained together share the text of the first one in the group. */
+    fun tafsir(sura: Int, aya: Int): String {
+        val l = Db.list("tafsir_$sura")
+        var i = (aya - 1).coerceAtMost(l.size - 1)
+        while (i >= 0 && l[i].isBlank()) i--
+        return if (i >= 0) l[i] else ""
+    }
+
     private fun parseRef(s: String): AyahRef? {
         val p = s.split(',')
         if (p.size != 2) return null

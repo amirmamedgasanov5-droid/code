@@ -110,6 +110,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
     val clip = LocalClipboardManager.current
     val link = MaterialTheme.colorScheme.primary
     var words by remember { mutableStateOf(false) }
+    var tafsir by remember { mutableStateOf(false) }
     val bookmarked = user.isBookmarked(sura, aya)
     val arabic = remember(sura, aya, prefs.script) { Quran.arabic(prefs.script, sura, aya) }
     val container = if (highlighted) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
@@ -124,6 +125,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
                 IconButton(onPlay) { Icon(Icons.Rounded.PlayArrow, "Слушать") }
                 IconButton({ user.toggleBookmark(sura, aya) }) { Icon(if (bookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, "Закладка", tint = if (bookmarked) link else MaterialTheme.colorScheme.onSurfaceVariant) }
                 IconButton({ words = !words }) { Icon(Icons.Rounded.ViewWeek, "По словам", tint = if (words) link else MaterialTheme.colorScheme.onSurfaceVariant) }
+                IconButton({ tafsir = true }) { Icon(Icons.Rounded.MenuBook, "Тафсир") }
                 IconButton({ clip.setText(AnnotatedString(shareText(prefs, sura, aya))) }) { Icon(Icons.Rounded.ContentCopy, "Копировать") }
                 IconButton({
                     val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText(prefs, sura, aya))
@@ -134,9 +136,15 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
             if (words) {
                 val ws = remember(sura, aya, prefs.script) { Quran.words(sura, aya, prefs.script == Script.Tajweed) }
                 androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ws.forEach { w ->
+                    val mean = remember(sura, aya) { Quran.wordMeanings(sura, aya) }
+                    val tr = remember(sura, aya) { Quran.wordTranslit(sura, aya) }
+                    ws.forEachIndexed { n, w ->
                         Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
-                            Text(RichText.parse(w, link, prefs.script == Script.Tajweed), Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize - 4).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
+                            Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(RichText.parse(w, link, prefs.script == Script.Tajweed), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize - 4).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
+                                tr.getOrNull(n)?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = link) }
+                                mean.getOrNull(n)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                            }
                         }
                     }
                 }
@@ -144,6 +152,14 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
                 RtlText(
                     RichText.parse(arabic, link, prefs.script == Script.Tajweed),
                     style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = prefs.arabicSize.sp, lineHeight = (prefs.arabicSize * 1.9f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface),
+                )
+            }
+            if (tafsir) {
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { tafsir = false },
+                    confirmButton = { androidx.compose.material3.TextButton({ tafsir = false }) { Text("Закрыть") } },
+                    title = { Text("Тафсир ${Quran.sura(sura).transcription}, $sura:$aya") },
+                    text = { Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) { Text(Quran.tafsir(sura, aya).ifBlank { "Для этого аята тафсир недоступен." }, style = MaterialTheme.typography.bodyLarge) } },
                 )
             }
             if (prefs.showTranslation) {
