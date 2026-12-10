@@ -12,8 +12,8 @@ android {
         applicationId = "app.sakina.reader"
         minSdk = 26
         targetSdk = 34
-        versionCode = 39
-        versionName = "2.22.3"
+        versionCode = 40
+        versionName = "2.23.0"
     }
 
     signingConfigs {

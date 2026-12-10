@@ -109,7 +109,8 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                                 IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.StarBorder, "Закладки") }
                                 IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Settings, "Настройки") }
                             },
-                            colors = TopAppBarDefaults.topAppBarColors(containerColor = bar, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
+                            modifier = Modifier.background(brandBrush()),
+                            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
                         )
                     },
                     bottomBar = {
@@ -117,7 +118,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                             MiniPlayer(c, nav)
                             if (!wide) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                                 tabTitles.forEachIndexed { i, t ->
-                                    NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) })
+                                    NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) }, colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer, selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary))
                                 }
                             }
                         }

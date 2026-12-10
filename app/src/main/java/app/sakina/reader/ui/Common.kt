@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -35,9 +36,14 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Назад") }
         },
         actions = actions,
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = barColor(), titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
+        modifier = Modifier.background(brandBrush()),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
     )
 }
+
+@Composable
+fun brandBrush(): androidx.compose.ui.graphics.Brush =
+    androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(barColor(), androidx.compose.ui.graphics.lerp(barColor(), Color.Black, 0.28f)))
 
 @Composable
 fun SCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
@@ -61,7 +67,10 @@ fun NumberBadge(n: Int, modifier: Modifier = Modifier) {
 
 @Composable
 fun SectionLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 4.dp))
+    Row(Modifier.padding(top = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(4.dp).height(16.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+        Text(text, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp))
+    }
 }
 
 /** Rich text with tappable links (footnotes, ayah references). */
@@ -78,7 +87,11 @@ fun RichLinkText(text: AnnotatedString, modifier: Modifier = Modifier, style: Te
 @Composable
 fun Empty(text: String) {
     Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-        Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.outline, modifier = Modifier.size(48.dp))
+            Spacer(Modifier.height(12.dp))
+            Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        }
     }
 }
 
