@@ -39,7 +39,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
     fun reschedule() = Reminders.scheduleAll(ctx, p)
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Настройки", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Card {
+            SCard {
                 SectionLabel("Оформление")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { ThemeMode.entries.forEach { Pill(it.title, p.themeMode == it) { p.setThemeMode(it) } } }
                 Spacer(Modifier.height(12.dp))
@@ -55,7 +55,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                     }
                 }
             }
-            Card {
+            SCard {
                 SectionLabel("Чтение")
                 Text("Арабский текст", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Script.entries.forEach { Pill(it.title, p.script == it) { p.setScript(it) } } }
@@ -69,7 +69,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Slider(p.textSize.toFloat(), { p.setTextSize(it.toInt()) }, valueRange = 12f..28f)
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Не гасить экран", Modifier.weight(1f)); Switch(p.keepScreenOn, p::setKeepScreenOn) }
             }
-            Card {
+            SCard {
                 SectionLabel("Аудио")
                 Row(Modifier.fillMaxWidth().clickable { reciters = true }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -82,7 +82,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0.75f, 1f, 1.25f, 1.5f).forEach { v -> Pill("${v}×", speed == v) { speed = v; c.recitation.setSpeed(v) } } }
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Прокручивать за чтецом", Modifier.weight(1f)); Switch(p.followAudio, p::setFollowAudio) }
             }
-            Card {
+            SCard {
                 SectionLabel("Напоминания")
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Время для чтения", Modifier.weight(1f)); Switch(p.remindReading, { p.setRemindReading(it); reschedule() }) }
                 if (p.remindReading) {
@@ -92,7 +92,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Утренние азкары (6:00)", Modifier.weight(1f)); Switch(p.remindMorning, { p.setRemindMorning(it); reschedule() }) }
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Вечерние азкары (17:00)", Modifier.weight(1f)); Switch(p.remindEvening, { p.setRemindEvening(it); reschedule() }) }
             }
-            Card {
+            SCard {
                 SectionLabel("Мои данные")
                 OutlinedButton({ nav.navigate("tasks") }, Modifier.fillMaxWidth()) { Text("Мои напоминания") }
                 Spacer(Modifier.height(8.dp))
@@ -109,7 +109,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton({ restore.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) { Text("Восстановить из файла") }
             }
-            Card {
+            SCard {
                 SectionLabel("О приложении")
                 Text("Сакина 2.0 — чтение Корана, азкары, имена Аллаха, хадисы и книги. Аудио потоком с everyayah.com; тексты хранятся в приложении.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

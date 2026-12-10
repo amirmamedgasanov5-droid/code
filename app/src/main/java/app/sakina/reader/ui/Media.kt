@@ -57,3 +57,35 @@ object NameAudio {
 
     fun stop() { player?.release(); player = null }
 }
+
+/** Recorded pronunciation of single words (streamed from the Quran.com audio CDN). */
+object WordAudio {
+    private var player: MediaPlayer? = null
+    private var queue: List<String> = emptyList()
+
+    private fun url(sura: Int, aya: Int, pos: Int) = "https://audio.qurancdn.com/wbw/%03d_%03d_%03d.mp3".format(sura, aya, pos)
+
+    private fun start(urls: List<String>) {
+        stop()
+        queue = urls
+        next()
+    }
+
+    private fun next() {
+        val u = queue.firstOrNull() ?: return
+        queue = queue.drop(1)
+        val p = MediaPlayer()
+        player = p
+        try {
+            p.setDataSource(u)
+            p.setOnPreparedListener { it.start() }
+            p.setOnCompletionListener { it.release(); if (player === it) { player = null; next() } }
+            p.setOnErrorListener { m, _, _ -> m.release(); if (player === m) player = null; true }
+            p.prepareAsync()
+        } catch (_: Exception) { p.release(); player = null }
+    }
+
+    fun play(sura: Int, aya: Int, pos: Int) = start(listOf(url(sura, aya, pos)))
+    fun playAll(sura: Int, aya: Int, count: Int) = start((1..count).map { url(sura, aya, it) })
+    fun stop() { queue = emptyList(); player?.release(); player = null }
+}

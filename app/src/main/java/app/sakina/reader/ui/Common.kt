@@ -35,7 +35,7 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Назад") }
         },
         actions = actions,
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = barColor(), titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
     )
 }
 

@@ -43,13 +43,13 @@ private fun scheme(seed: Color, dark: Boolean) =
         primaryContainer = lerp(seed, Color.White, 0.82f),
         onPrimaryContainer = lerp(seed, Color.Black, 0.55f),
         secondary = lerp(seed, Color.Black, 0.25f),
-        background = Color(0xFFF6F8F5),
+        background = Color(0xFFF7F9F7),
         onBackground = Color(0xFF16201A),
         surface = Color.White,
         onSurface = Color(0xFF16201A),
         surfaceVariant = Color(0xFFE8EEE9),
         onSurfaceVariant = Color(0xFF58665D),
-        outline = Color(0xFFD3DCD5),
+        outline = Color(0xFFE3E9E4),
     )
 
 private val type = Typography().run {
@@ -80,3 +80,7 @@ fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Un
         content = content,
     )
 }
+
+/** Solid brand colour of top bars and the side rail, readable in light and dark themes. */
+@Composable
+fun barColor(): Color = if (MaterialTheme.colorScheme.background.red < 0.3f) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.primary

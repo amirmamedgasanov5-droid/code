@@ -8,6 +8,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.verticalScroll
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -35,26 +38,28 @@ import app.sakina.reader.ui.*
 import java.util.Calendar
 
 private val tabTitles = listOf("Сегодня", "Коран", "Азкары", "Имена", "Хадис")
+private val tabIcons = listOf(Icons.Rounded.BarChart, Icons.Rounded.MenuBook, Icons.Rounded.WbSunny, Icons.Rounded.Star, Icons.Rounded.Book)
 
-@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(c: AppContainer, nav: NavController) {
-    val pager = rememberPagerState(initialPage = 0) { tabTitles.size }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    fun tab(i: Int) = scope.launch { drawer.close(); pager.animateScrollToPage(i) }
+    fun pick(i: Int) = scope.launch { drawer.close(); tab = i }
     fun go(route: String) = scope.launch { drawer.close(); nav.navigate(route) }
+    val bar = barColor()
     ModalNavigationDrawer(
         drawerState = drawer,
         drawerContent = {
             ModalDrawerSheet {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 12.dp)) {
                     Text("Сакина", Modifier.padding(horizontal = 28.dp, vertical = 14.dp), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                    DrawerRow("Главная", Icons.Rounded.Home) { tab(0) }
-                    DrawerRow("Коран", Icons.Rounded.MenuBook) { tab(1) }
-                    DrawerRow("Имена Аллаха", Icons.Rounded.Star) { tab(3) }
-                    DrawerRow("Крепость Мусульманина", Icons.Rounded.WbSunny) { tab(2) }
-                    DrawerRow("40 хадисов", Icons.Rounded.Book) { tab(4) }
+                    DrawerRow("Главная", Icons.Rounded.Home) { pick(0) }
+                    DrawerRow("Коран", Icons.Rounded.MenuBook) { pick(1) }
+                    DrawerRow("Имена Аллаха", Icons.Rounded.Star) { pick(3) }
+                    DrawerRow("Крепость Мусульманина", Icons.Rounded.WbSunny) { pick(2) }
+                    DrawerRow("40 хадисов", Icons.Rounded.Book) { pick(4) }
                     DrawerRow("Закладки", Icons.Rounded.BookmarkBorder) { go("bookmarks") }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     DrawerRow("Красивое чтение", Icons.Rounded.GraphicEq) { go("selections") }
@@ -65,46 +70,63 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     DrawerRow("Мои напоминания", Icons.Rounded.Alarm) { go("tasks") }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     DrawerRow("Настройки", Icons.Rounded.Settings) { go("settings") }
-                    DrawerRow("О программе", Icons.Rounded.Info) { go("settings") }
                 }
             }
         },
     ) {
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            topBar = {
-                Column {
-                    TopAppBar(
-                        title = { Text("Сакина", fontWeight = FontWeight.Bold) },
-                        navigationIcon = { IconButton({ scope.launch { drawer.open() } }) { Icon(Icons.Rounded.Menu, "Меню") } },
-                        actions = {
-                            IconButton({ nav.navigate("search") }) { Icon(Icons.Rounded.Search, "Поиск") }
-                            IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.StarBorder, "Закладки") }
-                            IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Settings, "Настройки") }
-                        },
-                        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface, titleContentColor = MaterialTheme.colorScheme.onSurface, navigationIconContentColor = MaterialTheme.colorScheme.onSurface, actionIconContentColor = MaterialTheme.colorScheme.onSurface),
-                    )
-                    TabRow(
-                        selectedTabIndex = pager.currentPage,
-                        containerColor = MaterialTheme.colorScheme.surface, contentColor = MaterialTheme.colorScheme.primary,
-                    ) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val wide = maxWidth >= 600.dp
+            Row(Modifier.fillMaxSize()) {
+                if (wide) {
+                    NavigationRail(containerColor = bar, contentColor = Color.White, header = {
+                        Spacer(Modifier.height(12.dp))
+                        Icon(Icons.Rounded.AutoStories, null, tint = Color.White, modifier = Modifier.size(32.dp))
+                        Spacer(Modifier.height(12.dp))
+                    }) {
                         tabTitles.forEachIndexed { i, t ->
-                            Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelLarge) })
+                            NavigationRailItem(
+                                selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) },
+                                label = { Text(t, style = MaterialTheme.typography.labelSmall) }, alwaysShowLabel = true,
+                                colors = NavigationRailItemDefaults.colors(selectedIconColor = Color.White, selectedTextColor = Color.White, unselectedIconColor = Color.White.copy(alpha = 0.75f), unselectedTextColor = Color.White.copy(alpha = 0.75f), indicatorColor = Color.White.copy(alpha = 0.22f)),
+                            )
                         }
                     }
                 }
-            },
-            bottomBar = { MiniPlayer(c, nav) },
-        ) { pad ->
-            HorizontalPager(pager, Modifier.padding(pad).fillMaxSize(), beyondBoundsPageCount = 1) { page ->
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                    Box(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
-                        when (page) {
-                            0 -> TodayTab(c, nav)
-                            1 -> QuranTab(c, nav)
-                            2 -> AzkarTab(c, nav)
-                            3 -> NamesList(nav)
-                            else -> HadithList(nav)
+                Scaffold(
+                    modifier = Modifier.weight(1f),
+                    containerColor = MaterialTheme.colorScheme.background,
+                    topBar = {
+                        TopAppBar(
+                            title = { Text(if (tab == 0) "Статистика" else tabTitles[tab], fontWeight = FontWeight.Bold) },
+                            navigationIcon = { IconButton({ scope.launch { drawer.open() } }) { Icon(Icons.Rounded.Menu, "Меню") } },
+                            actions = {
+                                IconButton({ nav.navigate("search") }) { Icon(Icons.Rounded.Search, "Поиск") }
+                                IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.StarBorder, "Закладки") }
+                                IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Settings, "Настройки") }
+                            },
+                            colors = TopAppBarDefaults.topAppBarColors(containerColor = bar, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
+                        )
+                    },
+                    bottomBar = {
+                        Column {
+                            MiniPlayer(c, nav)
+                            if (!wide) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                                tabTitles.forEachIndexed { i, t ->
+                                    NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) })
+                                }
+                            }
+                        }
+                    },
+                ) { pad ->
+                    Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                        Box(Modifier.widthIn(max = 820.dp).fillMaxSize()) {
+                            when (tab) {
+                                0 -> TodayTab(c, nav)
+                                1 -> QuranTab(c, nav)
+                                2 -> AzkarTab(c, nav)
+                                3 -> NamesList(nav)
+                                else -> HadithList(nav)
+                            }
                         }
                     }
                 }
@@ -126,28 +148,52 @@ private fun DrawerRow(title: String, icon: ImageVector, onClick: () -> Unit) {
 // ---------------------------------------------------------------------------------------------
 
 @Composable
+private fun SectionTitle(text: String, action: String? = null, onAction: () -> Unit = {}) {
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (action != null) Text(action, Modifier.clickable(onClick = onAction), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+@Composable
 private fun TodayTab(c: AppContainer, nav: NavController) {
     val prefs = c.prefs
     val ctx = LocalContext.current
     val day = remember { Calendar.getInstance().get(Calendar.DAY_OF_YEAR) + Calendar.getInstance().get(Calendar.YEAR) * 400 }
-    val verse = remember { Quran.byGlobalIndex(day * 37) }
+    var shift by rememberSaveable { mutableIntStateOf(0) }
+    val verse = remember(shift) { Quran.byGlobalIndex((day + shift) * 37 % 6236) }
     val link = MaterialTheme.colorScheme.primary
-    val minutes = (prefs.secondsOn(0) / 60).toInt()
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
+    val seconds = prefs.secondsOn(0)
+    val minutes = (seconds / 60).toInt()
+    val streak = prefs.streak()
+    val goalMet = seconds >= prefs.goalMinutes * 60L
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
+        item { SectionTitle("Ежедневное чтение") }
         item {
-            Card {
-                Text("Чтение сегодня", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text("$minutes", fontSize = 52.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                    Text(" мин из ${prefs.goalMinutes}", Modifier.padding(bottom = 10.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Прочитано сегодня", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text("$minutes мин", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                            Text("  / ${prefs.goalMinutes} мин", Modifier.padding(bottom = 3.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        Text("Текущая серия", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("$streak ${days(streak)}", style = MaterialTheme.typography.titleLarge)
+                    }
+                    Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) {
+                        if (goalMet) {
+                            Box(Modifier.fillMaxSize().clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+                                Icon(Icons.Rounded.Check, "Цель выполнена", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(44.dp))
+                            }
+                        } else {
+                            CircularProgressIndicator(progress = { (seconds / (prefs.goalMinutes * 60f)).coerceIn(0f, 1f) }, Modifier.fillMaxSize(), strokeWidth = 8.dp, trackColor = MaterialTheme.colorScheme.primaryContainer, strokeCap = androidx.compose.ui.graphics.StrokeCap.Round)
+                            Text("${minutes}/${prefs.goalMinutes}", style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
                 }
-                LinearProgressIndicator(
-                    progress = { (prefs.secondsOn(0) / (prefs.goalMinutes * 60f)).coerceIn(0f, 1f) },
-                    Modifier.fillMaxWidth().height(8.dp), trackColor = MaterialTheme.colorScheme.surfaceVariant, strokeCap = androidx.compose.ui.graphics.StrokeCap.Round,
-                )
-                Spacer(Modifier.height(10.dp))
-                val s = prefs.streak()
-                Text("Серия: $s ${days(s)}", fontWeight = FontWeight.SemiBold)
+                HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outline)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Цель на день", Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     IconButton({ prefs.setGoal(prefs.goalMinutes - 1) }) { Icon(Icons.Rounded.Remove, "Меньше") }
@@ -156,10 +202,58 @@ private fun TodayTab(c: AppContainer, nav: NavController) {
                 }
             }
         }
+        item { WeekCard(prefs) }
         item {
-            Card {
-                Text("Эта неделя", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
-                WeekChart(prefs)
+            val steps = listOf(3, 7, 14, 30, 60, 100, 365)
+            val next = steps.firstOrNull { it > streak } ?: (streak + 1)
+            SCard {
+                Row {
+                    Column(Modifier.weight(1f)) { Text("${streak}д", fontWeight = FontWeight.Bold); Text("Текущая серия", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    Column(horizontalAlignment = Alignment.End) { Text("${next}д", fontWeight = FontWeight.Bold); Text("Следующая веха", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                }
+                Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(progress = { (streak / next.toFloat()).coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), trackColor = MaterialTheme.colorScheme.primaryContainer, strokeCap = androidx.compose.ui.graphics.StrokeCap.Round)
+            }
+        }
+        item { SectionTitle("Награды") }
+        item {
+            val total = remember(seconds) { prefs.totalSeconds() }
+            val badges = listOf(
+                Triple("Первый шаг", Icons.Rounded.Flag, total > 0),
+                Triple("3 дня подряд", Icons.Rounded.LocalFireDepartment, streak >= 3),
+                Triple("Неделя чтения", Icons.Rounded.EmojiEvents, streak >= 7),
+                Triple("Час с Кораном", Icons.Rounded.Timer, total >= 3600),
+            )
+            SCard {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    badges.forEach { (name, icon, on) ->
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(Modifier.size(52.dp).clip(CircleShape).background(if (on) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
+                                Icon(if (on) icon else Icons.Rounded.Lock, name, tint = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            Text(name, style = MaterialTheme.typography.labelSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
+        item { SectionTitle("Аят дня") }
+        item {
+            SCard {
+                RtlText(RichText.parse(Quran.arabic(Script.Tajweed, verse.sura, verse.aya), link), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
+                Spacer(Modifier.height(8.dp))
+                Text(RichText.plain(Quran.translated(Translation.Kuliev, verse.sura, verse.aya)))
+                Spacer(Modifier.height(6.dp))
+                Text("${Quran.sura(verse.sura).transcription} ${verse.sura}:${verse.aya}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    IconButton({
+                        val t = RichText.plain(Quran.arabic(Script.Uthmani, verse.sura, verse.aya)) + "\n\n" + RichText.plain(Quran.translated(Translation.Kuliev, verse.sura, verse.aya)) + "\n— ${verse.sura}:${verse.aya}"
+                        ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, t), "Поделиться"))
+                    }) { Icon(Icons.Rounded.Share, "Поделиться") }
+                    IconButton({ nav.navigate("reader/${verse.sura}/${verse.aya}") }) { Icon(Icons.Rounded.OpenInNew, "Открыть") }
+                    IconButton({ shift += 1 }) { Icon(Icons.Rounded.Refresh, "Другой аят") }
+                }
             }
         }
         item {
@@ -167,15 +261,6 @@ private fun TodayTab(c: AppContainer, nav: NavController) {
                 Text("Продолжить чтение", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
                 Text("${Quran.sura(prefs.lastSura).transcription}, аят ${prefs.lastAya}", style = MaterialTheme.typography.titleLarge)
                 Text(Quran.sura(prefs.lastSura).meaning, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        item {
-            SCard(onClick = { nav.navigate("reader/${verse.sura}/${verse.aya}") }) {
-                Text("Аят дня · ${verse.sura}:${verse.aya}", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
-                Spacer(Modifier.height(8.dp))
-                RtlText(RichText.parse(Quran.arabic(Script.Tajweed, verse.sura, verse.aya), link), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
-                Spacer(Modifier.height(8.dp))
-                Text(RichText.plain(Quran.translated(Translation.Kuliev, verse.sura, verse.aya)))
             }
         }
         item {
@@ -198,30 +283,33 @@ private fun days(n: Int): String {
 }
 
 @Composable
-private fun WeekChart(prefs: Prefs) {
+private fun WeekCard(prefs: Prefs) {
     val goal = (prefs.goalMinutes * 60).coerceAtLeast(60)
     val labels = remember {
-        val all = listOf("Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб")
+        val all = listOf("В", "П", "В", "С", "Ч", "П", "С")
         val c = Calendar.getInstance(); c.add(Calendar.DAY_OF_YEAR, -6)
         List(7) { val l = all[c.get(Calendar.DAY_OF_WEEK) - 1]; c.add(Calendar.DAY_OF_YEAR, 1); l }
     }
     val primary = MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.surfaceVariant
-    Column {
-        Canvas(Modifier.fillMaxWidth().height(100.dp)) {
+    SCard {
+        Text("Эта неделя", Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(8.dp))
+        Canvas(Modifier.fillMaxWidth().height(96.dp)) {
             val slot = size.width / 7
-            val bar = 16.dp.toPx()
+            val bar = 18.dp.toPx()
             for (i in 0 until 7) {
                 val x = slot * i + (slot - bar) / 2
                 drawRoundRect(track, Offset(x, 0f), Size(bar, size.height), CornerRadius(bar / 2))
                 val frac = (prefs.secondsOn(6 - i).toFloat() / goal).coerceIn(0f, 1f)
                 if (frac > 0f) {
                     val h = maxOf(bar, size.height * frac)
-                    drawRoundRect(if (i == 6) primary else primary.copy(alpha = 0.5f), Offset(x, size.height - h), Size(bar, h), CornerRadius(bar / 2))
+                    drawRoundRect(if (i == 6) primary else primary.copy(alpha = 0.55f), Offset(x, size.height - h), Size(bar, h), CornerRadius(bar / 2))
                 }
             }
         }
-        Row(Modifier.fillMaxWidth()) { labels.forEach { Text(it, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center) } }
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp)) { labels.forEach { Text(it, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center) } }
+        Row(Modifier.fillMaxWidth()) { (0 until 7).forEach { i -> Text("${prefs.secondsOn(6 - i) / 60} м", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center) } }
     }
 }
 

@@ -31,7 +31,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
     val ctx = LocalContext.current
     var showTranslit by remember { mutableStateOf(false) }
     val done = target > 0 && count >= target
-    Card {
+    SCard {
         if (title.isNotBlank()) Text(title, style = MaterialTheme.typography.labelLarge, color = link)
         Spacer(Modifier.height(8.dp))
         RtlText(RichText.parse(arabic, link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 2).sp, lineHeight = (c.prefs.arabicSize * 1.8f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))

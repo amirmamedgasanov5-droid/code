@@ -124,7 +124,7 @@ fun QuizScreen(nav: NavController) {
         Column(Modifier.padding(pad).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             when {
                 !started -> {
-                    Card {
+                    SCard {
                         Text("Выберите правильный перевод имени Аллаха.", style = MaterialTheme.typography.bodyLarge)
                         Spacer(Modifier.height(12.dp))
                         Text("Вопросов: $total", fontWeight = FontWeight.SemiBold)
@@ -133,7 +133,7 @@ fun QuizScreen(nav: NavController) {
                     }
                 }
                 round >= order.size -> {
-                    Card {
+                    SCard {
                         Text("Готово!", style = MaterialTheme.typography.headlineSmall)
                         Text("Верно: $score из ${order.size}", style = MaterialTheme.typography.titleLarge, color = link)
                         Spacer(Modifier.height(12.dp))
@@ -143,7 +143,7 @@ fun QuizScreen(nav: NavController) {
                 else -> {
                     val q = order[round]
                     Text("Вопрос ${round + 1} из ${order.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Card {
+                    SCard {
                         Text(q.arabic, Modifier.fillMaxWidth(), fontFamily = ArabicFont, fontSize = 52.sp, color = link, textAlign = TextAlign.Center)
                         Text(RichText.parse(q.translit, link), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                     }
@@ -211,7 +211,7 @@ fun HadithScreen(nav: NavController, index: Int) {
             }
             if (!memorize || fragments.isEmpty()) {
                 item {
-                    Card {
+                    SCard {
                         RtlText(RichText.parse(h.arabic, link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
                         Spacer(Modifier.height(10.dp))
                         Text(RichText.parse(h.text, link), style = MaterialTheme.typography.bodyLarge)
@@ -236,7 +236,7 @@ fun SayingsScreen(nav: NavController) {
     val link = MaterialTheme.colorScheme.primary
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Слова учёных", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(Content.scholarSayings) { s -> Card { Text(RichText.parse(s, link), style = MaterialTheme.typography.bodyLarge) } }
+            items(Content.scholarSayings) { s -> SCard { Text(RichText.parse(s, link), style = MaterialTheme.typography.bodyLarge) } }
         }
     }
 }
@@ -248,7 +248,7 @@ fun RamadanScreen(nav: NavController) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Хадисы о Рамадане", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(items.size / 2) { i ->
-                Card {
+                SCard {
                     RtlText(RichText.parse(items.getOrElse(i * 2 + 1) { "" }.trim('"'), link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 22.sp, lineHeight = 40.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
                     Spacer(Modifier.height(8.dp))
                     Text(RichText.parse(items.getOrElse(i * 2) { "" }.trim('"'), link))

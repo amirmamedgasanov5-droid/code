@@ -52,7 +52,7 @@ fun TasksScreen(c: AppContainer, nav: NavController) {
         if (c.tasks.list.isEmpty()) Box(Modifier.padding(pad)) { Empty("Напоминаний пока нет. Нажмите «+», чтобы добавить.") }
         else LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(c.tasks.list.toList(), key = { it.id }) { t ->
-                Card {
+                SCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(t.done, { c.tasks.toggle(t) })
                         Column(Modifier.weight(1f)) {

@@ -91,7 +91,7 @@ fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) 
 
 @Composable
 private fun SuraHeader(info: SuraInfo) {
-    Card {
+    SCard {
         Text(info.arabic, fontFamily = ArabicFont, fontSize = 34.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         Text(info.meaning, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
         Text(
@@ -136,12 +136,13 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
             }
             Spacer(Modifier.height(10.dp))
             if (words) {
+                TextButton({ WordAudio.playAll(sura, aya, Quran.words(sura, aya, false).size) }) { Icon(Icons.Rounded.VolumeUp, null); Spacer(Modifier.width(6.dp)); Text("Прослушать по словам") }
                 val ws = remember(sura, aya, prefs.script) { Quran.words(sura, aya, prefs.script == Script.Tajweed) }
                 androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val mean = remember(sura, aya) { Quran.wordMeanings(sura, aya) }
                     val tr = remember(sura, aya) { Quran.wordTranslit(sura, aya) }
                     ws.forEachIndexed { n, w ->
-                        Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Surface(onClick = { WordAudio.play(sura, aya, n + 1) }, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
                             Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(RichText.parse(w, link, prefs.script == Script.Tajweed), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize - 4).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
                                 tr.getOrNull(n)?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = link) }
@@ -169,6 +170,18 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
                     Spacer(Modifier.height(12.dp))
                     if (prefs.translations.size > 1) Text(t.title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     RichLinkText(RichText.parse(Quran.translated(t, sura, aya), link), style = MaterialTheme.typography.bodyLarge.copy(fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.6f).sp), onLink = links::open)
+                }
+            }
+            if (prefs.showTafsir) {
+                val text = remember(sura, aya) { Quran.tafsir(sura, aya) }
+                if (text.isNotBlank()) {
+                    var expanded by remember { mutableStateOf(false) }
+                    Spacer(Modifier.height(12.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                    Spacer(Modifier.height(8.dp))
+                    Text("Тафсир ас-Саади", style = MaterialTheme.typography.labelMedium, color = link)
+                    Text(text, maxLines = if (expanded) Int.MAX_VALUE else 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 1).sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TextButton({ expanded = !expanded }) { Text(if (expanded) "Свернуть" else "Читать полностью") }
                 }
             }
         }
@@ -238,6 +251,9 @@ fun DisplaySheet(prefs: Prefs, onDismiss: () -> Unit) {
             @OptIn(ExperimentalLayoutApi::class)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Translation.entries.forEach { t -> FilterChip(t in prefs.translations, { prefs.toggleTranslation(t) }, { Text(t.title) }) }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Показывать тафсир под аятом", Modifier.weight(1f)); Switch(prefs.showTafsir, prefs::setShowTafsir)
             }
             SectionLabel("Размер арабского: ${prefs.arabicSize}")
             Slider(prefs.arabicSize.toFloat(), { prefs.setArabicSize(it.toInt()) }, valueRange = 20f..52f)

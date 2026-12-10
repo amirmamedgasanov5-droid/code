@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 enum class ThemeMode(val title: String) { System("Как в системе"), Light("Светлая"), Dark("Тёмная") }
 
 enum class Palette(val title: String, val seed: Long) {
-    Green("Хвоя", 0xFF2E7D4F),
+    Green("Хвоя", 0xFF4F9A5A),
     Ocean("Океан", 0xFF1E6A8C),
     Plum("Слива", 0xFF7A3E7E),
     Sand("Песок", 0xFFA66A2C),
@@ -95,6 +95,13 @@ class Prefs(context: Context) {
     fun setReadingHour(v: Int) { readingHour = v.coerceIn(0, 23); sp.edit().putInt("readingHour", readingHour).apply() }
 
     // ---- time spent reading, seconds per day ----
+
+    fun totalSeconds(): Long = (0 until 400).sumOf { secondsOn(it) }
+
+    @set:JvmName("_showTafsir")
+    var showTafsir by mutableStateOf(sp.getBoolean("showTafsir", true))
+        private set
+    fun setShowTafsir(v: Boolean) { showTafsir = v; sp.edit().putBoolean("showTafsir", v).apply() }
 
     private fun dayKey(daysAgo: Int): String {
         val c = java.util.Calendar.getInstance()
