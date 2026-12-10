@@ -168,24 +168,15 @@ class Recitation(private val context: Context) {
         MediaItem.Builder().setMediaId(id).setUri(Uri.parse(url))
             .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist("Сакина").build()).build()
 
-    /** Recitation per ayah, then the recorded translation of the sura, then the recorded tafsir covering the passage. */
-    fun playMixed(reciter: String, sura: Int, from: Int, arabic: Boolean, translation: Boolean, tafsir: Boolean) {
+    /** Plays the recorded narrator voice for the chosen parts ('T' translation, 'F' tafsir) in the given order. */
+    fun playMixed(reciter: String, sura: Int, from: Int, parts: List<Char>) {
         ensure {
             val items = ArrayList<MediaItem>()
             val name = Quran.sura(sura).transcription
-            val count = Quran.sura(sura).ayahCount
-            val trItem = voiceItem("$sura:1", VoiceAudio.translationUrl(sura), "$name — перевод")
-            val segs = if (tafsir) VoiceAudio.tafsir(context, sura).filter { it.to >= from } else emptyList()
-            if (segs.isEmpty()) {
-                if (arabic) for (a in from..count) items.add(item(reciter, sura, a))
-                if (translation) items.add(trItem)
-            } else {
-                // the recorded tafsir covers groups of ayahs: recite a group, then play its tafsir
-                if (translation) items.add(trItem)
-                segs.forEach { seg ->
-                    val f = maxOf(seg.from, from)
-                    if (arabic) for (a in f..minOf(seg.to, count)) items.add(item(reciter, sura, a))
-                    items.add(voiceItem("$sura:$f", seg.url, "$name — тафсир ас-Саади"))
+            parts.forEach { k ->
+                if (k == 'T') items.add(voiceItem("$sura:1", VoiceAudio.translationUrl(sura), "$name — перевод"))
+                if (k == 'F') VoiceAudio.tafsir(context, sura).filter { it.to >= from }.forEach {
+                    items.add(voiceItem("$sura:${maxOf(it.from, from)}", it.url, "$name — тафсир ас-Саади"))
                 }
             }
             if (items.isEmpty()) return@ensure

@@ -40,9 +40,10 @@ class Listen(private val ctx: Context, private val rec: Recitation, private val 
     private val russian get() = prefs.language == "" || prefs.language == "ru"
 
     fun play(sura: Int, from: Int, to: Int = Quran.sura(sura).ayahCount) {
-        if (prefs.recordedVoice && russian && needsSequencer) {
+        // The recorded narrator files cannot be cut per ayah, so they are used only when Arabic is not mixed in.
+        if (prefs.recordedVoice && russian && needsSequencer && !prefs.listenArabic) {
             stop()
-            rec.playMixed(prefs.reciter, sura, from, prefs.listenArabic, prefs.listenTranslation, prefs.listenTafsir)
+            rec.playMixed(prefs.reciter, sura, from, prefs.listenParts().filter { it != 'A' })
             return
         }
         if (!needsSequencer) { stop(); rec.play(prefs.reciter, sura, from, to); return }
@@ -62,18 +63,21 @@ class Listen(private val ctx: Context, private val rec: Recitation, private val 
         if (!active) return
         if (!paused) {
             paused = true
-            if (part == 0 && prefs.listenArabic) rec.toggle() else { gen++; tts?.stop() }
+            if (parts.getOrNull(part) == 'A') rec.toggle() else { gen++; tts?.stop() }
         } else {
             paused = false
-            if (part == 0 && prefs.listenArabic) rec.toggle() else run(++gen, part)
+            if (parts.getOrNull(part) == 'A') rec.toggle() else run(++gen, part)
         }
     }
 
     fun next() { if (active && aya < last) { gen++; tts?.stop(); rec.stop(); active = true; aya++; paused = false; startAya() } }
     fun previous() { if (active && aya > 1) { gen++; tts?.stop(); rec.stop(); active = true; aya--; paused = false; startAya() } }
 
+    private var parts: List<Char> = emptyList()
+
     private fun startAya() {
         rec.mark(AyahRef(sura, aya))
+        parts = prefs.listenParts()
         run(++gen, 0)
     }
 
@@ -81,18 +85,19 @@ class Listen(private val ctx: Context, private val rec: Recitation, private val 
         if (g != gen || !active) return
         part = p
         rec.mark(AyahRef(sura, aya))
-        when (p) {
-            0 -> if (prefs.listenArabic) {
-                rec.onEnded = { main.post { rec.onEnded = null; run(g, 1) } }
+        val kind = parts.getOrNull(p)
+        when (kind) {
+            'A' -> {
+                rec.onEnded = { main.post { rec.onEnded = null; run(g, p + 1) } }
                 rec.play(prefs.reciter, sura, aya, aya)
-            } else run(g, 1)
-            1 -> if (prefs.listenTranslation) {
+            }
+            'T' -> {
                 val t = prefs.mainTranslation
-                speak(g, RichText.plain(Quran.translated(t, sura, aya)), t.lang) { run(g, 2) }
-            } else run(g, 2)
-            2 -> {
-                val text = if (prefs.listenTafsir && prefs.tafsirAvailable) Quran.tafsirOwn(sura, aya) else ""
-                if (text.isNotBlank()) speak(g, text, if (prefs.language == "az") "az" else "ru") { run(g, 3) } else run(g, 3)
+                speak(g, RichText.plain(Quran.translated(t, sura, aya)), t.lang) { run(g, p + 1) }
+            }
+            'F' -> {
+                val text = Quran.tafsirOwn(sura, aya)
+                if (text.isNotBlank()) speak(g, text, if (prefs.language == "az") "az" else "ru") { run(g, p + 1) } else run(g, p + 1)
             }
             else -> {
                 if (aya >= last) { stop(); return }

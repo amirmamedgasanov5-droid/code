@@ -124,15 +124,21 @@ class Prefs(context: Context) {
     fun setShowTafsir(v: Boolean) { showTafsir = v; sp.edit().putBoolean("showTafsir", v).apply() }
 
     // ---- listening mode: what to read aloud ----
+    /** Letters A (Arabic), T (translation), F (tafsir) in the order the user switched them on. */
+    @set:JvmName("_listenOrder")
+    var listenOrder by mutableStateOf(sp.getString("listenOrder", "ATF") ?: "ATF"); private set
+    fun setListenOrder(v: String) { listenOrder = v; sp.edit().putString("listenOrder", v).apply() }
+    /** The enabled parts in playback order. */
+    fun listenParts(): List<Char> = listenOrder.filter { (it == 'A' && listenArabic) || (it == 'T' && listenTranslation) || (it == 'F' && listenTafsir && tafsirAvailable) }.toList()
     @set:JvmName("_listenArabic")
     var listenArabic by mutableStateOf(sp.getBoolean("listenArabic", true)); private set
-    fun setListenArabic(v: Boolean) { listenArabic = v; sp.edit().putBoolean("listenArabic", v).apply() }
+    fun setListenArabic(v: Boolean) { listenArabic = v; sp.edit().putBoolean("listenArabic", v).apply(); if (v) setListenOrder(listenOrder.replace("A", "") + "A") }
     @set:JvmName("_listenTranslation")
     var listenTranslation by mutableStateOf(sp.getBoolean("listenTranslation", false)); private set
-    fun setListenTranslation(v: Boolean) { listenTranslation = v; sp.edit().putBoolean("listenTranslation", v).apply() }
+    fun setListenTranslation(v: Boolean) { listenTranslation = v; sp.edit().putBoolean("listenTranslation", v).apply(); if (v) setListenOrder(listenOrder.replace("T", "") + "T") }
     @set:JvmName("_listenTafsir")
     var listenTafsir by mutableStateOf(sp.getBoolean("listenTafsir", false)); private set
-    fun setListenTafsir(v: Boolean) { listenTafsir = v; sp.edit().putBoolean("listenTafsir", v).apply() }
+    fun setListenTafsir(v: Boolean) { listenTafsir = v; sp.edit().putBoolean("listenTafsir", v).apply(); if (v) setListenOrder(listenOrder.replace("F", "") + "F") }
     /** Use the recorded narrator voice (as in the previous app) for translation and tafsir where it exists. */
     @set:JvmName("_recordedVoice")
     var recordedVoice by mutableStateOf(sp.getBoolean("recordedVoice", true)); private set
