@@ -82,11 +82,14 @@ object Quran {
 
     fun translation(t: Translation, sura: Int): List<String> = Db.list("${t.key}$sura")
 
+    /** KFGQPC draws U+06ED and a ZWNJ before stop signs as stray dotted circles; drop the former, turn the latter into a space. */
+    fun clean(t: String): String = if (t.indexOf('\u06ED') < 0 && t.indexOf('\u200C') < 0) t else t.replace("\u06ED", "").replace('\u200C', ' ')
+
     private val basmalaClean = "بسم الله الرحمن الرحيم"
 
     /** Ayah text; the bundled first ayah of most suras carries the basmala in front, which is shown separately. */
     fun arabic(script: Script, sura: Int, aya: Int): String {
-        val t = text(script, sura).getOrElse(aya - 1) { "" }
+        val t = clean(text(script, sura).getOrElse(aya - 1) { "" })
         if (aya != 1 || sura == 1 || sura == 9) return t
         val br = Regex("<br\\s*/?>").find(t)
         if (br != null) return t.substring(br.range.last + 1).trim()

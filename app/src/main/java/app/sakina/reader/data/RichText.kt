@@ -65,5 +65,5 @@ object RichText {
 
     /** Visible text only, for copying and sharing. */
     fun plain(html: String): String =
-        Html.fromHtml(html.replace("&nbsp;", " "), Html.FROM_HTML_MODE_LEGACY).toString().trim()
+        Html.fromHtml(Quran.clean(html).replace("&nbsp;", " "), Html.FROM_HTML_MODE_LEGACY).toString().trim()
 }
