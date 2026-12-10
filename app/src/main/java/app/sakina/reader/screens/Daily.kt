@@ -10,6 +10,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -65,56 +70,111 @@ private fun dailyItems(evening: Boolean): List<List<DuaBlock>> {
 }
 
 @Composable
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
     val items = remember(evening) { dailyItems(evening) }
+    val targets = remember { Content.duas(27).map { it.counter } }
     val pager = rememberPagerState { items.size }
     val scope = rememberCoroutineScope()
     val link = MaterialTheme.colorScheme.primary
     val links = rememberLinks(nav)
-    val dark = MaterialTheme.colorScheme.background.let { (it.red + it.green + it.blue) / 3f < 0.5f }
-    val paper = if (dark) MaterialTheme.colorScheme.background else Color(0xFFF3F1EC)
-    val title = if (evening) "Вечером" else "Утром"
-    val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 2).sp, lineHeight = (c.prefs.arabicSize * 2.3f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, textDirection = TextDirection.Rtl)
-    val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp, textAlign = TextAlign.Center)
-    Scaffold(containerColor = paper, topBar = { TopBar("Азкары · ${title.lowercase()}", onBack = { nav.popBackStack() }) }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            Column(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(title, style = MaterialTheme.typography.headlineSmall.copy(fontStyle = FontStyle.Italic), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(buildAnnotatedString {
-                    withStyle(SpanStyle(color = Color(0xFF1F3A6B))) { append("${pager.currentPage + 1}") }
-                    append("/")
-                    withStyle(SpanStyle(color = Color(0xFF8B1A1A))) { append("${items.size}") }
-                }, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                HorizontalDivider(Modifier.padding(top = 8.dp), thickness = 2.dp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+    val ctx = LocalContext.current
+    val view = androidx.compose.ui.platform.LocalView.current
+    DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
+    var showTranslit by rememberSaveable { mutableStateOf(true) }
+    val tag = if (evening) "e" else "m"
+    val counts = remember(evening) { mutableStateMapOf<Int, Int>().also { m -> items.indices.forEach { m[it] = c.prefs.counter("d27$tag.${it + 1}") } } }
+    fun need(i: Int) = targets.getOrNull(i)?.takeIf { it > 0 } ?: 1
+    val finished = items.indices.count { (counts[it] ?: 0) >= need(it) }
+    val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize).sp, lineHeight = (c.prefs.arabicSize * 2.3f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, textDirection = TextDirection.Rtl)
+    val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.5f).sp)
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopBar("${if (evening) "Вечерние" else "Утренние"} азкары", onBack = { nav.popBackStack() }) {
+                IconButton({ showTranslit = !showTranslit }) { Icon(Icons.Rounded.Translate, "Транскрипция", tint = if (showTranslit) Color.White else Color.White.copy(alpha = 0.55f)) }
+                IconButton({
+                    val sb = StringBuilder()
+                    items[pager.currentPage].forEach { b -> when (b) { is DuaBlock.Text -> sb.append(RichText.plain(b.text)).append("\n\n"); is DuaBlock.Verse -> sb.append(RichText.plain(Quran.arabic(Script.Uthmani, b.sura, b.aya))).append("\n\n"); else -> {} } }
+                    ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, sb.toString().trim()), "Поделиться"))
+                }) { Icon(Icons.Rounded.Share, "Поделиться") }
             }
-            HorizontalPager(pager, Modifier.weight(1f)) { page ->
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    items[page].forEachIndexed { i, b ->
-                        when (b) {
-                            is DuaBlock.Text -> when (b.kind) {
-                                'A' -> CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Text(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = arabicStyle) }
-                                'T' -> Text(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = bodyStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                else -> RichLinkText(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = bodyStyle, onLink = links::open)
-                            }
-                            is DuaBlock.Verse -> {
-                                if (b.first) Text("${Quran.sura(b.sura).transcription} - ${Quran.sura(b.sura).meaning}" + (if (b.sura < 112) " : ${b.aya}" else ""), Modifier.fillMaxWidth().padding(vertical = 6.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = link, fontWeight = FontWeight.SemiBold)
-                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                                    Text(RichText.parse(Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), Modifier.fillMaxWidth(), style = arabicStyle)
-                                }
-                                Spacer(Modifier.height(4.dp))
-                                Text(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya), link), Modifier.fillMaxWidth(), style = bodyStyle)
-                            }
-                            DuaBlock.Divider -> {}
+        },
+        bottomBar = {
+            Surface(tonalElevation = 3.dp, shadowElevation = 6.dp) {
+                Column(Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    val i = pager.currentPage
+                    val n = counts[i] ?: 0
+                    val t = need(i)
+                    val done = n >= t
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        FilledTonalIconButton({ scope.launch { pager.animateScrollToPage((i - 1).coerceAtLeast(0)) } }, Modifier.size(52.dp), enabled = i > 0) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Назад") }
+                        Button(
+                            onClick = {
+                                if (!done) {
+                                    counts[i] = n + 1; c.prefs.setCounter("d27$tag.${i + 1}", n + 1)
+                                    if (n + 1 >= t && i < items.lastIndex) scope.launch { kotlinx.coroutines.delay(350); pager.animateScrollToPage(i + 1) }
+                                } else if (i < items.lastIndex) scope.launch { pager.animateScrollToPage(i + 1) }
+                            },
+                            modifier = Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(28.dp),
+                            colors = if (done) ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer) else ButtonDefaults.buttonColors(),
+                        ) {
+                            if (done) { Icon(Icons.Rounded.Check, null); Spacer(Modifier.width(8.dp)); Text(if (i < items.lastIndex) "Готово · дальше" else "Готово", fontWeight = FontWeight.Bold) }
+                            else Text(if (t > 1) "Прочитано $n из $t" else "Прочитано", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                         }
-                        if (i < items[page].lastIndex) HorizontalDivider(Modifier.padding(vertical = 14.dp), color = MaterialTheme.colorScheme.outline)
+                        if (n > 0) IconButton({ counts[i] = 0; c.prefs.setCounter("d27$tag.${i + 1}", 0) }) { Icon(Icons.Rounded.Refresh, "Сбросить") }
+                        FilledTonalIconButton({ scope.launch { pager.animateScrollToPage((i + 1).coerceAtMost(items.lastIndex)) } }, Modifier.size(52.dp), enabled = i < items.lastIndex) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Далее") }
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton({ scope.launch { pager.animateScrollToPage((pager.currentPage - 1).coerceAtLeast(0)) } }) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Назад") }
-                LinearProgressIndicator(progress = { (pager.currentPage + 1f) / items.size.coerceAtLeast(1) }, Modifier.weight(1f).height(6.dp))
-                IconButton({ scope.launch { pager.animateScrollToPage((pager.currentPage + 1).coerceAtMost(items.lastIndex)) } }) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Далее") }
+        },
+    ) { pad ->
+        Column(Modifier.padding(pad).fillMaxSize()) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
+                    SegmentedButton(!evening, { if (evening) { nav.popBackStack(); nav.navigate("daily/0") } }, SegmentedButtonDefaults.itemShape(0, 2)) { Text("Утро") }
+                    SegmentedButton(evening, { if (!evening) { nav.popBackStack(); nav.navigate("daily/1") } }, SegmentedButtonDefaults.itemShape(1, 2)) { Text("Вечер") }
+                }
+                Spacer(Modifier.width(14.dp))
+                Text(buildAnnotatedString {
+                    withStyle(SpanStyle(color = link, fontWeight = FontWeight.Bold)) { append("${pager.currentPage + 1}") }
+                    append(" / ${items.size}")
+                }, style = MaterialTheme.typography.titleMedium)
+            }
+            LinearProgressIndicator(progress = { finished / items.size.coerceAtLeast(1).toFloat() }, Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(4.dp), strokeCap = androidx.compose.ui.graphics.StrokeCap.Round)
+            HorizontalPager(pager, Modifier.weight(1f)) { page ->
+                val blocks = items[page]
+                val firstArabic = blocks.indexOfFirst { it is DuaBlock.Text && it.kind == 'A' || it is DuaBlock.Verse }
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    blocks.forEachIndexed { i, b ->
+                        when (b) {
+                            is DuaBlock.Text -> when (b.kind) {
+                                'A' -> SCard { CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Text(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = arabicStyle) } }
+                                'T' -> if (showTranslit) Text(RichText.parse(b.text, link), Modifier.fillMaxWidth().padding(horizontal = 4.dp), style = bodyStyle.copy(fontStyle = FontStyle.Italic, textAlign = TextAlign.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                else -> if (firstArabic in 0 until i) {
+                                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)).padding(14.dp)) {
+                                        Icon(Icons.Rounded.AutoAwesome, null, tint = link, modifier = Modifier.size(20.dp).padding(top = 2.dp))
+                                        Spacer(Modifier.width(10.dp))
+                                        Column {
+                                            Text("Достоинство", style = MaterialTheme.typography.labelLarge, color = link)
+                                            RichLinkText(RichText.parse(b.text, link), style = bodyStyle.copy(fontSize = (c.prefs.textSize - 1).sp), onLink = links::open)
+                                        }
+                                    }
+                                } else RichLinkText(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = bodyStyle, onLink = links::open)
+                            }
+                            is DuaBlock.Verse -> SCard {
+                                if (b.first) Text(ayahTitle(b.sura, b.aya).let { if (b.sura >= 112) it.substringBefore(" : ") else it }, Modifier.fillMaxWidth().padding(bottom = 8.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = link)
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                                    Text(RichText.parse(Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), Modifier.fillMaxWidth(), style = arabicStyle)
+                                }
+                                Spacer(Modifier.height(10.dp))
+                                Text(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya), link), Modifier.fillMaxWidth(), style = bodyStyle)
+                            }
+                            DuaBlock.Divider -> HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                }
             }
         }
     }
