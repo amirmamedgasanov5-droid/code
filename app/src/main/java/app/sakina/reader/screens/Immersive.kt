@@ -50,7 +50,7 @@ fun ImmersiveScreen(c: AppContainer, nav: NavController, sura: Int, startAya: In
             TopBar("${info.transcription} · ${pager.currentPage + 1}/${info.ayahCount}", onBack = { nav.popBackStack() }) {
                 IconButton({ video = !video }) { Icon(Icons.Rounded.Landscape, "Фон", tint = if (video) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
                 IconButton({
-                    if (rec.isPlaying) rec.toggle() else rec.play(prefs.reciter, sura, pager.currentPage + 1)
+                    if (c.listen.active) c.listen.toggle() else if (rec.isPlaying) rec.toggle() else c.listen.play(sura, pager.currentPage + 1)
                 }) { Icon(if (rec.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Слушать") }
             }
         },

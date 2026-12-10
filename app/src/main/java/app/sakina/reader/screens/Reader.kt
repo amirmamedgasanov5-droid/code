@@ -241,7 +241,7 @@ fun PlayerBar(c: AppContainer, sura: Int, onMemorize: () -> Unit, onReciter: () 
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
                 Text(if (cur != null) "${Quran.sura(cur.sura).transcription}, аят ${cur.aya}" else "Слушать суру", fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(Content.reciters.firstOrNull { it.folder == c.prefs.reciter }?.title ?: c.prefs.reciter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                Text(if (rec.nowPart.isNotEmpty()) "Сейчас: ${rec.nowPart} (голос диктора)" else Content.reciters.firstOrNull { it.folder == c.prefs.reciter }?.title ?: c.prefs.reciter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }
             val ctx = androidx.compose.ui.platform.LocalContext.current
             val saved = rec.isDownloaded(c.prefs.reciter, sura)

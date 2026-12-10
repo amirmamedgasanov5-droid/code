@@ -342,7 +342,7 @@ private fun QuranTab(c: AppContainer, nav: NavController) {
                                 Text("${s.meaning} · ${s.ayahCount} ${ayahWord(s.ayahCount)} · ${if (s.meccan) "Мекка" else "Медина"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Text(s.arabic, fontFamily = ArabicFont, fontSize = 22.sp, color = MaterialTheme.colorScheme.primary)
-                            IconButton({ c.recitation.play(c.prefs.reciter, s.number, 1) }) { Icon(Icons.Rounded.PlayCircle, "Слушать", tint = MaterialTheme.colorScheme.primary) }
+                            IconButton({ c.listen.play(s.number, 1) }) { Icon(Icons.Rounded.PlayCircle, "Слушать", tint = MaterialTheme.colorScheme.primary) }
                         }
                     }
                 }

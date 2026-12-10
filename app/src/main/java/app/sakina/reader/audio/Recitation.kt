@@ -25,6 +25,9 @@ class Recitation(private val context: Context) {
         private set
     var current by mutableStateOf<AyahRef?>(null)
         private set
+    /** "перевод" / "тафсир" while a recorded voice track plays, otherwise empty. */
+    var nowPart by mutableStateOf("")
+        private set
     var isBuffering by mutableStateOf(false)
         private set
 
@@ -37,7 +40,11 @@ class Recitation(private val context: Context) {
                 if (cb != null) cb() else { current = null; isPlaying = false }
             }
         }
-        override fun onMediaItemTransition(item: MediaItem?, reason: Int) { current = item?.mediaId?.toRef() }
+        override fun onMediaItemTransition(item: MediaItem?, reason: Int) {
+            current = item?.mediaId?.toRef()
+            val t = item?.mediaMetadata?.title?.toString() ?: ""
+            nowPart = when { t.contains("тафсир") -> "тафсир"; t.contains("перевод") -> "перевод"; else -> "" }
+        }
     }
 
     /** One-shot callback when the queued audio finishes (used by the listening sequencer). */
@@ -166,10 +173,20 @@ class Recitation(private val context: Context) {
         ensure {
             val items = ArrayList<MediaItem>()
             val name = Quran.sura(sura).transcription
-            if (arabic) for (a in from..Quran.sura(sura).ayahCount) items.add(item(reciter, sura, a))
-            if (translation) items.add(voiceItem("$sura:1", VoiceAudio.translationUrl(sura), "$name — перевод"))
-            if (tafsir) VoiceAudio.tafsir(context, sura).filter { it.to >= from }.forEach {
-                items.add(voiceItem("$sura:${maxOf(it.from, from)}", it.url, "$name — тафсир ас-Саади"))
+            val count = Quran.sura(sura).ayahCount
+            val trItem = voiceItem("$sura:1", VoiceAudio.translationUrl(sura), "$name — перевод")
+            val segs = if (tafsir) VoiceAudio.tafsir(context, sura).filter { it.to >= from } else emptyList()
+            if (segs.isEmpty()) {
+                if (arabic) for (a in from..count) items.add(item(reciter, sura, a))
+                if (translation) items.add(trItem)
+            } else {
+                // the recorded tafsir covers groups of ayahs: recite a group, then play its tafsir
+                if (translation) items.add(trItem)
+                segs.forEach { seg ->
+                    val f = maxOf(seg.from, from)
+                    if (arabic) for (a in f..minOf(seg.to, count)) items.add(item(reciter, sura, a))
+                    items.add(voiceItem("$sura:$f", seg.url, "$name — тафсир ас-Саади"))
+                }
             }
             if (items.isEmpty()) return@ensure
             ContextCompat.startForegroundService(context, android.content.Intent(context, PlaybackService::class.java))

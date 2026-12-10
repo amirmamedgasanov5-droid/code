@@ -56,7 +56,7 @@ fun MushafScreen(c: AppContainer, nav: NavController, startPage: Int) {
                         val ayahs = Quran.pageAyahs(page)
                         val first = ayahs.first()
                         val last = ayahs.takeWhile { it.sura == first.sura }.last()
-                        rec.play(prefs.reciter, first.sura, first.aya, last.aya)
+                        c.listen.play(first.sura, first.aya, if (first.sura == last.sura) last.aya else Quran.sura(first.sura).ayahCount)
                     }
                 }) { Icon(if (rec.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Слушать") }
             }
