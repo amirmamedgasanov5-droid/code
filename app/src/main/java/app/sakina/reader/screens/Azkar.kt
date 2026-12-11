@@ -44,7 +44,7 @@ private val quranDuaImages = listOf(
 private fun quranDuaImage(title: String): String = "qd_" + (quranDuaImages.firstOrNull { title.contains(it.first) }?.second ?: "default")
 
 @Composable
-private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String, text: String, translit: String, target: Int, links: LinkHandler, blocks: List<DuaBlock> = emptyList()) {
+private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String, text: String, translit: String, target: Int, links: LinkHandler, blocks: List<DuaBlock> = emptyList(), onNext: (() -> Unit)? = null) {
     val link = MaterialTheme.colorScheme.primary
     var count by remember(key) { mutableIntStateOf(c.prefs.counter(key)) }
     val ctx = LocalContext.current
@@ -61,7 +61,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
     val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp)
     val isQuran = key.startsWith("d${Content.QURAN_CHAPTER}.")
     var sheetFor by remember { mutableStateOf<DuaBlock.Verse?>(null) }
-    SCard(onClick = if (target > 0) ({ count++; c.prefs.setCounter(key, count) }) else null) {
+    SCard(onClick = if (target > 0) ({ if (count < target) { count++; c.prefs.setCounter(key, count); if (count >= target) { onNext?.invoke() } } else { onNext?.invoke() }; Unit }) else onNext) {
         if (isQuran) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { DrawableImage(quranDuaImage(title), Modifier.size(120.dp)) }
         if (title.isNotBlank()) { Text(title, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelLarge, color = link, textAlign = if (isQuran) androidx.compose.ui.text.style.TextAlign.Center else null ?: androidx.compose.ui.text.style.TextAlign.Start); Spacer(Modifier.height(8.dp)) }
         parts.forEach { b ->
@@ -146,8 +146,8 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
                 androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.weight(1f), beyondBoundsPageCount = 1) { i ->
                     val d = duas[i]
                     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks)
-                        Text("Листайте влево и вправо", Modifier.fillMaxWidth().padding(top = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks, onNext = if (i < duas.size - 1) ({ scope.launch { kotlinx.coroutines.delay(300); pager.animateScrollToPage(i + 1) } }) else null)
+                        Text("Нажмите на текст — дальше. Или листайте влево и вправо", Modifier.fillMaxWidth().padding(top = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
