@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import app.sakina.reader.AppContainer
 import app.sakina.reader.audio.BookSpeaker
+import app.sakina.reader.audio.NeuralTts
 import app.sakina.reader.data.LibBook
 import app.sakina.reader.data.Library
 import app.sakina.reader.ui.*
@@ -258,6 +259,44 @@ fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
 }
 
 @Composable
+private fun NeuralVoiceBlock() {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val prefs = remember { ctx.getSharedPreferences("sakina_tts", 0) }
+    @Suppress("UNUSED_VARIABLE") val ver = NeuralTts.version
+    LaunchedEffect(Unit) { val v = prefs.getString("neural", "") ?: ""; if (v.isNotEmpty() && NeuralTts.ready(ctx, v)) BookSpeaker.neural = v }
+    var pick by remember { mutableStateOf(NeuralTts.voices.first().id) }
+    var busy by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Нейроголос (офлайн)", fontWeight = FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+            NeuralTts.voices.forEach { v ->
+                val ok = NeuralTts.ready(ctx, v.id)
+                FilterChip(pick == v.id, { pick = v.id }, { Text(v.title.substringBefore(" —") + if (ok) " ✓" else "") })
+            }
+        }
+        Text(NeuralTts.voices.first { it.id == pick }.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val ready = NeuralTts.ready(ctx, pick)
+        val pr = NeuralTts.progress
+        if (!ready) {
+            Button({
+                busy = true
+                scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { NeuralTts.download(ctx, pick) }; busy = false }
+            }, Modifier.fillMaxWidth(), enabled = !busy && pr == null) { Icon(Icons.Rounded.Download, null); Spacer(Modifier.width(8.dp)); Text(if (pr != null) "Скачивание ${(pr * 100).toInt()}%" else "Скачать голос (около 63 МБ)") }
+            pr?.let { LinearProgressIndicator({ it }, Modifier.fillMaxWidth()) }
+            if (NeuralTts.error) Text("Не удалось скачать голос. Проверьте интернет.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        } else {
+            val on = BookSpeaker.neural == pick
+            Button({ val n = if (on) "" else pick; BookSpeaker.useNeural(n); prefs.edit().putString("neural", n).apply() }, Modifier.fillMaxWidth()) {
+                Text(if (on) "Использован нейроголос — вернуть голос телефона" else "Читать этим голосом")
+            }
+            TextButton({ NeuralTts.delete(ctx, pick); if (BookSpeaker.neural == pick) { BookSpeaker.useNeural(""); prefs.edit().putString("neural", "").apply() } }) { Text("Удалить голос") }
+        }
+        if (NeuralTts.loading) Text("Загрузка модели в память…", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
 private fun TtsCard(b: LibBook) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("sakina_tts", 0) }
@@ -289,13 +328,14 @@ private fun TtsCard(b: LibBook) {
                     FilterChip(BookSpeaker.speed == sp, { BookSpeaker.speed = sp; BookSpeaker.applySpeed() }, { Text("×$sp") })
                 }
             }
-            if (BookSpeaker.voices.isNotEmpty()) Box {
+            NeuralVoiceBlock()
+            if (BookSpeaker.neural.isEmpty() && BookSpeaker.voices.isNotEmpty()) Box {
                 OutlinedButton({ menu = true }, Modifier.fillMaxWidth()) { Text("Голос: " + (BookSpeaker.voices.firstOrNull { it.first == BookSpeaker.voiceName }?.second ?: "по умолчанию"), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 DropdownMenu(menu, { menu = false }) {
                     BookSpeaker.voices.forEach { (n, l) -> DropdownMenuItem({ Text(l) }, { BookSpeaker.setVoice(n); menu = false }) }
                 }
             }
-            Text("Читает голос вашего телефона. Для лучшего качества установите «Службу речи Google» и скачайте русский голос высокого качества.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (BookSpeaker.neural.isEmpty()) Text("Сейчас читает голос телефона. Нейроголос ниже звучит намного естественнее и работает без интернета.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

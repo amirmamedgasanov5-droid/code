@@ -24,6 +24,8 @@ object BookSpeaker {
     var voiceName by mutableStateOf(""); private set
     var voices by mutableStateOf<List<Pair<String, String>>>(emptyList()); private set
     var speed by mutableStateOf(1f)
+    /** Neural voice id ("" = phone voice). */
+    var neural by mutableStateOf("")
 
     private var tts: TextToSpeech? = null
     private var paras: List<String> = emptyList()
@@ -114,16 +116,17 @@ object BookSpeaker {
     fun toggle() { if (playing) pause() else play() }
 
     fun play() {
-        if (paras.isEmpty() || !ready) return
+        if (paras.isEmpty() || (!ready && neural.isEmpty())) return
         playing = true; speakCurrent()
     }
 
-    fun pause() { playing = false; gen++; tts?.stop() }
-    fun stop() { playing = false; gen++; tts?.stop() }
+    fun pause() { playing = false; gen++; tts?.stop(); NeuralTts.stop() }
+    fun stop() { playing = false; gen++; tts?.stop(); NeuralTts.stop() }
 
     fun seek(delta: Int) { index = (index + delta).coerceIn(0, (paras.size - 1).coerceAtLeast(0)); if (playing) speakCurrent() }
     fun seekTo(i: Int) { index = i.coerceIn(0, (paras.size - 1).coerceAtLeast(0)); if (playing) speakCurrent() }
     fun applySpeed() { tts?.setSpeechRate(speed); if (playing) speakCurrent() }
+    fun useNeural(id: String) { neural = id; if (playing) speakCurrent() }
     fun current(): String = paras.getOrNull(index).orEmpty()
 
     private fun advance() {
@@ -133,6 +136,13 @@ object BookSpeaker {
     }
 
     private fun speakCurrent() {
+        if (neural.isNotEmpty() && NeuralTts.ready(app, neural)) {
+            gen++; tts?.stop()
+            NeuralTts.play(app, neural, paras, index, speed, ::clean,
+                onIndex = { i -> main.post { index = i } },
+                onEnd = { main.post { playing = false } })
+            return
+        }
         val t = tts ?: return
         gen++
         val text = clean(paras.getOrNull(index).orEmpty())
