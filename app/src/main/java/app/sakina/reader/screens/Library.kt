@@ -310,7 +310,9 @@ private fun TtsCard(b: LibBook) {
                 Spacer(Modifier.width(8.dp))
                 Text("Озвучка", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             }
-            if (!BookSpeaker.ready) Text("Подготовка голоса…", style = MaterialTheme.typography.bodySmall)
+            if (!BookSpeaker.ready && BookSpeaker.neural.isEmpty()) Text("Подготовка голоса…", style = MaterialTheme.typography.bodySmall)
+            if (BookSpeaker.extracting) Text("Извлекаю текст из PDF…", style = MaterialTheme.typography.bodySmall)
+            if (BookSpeaker.failed && BookSpeaker.bookId == b.id) Text("В этом PDF нет читаемого текста (скан или нестандартные шрифты), озвучить не получится.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             val mine = BookSpeaker.bookId == b.id
             val total = if (mine) BookSpeaker.total else 0
             if (total > 0) {

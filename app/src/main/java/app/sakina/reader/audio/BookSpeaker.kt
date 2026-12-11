@@ -33,11 +33,54 @@ object BookSpeaker {
     private lateinit var app: Context
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
 
-    fun hasText(ctx: Context, id: String) = try { ctx.assets.open("books/$id.txt.gz").close(); true } catch (e: Exception) { false }
+    var extracting by mutableStateOf(false); private set
+    var failed by mutableStateOf(false); private set
 
-    private fun load(ctx: Context, id: String): List<String> = try {
-        GZIPInputStream(ctx.assets.open("books/$id.txt.gz")).bufferedReader().readLines().flatMap { split(it) }
-    } catch (e: Exception) { emptyList() }
+    private fun cache(ctx: Context, id: String) = java.io.File(ctx.filesDir, "library/$id.txt")
+    private fun pdf(ctx: Context, id: String) = java.io.File(ctx.filesDir, "library/$id.pdf")
+    private fun hasAsset(ctx: Context, id: String) = try { ctx.assets.open("books/$id.txt.gz").close(); true } catch (e: Exception) { false }
+
+    /** A book can be read aloud when its text is bundled, cached, or its PDF is on the device. */
+    fun hasText(ctx: Context, id: String) = hasAsset(ctx, id) || cache(ctx, id).exists() || pdf(ctx, id).exists()
+
+    private fun tidy(raw: String): String {
+        val s = raw.replace('\u000c', '\n').replace(Regex("(\\w)-\\n(\\w)"), "$1$2")
+        return s.split(Regex("\\n\\s*\\n")).map { p ->
+            p.lines().map { it.trim() }.filter { it.isNotEmpty() && !Regex("[\\d\\W_]{1,6}").matches(it) }.joinToString(" ")
+                .replace(Regex("[\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+"), " ").replace(Regex("\\s+"), " ").trim()
+        }.filter { p -> p.count { it.isLetter() } >= 8 }.joinToString("\n")
+    }
+
+    /** Pulls the text layer out of a PDF in chunks of pages. Returns "" for scans or broken fonts. */
+    private fun extract(ctx: Context, id: String): String {
+        return try {
+            com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(ctx.applicationContext)
+            val out = StringBuilder()
+            com.tom_roush.pdfbox.pdmodel.PDDocument.load(pdf(ctx, id)).use { doc ->
+                val st = com.tom_roush.pdfbox.text.PDFTextStripper()
+                var p = 1; val n = doc.numberOfPages
+                while (p <= n) { st.startPage = p; st.endPage = minOf(n, p + 9); out.append(st.getText(doc)).append('\n'); p += 10 }
+            }
+            val t = tidy(out.toString())
+            val cyr = t.count { it in 'А'..'я' || it == 'ё' || it == 'Ё' }
+            if (cyr < 500 || cyr * 4 < t.length) "" else t
+        } catch (e: Throwable) { "" }
+    }
+
+    private fun load(ctx: Context, id: String): List<String> {
+        try {
+            if (hasAsset(ctx, id)) return GZIPInputStream(ctx.assets.open("books/$id.txt.gz")).bufferedReader().readLines().flatMap { split(it) }
+            val c = cache(ctx, id)
+            if (c.exists()) return c.readLines().flatMap { split(it) }
+            if (pdf(ctx, id).exists()) {
+                extracting = true
+                val t = extract(ctx, id)
+                extracting = false
+                if (t.isNotEmpty()) { c.writeText(t); return t.lines().flatMap { split(it) } }
+            }
+        } catch (e: Exception) { extracting = false }
+        return emptyList()
+    }
 
     /** Keep every utterance well under the engine limit, cutting at sentence ends. */
     private fun split(p: String): List<String> {
@@ -110,7 +153,13 @@ object BookSpeaker {
 
     fun open(ctx: Context, id: String, startAt: Int) {
         init(ctx)
-        if (bookId != id) { stop(); paras = load(ctx, id); bookId = id; total = paras.size; index = startAt.coerceIn(0, (paras.size - 1).coerceAtLeast(0)) }
+        if (bookId != id) {
+            stop(); bookId = id; paras = emptyList(); total = 0; failed = false
+            Thread {
+                val l = load(ctx, id)
+                main.post { if (bookId == id) { paras = l; total = l.size; failed = l.isEmpty(); index = startAt.coerceIn(0, (l.size - 1).coerceAtLeast(0)) } }
+            }.start()
+        }
     }
 
     fun toggle() { if (playing) pause() else play() }
