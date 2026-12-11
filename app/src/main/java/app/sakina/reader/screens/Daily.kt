@@ -2,6 +2,7 @@ package app.sakina.reader.screens
 
 import app.sakina.reader.ui.Text
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -88,6 +89,14 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
     val finished = items.indices.count { (counts[it] ?: 0) >= need(it) }
     val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize).sp, lineHeight = (c.prefs.arabicSize * 2.3f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, textDirection = TextDirection.Rtl)
     val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.5f).sp)
+    fun tap(i: Int) {
+        val n = counts[i] ?: 0
+        val t = need(i)
+        if (n < t) {
+            counts[i] = n + 1; c.prefs.setCounter("d27$tag.${i + 1}", n + 1)
+            if (n + 1 >= t && i < items.lastIndex) scope.launch { kotlinx.coroutines.delay(350); pager.animateScrollToPage(i + 1) }
+        } else if (i < items.lastIndex) scope.launch { pager.animateScrollToPage(i + 1) }
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -110,12 +119,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         FilledTonalIconButton({ scope.launch { pager.animateScrollToPage((i - 1).coerceAtLeast(0)) } }, Modifier.size(52.dp), enabled = i > 0) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Назад") }
                         Button(
-                            onClick = {
-                                if (!done) {
-                                    counts[i] = n + 1; c.prefs.setCounter("d27$tag.${i + 1}", n + 1)
-                                    if (n + 1 >= t && i < items.lastIndex) scope.launch { kotlinx.coroutines.delay(350); pager.animateScrollToPage(i + 1) }
-                                } else if (i < items.lastIndex) scope.launch { pager.animateScrollToPage(i + 1) }
-                            },
+                            onClick = { tap(i) },
                             modifier = Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(28.dp),
                             colors = if (done) ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer) else ButtonDefaults.buttonColors(),
                         ) {
@@ -145,7 +149,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
             HorizontalPager(pager, Modifier.weight(1f)) { page ->
                 val blocks = items[page]
                 val firstArabic = blocks.indexOfFirst { it is DuaBlock.Text && it.kind == 'A' || it is DuaBlock.Verse }
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.fillMaxSize().clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { tap(page) }.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     blocks.forEachIndexed { i, b ->
                         when (b) {
                             is DuaBlock.Text -> when (b.kind) {

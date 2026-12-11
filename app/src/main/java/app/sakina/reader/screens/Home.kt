@@ -62,7 +62,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     DrawerRow("Коран", Icons.Rounded.MenuBook) { pick(1) }
                     DrawerRow("Имена Аллаха", Icons.Rounded.Star) { pick(3) }
                     DrawerRow("Крепость Мусульманина", Icons.Rounded.WbSunny) { pick(2) }
-                    DrawerRow("40 хадисов", Icons.Rounded.Book) { pick(4) }
+                    DrawerRow("Хадисы", Icons.Rounded.Book) { pick(4) }
                     DrawerRow("Закладки", Icons.Rounded.BookmarkBorder) { go("bookmarks") }
                     DrawerRow("Указатели", Icons.Rounded.Explore) { go("guide") }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -131,7 +131,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                                 1 -> QuranTab(c, nav)
                                 2 -> AzkarTab(c, nav)
                                 3 -> NamesList(nav)
-                                else -> HadithList(nav)
+                                else -> HadithBooksList(nav)
                             }
                         }
                     }
@@ -594,12 +594,11 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Triple(Icons.Rounded.Star, "Имена") { onTab(3) },
         Triple(Icons.Rounded.MenuBook, "Коран") { onTab(1) },
         Triple(Icons.Rounded.Shield, "Крепость") { onTab(2) },
-        Triple(Icons.Rounded.Book, "40 хадисов") { onTab(4) },
+        Triple(Icons.Rounded.Book, "Хадисы") { onTab(4) },
         Triple(Icons.Rounded.Explore, "Указатели") { nav.navigate("guide") },
         Triple(Icons.Rounded.WbSunny, "Азкары утром") { nav.navigate("daily/0") },
         Triple(Icons.Rounded.NightsStay, "Азкары вечером") { nav.navigate("daily/1") },
         Triple(Icons.Rounded.AutoStories, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
-        Triple(Icons.Rounded.LibraryBooks, "Сборники хадисов") { nav.navigate("hbooks") },
         Triple(Icons.Rounded.CalendarMonth, "Календарь") { nav.navigate("calendar") },
         Triple(Icons.Rounded.Quiz, "Викторина") { nav.navigate("quiz") },
     )

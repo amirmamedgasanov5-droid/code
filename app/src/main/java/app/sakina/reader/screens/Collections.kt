@@ -52,34 +52,50 @@ private fun HadithBody(h: HItem, title: String, onOpen: (() -> Unit)?, c: AppCon
 
 @Composable
 fun HadithBooksScreen(nav: NavController) {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сборники хадисов", onBack = { nav.popBackStack() }) }) { pad ->
+        Box(Modifier.padding(pad)) { HadithBooksList(nav) }
+    }
+}
+
+@Composable
+fun HadithBooksList(nav: NavController) {
     val ctx = LocalContext.current
     val books = remember { HadithDb.books(ctx) }
     var q by rememberSaveable { mutableStateOf("") }
     val found = remember(q) { if (q.trim().length >= 3) HadithDb.search(ctx, q) else emptyList() }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сборники хадисов", onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item {
+            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("Поиск по всем хадисам") },
+                leadingIcon = { Icon(Icons.Rounded.Search, null) }, shape = MaterialTheme.shapes.large,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
+        }
+        if (q.trim().length >= 3) {
+            if (found.isEmpty()) item { Empty("Ничего не найдено") }
+            items(found) { h -> HadithBody(h, books.firstOrNull { it.id == h.book }?.title ?: h.book, { nav.navigate("hadithOne/${h.book}/${h.num}") }, null) }
+        } else {
             item {
-                OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("Поиск по всем хадисам") },
-                    leadingIcon = { Icon(Icons.Rounded.Search, null) }, shape = MaterialTheme.shapes.large,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
-            }
-            if (q.trim().length >= 3) {
-                if (found.isEmpty()) item { Empty("Ничего не найдено") }
-                items(found) { h -> HadithBody(h, books.firstOrNull { it.id == h.book }?.title ?: h.book, { nav.navigate("hadithOne/${h.book}/${h.num}") }, null) }
-            } else {
-                items(books) { b ->
-                    SCard(onClick = { nav.navigate("hbook/${b.id}") }) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.primary)
-                            Column(Modifier.padding(start = 14.dp)) {
-                                Text(b.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                                Text("${b.count} хадисов на русском и арабском", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
+                SCard(onClick = { nav.navigate("hadiths") }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Book, null, tint = MaterialTheme.colorScheme.primary)
+                        Column(Modifier.padding(start = 14.dp)) {
+                            Text("Сорок хадисов ан-Навави", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text("40 хадисов с режимом заучивания", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
-                item { Text("Переводы принадлежат своим переводчикам. В Муслиме и Абу Дауде переведена только часть хадисов: показаны те, у которых перевод есть.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
+            items(books) { b ->
+                SCard(onClick = { nav.navigate("hbook/${b.id}") }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.primary)
+                        Column(Modifier.padding(start = 14.dp)) {
+                            Text(b.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text("${b.count} хадисов на русском и арабском, по разделам", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+            item { Text("Переводы принадлежат своим переводчикам. В Муслиме и Абу Дауде переведена только часть хадисов: показаны те, у которых перевод есть.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }

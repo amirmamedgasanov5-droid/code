@@ -61,7 +61,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
     val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.45f).sp)
     val isQuran = key.startsWith("d${Content.QURAN_CHAPTER}.")
     var sheetFor by remember { mutableStateOf<DuaBlock.Verse?>(null) }
-    SCard {
+    SCard(onClick = if (target > 0) ({ count++; c.prefs.setCounter(key, count) }) else null) {
         if (isQuran) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { DrawableImage(quranDuaImage(title), Modifier.size(120.dp)) }
         if (title.isNotBlank()) { Text(title, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelLarge, color = link, textAlign = if (isQuran) androidx.compose.ui.text.style.TextAlign.Center else null ?: androidx.compose.ui.text.style.TextAlign.Start); Spacer(Modifier.height(8.dp)) }
         parts.forEach { b ->
