@@ -146,7 +146,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
             if (tafsir.isNotBlank()) {
                 var expanded by remember { mutableStateOf(false) }
                 Text(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади", Modifier.padding(start = 15.dp, top = 2.dp), style = MaterialTheme.typography.labelMedium, color = link)
-                Text(tafsir, Modifier.padding(start = 15.dp, end = 10.dp).clickable { expanded = !expanded }, maxLines = if (expanded) Int.MAX_VALUE else 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 2).sp, lineHeight = ((prefs.textSize - 2) * 1.4f).sp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tafsir, Modifier.padding(start = 15.dp, end = 10.dp), style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 1).sp, lineHeight = ((prefs.textSize - 1) * 1.4f).sp, fontWeight = FontWeight.Medium), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f))
             }
         }
         c.user.bookmarkOf(sura, aya)?.note?.takeIf { it.isNotBlank() }?.let { Box(Modifier.padding(start = 15.dp, end = 10.dp, bottom = 6.dp)) { NoteBox(it) } }
@@ -205,7 +205,7 @@ fun AyahSheet(c: AppContainer, sura: Int, aya: Int, onPlay: () -> Unit, onDismis
             }
             if (tafsir.isNotBlank() && prefs.tafsirAvailable) {
                 SectionLabel(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади")
-                Text(tafsir, style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp))
+                Text(tafsir, style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp, fontWeight = FontWeight.Medium))
             }
         }
     }
