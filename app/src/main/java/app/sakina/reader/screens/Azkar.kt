@@ -68,7 +68,12 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
         parts.forEach { b ->
             when (b) {
                 is DuaBlock.Text -> when (b.kind) {
-                    'A' -> { RtlText(RichText.parse(b.text, link), style = arabicStyle); Spacer(Modifier.height(8.dp)) }
+                    'A' -> {
+                        val an = parts.take(parts.indexOf(b) + 1).count { it is DuaBlock.Text && it.kind == 'A' }
+                        val kk = key.removePrefix("d").split('.')
+                        if (key.startsWith("d") && kk.size == 2) app.sakina.reader.audio.AzkarListenRow(app.sakina.reader.audio.AzkarAudio.run { app.sakina.reader.audio.AzkarAudio.init(ctx); file(kk[0].toIntOrNull() ?: 0, kk[1].toIntOrNull() ?: 0, an) })
+                        RtlText(RichText.parse(b.text, link), style = arabicStyle); Spacer(Modifier.height(8.dp))
+                    }
                     'T' -> {
                         TextButton({ showTranslit = !showTranslit }, contentPadding = PaddingValues(0.dp)) { Text(if (showTranslit) "Скрыть транскрипцию" else "Транскрипция") }
                         if (showTranslit) { Text(RichText.parse(b.text, link), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.height(8.dp)) }

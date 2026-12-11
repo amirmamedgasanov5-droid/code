@@ -180,7 +180,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, startEvening: Boolean)
                     blocks.forEachIndexed { i, b ->
                         when (b) {
                             is DuaBlock.Text -> when (b.kind) {
-                                'A' -> SCard { CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Text(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = arabicStyle) } }
+                                'A' -> SCard { app.sakina.reader.audio.AzkarAudio.init(ctx); app.sakina.reader.audio.AzkarListenRow(if (evening && orig[page] == 17) null else app.sakina.reader.audio.AzkarAudio.file(27, orig[page], if (evening && orig[page] in setOf(4, 5, 16)) 2 else 1)); CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Text(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = arabicStyle) } }
                                 'T' -> if (showTranslit) Text(RichText.parse(b.text, link), Modifier.fillMaxWidth().padding(horizontal = 4.dp), style = bodyStyle.copy(fontStyle = FontStyle.Italic, textAlign = TextAlign.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 else -> if (firstArabic in 0 until i) {
                                     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)).padding(14.dp)) {
@@ -202,6 +202,15 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, startEvening: Boolean)
                                 Text(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya), link), Modifier.fillMaxWidth(), style = bodyStyle)
                             }
                             DuaBlock.Divider -> HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                        }
+                    }
+                    app.sakina.reader.data.AzkarSharh.of(orig[page])?.let { sh ->
+                        var open by remember(page, evening) { mutableStateOf(false) }
+                        SCard(onClick = { open = !open }) {
+                            Text("Разъяснение", style = MaterialTheme.typography.labelLarge, color = link)
+                            Text(sh, maxLines = if (open) Int.MAX_VALUE else 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = bodyStyle.copy(fontSize = (c.prefs.textSize - 1).sp))
+                            if (open) Text(app.sakina.reader.data.AzkarSharh.NOTE, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+                            else Text("Читать полностью", style = MaterialTheme.typography.labelMedium, color = link, modifier = Modifier.padding(top = 4.dp))
                         }
                     }
                     Spacer(Modifier.height(24.dp))

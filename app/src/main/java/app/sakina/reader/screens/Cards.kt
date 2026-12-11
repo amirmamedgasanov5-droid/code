@@ -95,13 +95,30 @@ object Cards {
 
     /** Рисуем карточку 1080×1350, затем масштабируем до нужной ширины. */
     fun render(ctx: Context, spec: Spec, width: Int = 1080): Bitmap {
-        val W = 1080f; val H = 1350f
+        val W = 1080f
         val k = width / W
-        val bmp = Bitmap.createBitmap(width, (H * k).toInt(), Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp); c.scale(k, k)
         val th = themes[spec.theme.coerceIn(0, themes.lastIndex)]
         var textColor = th.text; var accent = th.accent
         val bgBmp = if (spec.bg) bgFile(ctx).takeIf { it.exists() }?.let { BitmapFactory.decodeFile(it.path) } else null
+        if (bgBmp != null) { textColor = 0xFFFFFFFF.toInt(); accent = 0xFFE8D28A.toInt() }
+        // Измеряем текст заранее: длинный текст не обрезается, а растягивает карточку вниз.
+        val topY = 120f + (if (spec.logo == 1 || spec.logo == 2) 190f + 50f else 50f)
+        val boxL = 120f; val boxW = (W - 240).toInt()
+        val tf = typeface(ctx, spec.font); val ar = ResourcesCompat.getFont(ctx, R.font.kfgqpc_uthmanic_hafs) ?: Typeface.DEFAULT
+        var size = 74f * spec.scale
+        var tl: StaticLayout; var al: StaticLayout? = null; var total: Float
+        val baseH = 1350f
+        while (true) {
+            tl = layout(spec.content.text, paint(textColor, size, tf), boxW)
+            al = if (spec.content.arabic.isNotBlank()) layout(spec.content.arabic, paint(textColor, size * 0.95f, ar), boxW, rtl = true) else null
+            total = tl.height + (al?.let { it.height + 40f } ?: 0f)
+            if (topY + total <= baseH - 250f || size <= 44f) break
+            size -= 3f
+        }
+        val srcH = if (spec.content.source.isNotBlank()) layout(spec.content.source, paint(accent, 38f, typeface(ctx, 1)), boxW).height.toFloat() else 0f
+        val H = minOf(maxOf(baseH, topY + total + 250f + maxOf(0f, srcH - 90f)), 9000f)
+        val bmp = Bitmap.createBitmap(width, (H * k).toInt(), Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp); c.scale(k, k)
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
         if (bgBmp != null) {
             val s = maxOf(W / bgBmp.width, H / bgBmp.height)
@@ -160,18 +177,7 @@ object Cards {
         } else top += 50
 
         // текст
-        val boxL = 120f; val boxW = (W - 240).toInt()
         val bottomLimit = H - 250f
-        val tf = typeface(ctx, spec.font); val ar = ResourcesCompat.getFont(ctx, R.font.kfgqpc_uthmanic_hafs) ?: Typeface.DEFAULT
-        var size = 74f * spec.scale
-        var tl: StaticLayout; var al: StaticLayout? = null; var total: Float
-        while (true) {
-            tl = layout(spec.content.text, paint(textColor, size, tf), boxW)
-            al = if (spec.content.arabic.isNotBlank()) layout(spec.content.arabic, paint(textColor, size * 0.95f, ar), boxW, rtl = true) else null
-            total = tl.height + (al?.let { it.height + 40f } ?: 0f)
-            if (top + total <= bottomLimit || size < 22f) break
-            size -= 3f
-        }
         val avail = bottomLimit - top
         var y = top + maxOf(0f, (avail - total) / 2)
         if (al != null) { c.save(); c.translate(boxL, y); al.draw(c); c.restore(); y += al.height + 40f }
@@ -236,7 +242,7 @@ fun CardPreview(spec: Cards.Spec, modifier: Modifier = Modifier, onBitmap: (Bitm
         val b = withContext(Dispatchers.Default) { Cards.render(ctx, spec, 1080) }
         bmp = b; onBitmap(b)
     }
-    Box(modifier.fillMaxWidth().aspectRatio(0.8f).clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxWidth().aspectRatio(bmp?.let { it.width / it.height.toFloat() } ?: 0.8f).clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
         bmp?.let { Image(it.asImageBitmap(), "Карточка", Modifier.fillMaxSize(), filterQuality = androidx.compose.ui.graphics.FilterQuality.High) }
     }
 }

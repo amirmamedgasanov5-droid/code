@@ -65,6 +65,9 @@ object Content {
 
     private fun refOrNull(s: String): AyahRef? = Quran.refOrNull(s)
 
+    /** Сквозной номер записи (как в старом приложении), 1-based; 0 — не найдено. */
+    fun duaGlobal(chapter: Int, k: Int): Int = duaKeys.indexOf("krepost_content${chapter}_$k") + 1
+
     fun duas(chapter: Int): List<Dua> {
         if (chapter == MORE_CHAPTER) return moreDuas
         if (chapter == QURAN_CHAPTER) return quranDuas
