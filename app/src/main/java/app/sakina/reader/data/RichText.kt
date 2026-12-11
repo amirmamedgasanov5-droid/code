@@ -36,7 +36,7 @@ object RichText {
     private fun isMark(c: Char) = Character.getType(c).let { it == Character.NON_SPACING_MARK.toInt() || it == Character.ENCLOSING_MARK.toInt() }
 
     private fun convert(html: String, linkColor: Color, colors: Boolean): AnnotatedString {
-        val cleaned = Quran.clean(html).replace("&nbsp;", " ")
+        val cleaned = Quran.clean(html).replace('\u060C', ',').replace('\u061B', ';').replace('\u061F', '?').replace("&nbsp;", " ")
         val spanned: Spanned = Html.fromHtml(cleaned, Html.FROM_HTML_MODE_LEGACY)
         val text = spanned.toString().trim('\n')
         val offset = spanned.toString().indexOf(text).coerceAtLeast(0)
