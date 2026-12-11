@@ -17,6 +17,9 @@ object Reminders {
     const val READING = 1
     const val MORNING = 2
     const val EVENING = 3
+    const val SAKIN_NIGHT = 4
+    const val CAL_EVE = 10
+    const val CAL_MORN = 11
 
     fun createChannel(context: Context) {
         val m = context.getSystemService(NotificationManager::class.java)
@@ -72,20 +75,49 @@ object Reminders {
         set(context, READING, prefs.remindReading, prefs.readingHour)
         set(context, MORNING, prefs.remindMorning, 6)
         set(context, EVENING, prefs.remindEvening, 17)
+        set(context, SAKIN_NIGHT, prefs.remindReading, 21)
+        val cal = prefs.intOf("cal_remind", 1) == 1
+        set(context, CAL_EVE, cal, 18)
+        set(context, CAL_MORN, cal, 8)
     }
 
-    fun show(context: Context, kind: Int) {
+    fun show(context: Context, kind: Int, prefs: Prefs) {
         val (title, text) = when (kind) {
-            READING -> "Время читать" to "Откройте Коран — даже несколько аятов приближают к цели дня."
+            READING, SAKIN_NIGHT -> {
+                if (Sakin.readToday(prefs)) return
+                if (kind == SAKIN_NIGHT && prefs.streak() == 0) return
+                "Сакин" to (if (kind == SAKIN_NIGHT) Sakin.message(prefs, kotlin.random.Random(System.nanoTime())).let { if (Sakin.isEvening()) it else "Неужели вы забыли? Прочитайте хотя бы один аят." } else Sakin.message(prefs, kotlin.random.Random(System.nanoTime())))
+            }
             MORNING -> "Утренние азкары" to "Начните день с поминания Аллаха."
-            else -> "Вечерние азкары" to "Завершите день словами поминания."
+            EVENING -> "Вечерние азкары" to "Завершите день словами поминания."
+            else -> {
+                val adj = prefs.intOf("hijri_adj", 0)
+                val today = java.time.LocalDate.now()
+                val d = if (kind == CAL_EVE) today.plusDays(1) else today
+                val showMinor = prefs.intOf("cal_minor", 0) == 1
+                val ev = app.sakina.reader.data.HijriCal.events(d, adj).filter {
+                    it.kind == app.sakina.reader.data.HijriCal.SUNNA || it.kind == app.sakina.reader.data.HijriCal.HOLIDAY ||
+                        it.kind == app.sakina.reader.data.HijriCal.WAJIB && d.let { _ -> it.title.startsWith("Начало") } ||
+                        it.kind == app.sakina.reader.data.HijriCal.REMINDER && it.title == "Пятница" ||
+                        it.kind == app.sakina.reader.data.HijriCal.MINOR && showMinor
+                }
+                if (ev.isEmpty()) return
+                val day = if (kind == CAL_EVE) "Завтра" else "Сегодня"
+                val e = ev.first()
+                val extra = if (e.kind == app.sakina.reader.data.HijriCal.SUNNA && kind == CAL_EVE) " Не забудьте намерение на пост." else ""
+                val tail = if (e.title == "Пятница") " Прочитайте суру аль-Кахф." else ""
+                "$day: ${e.title}" to (e.note + extra + tail)
+            }
         }
+        val face = android.graphics.BitmapFactory.decodeResource(context.resources, if (kind == SAKIN_NIGHT) R.drawable.sakin_sad else R.drawable.sakin_happy)
         val open = PendingIntent.getActivity(
             context, kind, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val n = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_popup_reminder)
+            .setLargeIcon(face)
             .setContentTitle(title).setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(open).setAutoCancel(true).build()
         try { context.getSystemService(NotificationManager::class.java).notify(kind, n) } catch (_: SecurityException) { }
     }
@@ -96,7 +128,8 @@ class ReminderReceiver : BroadcastReceiver() {
         val c = (context.applicationContext as SakinaApp).container
         val task = intent.getStringExtra("task")
         if (task != null) { Reminders.showTask(context, intent.getLongExtra("taskId", 0), task); return }
-        Reminders.show(context, intent.getIntExtra("kind", Reminders.READING))
+        Reminders.show(context, intent.getIntExtra("kind", Reminders.READING), c.prefs)
+        SakinWidget.refresh(context)
         Reminders.scheduleAll(context, c.prefs)
     }
 }

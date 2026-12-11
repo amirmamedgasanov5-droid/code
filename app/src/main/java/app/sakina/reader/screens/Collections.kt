@@ -1,0 +1,130 @@
+package app.sakina.reader.screens
+
+import app.sakina.reader.ui.Text
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import app.sakina.reader.AppContainer
+import app.sakina.reader.data.*
+import app.sakina.reader.ui.*
+
+private fun share(ctx: android.content.Context, h: HItem, title: String) {
+    val i = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(android.content.Intent.EXTRA_TEXT, "${h.ar}\n\n${h.ru}\n\n— $title, №${h.num}")
+    ctx.startActivity(android.content.Intent.createChooser(i, null))
+}
+
+@Composable
+private fun HadithBody(h: HItem, title: String, onOpen: (() -> Unit)?, c: AppContainer?) {
+    val ctx = LocalContext.current
+    val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 24.sp, lineHeight = 46.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface)
+    SCard(onClick = onOpen) {
+        Text("$title · №${h.num}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        if (h.ar.isNotBlank() && onOpen == null) {
+            Spacer(Modifier.height(8.dp))
+            RtlText(h.ar, style = arabicStyle)
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(h.ru, style = MaterialTheme.typography.bodyLarge, maxLines = if (onOpen != null) 8 else Int.MAX_VALUE)
+        if (onOpen == null) Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilledTonalButton({ share(ctx, h, title) }) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(6.dp)); Text("Поделиться") }
+            FilledTonalButton({ Cards.open(CardContent(h.ru, "", "$title, №${h.num}")) }) { Icon(Icons.Rounded.Palette, null); Spacer(Modifier.width(6.dp)); Text("Картинкой") }
+        }
+    }
+}
+
+@Composable
+fun HadithBooksScreen(nav: NavController) {
+    val ctx = LocalContext.current
+    val books = remember { HadithDb.books(ctx) }
+    var q by rememberSaveable { mutableStateOf("") }
+    val found = remember(q) { if (q.trim().length >= 3) HadithDb.search(ctx, q) else emptyList() }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сборники хадисов", onBack = { nav.popBackStack() }) }) { pad ->
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item {
+                OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("Поиск по всем хадисам") },
+                    leadingIcon = { Icon(Icons.Rounded.Search, null) }, shape = MaterialTheme.shapes.large,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
+            }
+            if (q.trim().length >= 3) {
+                if (found.isEmpty()) item { Empty("Ничего не найдено") }
+                items(found) { h -> HadithBody(h, books.firstOrNull { it.id == h.book }?.title ?: h.book, { nav.navigate("hadithOne/${h.book}/${h.num}") }, null) }
+            } else {
+                items(books) { b ->
+                    SCard(onClick = { nav.navigate("hbook/${b.id}") }) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.primary)
+                            Column(Modifier.padding(start = 14.dp)) {
+                                Text(b.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                Text("${b.count} хадисов на русском и арабском", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+                item { Text("Переводы принадлежат своим переводчикам. В Муслиме и Абу Дауде переведена только часть хадисов: показаны те, у которых перевод есть.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+        }
+    }
+}
+
+@Composable
+fun HadithBookScreen(nav: NavController, book: String) {
+    val ctx = LocalContext.current
+    val title = remember { HadithDb.title(ctx, book) }
+    val chaps = remember { HadithDb.chapters(ctx, book) }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(chaps) { ch ->
+                SCard(onClick = { nav.navigate("hchap/$book/${ch.idx}") }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        NumberBadge(ch.idx.coerceAtLeast(0))
+                        Text(ch.title, Modifier.padding(start = 14.dp).weight(1f), fontWeight = FontWeight.Medium)
+                        Text("${ch.n}", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun HadithChapterScreen(nav: NavController, book: String, chap: Int) {
+    val ctx = LocalContext.current
+    val title = remember { HadithDb.title(ctx, book) }
+    val name = remember { HadithDb.chapters(ctx, book).firstOrNull { it.idx == chap }?.title ?: "" }
+    val list = remember { HadithDb.inChapter(ctx, book, chap) }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(name.ifBlank { title }, onBack = { nav.popBackStack() }) }) { pad ->
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(list, key = { it.num }) { h -> HadithBody(h, title, { nav.navigate("hadithOne/$book/${h.num}") }, null) }
+        }
+    }
+}
+
+@Composable
+fun HadithOneScreen(nav: NavController, book: String, num: Int) {
+    val ctx = LocalContext.current
+    val title = remember { HadithDb.title(ctx, book) }
+    val h = remember { HadithDb.one(ctx, book, num) }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
+        Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp)) {
+            if (h == null) Empty("Хадис не найден") else HadithBody(h, title, null, null)
+        }
+    }
+}

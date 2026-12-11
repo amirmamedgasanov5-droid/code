@@ -599,10 +599,12 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Triple(Icons.Rounded.WbSunny, "Азкары утром") { nav.navigate("daily/0") },
         Triple(Icons.Rounded.NightsStay, "Азкары вечером") { nav.navigate("daily/1") },
         Triple(Icons.Rounded.AutoStories, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
+        Triple(Icons.Rounded.LibraryBooks, "Сборники хадисов") { nav.navigate("hbooks") },
+        Triple(Icons.Rounded.CalendarMonth, "Календарь") { nav.navigate("calendar") },
+        Triple(Icons.Rounded.Quiz, "Викторина") { nav.navigate("quiz") },
     )
     val extra = listOf<Triple<ImageVector, String, () -> Unit>>(
         Triple(Icons.Rounded.SortByAlpha, "Алфавит") { nav.navigate("alphabet") },
-        Triple(Icons.Rounded.Quiz, "Викторина") { nav.navigate("quiz") },
         Triple(Icons.Rounded.LibraryBooks, "Книги") { nav.navigate("books") },
         Triple(Icons.Rounded.GraphicEq, "Красивое чтение") { nav.navigate("selections") },
         Triple(Icons.Rounded.FormatQuote, "Мудрость") { nav.navigate("wisdom") },

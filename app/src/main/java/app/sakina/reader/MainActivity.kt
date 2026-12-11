@@ -60,6 +60,7 @@ class MainActivity : ComponentActivity() {
         super.onPause()
         if (resumedAt > 0) {
             (application as SakinaApp).container.prefs.addSeconds((System.currentTimeMillis() - resumedAt) / 1000)
+            SakinWidget.refresh(applicationContext)
             resumedAt = 0
         }
     }

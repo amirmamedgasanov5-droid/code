@@ -59,7 +59,7 @@ class Prefs(context: Context) {
     var lastAya by mutableStateOf(sp.getInt("lastAya", 1))
         private set
     @set:JvmName("_remindReading")
-    var remindReading by mutableStateOf(sp.getBoolean("remindReading", false))
+    var remindReading by mutableStateOf(sp.getBoolean("remindReading", true))
         private set
     @set:JvmName("_remindMorning")
     var remindMorning by mutableStateOf(sp.getBoolean("remindMorning", false))

@@ -110,67 +110,6 @@ fun NameScreen(c: AppContainer, nav: NavController, index: Int) {
     FootnoteDialog(links)
 }
 
-@Composable
-fun QuizScreen(nav: NavController) {
-    var total by remember { mutableIntStateOf(10) }
-    var started by remember { mutableStateOf(false) }
-    var round by remember { mutableIntStateOf(0) }
-    var score by remember { mutableIntStateOf(0) }
-    var picked by remember { mutableStateOf<Int?>(null) }
-    val link = MaterialTheme.colorScheme.primary
-    val order = remember(started) { Content.names.shuffled().take(total) }
-    val options = remember(round, started) {
-        if (!started || round >= order.size) emptyList() else (Content.names.filter { it.index != order[round].index }.shuffled().take(3) + order[round]).shuffled()
-    }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Викторина", onBack = { nav.popBackStack() }) }) { pad ->
-        Column(Modifier.padding(pad).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            when {
-                !started -> {
-                    SCard {
-                        Text("Выберите правильный перевод имени Аллаха.", style = MaterialTheme.typography.bodyLarge)
-                        Spacer(Modifier.height(12.dp))
-                        Text("Вопросов: $total", fontWeight = FontWeight.SemiBold)
-                        Slider(total.toFloat(), { total = it.toInt() }, valueRange = 5f..50f, steps = 8)
-                        Button({ started = true; round = 0; score = 0; picked = null }, Modifier.fillMaxWidth()) { Text("Начать") }
-                    }
-                }
-                round >= order.size -> {
-                    SCard {
-                        Text("Готово!", style = MaterialTheme.typography.headlineSmall)
-                        Text("Верно: $score из ${order.size}", style = MaterialTheme.typography.titleLarge, color = link)
-                        Spacer(Modifier.height(12.dp))
-                        Button({ started = false }, Modifier.fillMaxWidth()) { Text("Ещё раз") }
-                    }
-                }
-                else -> {
-                    val q = order[round]
-                    Text("Вопрос ${round + 1} из ${order.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    SCard {
-                        Text(q.arabic, Modifier.fillMaxWidth(), fontFamily = ArabicFont, fontSize = 52.sp, color = link, textAlign = TextAlign.Center)
-                        Text(RichText.parse(q.translit, link), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-                    }
-                    options.forEach { o ->
-                        val chosen = picked
-                        val correct = o.index == q.index
-                        val container = when {
-                            chosen == null -> MaterialTheme.colorScheme.surface
-                            correct -> MaterialTheme.colorScheme.primaryContainer
-                            chosen == o.index -> MaterialTheme.colorScheme.errorContainer
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-                        androidx.compose.material3.Card(
-                            Modifier.fillMaxWidth().clickable(enabled = chosen == null) { picked = o.index; if (correct) score++ },
-                            colors = CardDefaults.cardColors(containerColor = container),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                        ) { Text(o.meaning, Modifier.padding(16.dp), fontWeight = FontWeight.Medium) }
-                    }
-                    if (picked != null) Button({ picked = null; round++ }, Modifier.fillMaxWidth()) { Text(if (round + 1 >= order.size) "Итог" else "Дальше") }
-                }
-            }
-        }
-    }
-}
-
 // ---- Hadith ------------------------------------------------------------------------------------
 
 @Composable

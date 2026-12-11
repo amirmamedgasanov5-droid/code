@@ -39,9 +39,14 @@ fun AppNav(c: AppContainer) {
         composable("guide") { GuideScreen(c, nav) }
         composable("prophet/{i}", listOf(int("i"))) { ProphetScreen(c, nav, it.arguments!!.getInt("i")) }
         composable("alphabet") { AlphabetScreen(nav) }
-        composable("quiz") { QuizScreen(nav) }
+        composable("quiz") { QuizScreen(c, nav) }
         composable("hadiths") { HadithListScreen(nav) }
         composable("hadith/{i}", listOf(int("i"))) { HadithScreen(nav, it.arguments!!.getInt("i")) }
+        composable("hbooks") { HadithBooksScreen(nav) }
+        composable("hbook/{id}", listOf(navArgument("id") { type = NavType.StringType })) { HadithBookScreen(nav, it.arguments!!.getString("id")!!) }
+        composable("hchap/{id}/{ch}", listOf(navArgument("id") { type = NavType.StringType }, int("ch"))) { HadithChapterScreen(nav, it.arguments!!.getString("id")!!, it.arguments!!.getInt("ch")) }
+        composable("hadithOne/{id}/{n}", listOf(navArgument("id") { type = NavType.StringType }, int("n"))) { HadithOneScreen(nav, it.arguments!!.getString("id")!!, it.arguments!!.getInt("n")) }
+        composable("calendar") { CalendarScreen(c, nav) }
         composable("sayings") { SayingsScreen(nav) }
         composable("ramadan") { RamadanScreen(nav) }
         composable("selections") { SelectionsScreen(c, nav) }

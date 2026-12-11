@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -313,19 +314,48 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
 }
 
 /** «Мудрость»: случайная цитата на красивой карточке. */
+private val wisdomCats = listOf("Все", "Аяты", "Хадисы", "40 хадисов", "Слова учёных")
+
+private fun wisdomPick(ctx: android.content.Context, c: AppContainer, cat: Int, rnd: kotlin.random.Random): CardContent {
+    val kind = if (cat == 0) rnd.nextInt(1, 5) else cat
+    when (kind) {
+        1 -> repeat(40) {
+            val ref = Quran.byGlobalIndex(rnd.nextInt(6236))
+            val t = RichText.plain(Quran.translated(c.prefs.mainTranslation, ref.sura, ref.aya)).trim()
+            if (t.length in 40..260) return CardContent(t, RichText.plain(Quran.arabic(Script.Uthmani, ref.sura, ref.aya)), ayahTitle(ref.sura, ref.aya))
+        }
+        2 -> {
+            val l = HadithDb.shortOnes(ctx, 40)
+            l.getOrNull(rnd.nextInt(l.size.coerceAtLeast(1)))?.let { h -> return CardContent(h.ru, "", HadithDb.title(ctx, h.book) + ", №" + h.num) }
+        }
+        3 -> {
+            val hs = Content.hadiths
+            val h = hs[rnd.nextInt(hs.size)]
+            val body = RichText.plain(h.text).trim()
+            val t = if (body.length > 420) body.take(400).substringBeforeLast(' ') + "…" else body
+            return CardContent(t, "", "40 хадисов ан-Навави, " + RichText.plain(h.title).substringBefore('.'))
+        }
+    }
+    val q = Content.scholarSayings.map { RichText.plain(it).trim() }.filter { it.length in 30..420 }
+    return CardContent(q[rnd.nextInt(q.size.coerceAtLeast(1))], "", "Слова учёных")
+}
+
 @Composable
 fun WisdomScreen(c: AppContainer, nav: NavController) {
-    val quotes = remember { Content.scholarSayings.map { RichText.plain(it).trim() }.filter { it.length in 30..420 } }
-    var i by rememberSaveable { mutableIntStateOf((System.currentTimeMillis() / 86400000L % quotes.size.coerceAtLeast(1)).toInt()) }
     val ctx = LocalContext.current
+    var cat by rememberSaveable { mutableIntStateOf(0) }
+    var seed by rememberSaveable { mutableIntStateOf((System.currentTimeMillis() / 86400000L).toInt()) }
+    val content = remember(cat, seed) { wisdomPick(ctx, c, cat, kotlin.random.Random(seed * 31 + cat)) }
     var current by remember { mutableStateOf<Bitmap?>(null) }
-    val content = CardContent(quotes.getOrElse(i) { "" }, "", "Мудрость")
     val spec = specFrom(c.prefs, content)
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мудрость", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                wisdomCats.forEachIndexed { i, n -> Pill(n, cat == i) { cat = i; seed = (0..1_000_000).random() } }
+            }
             CardPreview(spec) { current = it }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                Button({ i = (i + 1 + (0..quotes.size.coerceAtLeast(2) - 2).random()) % quotes.size.coerceAtLeast(1) }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Ещё цитата") }
+                Button({ seed = (0..1_000_000).random() }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Ещё") }
                 FilledTonalIconButton({ Cards.open(content) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Palette, "Настроить") }
                 FilledTonalIconButton({ Cards.share(ctx, Cards.render(ctx, spec, 2160)) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Share, "Поделиться") }
             }
