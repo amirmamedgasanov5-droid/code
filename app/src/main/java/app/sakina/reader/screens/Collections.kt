@@ -60,9 +60,15 @@ fun HadithBooksScreen(nav: NavController) {
 @Composable
 fun HadithBooksList(nav: NavController) {
     val ctx = LocalContext.current
-    val books = remember { HadithDb.books(ctx) }
+    val booksState = rememberLoad("books") { HadithDb.books(ctx) }
+    val books = booksState.value ?: emptyList()
     var q by rememberSaveable { mutableStateOf("") }
-    val found = remember(q) { if (q.trim().length >= 3) HadithDb.search(ctx, q) else emptyList() }
+    val dq by produceState(q, q) { if (q.isNotEmpty()) kotlinx.coroutines.delay(300); value = q }
+    val foundState = rememberLoad(dq.trim()) { if (dq.trim().length >= 3) HadithDb.search(ctx, dq) else emptyList() }
+    val found = foundState.value ?: emptyList()
+    val searching = q.trim().length >= 3 && (dq != q || foundState.value == null)
+    Column {
+    LoadBar(searching || booksState.value == null)
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("Поиск по всем хадисам") },
@@ -70,8 +76,9 @@ fun HadithBooksList(nav: NavController) {
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search))
         }
         if (q.trim().length >= 3) {
-            if (found.isEmpty()) item { Empty("Ничего не найдено") }
-            items(found) { h -> HadithBody(h, books.firstOrNull { it.id == h.book }?.title ?: h.book, { nav.navigate("hadithOne/${h.book}/${h.num}") }, null) }
+            if (searching) items(4) { SCard { SkeletonText(Modifier.padding(0.dp), 4) } }
+            else if (found.isEmpty()) item { Empty("Ничего не найдено") }
+            if (!searching) items(found) { h -> HadithBody(h, books.firstOrNull { it.id == h.book }?.title ?: h.book, { nav.navigate("hadithOne/${h.book}/${h.num}") }, null) }
         } else {
             item {
                 SCard(onClick = { nav.navigate("hadiths") }) {
@@ -84,6 +91,7 @@ fun HadithBooksList(nav: NavController) {
                     }
                 }
             }
+            if (booksState.value == null) items(3) { SCard { SkeletonRow() } }
             items(books) { b ->
                 SCard(onClick = { nav.navigate("hbook/${b.id}") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -98,15 +106,20 @@ fun HadithBooksList(nav: NavController) {
             item { Text("Переводы принадлежат своим переводчикам. В Муслиме и Абу Дауде переведена только часть хадисов: показаны те, у которых перевод есть.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
+    }
 }
 
 @Composable
 fun HadithBookScreen(nav: NavController, book: String) {
     val ctx = LocalContext.current
-    val title = remember { HadithDb.title(ctx, book) }
-    val chaps = remember { HadithDb.chapters(ctx, book) }
+    val title = rememberLoad(book) { HadithDb.title(ctx, book) }.value ?: ""
+    val chapsState = rememberLoad(book) { HadithDb.chapters(ctx, book) }
+    val chaps = chapsState.value ?: emptyList()
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(pad)) {
+        LoadBar(chapsState.value == null)
+        LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (chapsState.value == null) items(8) { SCard { SkeletonRow(lines = 1) } }
             items(chaps) { ch ->
                 SCard(onClick = { nav.navigate("hchap/$book/${ch.idx}") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -117,18 +130,24 @@ fun HadithBookScreen(nav: NavController, book: String) {
                 }
             }
         }
+        }
     }
 }
 
 @Composable
 fun HadithChapterScreen(nav: NavController, book: String, chap: Int) {
     val ctx = LocalContext.current
-    val title = remember { HadithDb.title(ctx, book) }
-    val name = remember { HadithDb.chapters(ctx, book).firstOrNull { it.idx == chap }?.title ?: "" }
-    val list = remember { HadithDb.inChapter(ctx, book, chap) }
+    val title = rememberLoad(book) { HadithDb.title(ctx, book) }.value ?: ""
+    val name = rememberLoad(book to chap) { HadithDb.chapters(ctx, book).firstOrNull { it.idx == chap }?.title ?: "" }.value ?: ""
+    val listState = rememberLoad(book to chap) { HadithDb.inChapter(ctx, book, chap) }
+    val list = listState.value ?: emptyList()
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(name.ifBlank { title }, onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(pad)) {
+        LoadBar(listState.value == null)
+        LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (listState.value == null) items(4) { SCard { SkeletonText(Modifier.padding(0.dp), 5) } }
             items(list, key = { it.num }) { h -> HadithBody(h, title, { nav.navigate("hadithOne/$book/${h.num}") }, null) }
+        }
         }
     }
 }
@@ -136,11 +155,12 @@ fun HadithChapterScreen(nav: NavController, book: String, chap: Int) {
 @Composable
 fun HadithOneScreen(nav: NavController, book: String, num: Int) {
     val ctx = LocalContext.current
-    val title = remember { HadithDb.title(ctx, book) }
-    val h = remember { HadithDb.one(ctx, book, num) }
+    val title = rememberLoad(book) { HadithDb.title(ctx, book) }.value ?: ""
+    val hState = rememberLoad(book to num) { listOfNotNull(HadithDb.one(ctx, book, num)) }
+    val h = hState.value?.firstOrNull()
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp)) {
-            if (h == null) Empty("Хадис не найден") else HadithBody(h, title, null, null)
+            if (hState.value == null) SkeletonText(lines = 9) else if (h == null) Empty("Хадис не найден") else HadithBody(h, title, null, null)
         }
     }
 }

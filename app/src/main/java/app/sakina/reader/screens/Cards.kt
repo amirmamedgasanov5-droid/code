@@ -1,5 +1,8 @@
 package app.sakina.reader.screens
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import app.sakina.reader.ui.LoadingButton
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -256,6 +259,8 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
     var bg by remember { mutableStateOf(p.intOf("card_bg", 0) == 1 && Cards.bgFile(ctx).exists()) }
     var pattern by remember { mutableStateOf(p.intOf("card_pattern", 1) == 1) }
     var current by remember { mutableStateOf<Bitmap?>(null) }
+    var busy by remember { mutableIntStateOf(0) }
+    val scope = rememberCoroutineScope()
     val pickBg = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null && Cards.importImage(ctx, uri, Cards.bgFile(ctx), 1600, false)) { bg = true; p.putInt("card_bg", 1) }
     }
@@ -265,12 +270,22 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
             Surface(tonalElevation = 3.dp, shadowElevation = 6.dp) {
                 Row(Modifier.navigationBarsPadding().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton({
-                        val b = current ?: return@OutlinedButton
-                        val big = Cards.render(ctx, spec, 2160)
-                        val ok = Cards.saveToGallery(ctx, big)
-                        android.widget.Toast.makeText(ctx, if (ok) "Сохранено в Pictures/Sakina" else "Сохранение доступно с Android 10 — используйте «Поделиться»", android.widget.Toast.LENGTH_LONG).show()
-                    }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Download, null); Spacer(Modifier.width(8.dp)); Text("Сохранить") }
-                    Button({ Cards.share(ctx, Cards.render(ctx, spec, 2160)) }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(8.dp)); Text("Поделиться") }
+                        if (busy != 0 || current == null) return@OutlinedButton
+                        busy = 1
+                        scope.launch {
+                            val ok = withContext(Dispatchers.Default) { Cards.saveToGallery(ctx, Cards.render(ctx, spec, 2160)) }
+                            busy = 0
+                            android.widget.Toast.makeText(ctx, if (ok) "Сохранено в Pictures/Sakina" else "Сохранение доступно с Android 10 — используйте «Поделиться»", android.widget.Toast.LENGTH_LONG).show()
+                        }
+                    }, Modifier.weight(1f).height(52.dp), enabled = busy == 0) {
+                        if (busy == 1) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Icon(Icons.Rounded.Download, null)
+                        Spacer(Modifier.width(8.dp)); Text(if (busy == 1) "Сохраняем…" else "Сохранить")
+                    }
+                    LoadingButton("Поделиться", "Готовим…", busy == 2, {
+                        if (busy != 0) return@LoadingButton
+                        busy = 2
+                        scope.launch { val bmp = withContext(Dispatchers.Default) { Cards.render(ctx, spec, 2160) }; busy = 0; Cards.share(ctx, bmp) }
+                    }, Modifier.weight(1f).height(52.dp), enabled = busy != 1, icon = { Icon(Icons.Rounded.Share, null) })
                 }
             }
         }) { pad ->

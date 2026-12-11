@@ -13,6 +13,13 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
 import app.sakina.reader.ui.SakinaTheme
 import app.sakina.reader.screens.AppNav
@@ -44,7 +51,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 androidx.compose.foundation.layout.Box {
-                    if (chosen) AppNav(container) else app.sakina.reader.screens.LanguageScreen(prefs) { chosen = true }
+                    if (!app.sakina.reader.data.Db.ready) StartupSkeleton() else if (chosen) AppNav(container) else app.sakina.reader.screens.LanguageScreen(prefs) { chosen = true }
                     app.sakina.reader.screens.BroadcastOverlay()
                 }
             }
@@ -63,5 +70,16 @@ class MainActivity : ComponentActivity() {
             SakinWidget.refresh(applicationContext)
             resumedAt = 0
         }
+    }
+}
+
+/** Shown only while the data file is unpacked for the first time after an install or update. */
+@androidx.compose.runtime.Composable
+private fun StartupSkeleton() {
+    androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
+        app.sakina.reader.ui.SkeletonBox(androidx.compose.ui.Modifier.fillMaxWidth().height(64.dp), androidx.compose.foundation.shape.RoundedCornerShape(0.dp))
+        androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(16.dp))
+        app.sakina.reader.ui.SkeletonBox(androidx.compose.ui.Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(120.dp), androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+        app.sakina.reader.ui.SkeletonList(6)
     }
 }

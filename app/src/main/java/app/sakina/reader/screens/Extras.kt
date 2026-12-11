@@ -234,11 +234,11 @@ fun ImportScreen(c: AppContainer, nav: NavController) {
                     Spacer(Modifier.height(6.dp))
                     Text("С вашего разрешения Сакина просмотрит память телефона и найдёт резервные копии и экспорты закладок других приложений, в том числе «Коран и Сунна» (папка vaiQuran), и перенесёт их. Файлы только читаются, ничего не удаляется и не отправляется в интернет.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(12.dp))
-                    Button({
+                    app.sakina.reader.ui.LoadingButton("Найти закладки автоматически", "Ищем…", scanning, {
                         if (Importer.hasStorageAccess(ctx)) autoScan()
                         else if (android.os.Build.VERSION.SDK_INT >= 30) { message = "Разрешите доступ ко всем файлам, вернитесь и нажмите кнопку ещё раз."; askAccess() }
                         else legacyPerm.launch(android.Manifest.permission.READ_EXTERNAL_STORAGE)
-                    }, Modifier.fillMaxWidth(), enabled = !scanning) { Text(if (scanning) "Поиск…" else "Найти закладки автоматически") }
+                    }, Modifier.fillMaxWidth())
                 }
             }
             item {

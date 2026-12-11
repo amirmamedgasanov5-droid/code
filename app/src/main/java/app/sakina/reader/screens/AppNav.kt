@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -13,7 +15,17 @@ fun AppNav(c: AppContainer) {
     val nav = rememberNavController()
     Cards.nav = nav
     val int = { n: String -> navArgument(n) { type = NavType.IntType } }
-    NavHost(nav, startDestination = "home") {
+    val reduced = app.sakina.reader.ui.rememberReducedMotion()
+    val none = androidx.compose.animation.EnterTransition.None
+    val noneX = androidx.compose.animation.ExitTransition.None
+    val ms = 250
+    androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background)) {
+    NavHost(nav, startDestination = "home",
+        enterTransition = { if (reduced) none else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms)) + androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(ms, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it / 14 } },
+        exitTransition = { if (reduced) noneX else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(150)) },
+        popEnterTransition = { if (reduced) none else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms)) },
+        popExitTransition = { if (reduced) noneX else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(150)) + androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(150)) { it / 14 } },
+    ) {
         composable("home") { HomeScreen(c, nav) }
         composable("reader/{sura}/{aya}", listOf(int("sura"), int("aya"))) {
             ReaderScreen(c, nav, it.arguments!!.getInt("sura"), it.arguments!!.getInt("aya"))
@@ -60,5 +72,6 @@ fun AppNav(c: AppContainer) {
         composable("bookRead/{id}/{ch}", listOf(navArgument("id") { type = NavType.StringType }, int("ch"))) {
             BookReadScreen(c, nav, it.arguments!!.getString("id")!!, it.arguments!!.getInt("ch"))
         }
+    }
     }
 }

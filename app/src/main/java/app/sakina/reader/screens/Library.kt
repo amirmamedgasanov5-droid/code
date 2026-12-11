@@ -8,6 +8,10 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -161,7 +165,8 @@ fun LibraryScreen(c: AppContainer, nav: NavController) {
                         }
                     }
                     val fav = p.intOf("lib_fav_${b.id}", 0) == 1
-                    IconButton({ p.putInt("lib_fav_${b.id}", if (fav) 0 else 1); tick++ }) { Icon(if (fav) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "В избранное", tint = if (fav) Color(0xFFD14B4B) else MaterialTheme.colorScheme.onSurfaceVariant) }
+                    IconButton({ p.putInt("lib_fav_${b.id}", if (fav) 0 else 1); tick++ }) { HeartIcon(fav) }
+                    //faceVariant) }
                 }
             }
             item { Text("Книги — с сайта IslamHouse, где они выложены для свободного распространения. Они скачиваются по нажатию и дальше читаются без интернета.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -223,12 +228,10 @@ fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
                     Button({ nav.navigate("pdf/${b.id}") }, Modifier.fillMaxWidth().height(52.dp)) { Icon(Icons.Rounded.MenuBook, null); Spacer(Modifier.width(8.dp)); Text("Читать") }
                 } else {
                     val pr = progress
-                    Button({
+                    LoadingButton("Скачать и читать" + if (b.sizeMb > 0) " (${b.sizeMb} МБ)" else "", "Скачивание ${((pr ?: 0f) * 100).toInt()}%", pr != null, {
                         failed = false; progress = 0f
                         scope.launch { val ok = download(b.pdfUrl, Library.pdfFile(ctx, b.id)) { progress = it }; progress = null; failed = !ok; tick++ }
-                    }, Modifier.fillMaxWidth().height(52.dp), enabled = pr == null) {
-                        Icon(Icons.Rounded.Download, null); Spacer(Modifier.width(8.dp)); Text(if (pr != null) "Скачивание ${(pr * 100).toInt()}%" else "Скачать и читать" + if (b.sizeMb > 0) " (${b.sizeMb} МБ)" else "")
-                    }
+                    }, Modifier.fillMaxWidth().height(52.dp), icon = { Icon(Icons.Rounded.Download, null) })
                     progress?.let { LinearProgressIndicator({ it }, Modifier.fillMaxWidth()) }
                     if (failed) Text("Не удалось скачать. Проверьте интернет и попробуйте ещё раз.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 }
@@ -279,10 +282,10 @@ private fun NeuralVoiceBlock() {
         val ready = NeuralTts.ready(ctx, pick)
         val pr = NeuralTts.progress
         if (!ready) {
-            Button({
+            LoadingButton("Скачать голос (около 63 МБ)", "Скачивание ${((pr ?: 0f) * 100).toInt()}%", busy || pr != null, {
                 busy = true
                 scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { NeuralTts.download(ctx, pick) }; busy = false }
-            }, Modifier.fillMaxWidth(), enabled = !busy && pr == null) { Icon(Icons.Rounded.Download, null); Spacer(Modifier.width(8.dp)); Text(if (pr != null) "Скачивание ${(pr * 100).toInt()}%" else "Скачать голос (около 63 МБ)") }
+            }, Modifier.fillMaxWidth(), icon = { Icon(Icons.Rounded.Download, null) })
             pr?.let { LinearProgressIndicator({ it }, Modifier.fillMaxWidth()) }
             if (NeuralTts.error) Text("Не удалось скачать голос. Проверьте интернет.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         } else {
@@ -311,6 +314,7 @@ private fun TtsCard(b: LibBook) {
                 Text("Озвучка", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             }
             if (!BookSpeaker.ready && BookSpeaker.neural.isEmpty()) Text("Подготовка голоса…", style = MaterialTheme.typography.bodySmall)
+            LoadBar(BookSpeaker.extracting || NeuralTts.loading, Modifier.clip(RoundedCornerShape(2.dp)))
             if (BookSpeaker.extracting) Text("Извлекаю текст из PDF…", style = MaterialTheme.typography.bodySmall)
             if (BookSpeaker.failed && BookSpeaker.bookId == b.id) Text("В этом PDF нет читаемого текста (скан или нестандартные шрифты), озвучить не получится.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             val mine = BookSpeaker.bookId == b.id
@@ -397,6 +401,35 @@ private fun AudioPlayerCard(items: List<String>, titles: List<String>) {
 
 private fun fmt(ms: Long): String { val s = ms / 1000; return "%d:%02d".format(s / 60, s % 60) }
 
+/** One PDF page: space is reserved by the page proportions, a small sharp-enough preview appears first, the full page fades in over it. */
+@Composable
+private fun PdfPage(renderer: PdfRenderer, i: Int, width: Int, ratios: HashMap<Int, Float>) {
+    val reduced = rememberReducedMotion()
+    var ratio by remember(i) { mutableFloatStateOf(ratios[i] ?: ratios[-1] ?: 0.707f) }
+    var small by remember(i) { mutableStateOf<Bitmap?>(null) }
+    var full by remember(i) { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(i) {
+        withContext(Dispatchers.IO) {
+            suspend fun render(w: Int): Bitmap? = synchronized(renderer) {
+                val page = renderer.openPage(i)
+                try {
+                    ratios[i] = page.width.toFloat() / page.height
+                    val h = (w.toFloat() * page.height / page.width).toInt()
+                    Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { it.eraseColor(android.graphics.Color.WHITE); page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
+                } finally { page.close() }
+            }
+            val sm = render((width / 5).coerceAtLeast(80)); small = sm; ratios[i]?.let { ratio = it }
+            full = render(width)
+        }
+    }
+    val fullA by animateFloatAsState(if (full != null) 1f else 0f, tween(if (reduced) 0 else 250), label = "page")
+    Box(Modifier.fillMaxWidth().aspectRatio(ratio)) {
+        if (small == null) SkeletonBox(Modifier.fillMaxSize(), RoundedCornerShape(0.dp))
+        small?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize().blur(if (full == null) 3.dp else 0.dp), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds) }
+        full?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize().alpha(fullA), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds) }
+    }
+}
+
 @Composable
 fun PdfReaderScreen(c: AppContainer, nav: NavController, id: String) {
     val ctx = LocalContext.current
@@ -413,23 +446,11 @@ fun PdfReaderScreen(c: AppContainer, nav: NavController, id: String) {
             snapshotFlow { state.firstVisibleItemIndex }.collect { p.putInt("lib_page_$id", it); p.putInt("lib_count_$id", count); p.putInt("lib_last_hash", id.hashCode()) }
         }
         val width = (ctx.resources.displayMetrics.widthPixels).coerceAtMost(1400)
+        val ratios = remember(id) { HashMap<Int, Float>().also { m -> runCatching { synchronized(renderer) { renderer.openPage(0).use { pg -> m[-1] = pg.width.toFloat() / pg.height } } } } }
         Box(Modifier.padding(pad).fillMaxSize()) {
             LazyColumn(Modifier.fillMaxSize(), state = state, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 items(count) { i ->
-                    val bmp by produceState<Bitmap?>(null, i) {
-                        value = withContext(Dispatchers.IO) {
-                            synchronized(renderer) {
-                                val page = renderer.openPage(i)
-                                try {
-                                    val h = (width.toFloat() * page.height / page.width).toInt()
-                                    Bitmap.createBitmap(width, h, Bitmap.Config.ARGB_8888).also { it.eraseColor(android.graphics.Color.WHITE); page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
-                                } finally { page.close() }
-                            }
-                        }
-                    }
-                    val bm = bmp
-                    if (bm != null) Image(bm.asImageBitmap(), null, Modifier.fillMaxWidth(), contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
-                    else Box(Modifier.fillMaxWidth().height(400.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                    PdfPage(renderer, i, width, ratios)
                 }
             }
             Surface(Modifier.align(Alignment.BottomCenter).padding(12.dp), shape = RoundedCornerShape(20.dp), tonalElevation = 6.dp, shadowElevation = 4.dp) {

@@ -5,6 +5,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -73,8 +75,12 @@ fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Un
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
+    val cs = scheme(Color(palette.seed), dark)
+    // The window itself is painted in the app background, so no white frame shows between screens.
+    val view = androidx.compose.ui.platform.LocalView.current
+    SideEffect { (view.context as? android.app.Activity)?.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(cs.background.toArgb())) }
     MaterialTheme(
-        colorScheme = scheme(Color(palette.seed), dark),
+        colorScheme = cs,
         typography = type,
         shapes = Shapes(
             extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(28.dp),
