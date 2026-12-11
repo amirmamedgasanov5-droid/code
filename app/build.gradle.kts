@@ -12,9 +12,9 @@ android {
         applicationId = "app.sakina.reader"
         minSdk = 26
         targetSdk = 34
-        versionCode = 58
-        versionName = "2.27.3"
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        versionCode = 59
+        versionName = "2.27.4"
+        ndk { abiFilters += ((project.findProperty("abiOnly") as String?)?.let { listOf(it) } ?: listOf("arm64-v8a", "armeabi-v7a")) }
     }
 
     signingConfigs {
@@ -41,7 +41,11 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
-    packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+    packaging {
+        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        resources.excludes += "org/bouncycastle/pqc/**/*.properties"
+        jniLibs.useLegacyPackaging = true
+    }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
 
