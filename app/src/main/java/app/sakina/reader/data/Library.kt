@@ -11,16 +11,20 @@ data class LibBook(
     val about: String,
     val pdfUrl: String? = null,
     val audioUrl: String? = null,
+    val audioParts: List<String> = emptyList(),
     val sizeMb: Int = 0,
     val mine: Boolean = false,
 )
 
 /** Catalog of freely distributed Russian books (IslamHouse) plus the user's own files. */
 object Library {
+    private const val MUSL = "https://s2.musulmanin.com/audio_knigi/tauhid-edinobojie/"
+    private val tauhidParts = listOf("tauhid_part_01", "tauhid_part_02", "tauhid_part_03", "tauhid_part_04", "tauhid_part_05", "tauhid_part_06", "tauhid_part_07", "tauhid_part_08", "tauhid_part_09", "tauhid_part_10", "tauhid_part_11_01", "tauhid_part_11_02", "tauhid_part_12", "tauhid_part_13", "tauhid_part_14_01", "tauhid_part_14_02", "tauhid_part_15", "tauhid_part_16", "tauhid_part_17", "tauhid_part_18").map { MUSL + it + ".mp3" }
     private const val IH = "https://d1.islamhouse.com/data/ru/ih_books/"
     val catalog: List<LibBook> = listOf(
         LibBook("qawl_mufid", "Важные заметки из «Полезного слова» (к «Китаб ат-Таухид»)", "Хейсам Сархан по книге Ибн ‘Усеймина", "Разбор книги единобожия: главы «Китаб ат-Таухид» с пояснениями, таблицами и схемами. 360 страниц.", IH + "single/ru-attaq3iid-246-kitab-tawheed-sarkhan-ppp.pdf", sizeMb = 3),
-        LibBook("tawhid_hashimi", "Единобожие. Учебное пособие", "‘Абд аль-Мун‘им аль-Хашими", "Подробное пособие по таухиду издательства «Умма» с вопросами и заданиями. 512 страниц.", "https://archive.org/download/Tawheed-IslamicRussianBook-Alhamdulillah-library.blogspot.in.pdf/Tawheed-IslamicRussianBook-Alhamdulillah-library.blogspot.in.pdf", sizeMb = 3),
+        LibBook("fawzan", "Книга единобожия", "Салих аль-Фаузан", "Краткое руководство по таухиду: отклонения в жизни человечества, виды единобожия и многобожия, вероубеждение. 109 страниц.", "https://www.muslim-library.com/dl/books/ru1167.pdf", sizeMb = 1),
+        LibBook("tawhid_hashimi", "Единобожие. Учебное пособие", "‘Абд аль-Мун‘им аль-Хашими", "Подробное пособие по таухиду издательства «Умма» с вопросами и заданиями. 512 страниц.", "https://archive.org/download/Tawheed-IslamicRussianBook-Alhamdulillah-library.blogspot.in.pdf/Tawheed-IslamicRussianBook-Alhamdulillah-library.blogspot.in.pdf", audioUrl = tauhidParts.first(), audioParts = tauhidParts, sizeMb = 3),
         LibBook("tauhid_fiqh", "Ат-Таухид и фикх", "Учебное пособие для школьников", "Основы единобожия и фикха: короткие темы, понятным языком, с вопросами для повторения.", IH + "chain/Educational_curriculum/ru_01_altawhid_walfiqh.pdf", sizeMb = 1),
         LibBook("nawawi40", "Сорок хадисов имама ан-Навави", "Ан-Навави (перевод А. Ниршаи)", "Знаменитый сборник сорока хадисов с дополнением до пятидесяти.", IH + "single/ru-40-nawawee.pdf", sizeMb = 1),
         LibBook("riyad1", "Сады праведных, часть 1", "Абу Закария ан-Навави", "Классический сборник хадисов о нравственности, поклонении и благих деяниях.", IH + "parts/Ryad_AlSaliheen/ru_ryad_01.pdf", sizeMb = 2),

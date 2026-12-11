@@ -231,7 +231,8 @@ fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
                     if (failed) Text("Не удалось скачать. Проверьте интернет и попробуйте ещё раз.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 }
             }
-            if (audio != null) AudioPlayerCard(audio)
+            if (b.audioParts.isNotEmpty()) AudioPlayerCard(b.audioParts, b.audioParts.indices.map { "Часть ${it + 1}" })
+            else if (audio != null) AudioPlayerCard(listOf(Uri.fromFile(audio).toString()), listOf(b.title))
             else if (b.audioUrl != null) Text("Аудио доступно только после добавления файла.", style = MaterialTheme.typography.bodySmall)
             if (b.mine || has) OutlinedButton({
                 if (b.mine) Library.removeMine(ctx, b.id) else Library.pdfFile(ctx, b.id).delete()
@@ -254,15 +255,22 @@ fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
 }
 
 @Composable
-private fun AudioPlayerCard(file: File) {
+private fun AudioPlayerCard(items: List<String>, titles: List<String>) {
     val ctx = LocalContext.current
-    val player = remember { androidx.media3.exoplayer.ExoPlayer.Builder(ctx).build().apply { setMediaItem(androidx.media3.common.MediaItem.fromUri(Uri.fromFile(file))); prepare() } }
+    val player = remember {
+        androidx.media3.exoplayer.ExoPlayer.Builder(ctx).build().apply {
+            setMediaItems(items.map { androidx.media3.common.MediaItem.fromUri(it) }); prepare()
+        }
+    }
     DisposableEffect(Unit) { onDispose { player.release() } }
     var playing by remember { mutableStateOf(false) }
     var pos by remember { mutableLongStateOf(0L) }
     var dur by remember { mutableLongStateOf(1L) }
-    LaunchedEffect(Unit) { while (true) { playing = player.isPlaying; pos = player.currentPosition; dur = player.duration.coerceAtLeast(1L); kotlinx.coroutines.delay(400) } }
+    var idx by remember { mutableIntStateOf(0) }
+    var open by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { while (true) { playing = player.isPlaying; pos = player.currentPosition; dur = player.duration.coerceAtLeast(1L); idx = player.currentMediaItemIndex; kotlinx.coroutines.delay(400) } }
     SCard {
+        Text(titles.getOrElse(idx) { "" }, fontWeight = FontWeight.SemiBold)
         Row(verticalAlignment = Alignment.CenterVertically) {
             FilledIconButton({ if (player.isPlaying) player.pause() else player.play() }, Modifier.size(52.dp)) { Icon(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Воспроизвести") }
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
@@ -270,10 +278,16 @@ private fun AudioPlayerCard(file: File) {
                 Text("${fmt(pos)} / ${fmt(dur)}", style = MaterialTheme.typography.labelSmall)
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+            if (items.size > 1) IconButton({ player.seekToPreviousMediaItem() }) { Icon(Icons.Rounded.SkipPrevious, "Предыдущая часть") }
             TextButton({ player.seekTo((player.currentPosition - 15000).coerceAtLeast(0)) }) { Text("−15 с") }
             TextButton({ player.setPlaybackSpeed(if (player.playbackParameters.speed >= 2f) 1f else player.playbackParameters.speed + 0.25f) }) { Text("Скорость") }
             TextButton({ player.seekTo(player.currentPosition + 15000) }) { Text("+15 с") }
+            if (items.size > 1) IconButton({ player.seekToNextMediaItem() }) { Icon(Icons.Rounded.SkipNext, "Следующая часть") }
+        }
+        if (items.size > 1) {
+            TextButton({ open = !open }) { Text(if (open) "Скрыть части" else "Все части (${items.size})") }
+            if (open) titles.forEachIndexed { i, t -> Text(t, Modifier.fillMaxWidth().clickable { player.seekTo(i, 0); player.play() }.padding(vertical = 8.dp), color = if (i == idx) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, fontWeight = if (i == idx) FontWeight.Bold else FontWeight.Normal) }
         }
     }
 }
