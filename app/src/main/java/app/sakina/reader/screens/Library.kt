@@ -331,6 +331,21 @@ private fun TtsCard(b: LibBook) {
                 }
             }
             NeuralVoiceBlock()
+            var dictOpen by remember { mutableStateOf(false) }
+            var draft by remember { mutableStateOf("") }
+            TextButton({ draft = BookSpeaker.userDict; dictOpen = true }) { Icon(Icons.Rounded.Spellcheck, null); Spacer(Modifier.width(6.dp)); Text("Произношение слов") }
+            if (dictOpen) AlertDialog(
+                onDismissRequest = { dictOpen = false },
+                title = { Text("Как читать слова") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("По одному правилу в строке: слово=как читать. Например:\nтаухид=тау́хид\nширк=шир́к\nИбн Усеймин=Ибн Усеймин\nУдарение — знак ́ после гласной. Пишите так, как слышится по-русски.", style = MaterialTheme.typography.bodySmall)
+                        OutlinedTextField(draft, { draft = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp))
+                    }
+                },
+                confirmButton = { TextButton({ BookSpeaker.saveDict(ctx, draft); dictOpen = false }) { Text("Сохранить") } },
+                dismissButton = { TextButton({ dictOpen = false }) { Text("Отмена") } },
+            )
             if (BookSpeaker.neural.isEmpty() && BookSpeaker.voices.isNotEmpty()) Box {
                 OutlinedButton({ menu = true }, Modifier.fillMaxWidth()) { Text("Голос: " + (BookSpeaker.voices.firstOrNull { it.first == BookSpeaker.voiceName }?.second ?: "по умолчанию"), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 DropdownMenu(menu, { menu = false }) {

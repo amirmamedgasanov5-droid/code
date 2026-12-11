@@ -116,10 +116,35 @@ object BookSpeaker {
         "[*_#•▪■□●◆►]" to " ",
     ).map { Regex(it.first, RegexOption.IGNORE_CASE) to it.second }
 
-    fun clean(s: String): String { var t = s; for ((r, to) in rules) t = r.replace(t, to); return t.replace(Regex("\\s+"), " ").trim() }
+    /** User pronunciation dictionary: one "слово=как читать" per line. Ударение можно ставить знаком ́ после гласной. */
+    var userDict by mutableStateOf("")
+    private var userRules: List<Pair<Regex, String>> = emptyList()
+    fun loadDict(ctx: Context) {
+        userDict = ctx.getSharedPreferences("sakina_tts", 0).getString("pron", "") ?: ""
+        compile()
+    }
+    fun saveDict(ctx: Context, text: String) {
+        userDict = text; ctx.getSharedPreferences("sakina_tts", 0).edit().putString("pron", text).apply(); compile()
+        if (playing) speakCurrent()
+    }
+    private fun compile() {
+        userRules = userDict.lines().mapNotNull { l ->
+            val i = l.indexOf('='); if (i <= 0) return@mapNotNull null
+            val w = l.substring(0, i).trim(); val to = l.substring(i + 1).trim()
+            if (w.isEmpty()) null else Regex("(?<![\\p{L}])" + Regex.escape(w) + "(?![\\p{L}])", RegexOption.IGNORE_CASE) to to
+        }
+    }
+
+    fun clean(s: String): String {
+        var t = s
+        for ((r, to) in rules) t = r.replace(t, to)
+        for ((r, to) in userRules) t = r.replace(t, java.util.regex.Matcher.quoteReplacement(to))
+        return t.replace(Regex("\\s+"), " ").trim()
+    }
 
     fun init(ctx: Context) {
         if (tts != null) return
+        loadDict(ctx)
         app = ctx.applicationContext
         tts = TextToSpeech(app) { st ->
             val t = tts ?: return@TextToSpeech
