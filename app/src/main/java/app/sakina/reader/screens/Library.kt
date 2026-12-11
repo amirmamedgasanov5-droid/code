@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import app.sakina.reader.AppContainer
+import app.sakina.reader.audio.BookSpeaker
 import app.sakina.reader.data.LibBook
 import app.sakina.reader.data.Library
 import app.sakina.reader.ui.*
@@ -106,7 +107,7 @@ fun LibraryScreen(c: AppContainer, nav: NavController) {
     val shown = books.filter { b ->
         when (filter) {
             1 -> Library.downloaded(ctx, b)
-            2 -> b.audioUrl != null
+            2 -> b.audioUrl != null || BookSpeaker.hasText(ctx, b.id)
             3 -> b.pdfUrl != null
             4 -> p.intOf("lib_fav_${b.id}", 0) == 1
             5 -> b.mine
@@ -154,7 +155,7 @@ fun LibraryScreen(c: AppContainer, nav: NavController) {
                         Text(b.author, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                         Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (b.pdfUrl != null) Text("PDF" + if (b.sizeMb > 0) " · ${b.sizeMb} МБ" else "", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                            if (b.audioUrl != null) Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.Headphones, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary); Text(" аудио", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary) }
+                            if (b.audioUrl != null || BookSpeaker.hasText(ctx, b.id)) Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.Headphones, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary); Text(" аудио", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary) }
                             if (Library.downloaded(ctx, b)) Icon(Icons.Rounded.CheckCircle, "Скачано", Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
                         }
                     }
@@ -234,6 +235,8 @@ fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
             if (b.audioParts.isNotEmpty()) AudioPlayerCard(b.audioParts, b.audioParts.indices.map { "Часть ${it + 1}" })
             else if (audio != null) AudioPlayerCard(listOf(Uri.fromFile(audio).toString()), listOf(b.title))
             else if (b.audioUrl != null) Text("Аудио доступно только после добавления файла.", style = MaterialTheme.typography.bodySmall)
+            if (remember(b.id) { BookSpeaker.hasText(ctx, b.id) }) TtsCard(b)
+            else if (b.audioParts.isEmpty() && audio == null && !b.mine) Text("Озвучка для этой книги недоступна: в PDF нет текстового слоя (это сканы).", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (b.mine || has) OutlinedButton({
                 if (b.mine) Library.removeMine(ctx, b.id) else Library.pdfFile(ctx, b.id).delete()
                 if (b.mine) nav.popBackStack() else tick++
@@ -250,6 +253,49 @@ fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
                 if (audio == null) OutlinedButton({ pickAudio.launch("audio/*") }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Headphones, null); Spacer(Modifier.width(8.dp)); Text("Прикрепить аудио") }
                 @Suppress("UNUSED_VARIABLE") val s = show
             }
+        }
+    }
+}
+
+@Composable
+private fun TtsCard(b: LibBook) {
+    val ctx = LocalContext.current
+    val prefs = remember { ctx.getSharedPreferences("sakina_tts", 0) }
+    LaunchedEffect(b.id) { BookSpeaker.open(ctx, b.id, prefs.getInt("pos_" + b.id, 0)) }
+    LaunchedEffect(BookSpeaker.index, BookSpeaker.bookId) { if (BookSpeaker.bookId == b.id) prefs.edit().putInt("pos_" + b.id, BookSpeaker.index).apply() }
+    var menu by remember { mutableStateOf(false) }
+    SCard {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.RecordVoiceOver, null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(8.dp))
+                Text("Озвучка", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            }
+            if (!BookSpeaker.ready) Text("Подготовка голоса…", style = MaterialTheme.typography.bodySmall)
+            val mine = BookSpeaker.bookId == b.id
+            val total = if (mine) BookSpeaker.total else 0
+            if (total > 0) {
+                Text("Абзац ${BookSpeaker.index + 1} из $total", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Slider(BookSpeaker.index.toFloat(), { BookSpeaker.seekTo(it.toInt()) }, valueRange = 0f..(total - 1).coerceAtLeast(1).toFloat())
+                Text(BookSpeaker.current().take(220) + if (BookSpeaker.current().length > 220) "…" else "", style = MaterialTheme.typography.bodyMedium, maxLines = 5, overflow = TextOverflow.Ellipsis)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+                IconButton({ BookSpeaker.seek(-1) }) { Icon(Icons.Rounded.SkipPrevious, "Назад") }
+                FilledIconButton({ BookSpeaker.toggle() }, Modifier.size(56.dp)) { Icon(if (BookSpeaker.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Играть") }
+                IconButton({ BookSpeaker.seek(1) }) { Icon(Icons.Rounded.SkipNext, "Вперёд") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                listOf(0.8f, 1f, 1.15f, 1.3f).forEach { sp ->
+                    FilterChip(BookSpeaker.speed == sp, { BookSpeaker.speed = sp; BookSpeaker.applySpeed() }, { Text("×$sp") })
+                }
+            }
+            if (BookSpeaker.voices.isNotEmpty()) Box {
+                OutlinedButton({ menu = true }, Modifier.fillMaxWidth()) { Text("Голос: " + (BookSpeaker.voices.firstOrNull { it.first == BookSpeaker.voiceName }?.second ?: "по умолчанию"), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                DropdownMenu(menu, { menu = false }) {
+                    BookSpeaker.voices.forEach { (n, l) -> DropdownMenuItem({ Text(l) }, { BookSpeaker.setVoice(n); menu = false }) }
+                }
+            }
+            Text("Читает голос вашего телефона. Для лучшего качества установите «Службу речи Google» и скачайте русский голос высокого качества.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
