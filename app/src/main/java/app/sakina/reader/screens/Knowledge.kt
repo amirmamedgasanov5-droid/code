@@ -1,5 +1,9 @@
 package app.sakina.reader.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.clickable
@@ -137,6 +141,7 @@ fun HadithList(nav: NavController) {
 
 @Composable
 fun HadithScreen(nav: NavController, index: Int) {
+    val ctx0 = androidx.compose.ui.platform.LocalContext.current
     val h = Content.hadiths[index - 1]
     val link = MaterialTheme.colorScheme.primary
     var memorize by remember { mutableStateOf(false) }
@@ -150,6 +155,10 @@ fun HadithScreen(nav: NavController, index: Int) {
                     Text("Режим заучивания", Modifier.weight(1f)); Switch(memorize, { memorize = it; revealed = emptySet() })
                 }
             }
+            val plainAr = RichText.plain(h.arabic)
+            val plainRu = RichText.plain(h.text)
+            val titleRu = RichText.plain(h.title)
+            val sharh = SharhDb.nawawi(ctx0, index)
             if (!memorize || fragments.isEmpty()) {
                 item {
                     SCard {
@@ -158,6 +167,10 @@ fun HadithScreen(nav: NavController, index: Int) {
                         Text(RichText.parse(h.text, link), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
+                item {
+                    HadithActions(ctx0, "$plainAr\n\n$plainRu\n\n— Сорок хадисов ан-Навави, хадис $index", plainRu, plainAr, "Хадис $index, ан-Навави")
+                }
+                if (sharh != null) item { SharhCard(ctx0, sharh, titleRu, index) }
             } else {
                 items(fragments.size) { i ->
                     val (ar, ru) = fragments[i]
@@ -263,4 +276,58 @@ fun BookReadScreen(c: AppContainer, nav: NavController, id: String, chapter: Int
         }
     }
     FootnoteDialog(links)
+}
+
+
+/** Copy / share / card buttons used under a hadith. */
+@Composable
+fun HadithActions(ctx: android.content.Context, full: String, ru: String, ar: String, source: String) {
+    val clip = androidx.compose.ui.platform.LocalClipboardManager.current
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilledTonalButton({ clip.setText(AnnotatedString(full)); android.widget.Toast.makeText(ctx, "Скопировано", android.widget.Toast.LENGTH_SHORT).show() }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) { Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("Копировать", maxLines = 1) }
+        FilledTonalButton({
+            ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, full), null))
+        }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) { Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("Поделиться", maxLines = 1) }
+        FilledTonalButton({ Cards.open(CardContent(ru, if (ar.length <= 260) ar else "", source)) }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) { Icon(Icons.Rounded.Palette, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("Карточка", maxLines = 1) }
+    }
+}
+
+/** Explanation of a hadith with its own copy / share / card buttons. */
+@Composable
+fun SharhCard(ctx: android.content.Context, s: Sharh, title: String, index: Int) {
+    val link = MaterialTheme.colorScheme.primary
+    SCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.AutoStories, null, tint = link)
+            Spacer(Modifier.width(8.dp))
+            Text("Шарх (пояснение)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = link)
+        }
+        Spacer(Modifier.height(10.dp))
+        Text("Смысл", fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(4.dp))
+        Text(s.meaning, style = MaterialTheme.typography.bodyLarge)
+        if (s.benefits.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            Text("Пользы и выводы", fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(4.dp))
+            s.benefits.forEach { b ->
+                Row(Modifier.padding(vertical = 3.dp)) {
+                    Text("•", color = link, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.width(8.dp))
+                    Text(b, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
+        if (s.practice.isNotBlank()) {
+            Spacer(Modifier.height(12.dp))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)).padding(12.dp)) {
+                Text("Как применять", style = MaterialTheme.typography.labelLarge, color = link)
+                Text(s.practice, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        HadithActions(ctx, s.fullText("Шарх. $title"), s.meaning, "", "Шарх к хадису $index")
+        Spacer(Modifier.height(8.dp))
+        Text("Пояснение составлено для приложения по общепринятым толкованиям и не заменяет книги учёных-комментаторов; для углублённого изучения обращайтесь к ним.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }

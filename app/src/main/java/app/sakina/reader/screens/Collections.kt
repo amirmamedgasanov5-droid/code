@@ -43,9 +43,14 @@ private fun HadithBody(h: HItem, title: String, onOpen: (() -> Unit)?, c: AppCon
         }
         Spacer(Modifier.height(8.dp))
         Text(h.ru, style = MaterialTheme.typography.bodyLarge, maxLines = if (onOpen != null) 8 else Int.MAX_VALUE)
-        if (onOpen == null) Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton({ share(ctx, h, title) }) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(6.dp)); Text("Поделиться") }
-            FilledTonalButton({ Cards.open(CardContent(h.ru, "", "$title, №${h.num}")) }) { Icon(Icons.Rounded.Palette, null); Spacer(Modifier.width(6.dp)); Text("Картинкой") }
+        val clip = androidx.compose.ui.platform.LocalClipboardManager.current
+        val full = (if (h.ar.isNotBlank()) h.ar + "\n\n" else "") + h.ru + "\n\n— $title, №${h.num}"
+        val copy = { clip.setText(androidx.compose.ui.text.AnnotatedString(full)); android.widget.Toast.makeText(ctx, "Скопировано", android.widget.Toast.LENGTH_SHORT).show() }
+        if (onOpen == null) HadithActions(ctx, full, h.ru, h.ar, "$title, №${h.num}")
+        else Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
+            IconButton(copy) { Icon(Icons.Rounded.ContentCopy, "Копировать") }
+            IconButton({ share(ctx, h, title) }) { Icon(Icons.Rounded.Share, "Поделиться") }
+            IconButton({ Cards.open(CardContent(h.ru, if (h.ar.length <= 260) h.ar else "", "$title, №${h.num}")) }) { Icon(Icons.Rounded.Palette, "Карточка") }
         }
     }
 }
