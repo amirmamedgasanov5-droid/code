@@ -19,6 +19,8 @@ data class LibBook(
 object Library {
     private const val IH = "https://d1.islamhouse.com/data/ru/ih_books/"
     val catalog: List<LibBook> = listOf(
+        LibBook("qawl_mufid", "Важные заметки из «Полезного слова» (к «Китаб ат-Таухид»)", "Хейсам Сархан по книге Ибн ‘Усеймина", "Разбор книги единобожия: главы «Китаб ат-Таухид» с пояснениями, таблицами и схемами. 360 страниц.", IH + "single/ru-attaq3iid-246-kitab-tawheed-sarkhan-ppp.pdf", sizeMb = 3),
+        LibBook("tawhid_hashimi", "Единобожие. Учебное пособие", "‘Абд аль-Мун‘им аль-Хашими", "Подробное пособие по таухиду издательства «Умма» с вопросами и заданиями. 512 страниц.", "https://archive.org/download/Tawheed-IslamicRussianBook-Alhamdulillah-library.blogspot.in.pdf/Tawheed-IslamicRussianBook-Alhamdulillah-library.blogspot.in.pdf", sizeMb = 3),
         LibBook("tauhid_fiqh", "Ат-Таухид и фикх", "Учебное пособие для школьников", "Основы единобожия и фикха: короткие темы, понятным языком, с вопросами для повторения.", IH + "chain/Educational_curriculum/ru_01_altawhid_walfiqh.pdf", sizeMb = 1),
         LibBook("nawawi40", "Сорок хадисов имама ан-Навави", "Ан-Навави (перевод А. Ниршаи)", "Знаменитый сборник сорока хадисов с дополнением до пятидесяти.", IH + "single/ru-40-nawawee.pdf", sizeMb = 1),
         LibBook("riyad1", "Сады праведных, часть 1", "Абу Закария ан-Навави", "Классический сборник хадисов о нравственности, поклонении и благих деяниях.", IH + "parts/Ryad_AlSaliheen/ru_ryad_01.pdf", sizeMb = 2),
@@ -28,6 +30,10 @@ object Library {
         LibBook("deen_kamil", "Совершенная религия ислам", "Мухаммад Амин аш-Шанкити", "О полноте и совершенстве религии ислам.", IH + "single/ru_alIslam_deen_kamil.pdf", sizeMb = 5),
         LibBook("faith", "Упрощённое вероубеждение", "Ахмад Абдурахман Кады", "Основы веры, взятые из Корана и Сунны, простым языком.", IH + "single/ru-faith-book.pdf", sizeMb = 7),
         LibBook("invocations", "Молитвы из Корана и Сунны", "Саид ибн Али ибн Вахб", "Сборник мольб и слов поминания из Корана и достоверной Сунны.", IH + "single/ru-fortress-invocations-book.pdf", sizeMb = 13),
+        LibBook("quran_adel", "Коран: перевод смысла и краткое толкование", "Абу Адель (Абу Мухаммад Булгарий)", "Перевод смыслов Корана с кратким толкованием.", IH + "single/ru_Quran_Abu_Adel_na_russkom.pdf", sizeMb = 44),
+        LibBook("prayer_prophet", "Как совершал молитву пророк ﷺ", "Абдульазиз ибн Баз", "Описание молитвы Пророка ﷺ по достоверным хадисам.", IH + "single/ru_the_description_of_the_prophet_prayer3.pdf", sizeMb = 84),
+        LibBook("last_tenth", "Толкование трёх последних джузов Корана", "Группа учёных", "Тафсир трёх последних частей Корана и важные вопросы для мусульманина: таджвид, вероубеждение, очищение, молитва, закят, хадж, мольбы.", IH + "single/ru_Explanation_of_the_Last_Tenth_of_the_Quran.pdf", sizeMb = 179),
+        LibBook("lets_learn", "Давайте обучаться вместе", "Сборник", "Учебное пособие по основам ислама.", IH + "single/ru-lets-learn.pdf", sizeMb = 25),
         LibBook("brief_islam", "Ислам: коротко на основе Корана и Сунны", "Rowad Translation Center", "Краткий обзор веры, поклонения и нравов в исламе.", IH + "single/ru-rus-nub-mug-3an-alis-musht-sgfhsth-vwqdvb-okjuu095678-p.pdf", sizeMb = 23),
     )
 
