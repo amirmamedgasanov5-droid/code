@@ -1,0 +1,323 @@
+package app.sakina.reader.screens
+
+import app.sakina.reader.ui.Text
+
+import android.graphics.Bitmap
+import android.graphics.pdf.PdfRenderer
+import android.net.Uri
+import android.os.ParcelFileDescriptor
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import app.sakina.reader.AppContainer
+import app.sakina.reader.data.LibBook
+import app.sakina.reader.data.Library
+import app.sakina.reader.ui.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+
+private val coverPalette = listOf(
+    listOf(Color(0xFF1F6E46), Color(0xFF0E3B27)), listOf(Color(0xFF1B5E7A), Color(0xFF0B2F45)), listOf(Color(0xFF6B3A1F), Color(0xFF2E170A)),
+    listOf(Color(0xFF7A1F3A), Color(0xFF330C19)), listOf(Color(0xFF3A3F8C), Color(0xFF151845)), listOf(Color(0xFF4A6B1F), Color(0xFF1D2D0A)),
+)
+
+/** Own-designed cover: gradient, title and a thin frame (no third-party artwork). */
+@Composable
+fun BookCover(b: LibBook, modifier: Modifier = Modifier, big: Boolean = false) {
+    val cols = coverPalette[(b.id.hashCode() and 0x7fffffff) % coverPalette.size]
+    Box(modifier.clip(RoundedCornerShape(if (big) 14.dp else 8.dp)).background(Brush.verticalGradient(cols)).padding(if (big) 14.dp else 6.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.matchParentSize()) {
+            val m = size.minDimension * 0.05f
+            drawRoundRect(Color(0xFFE8C46A).copy(alpha = 0.7f), Offset(m, m), Size(size.width - 2 * m, size.height - 2 * m), androidx.compose.ui.geometry.CornerRadius(8f), style = Stroke(width = if (big) 3f else 1.5f))
+        }
+        Text(b.title, color = Color.White, textAlign = TextAlign.Center, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = if (big) 22.sp else 9.sp, lineHeight = if (big) 28.sp else 11.sp, maxLines = if (big) 6 else 5, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+private suspend fun download(url: String, to: File, onProgress: (Float) -> Unit): Boolean = withContext(Dispatchers.IO) {
+    val tmp = File(to.path + ".part")
+    try {
+        val conn = URL(url).openConnection() as HttpURLConnection
+        conn.connectTimeout = 15000; conn.readTimeout = 30000
+        val total = conn.contentLengthLong.coerceAtLeast(1)
+        conn.inputStream.use { i -> tmp.outputStream().use { o ->
+            val buf = ByteArray(64 * 1024); var done = 0L
+            while (true) { val n = i.read(buf); if (n < 0) break; o.write(buf, 0, n); done += n; onProgress((done.toFloat() / total).coerceAtMost(1f)) }
+        } }
+        tmp.renameTo(to)
+    } catch (e: Exception) { tmp.delete(); false }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LibraryScreen(c: AppContainer, nav: NavController) {
+    val ctx = LocalContext.current
+    var tick by remember { mutableIntStateOf(0) }
+    var filter by rememberSaveable { mutableIntStateOf(0) }
+    val books = remember(tick) { Library.all(ctx) }
+    val p = c.prefs
+    val pickPdf = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> if (uri != null) pendingAdd = uri to false }
+    val pickAudio = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> if (uri != null) pendingAdd = uri to true }
+    var addMenu by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf(false) }
+    var title by remember { mutableStateOf("") }
+    LaunchedEffect(pendingAdd) { if (pendingAdd != null) { asking = true; title = "" } }
+    val lastId = p.intOf("lib_last_hash", 0)
+    val last = books.firstOrNull { (it.id.hashCode()) == lastId && Library.downloaded(ctx, it) }
+    val shown = books.filter { b ->
+        when (filter) {
+            1 -> Library.downloaded(ctx, b)
+            2 -> b.audioUrl != null
+            3 -> b.pdfUrl != null
+            4 -> p.intOf("lib_fav_${b.id}", 0) == 1
+            5 -> b.mine
+            else -> true
+        }
+    }
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = { TopBar("Библиотека", onBack = { nav.popBackStack() }) },
+        floatingActionButton = { ExtendedFloatingActionButton(text = { Text("Добавить файл") }, icon = { Icon(Icons.Rounded.Add, null) }, onClick = { addMenu = true }) },
+    ) { pad ->
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (last != null) item {
+                Text("Последняя книга", style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(12.dp))
+                val prog = p.intOf("lib_page_${last.id}", 0).toFloat() / p.intOf("lib_count_${last.id}", 1).coerceAtLeast(1)
+                Row(Modifier.clickable { nav.navigate("pdf/${last.id}") }, verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(112.dp), contentAlignment = Alignment.Center) {
+                        val track = MaterialTheme.colorScheme.outlineVariant; val arc = MaterialTheme.colorScheme.primary
+                        Canvas(Modifier.matchParentSize()) {
+                            drawCircle(track, style = Stroke(10f))
+                            drawArc(arc, -90f, 360f * prog, false, style = Stroke(10f, cap = StrokeCap.Round))
+                        }
+                        BookCover(last, Modifier.size(88.dp).clip(CircleShape))
+                        Icon(Icons.Rounded.PlayArrow, null, tint = Color.White, modifier = Modifier.size(36.dp))
+                    }
+                    Column(Modifier.padding(start = 16.dp)) {
+                        Text(last.title, style = MaterialTheme.typography.titleLarge, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, maxLines = 3)
+                        Text(last.author, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Прочитано ${(prog * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            }
+            item {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("Все", "Скачано", "Аудио", "PDF", "Избранное", "Мои файлы").forEachIndexed { i, n -> Pill(n, filter == i) { filter = i } }
+                }
+            }
+            if (shown.isEmpty()) item { Empty(if (filter == 5) "Добавьте свой PDF или аудио кнопкой «Добавить файл»." else "Здесь пока пусто.") }
+            items(shown, key = { it.id }) { b ->
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { nav.navigate("libbook/${b.id}") }.background(MaterialTheme.colorScheme.surface).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    BookCover(b, Modifier.width(64.dp).height(90.dp))
+                    Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                        Text(b.title, style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(b.author, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                        Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (b.pdfUrl != null) Text("PDF" + if (b.sizeMb > 0) " · ${b.sizeMb} МБ" else "", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                            if (b.audioUrl != null) Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.Headphones, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary); Text(" аудио", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary) }
+                            if (Library.downloaded(ctx, b)) Icon(Icons.Rounded.CheckCircle, "Скачано", Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    val fav = p.intOf("lib_fav_${b.id}", 0) == 1
+                    IconButton({ p.putInt("lib_fav_${b.id}", if (fav) 0 else 1); tick++ }) { Icon(if (fav) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "В избранное", tint = if (fav) Color(0xFFD14B4B) else MaterialTheme.colorScheme.onSurfaceVariant) }
+                }
+            }
+            item { Text("Книги — с сайта IslamHouse, где они выложены для свободного распространения. Они скачиваются по нажатию и дальше читаются без интернета.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+    }
+    if (addMenu) AlertDialog(
+        onDismissRequest = { addMenu = false },
+        confirmButton = {},
+        title = { Text("Добавить в библиотеку") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button({ addMenu = false; pickPdf.launch("application/pdf") }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.PictureAsPdf, null); Spacer(Modifier.width(8.dp)); Text("PDF-файл") }
+                Button({ addMenu = false; pickAudio.launch("audio/*") }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Headphones, null); Spacer(Modifier.width(8.dp)); Text("Аудиофайл") }
+                Text("Файл копируется в приложение и остаётся только на вашем устройстве.", style = MaterialTheme.typography.bodySmall)
+            }
+        },
+    )
+    val add = pendingAdd
+    if (asking && add != null) AlertDialog(
+        onDismissRequest = { asking = false; pendingAdd = null },
+        title = { Text("Название") },
+        text = { OutlinedTextField(title, { title = it }, singleLine = true, placeholder = { Text("Например: Китаб …") }) },
+        confirmButton = {
+            TextButton({
+                val (uri, isAudio) = add
+                val name = title.ifBlank { "Без названия" }
+                asking = false; pendingAdd = null
+                val tmp = File(ctx.cacheDir, "import.tmp")
+                ctx.contentResolver.openInputStream(uri)?.use { i -> tmp.outputStream().use { i.copyTo(it) } }
+                Library.addMine(ctx, name, if (!isAudio) tmp else null, if (isAudio) tmp else null)
+                tmp.delete(); tick++
+            }) { Text("Добавить") }
+        },
+        dismissButton = { TextButton({ asking = false; pendingAdd = null }) { Text("Отмена") } },
+    )
+}
+
+private var pendingAdd by mutableStateOf<Pair<Uri, Boolean>?>(null)
+
+@Composable
+fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
+    val ctx = LocalContext.current
+    val b = remember(id) { Library.find(ctx, id) }
+    val scope = rememberCoroutineScope()
+    var tick by remember { mutableIntStateOf(0) }
+    var progress by remember { mutableStateOf<Float?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    if (b == null) { Scaffold(topBar = { TopBar("Книга", onBack = { nav.popBackStack() }) }) { Box(Modifier.padding(it)) { Empty("Книга не найдена") } }; return }
+    val has = remember(tick) { Library.downloaded(ctx, b) }
+    val audio = remember(tick) { Library.audioFile(ctx, b.id).takeIf { it.exists() } }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(b.title, onBack = { nav.popBackStack() }) }) { pad ->
+        Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            BookCover(b, Modifier.width(180.dp).height(250.dp), big = true)
+            Text(b.title, style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text(b.author, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (b.about.isNotBlank()) Text(b.about, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+            if (b.pdfUrl != null) {
+                if (has) {
+                    Button({ nav.navigate("pdf/${b.id}") }, Modifier.fillMaxWidth().height(52.dp)) { Icon(Icons.Rounded.MenuBook, null); Spacer(Modifier.width(8.dp)); Text("Читать") }
+                } else {
+                    val pr = progress
+                    Button({
+                        failed = false; progress = 0f
+                        scope.launch { val ok = download(b.pdfUrl, Library.pdfFile(ctx, b.id)) { progress = it }; progress = null; failed = !ok; tick++ }
+                    }, Modifier.fillMaxWidth().height(52.dp), enabled = pr == null) {
+                        Icon(Icons.Rounded.Download, null); Spacer(Modifier.width(8.dp)); Text(if (pr != null) "Скачивание ${(pr * 100).toInt()}%" else "Скачать и читать" + if (b.sizeMb > 0) " (${b.sizeMb} МБ)" else "")
+                    }
+                    progress?.let { LinearProgressIndicator({ it }, Modifier.fillMaxWidth()) }
+                    if (failed) Text("Не удалось скачать. Проверьте интернет и попробуйте ещё раз.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            if (audio != null) AudioPlayerCard(audio)
+            else if (b.audioUrl != null) Text("Аудио доступно только после добавления файла.", style = MaterialTheme.typography.bodySmall)
+            if (b.mine || has) OutlinedButton({
+                if (b.mine) Library.removeMine(ctx, b.id) else Library.pdfFile(ctx, b.id).delete()
+                if (b.mine) nav.popBackStack() else tick++
+            }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Delete, null); Spacer(Modifier.width(8.dp)); Text(if (b.mine) "Удалить из библиотеки" else "Удалить скачанное") }
+            if (!b.mine && b.pdfUrl != null) TextButton({
+                ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, "${b.title}\n${b.pdfUrl}"), null))
+            }) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(6.dp)); Text("Поделиться ссылкой") }
+            if (b.mine && b.pdfUrl == null && audio == null) Text("Файл не найден.")
+            if (b.mine) {
+                var show by remember { mutableStateOf(false) }
+                val pickAudio = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+                    if (uri != null) { ctx.contentResolver.openInputStream(uri)?.use { i -> Library.audioFile(ctx, b.id).outputStream().use { i.copyTo(it) } }; tick++ }
+                }
+                if (audio == null) OutlinedButton({ pickAudio.launch("audio/*") }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Headphones, null); Spacer(Modifier.width(8.dp)); Text("Прикрепить аудио") }
+                @Suppress("UNUSED_VARIABLE") val s = show
+            }
+        }
+    }
+}
+
+@Composable
+private fun AudioPlayerCard(file: File) {
+    val ctx = LocalContext.current
+    val player = remember { androidx.media3.exoplayer.ExoPlayer.Builder(ctx).build().apply { setMediaItem(androidx.media3.common.MediaItem.fromUri(Uri.fromFile(file))); prepare() } }
+    DisposableEffect(Unit) { onDispose { player.release() } }
+    var playing by remember { mutableStateOf(false) }
+    var pos by remember { mutableLongStateOf(0L) }
+    var dur by remember { mutableLongStateOf(1L) }
+    LaunchedEffect(Unit) { while (true) { playing = player.isPlaying; pos = player.currentPosition; dur = player.duration.coerceAtLeast(1L); kotlinx.coroutines.delay(400) } }
+    SCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FilledIconButton({ if (player.isPlaying) player.pause() else player.play() }, Modifier.size(52.dp)) { Icon(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, "Воспроизвести") }
+            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                Slider(pos.toFloat(), { player.seekTo(it.toLong()); pos = it.toLong() }, valueRange = 0f..dur.toFloat())
+                Text("${fmt(pos)} / ${fmt(dur)}", style = MaterialTheme.typography.labelSmall)
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            TextButton({ player.seekTo((player.currentPosition - 15000).coerceAtLeast(0)) }) { Text("−15 с") }
+            TextButton({ player.setPlaybackSpeed(if (player.playbackParameters.speed >= 2f) 1f else player.playbackParameters.speed + 0.25f) }) { Text("Скорость") }
+            TextButton({ player.seekTo(player.currentPosition + 15000) }) { Text("+15 с") }
+        }
+    }
+}
+
+private fun fmt(ms: Long): String { val s = ms / 1000; return "%d:%02d".format(s / 60, s % 60) }
+
+@Composable
+fun PdfReaderScreen(c: AppContainer, nav: NavController, id: String) {
+    val ctx = LocalContext.current
+    val b = remember(id) { Library.find(ctx, id) }
+    val file = remember(id) { Library.pdfFile(ctx, id) }
+    val p = c.prefs
+    val renderer = remember(id) { try { PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)) } catch (e: Exception) { null } }
+    DisposableEffect(id) { onDispose { runCatching { renderer?.close() } } }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(b?.title ?: "Книга", onBack = { nav.popBackStack() }) }) { pad ->
+        if (renderer == null) { Box(Modifier.padding(pad)) { Empty("Не удалось открыть файл. Скачайте книгу заново.") }; return@Scaffold }
+        val count = renderer.pageCount
+        val state = rememberLazyListState(initialFirstVisibleItemIndex = p.intOf("lib_page_$id", 0).coerceIn(0, (count - 1).coerceAtLeast(0)))
+        LaunchedEffect(state) {
+            snapshotFlow { state.firstVisibleItemIndex }.collect { p.putInt("lib_page_$id", it); p.putInt("lib_count_$id", count); p.putInt("lib_last_hash", id.hashCode()) }
+        }
+        val width = (ctx.resources.displayMetrics.widthPixels).coerceAtMost(1400)
+        Box(Modifier.padding(pad).fillMaxSize()) {
+            LazyColumn(Modifier.fillMaxSize(), state = state, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(count) { i ->
+                    val bmp by produceState<Bitmap?>(null, i) {
+                        value = withContext(Dispatchers.IO) {
+                            synchronized(renderer) {
+                                val page = renderer.openPage(i)
+                                try {
+                                    val h = (width.toFloat() * page.height / page.width).toInt()
+                                    Bitmap.createBitmap(width, h, Bitmap.Config.ARGB_8888).also { it.eraseColor(android.graphics.Color.WHITE); page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
+                                } finally { page.close() }
+                            }
+                        }
+                    }
+                    val bm = bmp
+                    if (bm != null) Image(bm.asImageBitmap(), null, Modifier.fillMaxWidth(), contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+                    else Box(Modifier.fillMaxWidth().height(400.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                }
+            }
+            Surface(Modifier.align(Alignment.BottomCenter).padding(12.dp), shape = RoundedCornerShape(20.dp), tonalElevation = 6.dp, shadowElevation = 4.dp) {
+                Text("${state.firstVisibleItemIndex + 1} / $count", Modifier.padding(horizontal = 14.dp, vertical = 6.dp), style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
+}

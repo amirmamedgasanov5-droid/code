@@ -3,6 +3,7 @@ package app.sakina.reader.screens
 import app.sakina.reader.ui.Text
 
 import android.content.Intent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -76,7 +77,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                 }
                 is DuaBlock.Verse -> {
                     if (b.first) Text(ayahTitle(b.sura, b.aya), style = MaterialTheme.typography.labelLarge, color = link)
-                    RtlText(RichText.parse(if (isQuran) DuaCut.arabic(b.sura, b.aya) else Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), style = arabicStyle)
+                    RtlText(RichText.parse(if (isQuran) DuaCut.arabic(b.sura, b.aya) else Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), modifier = Modifier.clickable { links.open("skr-read://ayah?sura=${b.sura}&aya=${b.aya}") }, style = arabicStyle)
                     Spacer(Modifier.height(4.dp))
                     RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya).let { if (isQuran && c.prefs.mainTranslation.lang == "ru") DuaCut.translation(it, b.sura, b.aya) else it }, link), style = bodyStyle, onLink = links::open)
                     Spacer(Modifier.height(10.dp))

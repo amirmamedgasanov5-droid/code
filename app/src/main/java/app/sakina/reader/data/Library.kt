@@ -1,0 +1,61 @@
+package app.sakina.reader.data
+
+import android.content.Context
+import java.io.File
+
+/** One library entry: a PDF to read and, optionally, an audio recording. */
+data class LibBook(
+    val id: String,
+    val title: String,
+    val author: String,
+    val about: String,
+    val pdfUrl: String? = null,
+    val audioUrl: String? = null,
+    val sizeMb: Int = 0,
+    val mine: Boolean = false,
+)
+
+/** Catalog of freely distributed Russian books (IslamHouse) plus the user's own files. */
+object Library {
+    private const val IH = "https://d1.islamhouse.com/data/ru/ih_books/"
+    val catalog: List<LibBook> = listOf(
+        LibBook("tauhid_fiqh", "Ат-Таухид и фикх", "Учебное пособие для школьников", "Основы единобожия и фикха: короткие темы, понятным языком, с вопросами для повторения.", IH + "chain/Educational_curriculum/ru_01_altawhid_walfiqh.pdf", sizeMb = 1),
+        LibBook("nawawi40", "Сорок хадисов имама ан-Навави", "Ан-Навави (перевод А. Ниршаи)", "Знаменитый сборник сорока хадисов с дополнением до пятидесяти.", IH + "single/ru-40-nawawee.pdf", sizeMb = 1),
+        LibBook("riyad1", "Сады праведных, часть 1", "Абу Закария ан-Навави", "Классический сборник хадисов о нравственности, поклонении и благих деяниях.", IH + "parts/Ryad_AlSaliheen/ru_ryad_01.pdf", sizeMb = 2),
+        LibBook("kuliev", "Смысловой перевод Корана", "Эльмир Кулиев", "Смысловой перевод Священного Корана на русский язык без комментариев.", IH + "single/ru_Quran_Kuliev_no_comments.pdf", sizeMb = 3),
+        LibBook("sira", "Краткое жизнеописание Пророка ﷺ", "Хейсам Сархан", "Кратко о жизни Пророка Мухаммада ﷺ и его достоинствах.", IH + "single/ru-siraa.pdf", sizeMb = 6),
+        LibBook("understanding", "Понимание ислама", "Сборник", "Введение в ислам для тех, кто хочет разобраться в основах религии.", IH + "single/ru_understanding_Islam.pdf", sizeMb = 4),
+        LibBook("deen_kamil", "Совершенная религия ислам", "Мухаммад Амин аш-Шанкити", "О полноте и совершенстве религии ислам.", IH + "single/ru_alIslam_deen_kamil.pdf", sizeMb = 5),
+        LibBook("faith", "Упрощённое вероубеждение", "Ахмад Абдурахман Кады", "Основы веры, взятые из Корана и Сунны, простым языком.", IH + "single/ru-faith-book.pdf", sizeMb = 7),
+        LibBook("invocations", "Молитвы из Корана и Сунны", "Саид ибн Али ибн Вахб", "Сборник мольб и слов поминания из Корана и достоверной Сунны.", IH + "single/ru-fortress-invocations-book.pdf", sizeMb = 13),
+        LibBook("brief_islam", "Ислам: коротко на основе Корана и Сунны", "Rowad Translation Center", "Краткий обзор веры, поклонения и нравов в исламе.", IH + "single/ru-rus-nub-mug-3an-alis-musht-sgfhsth-vwqdvb-okjuu095678-p.pdf", sizeMb = 23),
+    )
+
+    private fun dir(ctx: Context) = File(ctx.filesDir, "library").also { it.mkdirs() }
+    fun pdfFile(ctx: Context, id: String) = File(dir(ctx), "$id.pdf")
+    fun audioFile(ctx: Context, id: String) = File(dir(ctx), "$id.audio")
+    private fun index(ctx: Context) = File(dir(ctx), "user.tsv")
+
+    fun mine(ctx: Context): List<LibBook> = index(ctx).takeIf { it.exists() }?.readLines()?.mapNotNull { l ->
+        val p = l.split('\t'); if (p.size < 4) return@mapNotNull null
+        LibBook(p[0], p[1], "Мой файл", "", pdfUrl = if (p[2] == "1") "file" else null, audioUrl = if (p[3] == "1") "file" else null, mine = true)
+    } ?: emptyList()
+
+    fun all(ctx: Context): List<LibBook> = mine(ctx) + catalog
+
+    fun addMine(ctx: Context, title: String, pdf: File?, audio: File?): String {
+        val id = "my" + System.currentTimeMillis()
+        pdf?.copyTo(pdfFile(ctx, id), true); audio?.copyTo(audioFile(ctx, id), true)
+        index(ctx).appendText("$id\t${title.replace('\t', ' ').replace('\n', ' ')}\t${if (pdf != null) 1 else 0}\t${if (audio != null) 1 else 0}\n")
+        return id
+    }
+
+    fun removeMine(ctx: Context, id: String) {
+        pdfFile(ctx, id).delete(); audioFile(ctx, id).delete()
+        index(ctx).takeIf { it.exists() }?.let { f -> f.writeText(f.readLines().filter { !it.startsWith("$id\t") }.joinToString("") { it + "\n" }) }
+    }
+
+    fun find(ctx: Context, id: String): LibBook? = all(ctx).firstOrNull { it.id == id }
+
+    fun downloaded(ctx: Context, b: LibBook) = pdfFile(ctx, b.id).exists()
+}

@@ -166,7 +166,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
                                     }
                                 } else RichLinkText(RichText.parse(b.text, link), Modifier.fillMaxWidth(), style = bodyStyle, onLink = links::open)
                             }
-                            is DuaBlock.Verse -> SCard {
+                            is DuaBlock.Verse -> SCard(onClick = { nav.navigate("reader/${b.sura}/${b.aya}") }) {
                                 if (b.first) Text(ayahTitle(b.sura, b.aya).let { if (b.sura >= 112) it.substringBefore(" : ") else it }, Modifier.fillMaxWidth().padding(bottom = 8.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = link)
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                     Text(RichText.parse(Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), Modifier.fillMaxWidth(), style = arabicStyle)

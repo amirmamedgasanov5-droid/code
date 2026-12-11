@@ -47,6 +47,9 @@ fun AppNav(c: AppContainer) {
         composable("hchap/{id}/{ch}", listOf(navArgument("id") { type = NavType.StringType }, int("ch"))) { HadithChapterScreen(nav, it.arguments!!.getString("id")!!, it.arguments!!.getInt("ch")) }
         composable("hadithOne/{id}/{n}", listOf(navArgument("id") { type = NavType.StringType }, int("n"))) { HadithOneScreen(nav, it.arguments!!.getString("id")!!, it.arguments!!.getInt("n")) }
         composable("calendar") { CalendarScreen(c, nav) }
+        composable("library") { LibraryScreen(c, nav) }
+        composable("libbook/{id}", listOf(navArgument("id") { type = NavType.StringType })) { LibBookScreen(c, nav, it.arguments!!.getString("id")!!) }
+        composable("pdf/{id}", listOf(navArgument("id") { type = NavType.StringType })) { PdfReaderScreen(c, nav, it.arguments!!.getString("id")!!) }
         composable("sayings") { SayingsScreen(nav) }
         composable("ramadan") { RamadanScreen(nav) }
         composable("selections") { SelectionsScreen(c, nav) }
