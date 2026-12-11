@@ -69,6 +69,7 @@ private val coverPalette = listOf(
 /** Own-designed cover: gradient, title and a thin frame (no third-party artwork). */
 @Composable
 fun BookCover(b: LibBook, modifier: Modifier = Modifier, big: Boolean = false) {
+    if (b.id == "kitab_tauhid" || b.id == "tamimi_tawhid") { app.sakina.reader.ui.TawhidCover(modifier); return }
     val cols = coverPalette[(b.id.hashCode() and 0x7fffffff) % coverPalette.size]
     Box(modifier.clip(RoundedCornerShape(if (big) 14.dp else 8.dp)).background(Brush.verticalGradient(cols)).padding(if (big) 14.dp else 6.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.matchParentSize()) {

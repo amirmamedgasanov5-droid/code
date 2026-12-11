@@ -40,12 +40,23 @@ import app.sakina.reader.ui.*
 import kotlinx.coroutines.launch
 
 /** Утренние / вечерние азкары: общая глава 27, разделённая на «утро» и «вечер». */
-private fun dailyItems(evening: Boolean): List<List<DuaBlock>> {
-    val out = ArrayList<List<DuaBlock>>()
+/** Пары: номер записи в главе 27 (для счётчиков) и блоки. Записи, относящиеся только к другому времени суток, пропускаются. */
+private val morningOnly = setOf(21, 22)
+private val eveningOnly = setOf(24)
+
+private fun adapt(t: String, kind: Char, evening: Boolean): String {
+    var r = t
+    if (kind == 'P') r = r.replace("утром/вечером", if (evening) "вечером" else "утром").replace("этим утром/вечером", if (evening) "этим вечером" else "этим утром")
+    return r
+}
+
+private fun dailyItems(evening: Boolean): List<Pair<Int, List<DuaBlock>>> {
+    val out = ArrayList<Pair<Int, List<DuaBlock>>>()
     var k = 1
     while (true) {
         val item = Db.list("krepost_content27_$k")
         if (item.isEmpty()) break
+        if ((evening && k in morningOnly) || (!evening && k in eveningOnly)) { k++; continue }
         var recipe = Db.list("krepost_content27_${k}_razbivka").ifEmpty { listOf("Perevod", "Arabic", "Transcrip") }
         var texts = item
         if (recipe.size == 6 && recipe.take(3) == recipe.drop(3)) {
@@ -56,24 +67,38 @@ private fun dailyItems(evening: Boolean): List<List<DuaBlock>> {
         var first = true
         recipe.forEachIndexed { i, r ->
             when {
-                r == "Perevod" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('P', it)) }
-                r == "Arabic" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('A', it)) }
-                r == "Transcrip" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('T', it)) }
+                r == "Perevod" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('P', eveningFix(k, 'P', adapt(it, 'P', evening), evening))) }
+                r == "Arabic" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('A', eveningFix(k, 'A', it, evening))) }
+                r == "Transcrip" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('T', eveningFix(k, 'T', it, evening))) }
                 r == "Divider" -> blocks.add(DuaBlock.Divider)
                 r.contains(',') -> Quran.refOrNull(r)?.let { blocks.add(DuaBlock.Verse(it.sura, it.aya, first)); first = false }
             }
         }
         // «Утром» / «Вечером» внутри текста — убираем лишнюю подпись другой половины
-        out.add(blocks)
+        out.add(k to blocks)
         k++
     }
     return out
 }
 
+/** Запись 17 в базе есть только в утренней форме; вечерняя отличается одним словом. */
+private fun eveningFix(k: Int, kind: Char, t: String, evening: Boolean): String {
+    if (!evening || k != 17) return t
+    return when (kind) {
+        'P' -> t.replace("Мы встретили утро", "Мы встретили вечер")
+        'A' -> t.replace("أَصْبَحْنا", "أَمْسَيْنَا").replace("أَصْبَحْنَا", "أَمْسَيْنَا")
+        else -> t.replace("А́сбахна", "А́мсайна").replace("Асбахна", "Амсайна")
+    }
+}
+
 @Composable
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
-fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
-    val items = remember(evening) { dailyItems(evening) }
+fun DailyAzkarScreen(c: AppContainer, nav: NavController, startEvening: Boolean) {
+    // Утро и вечер переключаются прямо на этом экране, без перехода (никаких вспышек).
+    var evening by rememberSaveable { mutableStateOf(startEvening) }
+    val all = remember(evening) { dailyItems(evening) }
+    val items = remember(all) { all.map { it.second } }
+    val orig = remember(all) { all.map { it.first } }
     val targets = remember { Content.duas(27).map { it.counter } }
     val pager = rememberPagerState { items.size }
     val scope = rememberCoroutineScope()
@@ -84,8 +109,9 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
     DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     var showTranslit by rememberSaveable { mutableStateOf(true) }
     val tag = if (evening) "e" else "m"
-    val counts = remember(evening) { mutableStateMapOf<Int, Int>().also { m -> items.indices.forEach { m[it] = c.prefs.counter("d27$tag.${it + 1}") } } }
-    fun need(i: Int) = targets.getOrNull(i)?.takeIf { it > 0 } ?: 1
+    val counts = remember(evening) { mutableStateMapOf<Int, Int>().also { m -> items.indices.forEach { m[it] = c.prefs.counter("d27$tag.${orig[it]}") } } }
+    LaunchedEffect(evening) { pager.scrollToPage(0) }
+    fun need(i: Int) = targets.getOrNull(orig.getOrElse(i) { 1 } - 1)?.takeIf { it > 0 } ?: 1
     val finished = items.indices.count { (counts[it] ?: 0) >= need(it) }
     val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize).sp, lineHeight = (c.prefs.arabicSize * 2.3f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, textDirection = TextDirection.Rtl)
     val bodyStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = c.prefs.textSize.sp, lineHeight = (c.prefs.textSize * 1.5f).sp)
@@ -93,7 +119,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
         val n = counts[i] ?: 0
         val t = need(i)
         if (n < t) {
-            counts[i] = n + 1; c.prefs.setCounter("d27$tag.${i + 1}", n + 1)
+            counts[i] = n + 1; c.prefs.setCounter("d27$tag.${orig[i]}", n + 1)
             if (n + 1 >= t && i < items.lastIndex) scope.launch { kotlinx.coroutines.delay(350); pager.animateScrollToPage(i + 1) }
         } else if (i < items.lastIndex) scope.launch { pager.animateScrollToPage(i + 1) }
     }
@@ -126,7 +152,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
                             if (done) { Icon(Icons.Rounded.Check, null); Spacer(Modifier.width(8.dp)); Text(if (i < items.lastIndex) "Готово · дальше" else "Готово", fontWeight = FontWeight.Bold) }
                             else Text(if (t > 1) "Прочитано $n из $t" else "Прочитано", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                         }
-                        if (n > 0) IconButton({ counts[i] = 0; c.prefs.setCounter("d27$tag.${i + 1}", 0) }) { Icon(Icons.Rounded.Refresh, "Сбросить") }
+                        if (n > 0) IconButton({ counts[i] = 0; c.prefs.setCounter("d27$tag.${orig[i]}", 0) }) { Icon(Icons.Rounded.Refresh, "Сбросить") }
                         FilledTonalIconButton({ scope.launch { pager.animateScrollToPage((i + 1).coerceAtMost(items.lastIndex)) } }, Modifier.size(52.dp), enabled = i < items.lastIndex) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Далее") }
                     }
                 }
@@ -135,9 +161,10 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, evening: Boolean) {
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val segColors = SegmentedButtonDefaults.colors(inactiveContainerColor = Color.Transparent, activeContainerColor = MaterialTheme.colorScheme.primaryContainer, activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer)
                 SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
-                    SegmentedButton(!evening, { if (evening) { nav.popBackStack(); nav.navigate("daily/0") } }, SegmentedButtonDefaults.itemShape(0, 2)) { Text("Утро") }
-                    SegmentedButton(evening, { if (!evening) { nav.popBackStack(); nav.navigate("daily/1") } }, SegmentedButtonDefaults.itemShape(1, 2)) { Text("Вечер") }
+                    SegmentedButton(!evening, { evening = false }, SegmentedButtonDefaults.itemShape(0, 2), colors = segColors) { Text("Утро") }
+                    SegmentedButton(evening, { evening = true }, SegmentedButtonDefaults.itemShape(1, 2), colors = segColors) { Text("Вечер") }
                 }
                 Spacer(Modifier.width(14.dp))
                 Text(buildAnnotatedString {
