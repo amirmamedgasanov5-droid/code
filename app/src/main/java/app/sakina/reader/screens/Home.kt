@@ -128,11 +128,11 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         Box(Modifier.widthIn(max = 820.dp).fillMaxSize()) {
                             when (tab) {
-                                0 -> TodayTab(c, nav) { tab = it }
-                                1 -> QuranTab(c, nav)
-                                2 -> AzkarTab(c, nav)
-                                3 -> NamesList(nav)
-                                else -> HadithBooksList(nav)
+                                0 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 1 }, {})) { TodayTab(c, nav) { tab = it } }
+                                1 -> QuranTab(c, nav, { tab = 2 }, { tab = 0 })
+                                2 -> AzkarTab(c, nav, { tab = 3 }, { tab = 1 })
+                                3 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 4 }, { tab = 2 })) { NamesList(nav) }
+                                else -> Box(Modifier.fillMaxSize().swipeNav({}, { tab = 3 })) { HadithBooksList(nav) }
                             }
                         }
                     }
@@ -328,11 +328,11 @@ private fun WeekCard(prefs: Prefs) {
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun QuranTab(c: AppContainer, nav: NavController) {
+private fun QuranTab(c: AppContainer, nav: NavController, toNext: () -> Unit, toPrev: () -> Unit) {
     var mode by rememberSaveable { mutableIntStateOf(0) }
     var goTo by remember { mutableStateOf(false) }
     val chrono = remember { Db.ints("poryadok_snisposlaniya").mapNotNull { n -> Quran.suras.getOrNull(n - 1) } }
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().swipeNav({ if (mode < 4) mode++ else toNext() }, { if (mode > 0) mode-- else toPrev() })) {
         Row(Modifier.padding(horizontal = 16.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill("Перейти…", false) { goTo = true }
             listOf("Суры", "Джузы", "Хизбы", "Страницы", "По нисхождению").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
@@ -401,11 +401,11 @@ fun ayahWord(n: Int): String {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AzkarTab(c: AppContainer, nav: NavController) {
+private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, toPrev: () -> Unit) {
     var mode by rememberSaveable { mutableIntStateOf(1) }
     val open = remember { mutableStateMapOf<Int, Boolean>() }
     var query by rememberSaveable { mutableStateOf("") }
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().swipeNav({ if (mode < 3) mode++ else toNext() }, { if (mode > 0) mode-- else toPrev() })) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
             EmojiChip("Утро", R.drawable.em_sunrise) { nav.navigate("daily/0") }

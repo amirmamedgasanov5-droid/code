@@ -72,7 +72,7 @@ fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) 
         bottomBar = { PlayerBar(c, sura, onMemorize = { showMemorize = true }, onReciter = { showReciters = true }) },
     ) { pad ->
         LazyColumn(
-            Modifier.padding(pad), state = listState,
+            Modifier.padding(pad).swipeNav({ if (sura < 114) nav.navigate("reader/${sura + 1}/1") { popUpTo("reader/$sura/$startAya") { inclusive = true } } }, { if (sura > 1) nav.navigate("reader/${sura - 1}/1") { popUpTo("reader/$sura/$startAya") { inclusive = true } } }), state = listState,
             contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             item(key = "head") { SuraHeader(info) }

@@ -1,5 +1,7 @@
 package app.sakina.reader.ui
 
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -127,3 +129,16 @@ fun NoteBox(note: String, modifier: Modifier = Modifier) {
         }
     }
 }
+
+
+/** Swipe left/right on a screen; vertical scrolling and horizontal scrollers in children keep working. */
+fun androidx.compose.ui.Modifier.swipeNav(onLeft: () -> Unit, onRight: () -> Unit): androidx.compose.ui.Modifier =
+    this.then(androidx.compose.ui.Modifier.pointerInput(onLeft, onRight) {
+        var dx = 0f; var dy = 0f
+        detectDragGestures(
+            onDragStart = { dx = 0f; dy = 0f },
+            onDragEnd = { if (kotlin.math.abs(dx) > 120f && kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.6f) { if (dx < 0) onLeft() else onRight() } },
+            onDragCancel = { dx = 0f; dy = 0f },
+            onDrag = { _, d -> dx += d.x; dy += d.y },
+        )
+    })
