@@ -48,8 +48,17 @@ object HadithDb {
     }
 
     /** Short, self-contained hadiths for cards and quotes. */
+    private val tailRe = Regex("от (Пророка|Посланника Аллаха)\\s*ﷺ?[»”)]*$")
+    /** Entries that only repeat a chain of narrators or point back to the previous hadith: the text itself is elsewhere. */
+    fun referential(h: HItem): Boolean {
+        val t = h.ru.trim()
+        return t.startsWith("(…)") || (t.length < 330 && tailRe.containsMatchIn(t)) ||
+            (t.length < 300 && (t.contains("этим иснадом") || t.contains("такой же хадис") || t.contains("этот же хадис")))
+    }
+
     fun shortOnes(ctx: Context, limit: Int = 600): List<HItem> =
-        items(open(ctx).rawQuery("select book,num,chap,ar,ru from h where length(ru) between 60 and 330 and ru not like '%[%' order by random() limit $limit", null))
+        items(open(ctx).rawQuery("select book,num,chap,ar,ru from h where length(ru) between 60 and 330 and ru not like '%[%' and ru not like '(…)%' order by random() limit ${limit * 2}", null))
+            .filter { !referential(it) }.take(limit)
 
     fun title(ctx: Context, id: String) = books(ctx).firstOrNull { it.id == id }?.title ?: id
 }

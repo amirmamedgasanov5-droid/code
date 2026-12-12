@@ -43,6 +43,10 @@ private fun HadithBody(h: HItem, title: String, onOpen: (() -> Unit)?, c: AppCon
         }
         Spacer(Modifier.height(8.dp))
         Text(h.ru, style = MaterialTheme.typography.bodyLarge, maxLines = if (onOpen != null) 8 else Int.MAX_VALUE)
+        if (HadithDb.referential(h)) {
+            Spacer(Modifier.height(6.dp))
+            Text("Это повторная цепочка передачи: сам текст хадиса — в предыдущих записях (№${(h.num - 1).coerceAtLeast(1)}).", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        }
         val clip = androidx.compose.ui.platform.LocalClipboardManager.current
         val full = (if (h.ar.isNotBlank()) h.ar + "\n\n" else "") + h.ru + "\n\n— $title, №${h.num}"
         val copy = { clip.setText(androidx.compose.ui.text.AnnotatedString(full)); android.widget.Toast.makeText(ctx, "Скопировано", android.widget.Toast.LENGTH_SHORT).show() }
