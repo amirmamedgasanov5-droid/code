@@ -26,8 +26,8 @@ class Listen(private val ctx: Context, private val rec: Recitation, private val 
     private var tts: TextToSpeech? = null
     private var ttsEngine = "?"
     private var ready = false
-    private var sura = 1
-    private var aya = 1
+    var sura = 1; private set
+    var aya = 1; private set
     private var last = 1
     private var part = 0
     private var gen = 0

@@ -1,6 +1,8 @@
 package app.sakina.reader.screens
 
 import app.sakina.reader.ui.Text
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
 
 import android.content.Intent
 import androidx.compose.foundation.clickable
@@ -85,7 +87,12 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                     RtlText(RichText.parse(if (isQuran) DuaCut.arabic(b.sura, b.aya) else Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + androidx.compose.ui.text.AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), modifier = Modifier.clickable { links.open("skr-read://ayah?sura=${b.sura}&aya=${b.aya}") }, style = arabicStyle)
                     Spacer(Modifier.height(4.dp))
                     RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya).let { if (isQuran && c.prefs.mainTranslation.lang == "ru") DuaCut.translation(it, b.sura, b.aya) else it }, link), style = bodyStyle, onLink = links::open)
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(6.dp))
+                    val playingThis = c.listen.active && c.listen.sura == b.sura && c.listen.aya == b.aya
+                    FilledTonalIconButton({ if (playingThis) c.listen.stop() else c.listen.play(b.sura, b.aya, b.aya) }) {
+                        Icon(if (playingThis) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playingThis) "Пауза" else "Слушать аят")
+                    }
+                    Spacer(Modifier.height(6.dp))
                     if (isQuran) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button({ links.open("skr-read://ayah?sura=${b.sura}&aya=${b.aya}") }) { Text("Перейти к аяту") }
