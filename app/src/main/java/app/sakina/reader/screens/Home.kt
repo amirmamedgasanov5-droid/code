@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavController
 import app.sakina.reader.AppContainer
+import app.sakina.reader.R
 import app.sakina.reader.data.*
 import app.sakina.reader.ui.*
 import java.util.Calendar
@@ -590,64 +591,79 @@ private fun GridTile(icon: ImageVector, label: String, modifier: Modifier, onCli
 
 @Composable
 private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) {
-    val main = listOf<Triple<ImageVector, String, () -> Unit>>(
-        Triple(Icons.Rounded.Star, "Имена") { onTab(3) },
-        Triple(Icons.Rounded.MenuBook, "Коран") { onTab(1) },
-        Triple(Icons.Rounded.Shield, "Крепость") { onTab(2) },
-        Triple(Icons.Rounded.Book, "Хадисы") { onTab(4) },
-        Triple(Icons.Rounded.Explore, "Указатели") { nav.navigate("guide") },
-        Triple(Icons.Rounded.WbSunny, "Азкары утром") { nav.navigate("daily/0") },
-        Triple(Icons.Rounded.NightsStay, "Азкары вечером") { nav.navigate("daily/1") },
-        Triple(Icons.Rounded.AutoStories, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
-        Triple(Icons.Rounded.CalendarMonth, "Календарь") { nav.navigate("calendar") },
-        Triple(Icons.Rounded.LocalLibrary, "Библиотека") { nav.navigate("library") },
-        Triple(Icons.Rounded.Quiz, "Викторина") { nav.navigate("quiz") },
+    class Item(val icon: Int, val label: String, val go: () -> Unit)
+    val azkar = listOf(
+        Item(R.drawable.em_sunrise, "Азкары утром") { nav.navigate("daily/0") },
+        Item(R.drawable.em_moon, "Азкары вечером") { nav.navigate("daily/1") },
+        Item(R.drawable.em_dua, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
+        Item(R.drawable.em_shield, "Крепость") { onTab(2) },
     )
-    val extra = listOf<Triple<ImageVector, String, () -> Unit>>(
-        Triple(Icons.Rounded.SortByAlpha, "Алфавит") { nav.navigate("alphabet") },
-        Triple(Icons.Rounded.LibraryBooks, "Книги") { nav.navigate("books") },
-        Triple(Icons.Rounded.GraphicEq, "Красивое чтение") { nav.navigate("selections") },
-        Triple(Icons.Rounded.FormatQuote, "Мудрость") { nav.navigate("wisdom") },
-        Triple(Icons.Rounded.Palette, "Своя карточка") { Cards.open(CardContent("")) },
-        Triple(Icons.Rounded.Notes, "Слова учёных") { nav.navigate("sayings") },
-        Triple(Icons.Rounded.NightsStay, "Рамадан") { nav.navigate("ramadan") },
+    val read = listOf(
+        Item(R.drawable.em_quran, "Коран") { onTab(1) },
+        Item(R.drawable.em_hadith, "Хадисы") { onTab(4) },
+        Item(R.drawable.em_names, "Имена") { onTab(3) },
+        Item(R.drawable.em_guide, "Указатели") { nav.navigate("guide") },
+        Item(R.drawable.em_ramadan, "Рамадан") { nav.navigate("ramadan") },
     )
+    val learn = listOf(
+        Item(R.drawable.em_library, "Библиотека") { nav.navigate("library") },
+        Item(R.drawable.em_books, "Книги") { nav.navigate("books") },
+        Item(R.drawable.em_quiz, "Викторина") { nav.navigate("quiz") },
+        Item(R.drawable.em_alphabet, "Алфавит") { nav.navigate("alphabet") },
+        Item(R.drawable.em_audio, "Красивое чтение") { nav.navigate("selections") },
+    )
+    val more = listOf(
+        Item(R.drawable.em_calendar, "Календарь") { nav.navigate("calendar") },
+        Item(R.drawable.em_wisdom, "Мудрость") { nav.navigate("wisdom") },
+        Item(R.drawable.em_card, "Своя карточка") { Cards.open(CardContent("")) },
+        Item(R.drawable.em_scholars, "Слова учёных") { nav.navigate("sayings") },
+    )
+    val sections = listOf("Азкары" to azkar, "Читать" to read, "Учиться" to learn, "Ещё" to more)
+    var filter by rememberSaveable { mutableIntStateOf(-1) }
     Column {
         Box(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
                 .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(barColor(), MaterialTheme.colorScheme.secondary)))
-                .clickable { nav.navigate("reader/${c.prefs.lastSura}/${c.prefs.lastAya}") }.padding(20.dp),
+                .clickable { nav.navigate("reader/${c.prefs.lastSura}/${c.prefs.lastAya}") }.padding(horizontal = 22.dp, vertical = 20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(hijriLabel(), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f))
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text("Продолжить чтение", style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.85f))
                     Text("${Quran.sura(c.prefs.lastSura).transcription}, аят ${c.prefs.lastAya}", style = MaterialTheme.typography.titleLarge, color = Color.White)
                 }
-                Box(Modifier.size(52.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.PlayArrow, "Продолжить", tint = Color.White, modifier = Modifier.size(30.dp))
+                Box(Modifier.size(56.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.PlayArrow, "Продолжить", tint = barColor(), modifier = Modifier.size(32.dp))
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            RoundAction(Icons.Rounded.StarBorder, "Закладки") { nav.navigate("bookmarks") }
-            RoundAction(Icons.Rounded.Search, "Поиск") { nav.navigate("search") }
-            RoundAction(Icons.Rounded.Settings, "Настройки") { nav.navigate("settings") }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(filter == -1, { filter = -1 }, { Text("Всё") }, shape = RoundedCornerShape(20.dp))
+            sections.forEachIndexed { i, (t, _) -> FilterChip(filter == i, { filter = if (filter == i) -1 else i }, { Text(t) }, shape = RoundedCornerShape(20.dp)) }
         }
-        Spacer(Modifier.height(12.dp))
-        main.chunked(3).forEach { row ->
-            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { (i, l, f) -> GridTile(i, l, Modifier.weight(1f), f) }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
-            }
-        }
-        SectionTitle("Дополнительно")
-        Spacer(Modifier.height(6.dp))
-        extra.chunked(3).forEach { row ->
-            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { (i, l, f) -> GridTile(i, l, Modifier.weight(1f), f) }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val cols = (maxWidth / 92.dp).toInt().coerceIn(3, 6)
+            Column {
+                sections.forEachIndexed { si, (title, items) ->
+                    if (filter == -1 || filter == si) {
+                        Text(title, Modifier.padding(top = 10.dp, bottom = 8.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        items.chunked(cols).forEach { row ->
+                            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                row.forEach { it ->
+                                    Card(it.go, Modifier.weight(1f).height(112.dp), shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(2.dp)) {
+                                        Column(Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(it.icon), null, Modifier.size(58.dp))
+                                            Spacer(Modifier.height(6.dp))
+                                            Text(it.label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 15.sp)
+                                        }
+                                    }
+                                }
+                                repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

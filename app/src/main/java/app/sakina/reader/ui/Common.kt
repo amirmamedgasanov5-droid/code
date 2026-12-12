@@ -49,11 +49,12 @@ fun brandBrush(): androidx.compose.ui.graphics.Brush =
 fun SCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     val m = modifier.fillMaxWidth()
     val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+    val elev = CardDefaults.cardElevation(defaultElevation = 2.dp)
     if (onClick != null) {
-        androidx.compose.material3.Card(onClick, m, colors = colors, border = border) { Column(Modifier.padding(16.dp), content = content) }
+        androidx.compose.material3.Card(onClick, m, shape = shape, colors = colors, elevation = elev) { Column(Modifier.padding(18.dp), content = content) }
     } else {
-        androidx.compose.material3.Card(m, colors = colors, border = border) { Column(Modifier.padding(16.dp), content = content) }
+        androidx.compose.material3.Card(m, shape = shape, colors = colors, elevation = elev) { Column(Modifier.padding(18.dp), content = content) }
     }
 }
 

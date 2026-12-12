@@ -46,7 +46,7 @@ private fun scheme(seed: Color, dark: Boolean) =
         primaryContainer = lerp(seed, Color.White, 0.82f),
         onPrimaryContainer = lerp(seed, Color.Black, 0.55f),
         secondary = lerp(seed, Color.Black, 0.25f),
-        background = Color(0xFFF4F6F3),
+        background = Color(0xFFEEF4F0),
         surfaceContainer = Color(0xFFEDF1EC), surfaceContainerHigh = Color(0xFFE6ECE6), surfaceContainerLow = Color(0xFFF8FAF7),
         onBackground = Color(0xFF16201A),
         surface = Color.White,
@@ -83,7 +83,7 @@ fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Un
         colorScheme = cs,
         typography = type,
         shapes = Shapes(
-            extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(28.dp),
+            extraSmall = RoundedCornerShape(10.dp), small = RoundedCornerShape(16.dp), medium = RoundedCornerShape(24.dp), large = RoundedCornerShape(30.dp),
         ),
         content = content,
     )
