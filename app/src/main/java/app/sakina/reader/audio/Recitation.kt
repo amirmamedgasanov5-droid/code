@@ -33,8 +33,11 @@ class Recitation(private val context: Context) {
 
     private val listener = object : Player.Listener {
         override fun onIsPlayingChanged(playing: Boolean) { isPlaying = playing }
+        override fun onPlayerError(error: androidx.media3.common.PlaybackException) { fail() }
         override fun onPlaybackStateChanged(state: Int) {
             isBuffering = state == Player.STATE_BUFFERING
+            watchdog.removeCallbacksAndMessages(null)
+            if (state == Player.STATE_BUFFERING) watchdog.postDelayed({ if (isBuffering) fail() }, 15_000)
             if (state == Player.STATE_ENDED) {
                 val cb = onEnded; onEnded = null
                 if (cb != null) cb() else { current = null; isPlaying = false }
@@ -46,6 +49,30 @@ class Recitation(private val context: Context) {
             nowPart = when { t.contains("тафсир") -> "тафсир"; t.contains("перевод") -> "перевод"; else -> "" }
         }
     }
+
+    private val watchdog = android.os.Handler(android.os.Looper.getMainLooper())
+    private var useMirror = false
+    private class Req(val reciter: String, val sura: Int, val from: Int, val to: Int, val repeatEach: Int, val loops: Int)
+    private var lastReq: Req? = null
+    /** Сообщение об ошибке загрузки; пустое, когда всё в порядке. */
+    var error by mutableStateOf("")
+        private set
+
+    /** Ошибка или зависание загрузки: один раз пробуем запасной сервер (для Мишари аль-Афаси), иначе честно сообщаем. */
+    private fun fail() {
+        val r = lastReq
+        if (!useMirror && r != null && r.reciter.startsWith("Alafasy")) {
+            useMirror = true
+            val from = current?.takeIf { it.sura == r.sura }?.aya ?: r.from
+            play(r.reciter, r.sura, from, r.to, r.repeatEach, r.loops)
+            return
+        }
+        stop()
+        error = "Не удалось загрузить аудио. Проверьте интернет и попробуйте ещё раз."
+        android.widget.Toast.makeText(context, error, android.widget.Toast.LENGTH_LONG).show()
+    }
+
+    private fun globalAya(sura: Int, aya: Int) = (1 until sura).sumOf { Quran.sura(it).ayahCount } + aya
 
     /** One-shot callback when the queued audio finishes (used by the listening sequencer). */
     var onEnded: (() -> Unit)? = null
@@ -79,7 +106,9 @@ class Recitation(private val context: Context) {
 
     private fun url(reciter: String, sura: Int, aya: Int): String {
         val f = file(reciter, sura, aya)
-        return if (f.length() > 0) Uri.fromFile(f).toString() else "https://everyayah.com/data/$reciter/%03d%03d.mp3".format(sura, aya)
+        if (f.length() > 0) return Uri.fromFile(f).toString()
+        if (useMirror && reciter.startsWith("Alafasy")) return "https://cdn.islamic.network/quran/audio/${if (reciter.contains("128")) 128 else 64}/ar.alafasy/${globalAya(sura, aya)}.mp3"
+        return "https://everyayah.com/data/$reciter/%03d%03d.mp3".format(sura, aya)
     }
 
     /** True when every ayah of the sura is stored on the device for this reciter. */
@@ -149,6 +178,8 @@ class Recitation(private val context: Context) {
      * whole passage [loops] times (use for memorisation).
      */
     fun play(reciter: String, sura: Int, from: Int, to: Int = Quran.sura(sura).ayahCount, repeatEach: Int = 1, loops: Int = 1) {
+        lastReq = Req(reciter, sura, from, to, repeatEach, loops)
+        error = ""
         ensure {
             val items = ArrayList<MediaItem>()
             repeat(loops.coerceAtLeast(1)) {
