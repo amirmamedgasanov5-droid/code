@@ -340,6 +340,12 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
 /** «Мудрость»: случайная цитата на красивой карточке. */
 private val wisdomCats = listOf("Все", "Аяты", "Хадисы", "40 хадисов", "Слова учёных")
 
+private var wisdomCache: List<Pair<String, String>>? = null
+/** Complete, self-contained sayings of the Prophet ﷺ picked from the useful chapters (faith, knowledge, manners, supplications). */
+fun wisdomHadith(ctx: android.content.Context): List<Pair<String, String>> = wisdomCache ?: runCatching {
+    ctx.assets.open("wisdom_hadith.tsv").bufferedReader().readLines().mapNotNull { l -> l.split('\t').takeIf { it.size == 2 }?.let { it[0] to it[1] } }
+}.getOrDefault(emptyList()).also { wisdomCache = it }
+
 private fun wisdomPick(ctx: android.content.Context, c: AppContainer, cat: Int, rnd: kotlin.random.Random): CardContent {
     val kind = if (cat == 0) rnd.nextInt(1, 5) else cat
     when (kind) {
@@ -349,15 +355,15 @@ private fun wisdomPick(ctx: android.content.Context, c: AppContainer, cat: Int, 
             if (t.length in 40..260) return CardContent(t, RichText.plain(Quran.arabic(Script.Uthmani, ref.sura, ref.aya)), ayahTitle(ref.sura, ref.aya))
         }
         2 -> {
-            val l = HadithDb.shortOnes(ctx, 40)
-            l.getOrNull(rnd.nextInt(l.size.coerceAtLeast(1)))?.let { h -> return CardContent(h.ru, "", HadithDb.title(ctx, h.book) + ", №" + h.num) }
+            val l = wisdomHadith(ctx)
+            if (l.isNotEmpty()) { val h = l[rnd.nextInt(l.size)]; return CardContent(h.first, "", h.second) }
         }
         3 -> {
-            val hs = Content.hadiths
-            val h = hs[rnd.nextInt(hs.size)]
-            val body = RichText.plain(h.text).trim()
-            val t = if (body.length > 420) body.take(400).substringBeforeLast(' ') + "…" else body
-            return CardContent(t, "", "40 хадисов ан-Навави, " + RichText.plain(h.title).substringBefore('.'))
+            val hs = Content.hadiths.filter { RichText.plain(it.text).trim().length in 40..460 }
+            if (hs.isNotEmpty()) {
+                val h = hs[rnd.nextInt(hs.size)]
+                return CardContent(RichText.plain(h.text).trim(), "", "40 хадисов ан-Навави, " + RichText.plain(h.title).substringBefore('.'))
+            }
         }
     }
     val q = Content.scholarSayings.map { RichText.plain(it).trim() }.filter { it.length in 30..420 }
