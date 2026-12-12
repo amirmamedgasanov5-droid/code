@@ -80,7 +80,7 @@ object People {
         for (e in edges) {
             val a = ps[e[1]] ?: continue; val b = ps[e[2]] ?: continue
             if (a.links.none { it.first === b }) a.links += b to e[3]
-            if (b.links.none { it.first === a }) b.links += a to e[3]
+            if (b.links.none { it.first === a }) b.links += a to (e.getOrNull(4) ?: e[3])
         }
         return ps.values.toList()
     }
@@ -142,7 +142,10 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
     var era by rememberSaveable { mutableStateOf(-1) }
     var query by rememberSaveable { mutableStateOf("") }
     var selected by remember { mutableStateOf<Person?>(null) }
-    var list by rememberSaveable { mutableStateOf(false) }
+    var mode by rememberSaveable { mutableIntStateOf(0) }
+    val list = mode == 4
+    val graphMode = mode == 0
+    var center by remember { mutableStateOf<Person?>(null) }
     var info by remember { mutableStateOf(false) }
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
@@ -165,7 +168,6 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
         topBar = {
             TopBar("Личности ислама", onBack = { nav.popBackStack() }) {
                 IconButton({ info = true }) { Icon(Icons.Rounded.Info, "О разделе") }
-                IconButton({ list = !list }) { Icon(if (list) Icons.Rounded.Hub else Icons.Rounded.FormatListBulleted, "Список/граф") }
             }
         },
     ) { pad ->
@@ -185,10 +187,18 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
                         }
                     }
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("Паутина" to Icons.Rounded.Hub, "Эпохи" to Icons.Rounded.Timeline, "Цепочка" to Icons.Rounded.AccountTree, "Родство" to Icons.Rounded.FamilyRestroom, "Список" to Icons.Rounded.FormatListBulleted).forEachIndexed { i, (t, ic) ->
+                            FilterChip(mode == i, { mode = i }, { Text(t) }, leadingIcon = { Icon(ic, null, Modifier.size(18.dp)) })
+                        }
+                    }
+                    if (mode == 0 || mode == 1 || mode == 4) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(era == -1, { era = -1 }, { Text("Все эпохи") })
                         People.eras.forEachIndexed { i, t -> FilterChip(era == i, { era = i }, { Text(t) }, leadingIcon = { Box(Modifier.size(10.dp).clip(CircleShape).background(People.eraColors[i])) }) }
                     }
-                    if (list) {
+                    if (mode == 1) TimelineView(people, era) { selected = it }
+                    else if (mode == 2) ChainView(people.firstOrNull { it.id == "bukhari" }!!, center, { center = it }) { selected = it }
+                    else if (mode == 3) KinView(people.firstOrNull { it.id == "muhammad" }!!, center, { center = it }) { selected = it }
+                    else if (list) {
                         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(people.filter { era == -1 || it.era == era }) { p ->
                                 SCard(onClick = { selected = p }) {
@@ -275,14 +285,14 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
                     }
                 }
                 val s = selected
-                if (wide && s != null && !list) {
+                if (wide && s != null && graphMode) {
                     Column(Modifier.width(360.dp).fillMaxHeight().background(colors.surface).verticalScroll(rememberScrollState()).padding(20.dp)) { PersonDetail(nav, s, onPick = { select(it) }, onClose = { selected = null }) }
                 }
             }
             val s = selected
-            if (s != null && (!wide || list)) {
+            if (s != null && (!wide || !graphMode)) {
                 ModalBottomSheet({ selected = null }) {
-                    Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) { PersonDetail(nav, s, onPick = { selected = it; if (!list) focus(it) }, onClose = { selected = null }) }
+                    Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) { PersonDetail(nav, s, onPick = { selected = it; if (graphMode) focus(it) }, onClose = { selected = null }) }
                 }
             }
         }
@@ -319,5 +329,181 @@ private fun PersonDetail(nav: NavController, p: Person, onPick: (Person) -> Unit
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             p.links.forEach { (q, kind) -> AssistChip({ onPick(q) }, { Text("${q.name} · $kind") }) }
         }
+    }
+}
+
+
+// ---- Other views ----------------------------------------------------------------------------------
+
+private val eraNotes = listOf(
+    "Пророки и ближайшее окружение Посланника ﷺ.",
+    "Праведные халифы и сподвижники.",
+    "Табиины, имамы мазхабов, составители сборников хадисов.",
+    "Золотой век исламской науки: богословы, историки, врачи, путешественники.",
+    "Богословы, учёные и общественные деятели последних веков.",
+)
+
+@Composable
+private fun TimelineView(people: List<Person>, era: Int, onPick: (Person) -> Unit) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        People.eras.indices.filter { era == -1 || it == era }.forEach { e ->
+            item {
+                Row(verticalAlignment = Alignment.Top) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.size(16.dp).clip(CircleShape).background(People.eraColors[e]))
+                        Box(Modifier.width(3.dp).height(36.dp).background(People.eraColors[e].copy(alpha = 0.35f)))
+                    }
+                    Column(Modifier.padding(start = 12.dp)) {
+                        Text(People.eras[e], style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(eraNotes[e], style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            people.filter { it.era == e }.groupBy { it.cat }.forEach { (cat, ps) ->
+                item {
+                    Column(Modifier.padding(start = 28.dp)) {
+                        Text("$cat · ${ps.size}", style = MaterialTheme.typography.labelLarge, color = People.eraColors[e])
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            ps.forEach { p -> AssistChip({ onPick(p) }, { Text(p.name) }, leadingIcon = if (LearnStore.has("p:${p.id}")) ({ Icon(Icons.Rounded.CheckCircle, null, Modifier.size(16.dp)) }) else null) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun Person.rel(vararg labels: String) = links.filter { it.second in labels }.map { it.first }
+
+private fun tree(p: Person, up: Boolean, depth: Int, seen: MutableSet<String>, out: MutableList<Pair<Person, Int>>, level: Int = 1) {
+    if (level > depth) return
+    val next = if (up) p.rel("учитель", "пророк ﷺ") else p.rel("ученик", "сподвижник")
+    for (q in next) { if (seen.add(q.id)) { out += q to level; tree(q, up, depth, seen, out, level + 1) } }
+}
+
+/** Shortest chain "teacher of teacher … up to the Prophet ﷺ" (BFS over teacher links). */
+private fun chainToProphet(p: Person): List<Person>? {
+    val prev = HashMap<String, Person?>(); prev[p.id] = null
+    val q = ArrayDeque(listOf(p))
+    while (q.isNotEmpty()) {
+        val x = q.removeFirst()
+        if (x.id == "muhammad") { val path = ArrayList<Person>(); var c: Person? = x; while (c != null) { path.add(c); c = prev[c.id] }; return path.reversed() }
+        for (t in x.rel("учитель", "пророк ﷺ")) if (t.id !in prev) { prev[t.id] = x; q.addLast(t) }
+    }
+    return null
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PersonPicker(people: List<Person>, current: Person, onCenter: (Person) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    var q by remember { mutableStateOf("") }
+    OutlinedButton({ open = true }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Person, null); Spacer(Modifier.width(8.dp)); Text(current.name, Modifier.weight(1f)); Icon(Icons.Rounded.ExpandMore, null) }
+    if (open) AlertDialog({ open = false }, confirmButton = { TextButton({ open = false }) { Text("Закрыть") } }, title = { Text("Выберите человека") }, text = {
+        Column {
+            OutlinedTextField(q, { q = it }, singleLine = true, placeholder = { Text("Поиск") })
+            Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                people.filter { it.name.contains(q.trim(), true) }.forEach { p -> Text(p.name, Modifier.fillMaxWidth().clickable { onCenter(p); open = false }.padding(vertical = 10.dp)) }
+            }
+        }
+    })
+}
+
+@Composable
+private fun TreeRows(title: String, rows: List<Pair<Person, Int>>, empty: String, onCenter: (Person) -> Unit) {
+    SCard {
+        Text(title, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        if (rows.isEmpty()) Text(empty, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        rows.forEach { (q, lv) ->
+            Row(Modifier.fillMaxWidth().clickable { onCenter(q) }.padding(start = ((lv - 1) * 18).dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (lv > 1) "└ " else "• ", color = People.eraColors[q.era])
+                Column { Text(q.name, fontWeight = if (lv == 1) FontWeight.SemiBold else FontWeight.Normal); Text(q.dates.takeIf { it != "—" } ?: q.cat, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChainView(default: Person, center: Person?, onCenter: (Person) -> Unit, onInfo: (Person) -> Unit) {
+    val p = center ?: default
+    val teachers = remember(p) { ArrayList<Pair<Person, Int>>().also { tree(p, true, 4, mutableSetOf(p.id), it) } }
+    val students = remember(p) { ArrayList<Pair<Person, Int>>().also { tree(p, false, 3, mutableSetOf(p.id), it) } }
+    val chain = remember(p) { chainToProphet(p) }
+    val appCtx = androidx.compose.ui.platform.LocalContext.current
+    val all = remember { People.all(appCtx) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth >= 760.dp
+        val head: @Composable ColumnScope.() -> Unit = {
+            PersonPicker(all, p, onCenter)
+            SCard(onClick = { onInfo(p) }) {
+                Text("${p.name} · ${p.cat}", fontWeight = FontWeight.Bold)
+                Text(p.blurb, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Подробнее", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+            }
+            if (chain != null && chain.size > 1) SCard {
+                Text("Цепочка до пророка ﷺ", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                Text(chain.reversed().joinToString("  ←  ") { it.name }, style = MaterialTheme.typography.bodyMedium)
+                Text("Каждое звено — учитель следующего (по имеющимся записям).", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        val cols: @Composable () -> Unit = {
+            TreeRows("Учителя", teachers, "В базе нет записей об учителях.", onCenter)
+            TreeRows("Ученики", students, "В базе нет записей об учениках.", onCenter)
+        }
+        if (wide) Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp), content = head)
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) { TreeRows("Учителя", teachers, "В базе нет записей об учителях.", onCenter) }
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) { TreeRows("Ученики", students, "В базе нет записей об учениках.", onCenter) }
+        } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { head(); cols() }
+    }
+}
+
+private val kinGroups = listOf(
+    "Родители и предки" to listOf("отец", "мать", "дед", "предок", "приёмный отец"),
+    "Супруги" to listOf("супруг", "супруга"),
+    "Братья" to listOf("брат"),
+    "Дети и потомки" to listOf("сын", "дочь", "внук", "потомок", "приёмный сын"),
+    "Дяди и племянники" to listOf("дядя", "племянник"),
+    "Другие связи" to listOf("кормилица", "вскормленный ею", "опекун", "воспитанница"),
+)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KinView(default: Person, center: Person?, onCenter: (Person) -> Unit, onInfo: (Person) -> Unit) {
+    val p = center ?: default
+    val appCtx = androidx.compose.ui.platform.LocalContext.current
+    val all = remember { People.all(appCtx) }
+    val lineage = remember(p) {
+        val path = ArrayList<Person>(); var c: Person? = p; val seen = HashSet<String>()
+        while (c != null && seen.add(c.id)) { path.add(c); c = c.rel("отец", "предок").firstOrNull() }
+        path.reversed()
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        PersonPicker(all, p, onCenter)
+        SCard(onClick = { onInfo(p) }) {
+            Text("${p.name} · ${p.cat}", fontWeight = FontWeight.Bold)
+            Text(p.blurb, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Подробнее", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+        }
+        if (lineage.size > 1) SCard {
+            Text("Родословная (по имеющимся записям)", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+            Text(lineage.joinToString("  →  ") { it.name }, style = MaterialTheme.typography.bodyMedium)
+            Text("Некоторые поколения могут отсутствовать: в базе только известные личности.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        var any = false
+        kinGroups.forEach { (title, labels) ->
+            val rows = p.links.filter { it.second in labels }
+            if (rows.isNotEmpty()) {
+                any = true
+                SCard {
+                    Text(title, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        rows.forEach { (q, label) -> AssistChip({ onCenter(q) }, { Text("${q.name} · $label") }) }
+                    }
+                }
+            }
+        }
+        if (!any) Text("О родственных связях этого человека в базе нет записей.", color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

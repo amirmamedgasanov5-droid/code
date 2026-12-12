@@ -143,173 +143,173 @@ P|nursi|Саид Нурси|4|Богослов|1877–1960 н. э.|Автор «
 P|ibnbaz|Абдуль-Азиз ибн Баз|4|Учёный|1330–1420 г.х.|Муфтий Саудовской Аравии.
 P|albani|Мухаммад Насыруддин аль-Албани|4|Хадисовед|1333–1420 г.х.|Знаток хадисов.
 P|ibnuthaymin|Мухаммад ибн Усеймин|4|Учёный|1347–1421 г.х.|Факих и преподаватель.
-E|adam|nuh|потомок
-E|nuh|ibrahim|предшественник
-E|idris|nuh|предшественник
-E|nuh|hud|предшественник
-E|hud|salih|предшественник
-E|ibrahim|ismail|сын
-E|ibrahim|ishaq|сын
-E|ishaq|yaqub|сын
-E|yaqub|yusuf|сын
-E|ibrahim|lut|современник
-E|musa|harun|брат
-E|dawud|sulayman|сын
-E|zakariya|yahya|сын
-E|zakariya|maryam|опекун
-E|maryam|isa|мать
-E|ilyas|alyasa|преемник
-E|ismail|muhammad|предок
-E|abdulmuttalib|abdullah|сын
-E|abdulmuttalib|abutalib|сын
-E|abdulmuttalib|hamza|сын
-E|abdulmuttalib|abbas|сын
-E|abdullah|muhammad|сын
-E|amina|abdullah|супруг
-E|amina|muhammad|мать
-E|halima|muhammad|кормилица
-E|abdulmuttalib|muhammad|дед
-E|abutalib|muhammad|дядя
-E|hamza|muhammad|дядя
-E|abbas|muhammad|дядя
-E|abbas|ibnabbas|сын
-E|khadija|muhammad|супруга
-E|aisha|muhammad|супруга
-E|hafsa|muhammad|супруга
-E|ummsalama|muhammad|супруга
-E|fatima|muhammad|дочь
-E|ruqayya|muhammad|дочь
-E|ummkulthum|muhammad|дочь
-E|khadija|fatima|мать
-E|ruqayya|uthman|супруг
-E|ummkulthum|uthman|супруг
-E|fatima|ali|супруг
-E|ali|hasan|сын
-E|ali|husayn|сын
-E|fatima|hasan|мать
-E|fatima|husayn|мать
-E|abutalib|ali|сын
-E|abutalib|jafar|сын
-E|abubakr|aisha|отец
-E|umar|hafsa|отец
-E|umar|ibnumar|отец
-E|zaydh|muhammad|приёмный сын
-E|zaydh|usama|сын
-E|zaydh|jafar|соратник
-E|muhammad|abubakr|сподвижник
-E|muhammad|umar|сподвижник
-E|muhammad|uthman|сподвижник
-E|muhammad|ali|сподвижник
-E|muhammad|talha|сподвижник
-E|muhammad|zubayr|сподвижник
-E|muhammad|abdurrahman|сподвижник
-E|muhammad|saad|сподвижник
-E|muhammad|abuubayda|сподвижник
-E|muhammad|bilal|сподвижник
-E|muhammad|salman|сподвижник
-E|muhammad|abudharr|сподвижник
-E|muhammad|musab|сподвижник
-E|muhammad|khalid|сподвижник
-E|muhammad|muadh|сподвижник
-E|muhammad|ubayy|сподвижник
-E|muhammad|zayd|сподвижник
-E|muhammad|ibnmasud|сподвижник
-E|muhammad|ibnabbas|сподвижник
-E|muhammad|ibnumar|сподвижник
-E|muhammad|abuhurayra|сподвижник
-E|muhammad|anas|сподвижник
-E|muhammad|jabir|сподвижник
-E|muhammad|abusaid|сподвижник
-E|muhammad|amr|сподвижник
-E|muhammad|abumusa|сподвижник
-E|muhammad|ammar|сподвижник
-E|muhammad|hudhayfa|сподвижник
-E|muhammad|usama|сподвижник
-E|ammar|sumayya|мать
-E|abubakr|umar|преемник
-E|umar|uthman|преемник
-E|uthman|ali|преемник
-E|zayd|abubakr|по поручению
-E|zayd|uthman|по поручению
-E|khalid|abubakr|полководец
-E|khalid|umar|полководец
-E|amr|umar|полководец
-E|saad|umar|полководец
-E|abuubayda|umar|полководец
-E|muadh|umar|соратник
-E|ibnmasud|ubayy|чтецы
-E|ibnabbas|mujahid|ученик
-E|ibnabbas|ikrima|ученик
-E|ibnmasud|abuhanifa|школа Куфы
-E|ibnumar|nafi|ученик
-E|aisha|urwa|ученик
-E|abuhurayra|saidmusayyib|ученик
-E|anas|hasanbasri|ученик
-E|anas|qatada|ученик
-E|ibnabbas|ata|ученик
-E|saidmusayyib|urwa|мединские факихи
-E|nafi|malik|ученик
-E|zuhri|malik|ученик
-E|umarabdulaziz|zuhri|покровитель
-E|abuhanifa|abuyusuf|ученик
-E|abuhanifa|shaybani|ученик
-E|abuyusuf|shaybani|ученик
-E|malik|shafii|ученик
-E|shaybani|shafii|ученик
-E|malik|shaybani|ученик
-E|shafii|ahmad|ученик
-E|ahmad|bukhari|ученик
-E|ahmad|muslim|ученик
-E|bukhari|muslim|ученик
-E|bukhari|tirmidhi|ученик
-E|bukhari|abudawud|современник
-E|ahmad|abudawud|ученик
-E|muslim|nasai|современник
-E|abudawud|ibnmajah|современник
-E|thawri|ibnmubarak|современник
-E|layth|malik|современник
-E|awzai|abuhanifa|современник
-E|ibnishaq|ibnhisham|редактор
-E|ashari|maturidi|современник
-E|tahawi|ashari|современник
-E|tabari|ashari|современник
-E|farabi|ibnsina|предшественник
-E|kindi|farabi|предшественник
-E|khwarizmi|kindi|современник
-E|haytham|ibnsina|современник
-E|biruni|ibnsina|переписка
-E|ibnhazm|ibnabdalbarr|современник
-E|ghazali|ibnrushd|полемика
-E|abdulqadir|ibnaljawzi|современник
-E|salahuddin|ibnqudama|современник
-E|nawawi|ibntaymiyya|современник
-E|ibntaymiyya|ibnqayyim|ученик
-E|ibntaymiyya|ibnkathir|ученик
-E|ibnqayyim|ibnkathir|современник
-E|ibntaymiyya|dhahabi|современник
-E|dhahabi|ibnkathir|ученик
-E|ibnqayyim|ibnrajab|ученик
-E|ibnkhaldun|ibnhajar|современник
-E|ibnhajar|suyuti|предшественник
-E|ibnaljazari|ibnhajar|современник
-E|izzabdsalam|nawawi|современник
-E|qurtubi|nawawi|современник
-E|shatibi|ibnkhaldun|современник
-E|rumi|izzabdsalam|современник
-E|ibnbattuta|ibnkhaldun|современник
-E|saadi|ibnuthaymin|ученик
-E|saadi|ibnbaz|современник
-E|ibnbaz|albani|современник
-E|ibnbaz|ibnuthaymin|современник
-E|ibnuthaymin|albani|современник
-E|shamil|nursi|предшественник
-E|nursi|iqbal|современник
-E|tabari|ibnkathir|источник
-E|bukhari|ibnhajar|комментатор
-E|muslim|nawawi|комментатор
-E|rabia|hasanbasri|современник
-E|ibrahim|muhammad|предок
-E|musa|muhammad|предшественник
-E|isa|muhammad|предшественник
-E|yusuf|musa|предшественник
-E|dawud|musa|предшественник
+E|adam|nuh|потомок|предок
+E|nuh|ibrahim|следующий за ним|предшественник
+E|idris|nuh|следующий за ним|предшественник
+E|nuh|hud|следующий за ним|предшественник
+E|hud|salih|следующий за ним|предшественник
+E|ibrahim|ismail|сын|отец
+E|ibrahim|ishaq|сын|отец
+E|ishaq|yaqub|сын|отец
+E|yaqub|yusuf|сын|отец
+E|ibrahim|lut|современник|современник
+E|musa|harun|брат|брат
+E|dawud|sulayman|сын|отец
+E|zakariya|yahya|сын|отец
+E|zakariya|maryam|воспитанница|опекун
+E|maryam|isa|сын|мать
+E|ilyas|alyasa|преемник|предшественник
+E|ismail|muhammad|потомок|предок
+E|abdulmuttalib|abdullah|сын|отец
+E|abdulmuttalib|abutalib|сын|отец
+E|abdulmuttalib|hamza|сын|отец
+E|abdulmuttalib|abbas|сын|отец
+E|abdullah|muhammad|сын|отец
+E|amina|abdullah|супруг|супруга
+E|amina|muhammad|сын|мать
+E|halima|muhammad|вскормленный ею|кормилица
+E|abdulmuttalib|muhammad|внук|дед
+E|abutalib|muhammad|племянник|дядя
+E|hamza|muhammad|племянник|дядя
+E|abbas|muhammad|племянник|дядя
+E|abbas|ibnabbas|сын|отец
+E|khadija|muhammad|супруг|супруга
+E|aisha|muhammad|супруг|супруга
+E|hafsa|muhammad|супруг|супруга
+E|ummsalama|muhammad|супруг|супруга
+E|fatima|muhammad|отец|дочь
+E|ruqayya|muhammad|отец|дочь
+E|ummkulthum|muhammad|отец|дочь
+E|khadija|fatima|дочь|мать
+E|ruqayya|uthman|супруг|супруга
+E|ummkulthum|uthman|супруг|супруга
+E|fatima|ali|супруг|супруга
+E|ali|hasan|сын|отец
+E|ali|husayn|сын|отец
+E|fatima|hasan|сын|мать
+E|fatima|husayn|сын|мать
+E|abutalib|ali|сын|отец
+E|abutalib|jafar|сын|отец
+E|abubakr|aisha|дочь|отец
+E|umar|hafsa|дочь|отец
+E|umar|ibnumar|сын|отец
+E|zaydh|muhammad|приёмный отец|приёмный сын
+E|zaydh|usama|сын|отец
+E|zaydh|jafar|соратник|соратник
+E|muhammad|abubakr|сподвижник|пророк ﷺ
+E|muhammad|umar|сподвижник|пророк ﷺ
+E|muhammad|uthman|сподвижник|пророк ﷺ
+E|muhammad|ali|сподвижник|пророк ﷺ
+E|muhammad|talha|сподвижник|пророк ﷺ
+E|muhammad|zubayr|сподвижник|пророк ﷺ
+E|muhammad|abdurrahman|сподвижник|пророк ﷺ
+E|muhammad|saad|сподвижник|пророк ﷺ
+E|muhammad|abuubayda|сподвижник|пророк ﷺ
+E|muhammad|bilal|сподвижник|пророк ﷺ
+E|muhammad|salman|сподвижник|пророк ﷺ
+E|muhammad|abudharr|сподвижник|пророк ﷺ
+E|muhammad|musab|сподвижник|пророк ﷺ
+E|muhammad|khalid|сподвижник|пророк ﷺ
+E|muhammad|muadh|сподвижник|пророк ﷺ
+E|muhammad|ubayy|сподвижник|пророк ﷺ
+E|muhammad|zayd|сподвижник|пророк ﷺ
+E|muhammad|ibnmasud|сподвижник|пророк ﷺ
+E|muhammad|ibnabbas|сподвижник|пророк ﷺ
+E|muhammad|ibnumar|сподвижник|пророк ﷺ
+E|muhammad|abuhurayra|сподвижник|пророк ﷺ
+E|muhammad|anas|сподвижник|пророк ﷺ
+E|muhammad|jabir|сподвижник|пророк ﷺ
+E|muhammad|abusaid|сподвижник|пророк ﷺ
+E|muhammad|amr|сподвижник|пророк ﷺ
+E|muhammad|abumusa|сподвижник|пророк ﷺ
+E|muhammad|ammar|сподвижник|пророк ﷺ
+E|muhammad|hudhayfa|сподвижник|пророк ﷺ
+E|muhammad|usama|сподвижник|пророк ﷺ
+E|ammar|sumayya|мать|сын
+E|abubakr|umar|преемник|предшественник
+E|umar|uthman|преемник|предшественник
+E|uthman|ali|преемник|предшественник
+E|zayd|abubakr|по поручению|по поручению
+E|zayd|uthman|по поручению|по поручению
+E|khalid|abubakr|халиф|полководец
+E|khalid|umar|халиф|полководец
+E|amr|umar|халиф|полководец
+E|saad|umar|халиф|полководец
+E|abuubayda|umar|халиф|полководец
+E|muadh|umar|соратник|соратник
+E|ibnmasud|ubayy|чтецы|чтецы
+E|ibnabbas|mujahid|ученик|учитель
+E|ibnabbas|ikrima|ученик|учитель
+E|ibnmasud|abuhanifa|школа Куфы|школа Куфы
+E|ibnumar|nafi|ученик|учитель
+E|aisha|urwa|ученик|учитель
+E|abuhurayra|saidmusayyib|ученик|учитель
+E|anas|hasanbasri|ученик|учитель
+E|anas|qatada|ученик|учитель
+E|ibnabbas|ata|ученик|учитель
+E|saidmusayyib|urwa|один из семи факихов Медины|один из семи факихов Медины
+E|nafi|malik|ученик|учитель
+E|zuhri|malik|ученик|учитель
+E|umarabdulaziz|zuhri|учёный при дворе|покровитель
+E|abuhanifa|abuyusuf|ученик|учитель
+E|abuhanifa|shaybani|ученик|учитель
+E|abuyusuf|shaybani|ученик|учитель
+E|malik|shafii|ученик|учитель
+E|shaybani|shafii|ученик|учитель
+E|malik|shaybani|ученик|учитель
+E|shafii|ahmad|ученик|учитель
+E|ahmad|bukhari|ученик|учитель
+E|ahmad|muslim|ученик|учитель
+E|bukhari|muslim|ученик|учитель
+E|bukhari|tirmidhi|ученик|учитель
+E|bukhari|abudawud|современник|современник
+E|ahmad|abudawud|ученик|учитель
+E|muslim|nasai|современник|современник
+E|abudawud|ibnmajah|современник|современник
+E|thawri|ibnmubarak|современник|современник
+E|layth|malik|современник|современник
+E|awzai|abuhanifa|современник|современник
+E|ibnishaq|ibnhisham|редактор|автор
+E|ashari|maturidi|современник|современник
+E|tahawi|ashari|современник|современник
+E|tabari|ashari|современник|современник
+E|farabi|ibnsina|следующий за ним|предшественник
+E|kindi|farabi|следующий за ним|предшественник
+E|khwarizmi|kindi|современник|современник
+E|haytham|ibnsina|современник|современник
+E|biruni|ibnsina|переписка|переписка
+E|ibnhazm|ibnabdalbarr|современник|современник
+E|ghazali|ibnrushd|полемика|полемика
+E|abdulqadir|ibnaljawzi|современник|современник
+E|salahuddin|ibnqudama|современник|современник
+E|nawawi|ibntaymiyya|современник|современник
+E|ibntaymiyya|ibnqayyim|ученик|учитель
+E|ibntaymiyya|ibnkathir|ученик|учитель
+E|ibnqayyim|ibnkathir|современник|современник
+E|ibntaymiyya|dhahabi|современник|современник
+E|dhahabi|ibnkathir|ученик|учитель
+E|ibnqayyim|ibnrajab|ученик|учитель
+E|ibnkhaldun|ibnhajar|современник|современник
+E|ibnhajar|suyuti|следующий за ним|предшественник
+E|ibnaljazari|ibnhajar|современник|современник
+E|izzabdsalam|nawawi|современник|современник
+E|qurtubi|nawawi|современник|современник
+E|shatibi|ibnkhaldun|современник|современник
+E|rumi|izzabdsalam|современник|современник
+E|ibnbattuta|ibnkhaldun|современник|современник
+E|saadi|ibnuthaymin|ученик|учитель
+E|saadi|ibnbaz|современник|современник
+E|ibnbaz|albani|современник|современник
+E|ibnbaz|ibnuthaymin|современник|современник
+E|ibnuthaymin|albani|современник|современник
+E|shamil|nursi|следующий за ним|предшественник
+E|nursi|iqbal|современник|современник
+E|tabari|ibnkathir|использовал труд|источник
+E|bukhari|ibnhajar|комментатор|автор
+E|muslim|nawawi|комментатор|автор
+E|rabia|hasanbasri|современник|современник
+E|ibrahim|muhammad|потомок|предок
+E|musa|muhammad|следующий за ним|предшественник
+E|isa|muhammad|следующий за ним|предшественник
+E|yusuf|musa|следующий за ним|предшественник
+E|dawud|musa|следующий за ним|предшественник

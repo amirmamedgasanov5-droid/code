@@ -186,4 +186,6 @@ class Prefs(context: Context) {
     // Карточки (цитаты, аяты): оформление по умолчанию
     fun intOf(key: String, def: Int): Int = sp.getInt(key, def)
     fun putInt(key: String, v: Int) { sp.edit().putInt(key, v).apply() }
+    fun strOf(key: String, def: String = ""): String = sp.getString(key, def) ?: def
+    fun putStr(key: String, v: String) { sp.edit().putString(key, v).apply() }
 }

@@ -66,6 +66,8 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     DrawerRow("Хадисы", Icons.Rounded.Book) { pick(4) }
                     DrawerRow("Закладки", Icons.Rounded.BookmarkBorder) { go("bookmarks") }
                     DrawerRow("Указатели", Icons.Rounded.Explore) { go("guide") }
+                    DrawerRow("Уведомления без ограничений", Icons.Rounded.NotificationsActive) { go("permissions") }
+                    DrawerRow("Руководство по намазу", Icons.Rounded.MenuBook) { go("salah") }
                     DrawerRow("Личности ислама", Icons.Rounded.Hub) { go("people") }
                     DrawerRow("Учитель Корана", Icons.Rounded.School) { go("teacher") }
                     DrawerRow("Чтение с наставником", Icons.Rounded.AutoStories) { go("mentor") }
@@ -169,6 +171,7 @@ private fun SidePanel(tab: Int, onTab: (Int) -> Unit, onGo: (String) -> Unit) {
         item("Имена Аллаха", Icons.Rounded.Star, tab == 3) { onTab(3) }
         item("Хадисы", Icons.Rounded.Book, tab == 4) { onTab(4) }
         group("Поклонение")
+        item("Руководство по намазу", Icons.Rounded.MenuBook) { onGo("salah") }
         item("Календарь", Icons.Rounded.CalendarMonth) { onGo("calendar") }
         item("Хадисы о Рамадане", Icons.Rounded.NightsStay) { onGo("ramadan") }
         item("Мои напоминания", Icons.Rounded.Alarm) { onGo("tasks") }
@@ -224,6 +227,7 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
     val streak = prefs.streak()
     val goalMet = seconds >= prefs.goalMinutes * 60L
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
+        item { NotifyBanner(nav) }
         item { HomeGrid(c, nav, onTab) }
         item { SectionTitle("Ежедневное чтение") }
         item {
@@ -671,6 +675,7 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
     )
     val more = listOf(
         Item(R.drawable.em_calendar, "Календарь") { nav.navigate("calendar") },
+        Item(R.drawable.em_guide, "Руководство по намазу") { nav.navigate("salah") },
         Item(R.drawable.em_wisdom, "Мудрость") { nav.navigate("wisdom") },
         Item(R.drawable.em_card, "Своя карточка") { Cards.open(CardContent("")) },
         Item(R.drawable.em_scholars, "Слова учёных") { nav.navigate("sayings") },
@@ -745,3 +750,5 @@ private fun azkarEntries(): List<AzkarEntry> = buildList {
         } else add(AzkarEntry(n, t, "azkar/$n", AzkarEmoji.of(n)))
     }
 }
+
+
