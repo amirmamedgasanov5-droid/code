@@ -248,7 +248,8 @@ fun SelectionsScreen(c: AppContainer, nav: NavController) {
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             itemsIndexed(Content.selections) { i, s ->
                 val (c1, c2) = selGradients[i % selGradients.size]
-                val reciterName = Content.reciters.firstOrNull { it.folder == s.reciter }?.title ?: s.reciter.replace('_', ' ')
+                val effFolder = s.reciter.takeIf { r -> Content.reciters.any { it.folder == r } } ?: c.prefs.reciter
+                val reciterName = Content.reciters.firstOrNull { it.folder == effFolder }?.title ?: effFolder.replace('_', ' ')
                 val ayah = remember(s.sura, s.from) { RichText.plain(Quran.arabic(Script.Uthmani, s.sura, s.from)).trim() }
                 Box(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
@@ -258,8 +259,8 @@ fun SelectionsScreen(c: AppContainer, nav: NavController) {
                             drawCircle(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.07f), radius = size.height * 0.6f, center = androidx.compose.ui.geometry.Offset(size.width * 0.05f, size.height * 1.05f))
                         }
                         .clickable {
-                            rec.play(s.reciter.takeIf { r -> Content.reciters.any { it.folder == r } } ?: c.prefs.reciter, s.sura, s.from, s.to)
-                            nav.navigate("reader/${s.sura}/${s.from}")
+                            rec.play(effFolder, s.sura, s.from, s.to)
+                            nav.navigate("immersive/${s.sura}/${s.from}")
                         }.padding(20.dp),
                 ) {
                     Image(painterResource(selProps[i % selProps.size]), null, Modifier.size(72.dp).align(Alignment.TopEnd))
