@@ -1,5 +1,6 @@
 package app.sakina.reader.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.shape.CircleShape
@@ -192,11 +193,27 @@ fun HadithScreen(nav: NavController, index: Int) {
 }
 
 @Composable
-fun SayingsScreen(nav: NavController) {
+fun SayingsScreen(c: AppContainer, nav: NavController) {
     val link = MaterialTheme.colorScheme.primary
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val all = Content.scholarSayings
+    var idx by rememberSaveable { mutableIntStateOf(if (all.isEmpty()) 0 else kotlin.random.Random.nextInt(all.size)) }
+    val text = remember(idx) { RichText.plain(all.getOrElse(idx) { "" }).trim() }
+    val spec = specFrom(c.prefs, CardContent(text, "", "Слова учёных"))
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Слова учёных", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(Content.scholarSayings) { s -> SCard { Text(RichText.parse(s, link), style = MaterialTheme.typography.bodyLarge) } }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SwipeCard(spec, onNext = { if (all.isNotEmpty()) idx = kotlin.random.Random.nextInt(all.size) }, onShare = { Cards.share(ctx, Cards.render(ctx, spec, 2160)) })
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                        Button({ if (all.isNotEmpty()) idx = kotlin.random.Random.nextInt(all.size) }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Ещё") }
+                        FilledTonalIconButton({ Cards.open(CardContent(text, "", "Слова учёных")) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Palette, "Настроить") }
+                        FilledTonalIconButton({ Cards.share(ctx, Cards.render(ctx, spec, 2160)) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Share, "Поделиться") }
+                    }
+                    Text("Проведите по карточке — другая фраза, нажмите на неё — поделиться картинкой.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            items(all) { s -> SCard { Text(RichText.parse(s, link), style = MaterialTheme.typography.bodyLarge) } }
         }
     }
 }

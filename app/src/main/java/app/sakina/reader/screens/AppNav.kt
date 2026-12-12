@@ -62,7 +62,7 @@ fun AppNav(c: AppContainer) {
         composable("library") { LibraryScreen(c, nav) }
         composable("libbook/{id}", listOf(navArgument("id") { type = NavType.StringType })) { LibBookScreen(c, nav, it.arguments!!.getString("id")!!) }
         composable("pdf/{id}", listOf(navArgument("id") { type = NavType.StringType })) { PdfReaderScreen(c, nav, it.arguments!!.getString("id")!!) }
-        composable("sayings") { SayingsScreen(nav) }
+        composable("sayings") { SayingsScreen(c, nav) }
         composable("ramadan") { RamadanScreen(nav) }
         composable("selections") { SelectionsScreen(c, nav) }
         composable("books") { BooksScreen(nav) }

@@ -1,5 +1,8 @@
 package app.sakina.reader.screens
 
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import app.sakina.reader.ui.LoadingButton
@@ -247,7 +250,7 @@ fun CardPreview(spec: Cards.Spec, modifier: Modifier = Modifier, onBitmap: (Bitm
     }
 }
 
-private fun specFrom(p: Prefs, content: CardContent) =
+fun specFrom(p: Prefs, content: CardContent) =
     Cards.Spec(content, p.intOf("card_theme", 0), p.intOf("card_font", 0), p.intOf("card_scale", 100) / 100f, p.intOf("card_logo", 1), p.intOf("card_bg", 0) == 1, p.intOf("card_pattern", 1) == 1)
 
 @Composable
@@ -374,13 +377,32 @@ fun WisdomScreen(c: AppContainer, nav: NavController) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 wisdomCats.forEachIndexed { i, n -> Pill(n, cat == i) { cat = i; seed = (0..1_000_000).random() } }
             }
-            CardPreview(spec) { current = it }
+            SwipeCard(spec, onNext = { seed = (0..1_000_000).random() }, onShare = { Cards.share(ctx, Cards.render(ctx, spec, 2160)) })
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Button({ seed = (0..1_000_000).random() }, Modifier.weight(1f).height(52.dp)) { Icon(Icons.Rounded.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Ещё") }
                 FilledTonalIconButton({ Cards.open(content) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Palette, "Настроить") }
                 FilledTonalIconButton({ Cards.share(ctx, Cards.render(ctx, spec, 2160)) }, Modifier.size(52.dp)) { Icon(Icons.Rounded.Share, "Поделиться") }
             }
-            Text("Нажмите на палитру, чтобы сменить тему, шрифт, фон и логотип.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Проведите по карточке — другая мысль. Нажмите на карточку — поделиться картинкой. Палитра — тема, шрифт, фон и логотип.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+}
+
+
+/** Like the old app: swipe the card sideways for another phrase, tap it to share the picture. */
+@Composable
+fun SwipeCard(spec: Cards.Spec, onNext: () -> Unit, onShare: (Bitmap?) -> Unit) {
+    var bmp by remember { mutableStateOf<Bitmap?>(null) }
+    var drag by remember { mutableStateOf(0f) }
+    Box(
+        Modifier
+            .pointerInput(Unit) { detectTapGestures(onTap = { onShare(bmp) }) }
+            .pointerInput(Unit) {
+                detectHorizontalDragGestures(
+                    onDragStart = { drag = 0f },
+                    onDragEnd = { if (kotlin.math.abs(drag) > 90f) onNext() },
+                    onHorizontalDrag = { _, d -> drag += d }
+                )
+            }
+    ) { CardPreview(spec) { bmp = it } }
 }
