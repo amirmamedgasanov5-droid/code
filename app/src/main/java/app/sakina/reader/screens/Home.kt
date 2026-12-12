@@ -82,8 +82,11 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
     ) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val wide = maxWidth >= 600.dp
+            val panel = maxWidth >= 840.dp
             Row(Modifier.fillMaxSize()) {
-                if (wide) {
+                if (panel) {
+                    SidePanel(tab, onTab = { tab = it }, onGo = { nav.navigate(it) })
+                } else if (wide) {
                     NavigationRail(containerColor = bar, contentColor = Color.White, header = {
                         Spacer(Modifier.height(12.dp))
                         Icon(Icons.Rounded.AutoStories, null, tint = Color.White, modifier = Modifier.size(32.dp))
@@ -126,7 +129,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     },
                 ) { pad ->
                     Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                        Box(Modifier.widthIn(max = 820.dp).fillMaxSize()) {
+                        Box(Modifier.widthIn(max = if (panel) 1100.dp else 820.dp).fillMaxSize()) {
                             when (tab) {
                                 0 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 1 }, {})) { TodayTab(c, nav) { tab = it } }
                                 1 -> QuranTab(c, nav, { tab = 2 }, { tab = 0 })
@@ -139,6 +142,44 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SidePanel(tab: Int, onTab: (Int) -> Unit, onGo: (String) -> Unit) {
+    Column(
+        Modifier.width(280.dp).fillMaxHeight().background(MaterialTheme.colorScheme.surface)
+            .verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+    ) {
+        Row(Modifier.padding(horizontal = 24.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
+            Spacer(Modifier.width(12.dp))
+            Text("Сакина", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        }
+        @Composable fun item(title: String, icon: ImageVector, selected: Boolean = false, click: () -> Unit) =
+            NavigationDrawerItem(label = { Text(title) }, icon = { Icon(icon, null) }, selected = selected, onClick = click, modifier = Modifier.padding(horizontal = 12.dp))
+        @Composable fun group(t: String) = Text(t.uppercase(), Modifier.padding(start = 28.dp, top = 16.dp, bottom = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        item("Главная", Icons.Rounded.Home, tab == 0) { onTab(0) }
+        item("Коран", Icons.Rounded.MenuBook, tab == 1) { onTab(1) }
+        item("Азкары", Icons.Rounded.WbSunny, tab == 2) { onTab(2) }
+        item("Имена Аллаха", Icons.Rounded.Star, tab == 3) { onTab(3) }
+        item("Хадисы", Icons.Rounded.Book, tab == 4) { onTab(4) }
+        group("Поклонение")
+        item("Календарь", Icons.Rounded.CalendarMonth) { onGo("calendar") }
+        item("Хадисы о Рамадане", Icons.Rounded.NightsStay) { onGo("ramadan") }
+        item("Мои напоминания", Icons.Rounded.Alarm) { onGo("tasks") }
+        group("Чтение")
+        item("Закладки", Icons.Rounded.BookmarkBorder) { onGo("bookmarks") }
+        item("Красивое чтение", Icons.Rounded.GraphicEq) { onGo("selections") }
+        item("Библиотека", Icons.Rounded.LibraryBooks) { onGo("library") }
+        item("Слова учёных", Icons.Rounded.FormatQuote) { onGo("sayings") }
+        group("Изучение")
+        item("Алфавит", Icons.Rounded.SortByAlpha) { onGo("alphabet") }
+        item("Викторина", Icons.Rounded.Quiz) { onGo("quiz") }
+        item("Мудрость", Icons.Rounded.Lightbulb) { onGo("wisdom") }
+        item("Открытка", Icons.Rounded.Image) { onGo("card") }
+        Spacer(Modifier.weight(1f, fill = false).height(12.dp))
+        item("Настройки", Icons.Rounded.Settings) { onGo("settings") }
     }
 }
 
