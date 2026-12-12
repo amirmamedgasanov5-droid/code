@@ -46,6 +46,7 @@ android {
         resources.excludes += "org/bouncycastle/pqc/**/*.properties"
         jniLibs.useLegacyPackaging = true
     }
+    testOptions { unitTests { isIncludeAndroidResources = true; isReturnDefaultValues = true } }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
 
@@ -66,4 +67,10 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.3.1")
     implementation("androidx.media3:media3-session:1.3.1")
     implementation("androidx.media3:media3-datasource-okhttp:1.3.1")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.13")
+    testImplementation("androidx.test:core:1.5.0")
+    testImplementation("androidx.test.ext:junit:1.1.5")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
