@@ -20,44 +20,44 @@ object AzkarEmoji {
         R.drawable.em_c_1f54c,  // 13 при входе в мечеть
         R.drawable.em_c_1f54c,  // 14 при выходе из мечети
         R.drawable.em_c_1f54c,  // 15 во время азана
-        R.drawable.em_c_262a_fe0f,  // 16 перед началом молитвы
-        R.drawable.em_c_262a_fe0f,  // 17 "во время поясного поклона (руку')"
-        R.drawable.em_c_262a_fe0f,  // 18 "при выпрямлении после руку'"
-        R.drawable.em_c_262a_fe0f,  // 19 во время земного поклона (суджуд)
-        R.drawable.em_c_262a_fe0f,  // 20 между двумя земными поклонами
-        R.drawable.em_c_262a_fe0f,  // 21 суджуд при чтении корана - ۩
-        R.drawable.em_c_1f4ff,  // 22 слова ташаххуда
-        R.drawable.em_c_1f4ff,  // 23 салават после ташаххуда
-        R.drawable.em_c_1f4ff,  // 24 перед приветствием (таслимом)
-        R.drawable.em_c_1f4ff,  // 25 после таслима - в конце молитвы
-        R.drawable.em_c_1f4ff,  // 26 испрошение благословения (истихара)
+        R.drawable.fig_qiyam,  // 16 перед началом молитвы
+        R.drawable.fig_ruku,  // 17 "во время поясного поклона (руку')"
+        R.drawable.fig_ruku,  // 18 "при выпрямлении после руку'"
+        R.drawable.fig_sujud,  // 19 во время земного поклона (суджуд)
+        R.drawable.fig_sujud,  // 20 между двумя земными поклонами
+        R.drawable.fig_sujud,  // 21 суджуд при чтении корана - ۩
+        R.drawable.fig_tashahhud,  // 22 слова ташаххуда
+        R.drawable.fig_tashahhud,  // 23 салават после ташаххуда
+        R.drawable.fig_tashahhud,  // 24 перед приветствием (таслимом)
+        R.drawable.fig_tashahhud,  // 25 после таслима - в конце молитвы
+        R.drawable.fig_qiyam,  // 26 испрошение благословения (истихара)
         R.drawable.em_c_1f305,  // 27 утром и вечером
-        R.drawable.em_c_1f634,  // 28 перед сном
-        R.drawable.em_c_1f634,  // 29 тому, кто ворочается ночью
-        R.drawable.em_c_1f634,  // 30 тревога или испуг "во сне"
-        R.drawable.em_c_1f634,  // 31 видение или бессвязный сон
-        R.drawable.em_c_1f4ff,  // 32 во время витра
-        R.drawable.em_c_1f4ff,  // 33 после витра
-        R.drawable.em_c_1f622,  // 34 беспокойство и грусть
-        R.drawable.em_c_1f622,  // 35 скорбь
+        R.drawable.fig_sleep,  // 28 перед сном
+        R.drawable.fig_sleep,  // 29 тому, кто ворочается ночью
+        R.drawable.fig_sleep,  // 30 тревога или испуг "во сне"
+        R.drawable.fig_sleep,  // 31 видение или бессвязный сон
+        R.drawable.fig_qiyam,  // 32 во время витра
+        R.drawable.fig_qiyam,  // 33 после витра
+        R.drawable.fig_sad,  // 34 беспокойство и грусть
+        R.drawable.fig_sad,  // 35 скорбь
         R.drawable.em_c_1f6e1_fe0f,  // 36 враг или несправедливый правитель
         R.drawable.em_c_1f6e1_fe0f,  // 37 несправедливость правителя
         R.drawable.em_c_1f6e1_fe0f,  // 38 проклятие на врага
-        R.drawable.em_c_1f628,  // 39 страх перед человеком
+        R.drawable.fig_sad,  // 39 страх перед человеком
         R.drawable.em_c_1f932,  // 40 испытание сомнения в вере
         R.drawable.em_c_1f4b0,  // 41 уплата долга
-        R.drawable.em_c_262a_fe0f,  // 42 во время молитвы и чтения корана
+        R.drawable.fig_qiyam,  // 42 во время молитвы и чтения корана
         R.drawable.em_c_1f932,  // 43 при трудностях
         R.drawable.em_c_1f932,  // 44 если совершил грех
         R.drawable.em_c_1f6e1_fe0f,  // 45 удаление шайтана, наущений
         R.drawable.em_c_1f932,  // 46 что-то не нравится или бессилие
-        R.drawable.em_c_1f476,  // 47 поздравление за новорождённого
-        R.drawable.em_c_1f476,  // 48 защита детей
-        R.drawable.em_c_1f912,  // 49 посещение больного
-        R.drawable.em_c_1f912,  // 50 польза посещения больного
-        R.drawable.em_c_1f912,  // 51 больному потерявщему надежду выжить
+        R.drawable.em_c_1f37c,  // 47 поздравление за новорождённого
+        R.drawable.em_c_1f37c,  // 48 защита детей
+        R.drawable.em_c_1fa7a,  // 49 посещение больного
+        R.drawable.em_c_1fa7a,  // 50 польза посещения больного
+        R.drawable.em_c_1fa7a,  // 51 больному потерявщему надежду выжить
         R.drawable.em_c_1faa6,  // 52 напоминание умирающему
-        R.drawable.em_c_1f622,  // 53 несчастье
+        R.drawable.fig_sad,  // 53 несчастье
         R.drawable.em_c_1faa6,  // 54 за покойного после закрытия глаз
         R.drawable.em_c_1faa6,  // 55 за умершего
         R.drawable.em_c_1faa6,  // 56 за умершего ребёнка
@@ -81,13 +81,13 @@ object AzkarEmoji {
         R.drawable.em_c_1f37d_fe0f,  // 74 ответ не желающего прерывать пост
         R.drawable.em_c_1f37d_fe0f,  // 75 ответ постящегося на брань
         R.drawable.em_c_1f37d_fe0f,  // 76 первые плоды
-        R.drawable.em_c_1f927,  // 77 при чихании
-        R.drawable.em_c_1f927,  // 78 при чихании неверного
+        R.drawable.em_c_1f9fb,  // 77 при чихании
+        R.drawable.em_c_1f9fb,  // 78 при чихании неверного
         R.drawable.em_c_1f48d,  // 79 мольба за молодожёна
         R.drawable.em_c_1f48d,  // 80 женитьба, покупка служанки
         R.drawable.em_c_1f48d,  // 81 половое сношение
-        R.drawable.em_c_1f620,  // 82 гнев
-        R.drawable.em_c_1f912,  // 83 увидев больного
+        R.drawable.em_c_1f525,  // 82 гнев
+        R.drawable.em_c_1fa7a,  // 83 увидев больного
         R.drawable.em_c_1f465,  // 84 находясь в собрании
         R.drawable.em_c_1f465,  // 85 искупление за собрание
         R.drawable.em_c_1f932,  // 86 ответ на: «да простит тебя аллах»
@@ -96,27 +96,27 @@ object AzkarEmoji {
         R.drawable.em_c_2764_fe0f,  // 89 «поистине, я люблю тебя ради аллаха»
         R.drawable.em_c_1f4b0,  // 90 за предложенные деньги
         R.drawable.em_c_1f4b0,  // 91 должник - возвращая долг
-        R.drawable.em_c_1f628,  // 92 боязнь многобожия
+        R.drawable.fig_sad,  // 92 боязнь многобожия
         R.drawable.em_c_1f44b,  // 93 ответ на благословление
         R.drawable.em_c_1f31f,  // 94 "дурное" знамение
-        R.drawable.em_c_1f42a,  // 95 садясь верхом
-        R.drawable.em_c_1f42a,  // 96 отправляясь в путь
-        R.drawable.em_c_1f42a,  // 97 при въезде в селение
+        R.drawable.em_c_1f9f3,  // 95 садясь верхом
+        R.drawable.em_c_1f9f3,  // 96 отправляясь в путь
+        R.drawable.em_c_1f9f3,  // 97 при въезде в селение
         R.drawable.em_c_1f6d2,  // 98 при входе на рынок
-        R.drawable.em_c_1f42a,  // 99 если верховое животное споткнётся
-        R.drawable.em_c_1f42a,  // 100 за остающихся (путнику)
-        R.drawable.em_c_1f42a,  // 101 мольба остающегося
-        R.drawable.em_c_1f42a,  // 102 зикры в пути
-        R.drawable.em_c_1f42a,  // 103 путнику перед рассветом
+        R.drawable.em_c_1f9f3,  // 99 если верховое животное споткнётся
+        R.drawable.em_c_1f9f3,  // 100 за остающихся (путнику)
+        R.drawable.em_c_1f9f3,  // 101 мольба остающегося
+        R.drawable.em_c_1f9f3,  // 102 зикры в пути
+        R.drawable.em_c_1f9f3,  // 103 путнику перед рассветом
         R.drawable.em_c_1f9f3,  // 104 остановка где-либо
         R.drawable.em_c_1f3e0,  // 105 возвращение домой
-        R.drawable.em_c_1f60a,  // 106 радость, неприязнь
+        R.drawable.em_c_2600_fe0f,  // 106 радость, неприязнь
         R.drawable.em_c_1f4ff,  // 107 достоинство салавата
         R.drawable.em_c_1f44b,  // 108 приветствие
         R.drawable.em_c_1f44b,  // 109 приветствие неверного
-        R.drawable.em_c_1f413,  // 110 крик петуха, осла
-        R.drawable.em_c_1f415,  // 111 собачий лай
-        R.drawable.em_c_1f620,  // 112 поношение
+        R.drawable.em_c_1f514,  // 110 крик петуха, осла
+        R.drawable.em_c_1f50a,  // 111 собачий лай
+        R.drawable.em_c_1f525,  // 112 поношение
         R.drawable.em_c_1f64f,  // 113 похвала мусульманина
         R.drawable.em_c_1f64f,  // 114 восхваление мусульманина
         R.drawable.em_c_1f54b,  // 115 тальбийя в  состоянии ихрама
@@ -126,12 +126,12 @@ object AzkarEmoji {
         R.drawable.em_c_1f54b,  // 119 стояние у ‘арафата
         R.drawable.em_c_1f54b,  // 120 у аль-маш‘ар аль-харам
         R.drawable.em_c_1f54b,  // 121 бросание в столбы
-        R.drawable.em_c_1f62e,  // 122 удивление
-        R.drawable.em_c_1f60a,  // 123 радость
-        R.drawable.em_c_1f912,  // 124 боль
-        R.drawable.em_c_1f9ff,  // 125 сглаз
-        R.drawable.em_c_1f628,  // 126 испуг
-        R.drawable.em_c_1f411,  // 127 жертвоприношение
+        R.drawable.em_c_2728,  // 122 удивление
+        R.drawable.em_c_2600_fe0f,  // 123 радость
+        R.drawable.em_c_1fa7a,  // 124 боль
+        R.drawable.em_c_1f6e1_fe0f,  // 125 сглаз
+        R.drawable.fig_sad,  // 126 испуг
+        R.drawable.em_c_1f969,  // 127 жертвоприношение
         R.drawable.em_c_1f6e1_fe0f,  // 128 защита от козней шайтанов
         R.drawable.em_c_1f932,  // 129 принесение покаяния
         R.drawable.em_c_1f4ff,  // 130 о пользе зикра
