@@ -20,24 +20,24 @@ object AzkarEmoji {
         R.drawable.em_c_1f54c,  // 13 при входе в мечеть
         R.drawable.em_c_1f54c,  // 14 при выходе из мечети
         R.drawable.em_c_1f54c,  // 15 во время азана
-        R.drawable.em_c_1f9ce,  // 16 перед началом молитвы
-        R.drawable.em_c_1f9ce,  // 17 "во время поясного поклона (руку')"
-        R.drawable.em_c_1f9ce,  // 18 "при выпрямлении после руку'"
-        R.drawable.em_c_1f9ce,  // 19 во время земного поклона (суджуд)
-        R.drawable.em_c_1f9ce,  // 20 между двумя земными поклонами
-        R.drawable.em_c_1f9ce,  // 21 суджуд при чтении корана - ۩
-        R.drawable.em_c_1f9ce,  // 22 слова ташаххуда
-        R.drawable.em_c_1f9ce,  // 23 салават после ташаххуда
-        R.drawable.em_c_1f9ce,  // 24 перед приветствием (таслимом)
-        R.drawable.em_c_1f9ce,  // 25 после таслима - в конце молитвы
-        R.drawable.em_c_1f9ce,  // 26 испрошение благословения (истихара)
+        R.drawable.em_c_262a_fe0f,  // 16 перед началом молитвы
+        R.drawable.em_c_262a_fe0f,  // 17 "во время поясного поклона (руку')"
+        R.drawable.em_c_262a_fe0f,  // 18 "при выпрямлении после руку'"
+        R.drawable.em_c_262a_fe0f,  // 19 во время земного поклона (суджуд)
+        R.drawable.em_c_262a_fe0f,  // 20 между двумя земными поклонами
+        R.drawable.em_c_262a_fe0f,  // 21 суджуд при чтении корана - ۩
+        R.drawable.em_c_1f4ff,  // 22 слова ташаххуда
+        R.drawable.em_c_1f4ff,  // 23 салават после ташаххуда
+        R.drawable.em_c_1f4ff,  // 24 перед приветствием (таслимом)
+        R.drawable.em_c_1f4ff,  // 25 после таслима - в конце молитвы
+        R.drawable.em_c_1f4ff,  // 26 испрошение благословения (истихара)
         R.drawable.em_c_1f305,  // 27 утром и вечером
         R.drawable.em_c_1f634,  // 28 перед сном
         R.drawable.em_c_1f634,  // 29 тому, кто ворочается ночью
         R.drawable.em_c_1f634,  // 30 тревога или испуг "во сне"
         R.drawable.em_c_1f634,  // 31 видение или бессвязный сон
-        R.drawable.em_c_1f9ce,  // 32 во время витра
-        R.drawable.em_c_1f9ce,  // 33 после витра
+        R.drawable.em_c_1f4ff,  // 32 во время витра
+        R.drawable.em_c_1f4ff,  // 33 после витра
         R.drawable.em_c_1f622,  // 34 беспокойство и грусть
         R.drawable.em_c_1f622,  // 35 скорбь
         R.drawable.em_c_1f6e1_fe0f,  // 36 враг или несправедливый правитель
@@ -46,7 +46,7 @@ object AzkarEmoji {
         R.drawable.em_c_1f628,  // 39 страх перед человеком
         R.drawable.em_c_1f932,  // 40 испытание сомнения в вере
         R.drawable.em_c_1f4b0,  // 41 уплата долга
-        R.drawable.em_c_1f9ce,  // 42 во время молитвы и чтения корана
+        R.drawable.em_c_262a_fe0f,  // 42 во время молитвы и чтения корана
         R.drawable.em_c_1f932,  // 43 при трудностях
         R.drawable.em_c_1f932,  // 44 если совершил грех
         R.drawable.em_c_1f6e1_fe0f,  // 45 удаление шайтана, наущений
@@ -111,7 +111,7 @@ object AzkarEmoji {
         R.drawable.em_c_1f9f3,  // 104 остановка где-либо
         R.drawable.em_c_1f3e0,  // 105 возвращение домой
         R.drawable.em_c_1f60a,  // 106 радость, неприязнь
-        R.drawable.em_c_1f9ce,  // 107 достоинство салавата
+        R.drawable.em_c_1f4ff,  // 107 достоинство салавата
         R.drawable.em_c_1f44b,  // 108 приветствие
         R.drawable.em_c_1f44b,  // 109 приветствие неверного
         R.drawable.em_c_1f413,  // 110 крик петуха, осла
