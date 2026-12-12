@@ -66,6 +66,10 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     DrawerRow("Хадисы", Icons.Rounded.Book) { pick(4) }
                     DrawerRow("Закладки", Icons.Rounded.BookmarkBorder) { go("bookmarks") }
                     DrawerRow("Указатели", Icons.Rounded.Explore) { go("guide") }
+                    DrawerRow("Личности ислама", Icons.Rounded.Hub) { go("people") }
+                    DrawerRow("Учитель Корана", Icons.Rounded.School) { go("teacher") }
+                    DrawerRow("Чтение с наставником", Icons.Rounded.AutoStories) { go("mentor") }
+                    DrawerRow("Арабская грамматика", Icons.Rounded.Translate) { go("grammar") }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     DrawerRow("Красивое чтение", Icons.Rounded.GraphicEq) { go("selections") }
                     DrawerRow("Все книги", Icons.Rounded.LibraryBooks) { go("books") }
@@ -174,6 +178,10 @@ private fun SidePanel(tab: Int, onTab: (Int) -> Unit, onGo: (String) -> Unit) {
         item("Библиотека", Icons.Rounded.LibraryBooks) { onGo("library") }
         item("Слова учёных", Icons.Rounded.FormatQuote) { onGo("sayings") }
         group("Изучение")
+        item("Учитель Корана", Icons.Rounded.School) { onGo("teacher") }
+        item("Чтение с наставником", Icons.Rounded.AutoStories) { onGo("mentor") }
+        item("Арабская грамматика", Icons.Rounded.Translate) { onGo("grammar") }
+        item("Личности ислама", Icons.Rounded.Hub) { onGo("people") }
         item("Алфавит", Icons.Rounded.SortByAlpha) { onGo("alphabet") }
         item("Викторина", Icons.Rounded.Quiz) { onGo("quiz") }
         item("Мудрость", Icons.Rounded.Lightbulb) { onGo("wisdom") }
@@ -656,6 +664,10 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Item(R.drawable.em_quiz, "Викторина") { nav.navigate("quiz") },
         Item(R.drawable.em_alphabet, "Алфавит") { nav.navigate("alphabet") },
         Item(R.drawable.em_audio, "Красивое чтение") { nav.navigate("selections") },
+        Item(R.drawable.em_alphabet, "Учитель Корана") { nav.navigate("teacher") },
+        Item(R.drawable.em_guide, "Чтение с наставником") { nav.navigate("mentor") },
+        Item(R.drawable.em_wisdom, "Арабская грамматика") { nav.navigate("grammar") },
+        Item(R.drawable.em_scholars, "Личности ислама") { nav.navigate("people") },
     )
     val more = listOf(
         Item(R.drawable.em_calendar, "Календарь") { nav.navigate("calendar") },

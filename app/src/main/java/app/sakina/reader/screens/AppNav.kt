@@ -51,6 +51,13 @@ fun AppNav(c: AppContainer) {
         composable("guide") { GuideScreen(c, nav) }
         composable("prophet/{i}", listOf(int("i"))) { ProphetScreen(c, nav, it.arguments!!.getInt("i")) }
         composable("alphabet") { AlphabetScreen(nav) }
+        composable("people") { PeopleScreen(c, nav) }
+        composable("mentor") { MentorListScreen(c, nav) }
+        composable("mentor/{sura}", listOf(int("sura"))) { MentorScreen(c, nav, it.arguments!!.getInt("sura")) }
+        composable("teacher") { TeacherScreen(c, nav) }
+        composable("teacher/{id}", listOf(navArgument("id") { type = NavType.StringType })) { LessonScreen(c, nav, "teacher", teacherAll, it.arguments!!.getString("id")!!) }
+        composable("grammar") { GrammarScreen(c, nav) }
+        composable("grammar/{id}", listOf(navArgument("id") { type = NavType.StringType })) { LessonScreen(c, nav, "grammar", grammarAll, it.arguments!!.getString("id")!!) }
         composable("quiz") { QuizScreen(c, nav) }
         composable("hadiths") { HadithListScreen(nav) }
         composable("hadith/{i}", listOf(int("i"))) { HadithScreen(nav, it.arguments!!.getInt("i")) }

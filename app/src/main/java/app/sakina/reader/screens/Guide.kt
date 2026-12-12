@@ -165,9 +165,9 @@ fun ProphetScreen(c: AppContainer, nav: NavController, index: Int) {
     }
 }
 
-private class Letter(val ch: String, val name: String, val sound: String, val joins: Boolean = true)
+internal class Letter(val ch: String, val name: String, val sound: String, val joins: Boolean = true)
 
-private val letters = listOf(
+internal val letters = listOf(
     Letter("ا", "Алиф", "а / гортанная смычка", false), Letter("ب", "Ба", "б"), Letter("ت", "Та", "т"), Letter("ث", "Са", "с (межзубный)"),
     Letter("ج", "Джим", "дж"), Letter("ح", "Ха", "х (глубокий, глухой)"), Letter("خ", "Хо", "х (хриплый)"), Letter("د", "Даль", "д", false),
     Letter("ذ", "Заль", "з (межзубный)", false), Letter("ر", "Ра", "р", false), Letter("ز", "Зай", "з", false), Letter("س", "Син", "с"),

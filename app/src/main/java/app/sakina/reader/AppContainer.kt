@@ -8,6 +8,7 @@ import app.sakina.reader.data.UserData
 
 /** Process-wide singletons, created once from the application context. */
 class AppContainer(context: Context) {
+    val appContext: Context = context.applicationContext
     val prefs = Prefs(context)
     val user = UserData(context)
     val tasks = app.sakina.reader.data.Tasks(context)
