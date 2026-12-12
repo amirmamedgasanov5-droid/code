@@ -68,6 +68,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     DrawerRow("Указатели", Icons.Rounded.Explore) { go("guide") }
                     DrawerRow("Уведомления без ограничений", Icons.Rounded.NotificationsActive) { go("permissions") }
                     DrawerRow("Руководство по намазу", Icons.Rounded.MenuBook) { go("salah") }
+                    DrawerRow("Понимай свой намаз", Icons.Rounded.Translate) { go("understand") }
                     DrawerRow("Личности ислама", Icons.Rounded.Hub) { go("people") }
                     DrawerRow("Учитель Корана", Icons.Rounded.School) { go("teacher") }
                     DrawerRow("Чтение с наставником", Icons.Rounded.AutoStories) { go("mentor") }
@@ -172,6 +173,7 @@ private fun SidePanel(tab: Int, onTab: (Int) -> Unit, onGo: (String) -> Unit) {
         item("Хадисы", Icons.Rounded.Book, tab == 4) { onTab(4) }
         group("Поклонение")
         item("Руководство по намазу", Icons.Rounded.MenuBook) { onGo("salah") }
+        item("Понимай свой намаз", Icons.Rounded.Translate) { onGo("understand") }
         item("Календарь", Icons.Rounded.CalendarMonth) { onGo("calendar") }
         item("Хадисы о Рамадане", Icons.Rounded.NightsStay) { onGo("ramadan") }
         item("Мои напоминания", Icons.Rounded.Alarm) { onGo("tasks") }

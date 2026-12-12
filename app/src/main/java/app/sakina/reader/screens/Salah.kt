@@ -152,6 +152,8 @@ fun SalahGuideScreen(c: AppContainer, nav: NavController) {
                 SectionLabel("Дополнительные намазы (нафль)")
                 naflList.forEach { n -> SCard { Text(n.title, fontWeight = FontWeight.SemiBold); Text(n.sub, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium); Spacer(Modifier.height(4.dp)); Text(n.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }; Spacer(Modifier.height(8.dp)) }
                 SectionLabel("Справка")
+                BigLink(Icons.Rounded.Translate, "Понимай свой намаз", "13 уроков: пословный разбор всех слов намаза, шафиитский и ханафитский варианты.") { nav.navigate("understand") }
+                Spacer(Modifier.height(8.dp))
                 BigLink(Icons.Rounded.MenuBook, "Чтения", "Такбир, сана, Фатиха, тасбих, ташаххуд, салават, кунут — с переводом.") { nav.navigate("salah/readings") }
                 Spacer(Modifier.height(12.dp))
             }

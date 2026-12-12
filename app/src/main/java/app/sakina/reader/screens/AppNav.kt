@@ -53,6 +53,10 @@ fun AppNav(c: AppContainer) {
         composable("alphabet") { AlphabetScreen(nav) }
         composable("people") { PeopleScreen(c, nav) }
         composable("permissions") { PermissionsScreen(c, nav) }
+        composable("understand") { UnderstandListScreen(c, nav) }
+        composable("understand/roots") { UnderstandRootsScreen(c, nav) }
+        composable("understand/tracker") { UnderstandTrackerScreen(c, nav) }
+        composable("understand/{n}", listOf(navArgument("n") { type = NavType.IntType })) { UnderstandLessonScreen(c, nav, it.arguments!!.getInt("n")) }
         composable("salah") { SalahGuideScreen(c, nav) }
         composable("salah/steps") { SalahStepsScreen(c, nav) }
         composable("salah/readings") { SalahReadingsScreen(c, nav) }
