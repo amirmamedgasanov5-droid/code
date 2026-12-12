@@ -416,11 +416,11 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
         when (mode) {
             0 -> {
                 OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), placeholder = { Text("Поиск по названиям") }, singleLine = true, leadingIcon = { Icon(Icons.Rounded.Search, null) })
-                val all = Content.duaChapterShort.mapIndexed { i, t -> i + 1 to t }.filter { query.isBlank() || it.second.contains(query, ignoreCase = true) }
+                val all = azkarEntries().filter { query.isBlank() || it.title.contains(query, ignoreCase = true) }
                 LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(all) { (n, t) ->
-                        SCard(onClick = { nav.navigate("azkar/$n") }) {
-                            Row(verticalAlignment = Alignment.CenterVertically) { NumberBadge(n); Text(t, Modifier.padding(start = 14.dp)) }
+                    items(all) { e ->
+                        SCard(onClick = { nav.navigate(e.route) }) {
+                            Row(verticalAlignment = Alignment.CenterVertically) { NumberBadge(e.chapter); Text(e.title, Modifier.padding(start = 14.dp)) }
                         }
                     }
                 }
@@ -438,7 +438,9 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
                             if (open[gi] == true) {
                                 Spacer(Modifier.height(8.dp))
                                 g.chapters.forEach { ch ->
-                                    Text(Content.duaChapterShort.getOrElse(ch - 1) { "" }, Modifier.fillMaxWidth().clickable { nav.navigate("azkar/$ch") }.padding(vertical = 10.dp, horizontal = 4.dp))
+                                    azkarEntries().filter { it.chapter == ch }.forEach { e ->
+                                        Text(e.title, Modifier.fillMaxWidth().clickable { nav.navigate(e.route) }.padding(vertical = 10.dp, horizontal = 4.dp))
+                                    }
                                 }
                             }
                         }
@@ -451,15 +453,17 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
                     androidx.compose.foundation.lazy.grid.GridCells.Fixed(2), contentPadding = PaddingValues(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    items(Content.duaChapterShort.size) { i ->
+                    val entries = azkarEntries()
+                    items(entries.size) { i ->
+                        val e = entries[i]
                         Surface(
-                            onClick = { nav.navigate("azkar/${i + 1}") }, shape = MaterialTheme.shapes.large, color = tints[i % tints.size],
+                            onClick = { nav.navigate(e.route) }, shape = MaterialTheme.shapes.large, color = tints[i % tints.size],
                             modifier = Modifier.fillMaxWidth().height(130.dp),
                         ) {
                             Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(AzkarEmoji.of(i + 1)), null, Modifier.size(64.dp))
+                                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(e.icon), null, Modifier.size(64.dp))
                                 Spacer(Modifier.height(6.dp))
-                                Text(Content.duaChapterShort[i], maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color(0xFF263238))
+                                Text(e.title, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color(0xFF263238))
                             }
                         }
                     }
@@ -673,4 +677,18 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
 private fun EmojiChip(label: String, icon: Int, onClick: () -> Unit) {
     AssistChip(onClick, { Text(label) }, shape = RoundedCornerShape(20.dp),
         leadingIcon = { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(icon), null, Modifier.size(24.dp)) })
+}
+
+
+private class AzkarEntry(val chapter: Int, val title: String, val route: String, val icon: Int)
+
+/** Chapter 27 «Утром и вечером» is split into two separate entries; everything else is one entry per chapter. */
+private fun azkarEntries(): List<AzkarEntry> = buildList {
+    Content.duaChapterShort.forEachIndexed { i, t ->
+        val n = i + 1
+        if (n == 27) {
+            add(AzkarEntry(n, "Азкары утром", "daily/0", R.drawable.em_sunrise))
+            add(AzkarEntry(n, "Азкары вечером", "daily/1", R.drawable.em_moon))
+        } else add(AzkarEntry(n, t, "azkar/$n", AzkarEmoji.of(n)))
+    }
 }

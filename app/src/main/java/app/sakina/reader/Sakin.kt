@@ -58,6 +58,10 @@ class SakinWidget : AppWidgetProvider() {
     }
 
     private fun render(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        runCatching { renderUnsafe(context, manager, ids) }
+    }
+
+    private fun renderUnsafe(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val p = (context.applicationContext as SakinaApp).container.prefs
         val m = next ?: SakinMoments.pick(p).also { next = it }
         val views = RemoteViews(context.packageName, R.layout.widget_sakin)
@@ -72,7 +76,7 @@ class SakinWidget : AppWidgetProvider() {
         views.setOnClickPendingIntent(R.id.streak, open)
         val nextI = PendingIntent.getBroadcast(context, 22, Intent(context, SakinWidget::class.java).setAction(ACTION_NEXT), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         views.setOnClickPendingIntent(R.id.flipper, nextI)
-        ids.forEach { manager.updateAppWidget(it, views) }
+        ids.forEach { runCatching { manager.updateAppWidget(it, views) } }
     }
 
     companion object {

@@ -31,6 +31,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         runCatching {
+            if (Build.VERSION.SDK_INT >= 30) {
+                val sp = getSharedPreferences("sakina_exit", 0)
+                val am = getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager
+                val last = am.getHistoricalProcessExitReasons(packageName, 0, 5).firstOrNull {
+                    it.reason in setOf(android.app.ApplicationExitInfo.REASON_CRASH, android.app.ApplicationExitInfo.REASON_CRASH_NATIVE, android.app.ApplicationExitInfo.REASON_ANR, android.app.ApplicationExitInfo.REASON_INITIALIZATION_FAILURE, android.app.ApplicationExitInfo.REASON_SIGNALED)
+                }
+                if (last != null && last.timestamp > sp.getLong("seen", 0L)) {
+                    sp.edit().putLong("seen", last.timestamp).apply()
+                    val f0 = java.io.File(filesDir, "last_crash.txt")
+                    if (!f0.exists()) f0.writeText("Причина закрытия: reason=${last.reason} status=${last.status}\n${last.description ?: ""}\nSDK ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER} ${Build.MODEL}")
+                }
+            }
+        }
+        runCatching {
             val f = java.io.File(filesDir, "last_crash.txt")
             if (f.exists()) {
                 val txt = f.readText(); f.delete()
@@ -82,7 +96,7 @@ class MainActivity : ComponentActivity() {
         super.onPause()
         if (resumedAt > 0) {
             (application as SakinaApp).container.prefs.addSeconds((System.currentTimeMillis() - resumedAt) / 1000)
-            SakinWidget.refresh(applicationContext)
+            runCatching { SakinWidget.refresh(applicationContext) }
             resumedAt = 0
         }
     }
