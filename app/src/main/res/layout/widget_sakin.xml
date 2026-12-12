@@ -3,8 +3,15 @@
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="horizontal" android:gravity="center_vertical" android:padding="10dp"
     android:background="@drawable/bg_widget">
-    <ImageView android:id="@+id/face" android:layout_width="76dp" android:layout_height="76dp"
-        android:src="@drawable/sakin_happy" android:contentDescription="Сакин"/>
+    <ViewFlipper android:id="@+id/flipper" android:layout_width="96dp" android:layout_height="96dp"
+        android:autoStart="true" android:flipInterval="230" android:contentDescription="Сакин">
+        <ImageView android:id="@+id/f0" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/sakin_happy"/>
+        <ImageView android:id="@+id/f1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/sakin_happy"/>
+        <ImageView android:id="@+id/f2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/sakin_happy"/>
+        <ImageView android:id="@+id/f3" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/sakin_happy"/>
+        <ImageView android:id="@+id/f4" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/sakin_happy"/>
+        <ImageView android:id="@+id/f5" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/sakin_happy"/>
+    </ViewFlipper>
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
         android:orientation="vertical" android:layout_marginStart="8dp">
         <TextView android:id="@+id/bubble" android:layout_width="match_parent" android:layout_height="wrap_content"

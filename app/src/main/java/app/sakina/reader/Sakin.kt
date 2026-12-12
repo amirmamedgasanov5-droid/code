@@ -50,23 +50,38 @@ object Sakin {
 }
 
 class SakinWidget : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = render(context, manager, ids)
+
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == ACTION_NEXT) { next = SakinMoments.pick((context.applicationContext as SakinaApp).container.prefs, avoid = next); refresh(context) }
+        else super.onReceive(context, intent)
+    }
+
+    private fun render(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val p = (context.applicationContext as SakinaApp).container.prefs
+        val m = next ?: SakinMoments.pick(p).also { next = it }
         val views = RemoteViews(context.packageName, R.layout.widget_sakin)
-        views.setImageViewResource(R.id.face, Sakin.face(p))
-        views.setTextViewText(R.id.bubble, Sakin.message(p))
+        val frames = runCatching { SakinArt.frames(context, m, 280, 6) }.getOrNull()
+        val slots = intArrayOf(R.id.f0, R.id.f1, R.id.f2, R.id.f3, R.id.f4, R.id.f5)
+        frames?.forEachIndexed { i, b -> views.setImageViewBitmap(slots[i], b) }
+        views.setTextViewText(R.id.bubble, SakinMoments.text(m, p))
         val n = p.streak()
-        views.setTextViewText(R.id.streak, if (n > 0) "Серия: $n дн." else "Начните серию сегодня")
+        views.setTextViewText(R.id.streak, if (n > 0) "Серия: $n дн.  ·  нажмите на Сакина" else "Начните серию сегодня")
         val open = PendingIntent.getActivity(context, 21, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        views.setOnClickPendingIntent(R.id.root, open)
+        views.setOnClickPendingIntent(R.id.bubble, open)
+        views.setOnClickPendingIntent(R.id.streak, open)
+        val nextI = PendingIntent.getBroadcast(context, 22, Intent(context, SakinWidget::class.java).setAction(ACTION_NEXT), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        views.setOnClickPendingIntent(R.id.flipper, nextI)
         ids.forEach { manager.updateAppWidget(it, views) }
     }
 
     companion object {
+        const val ACTION_NEXT = "app.sakina.reader.SAKIN_NEXT"
+        @Volatile private var next: Moment? = null
         fun refresh(context: Context) {
             val m = AppWidgetManager.getInstance(context)
             val ids = m.getAppWidgetIds(ComponentName(context, SakinWidget::class.java))
-            if (ids.isNotEmpty()) SakinWidget().onUpdate(context, m, ids)
+            if (ids.isNotEmpty()) SakinWidget().render(context, m, ids)
         }
     }
 }

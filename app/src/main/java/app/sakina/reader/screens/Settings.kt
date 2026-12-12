@@ -97,6 +97,8 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Text("Размер перевода: ${p.textSize}")
                 Slider(p.textSize.toFloat(), { p.setTextSize(it.toInt()) }, valueRange = 12f..28f)
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("Не гасить экран", Modifier.weight(1f)); Switch(p.keepScreenOn, p::setKeepScreenOn) }
+                var sakinPop by remember { mutableStateOf(p.intOf("sakin_pop", 1) == 1) }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text("Сакин иногда появляется и говорит", Modifier.weight(1f)); Switch(sakinPop, { sakinPop = it; p.putInt("sakin_pop", if (it) 1 else 0) }) }
             }
             SCard {
                 SectionLabel("Аудио")
