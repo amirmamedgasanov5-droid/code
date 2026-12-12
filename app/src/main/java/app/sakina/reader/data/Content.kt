@@ -21,9 +21,11 @@ data class Book(val id: String, val title: String, val chapters: List<String>, v
 object Content {
     // ---- Invocations -------------------------------------------------------------------
 
-    val duaChapterTitles: List<String> by lazy { Db.list("krepost_chapters") }
+    val duaChapterTitles: List<String> by lazy { Db.list("krepost_chapters").map { stripTags(it) } }
 
-    val duaChapterShort: List<String> by lazy { Db.list("krepost_chapters_short") }
+    val duaChapterShort: List<String> by lazy { Db.list("krepost_chapters_short").map { stripTags(it) } }
+    /** Убирает html-теги и неразрывные пробелы из названий глав. */
+    fun stripTags(t: String): String = t.replace(Regex("<[^>]+>"), "").replace("&nbsp;", " ").replace('\u00A0', ' ').trim().removeSurrounding("\"")
 
     private val duaKeys: List<String> by lazy { Db.list("krepost_string_array_adr_name") }
     private val duaCounters: List<String> by lazy { Db.list("krepost_chetki") }

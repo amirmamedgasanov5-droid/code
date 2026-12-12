@@ -408,10 +408,10 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
-            Pill("Утро", false) { nav.navigate("daily/0") }
-            Pill("Вечер", false) { nav.navigate("daily/1") }
-            Pill("Дуа из Корана", false) { nav.navigate("azkar/${Content.QURAN_CHAPTER}") }
-            Pill("Мои азкары", false) { nav.navigate("azkarMine") }
+            EmojiChip("Утро", R.drawable.em_sunrise) { nav.navigate("daily/0") }
+            EmojiChip("Вечер", R.drawable.em_moon) { nav.navigate("daily/1") }
+            EmojiChip("Дуа из Корана", R.drawable.em_dua) { nav.navigate("azkar/${Content.QURAN_CHAPTER}") }
+            EmojiChip("Мои азкары", R.drawable.em_card) { nav.navigate("azkarMine") }
         }
         when (mode) {
             0 -> {
@@ -457,7 +457,7 @@ private fun AzkarTab(c: AppContainer, nav: NavController) {
                             modifier = Modifier.fillMaxWidth().height(130.dp),
                         ) {
                             Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                DrawableImage("krep_svg_" + (AzkarPictures[i + 1] ?: "dua"), Modifier.size(56.dp))
+                                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(AzkarEmoji.of(i + 1)), null, Modifier.size(64.dp))
                                 Spacer(Modifier.height(6.dp))
                                 Text(Content.duaChapterShort[i], maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color(0xFF263238))
                             }
@@ -667,4 +667,10 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
             }
         }
     }
+}
+
+@Composable
+private fun EmojiChip(label: String, icon: Int, onClick: () -> Unit) {
+    AssistChip(onClick, { Text(label) }, shape = RoundedCornerShape(20.dp),
+        leadingIcon = { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(icon), null, Modifier.size(24.dp)) })
 }
