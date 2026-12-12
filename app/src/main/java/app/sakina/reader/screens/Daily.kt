@@ -198,7 +198,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, startEvening: Boolean)
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                     Text(RichText.parse(Quran.arabic(Script.Tajweed, b.sura, b.aya), link, true) + AnnotatedString(" ﴿${arabicNumber(b.aya)}﴾"), Modifier.fillMaxWidth(), style = arabicStyle)
                                 }
-                                val playingThis = c.listen.active && c.listen.sura == b.sura && c.listen.aya == b.aya
+                                val playingThis = (c.listen.active || c.recitation.isPlaying) && c.recitation.current?.let { it.sura == b.sura && it.aya == b.aya } == true
                                 FilledTonalIconButton({ if (playingThis) c.listen.stop() else c.listen.play(b.sura, b.aya, b.aya) }) {
                                     Icon(if (playingThis) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playingThis) "Пауза" else "Слушать аят")
                                 }

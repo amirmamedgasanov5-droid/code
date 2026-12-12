@@ -44,22 +44,44 @@ object AzkarAudio {
         return name.takeIf { files?.contains(it) == true }
     }
 
-    fun stop() { runCatching { mp?.release() }; mp = null; current = null; loading = false }
+    fun stop() { gen++; runCatching { mp?.release() }; mp = null; current = null; loading = false }
 
-    fun toggle(name: String) {
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private var gen = 0
+    private lateinit var dir: java.io.File
+
+    /** Файл скачивается один раз и дальше играет с устройства: без интернета и без зависимости от сервера. */
+    fun toggle(ctx: Context, name: String) {
         if (current == name) { stop(); return }
         stop()
+        dir = java.io.File(ctx.filesDir, "azkar/$pack").also { it.mkdirs() }
         current = name; loading = true; failed = false
-        val p = MediaPlayer()
-        mp = p
-        runCatching {
-            p.setAudioAttributes(AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).setUsage(AudioAttributes.USAGE_MEDIA).build())
-            p.setDataSource("https://www.quran.ink/mp3/krepost/$pack/$name.mp3")
-            p.setOnPreparedListener { if (mp === it) { loading = false; it.start() } }
-            p.setOnCompletionListener { if (mp === it) stop() }
-            p.setOnErrorListener { it2, _, _ -> if (mp === it2) { stop(); failed = true }; true }
-            p.prepareAsync()
-        }.onFailure { stop(); failed = true }
+        val g = ++gen
+        val f = java.io.File(dir, "$name.mp3")
+        val packNow = pack
+        Thread {
+            val ok = f.length() > 1000 || runCatching {
+                val tmp = java.io.File(f.path + ".part")
+                val con = java.net.URL("https://www.quran.ink/mp3/krepost/$packNow/$name.mp3").openConnection() as java.net.HttpURLConnection
+                con.connectTimeout = 10_000; con.readTimeout = 15_000
+                con.inputStream.use { i -> tmp.outputStream().use { i.copyTo(it) } }
+                if (tmp.length() > 1000) tmp.renameTo(f) else { tmp.delete(); false }
+            }.getOrDefault(false)
+            main.post {
+                if (g != gen) return@post
+                if (!ok) { stop(); failed = true; return@post }
+                val p = MediaPlayer()
+                mp = p
+                runCatching {
+                    p.setAudioAttributes(AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).setUsage(AudioAttributes.USAGE_MEDIA).build())
+                    p.setDataSource(f.path)
+                    p.setOnPreparedListener { if (mp === it) { loading = false; it.start() } }
+                    p.setOnCompletionListener { if (mp === it) stop() }
+                    p.setOnErrorListener { it2, _, _ -> if (mp === it2) { stop(); failed = true; f.delete() }; true }
+                    p.prepareAsync()
+                }.onFailure { stop(); failed = true }
+            }
+        }.start()
     }
 }
 
@@ -71,7 +93,7 @@ fun AzkarPlayButton(name: String?, modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) { AzkarAudio.init(ctx) }
     val on = AzkarAudio.current == name
     DisposableEffect(name) { onDispose { if (AzkarAudio.current == name) AzkarAudio.stop() } }
-    FilledTonalIconButton({ AzkarAudio.toggle(name) }, modifier) {
+    FilledTonalIconButton({ AzkarAudio.toggle(ctx, name) }, modifier) {
         when {
             on && AzkarAudio.loading -> CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
             on -> androidx.compose.material3.Icon(Icons.Rounded.Pause, "Пауза")

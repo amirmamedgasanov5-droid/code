@@ -1,6 +1,12 @@
 package app.sakina.reader.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import app.sakina.reader.R
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -212,19 +218,53 @@ fun RamadanScreen(nav: NavController) {
     }
 }
 
+private val selGradients = listOf(
+    0xFF0F5C4A to 0xFF2E9E78, 0xFF1B3F7A to 0xFF4C7BD6, 0xFF5B2A86 to 0xFF9C5DD0, 0xFF8A3B12 to 0xFFE08A3C,
+    0xFF0E4D64 to 0xFF2FA4B8, 0xFF7A1E3A to 0xFFD0587A, 0xFF2F5D1F to 0xFF7CB342, 0xFF3A3A6E to 0xFF7E7EC9,
+)
+private val selProps = listOf(R.drawable.p_quran, R.drawable.p_moon, R.drawable.p_star, R.drawable.p_sunrise, R.drawable.p_rose, R.drawable.p_lantern, R.drawable.p_leaves, R.drawable.p_galaxy, R.drawable.p_rainbow, R.drawable.p_gem)
+
 @Composable
 fun SelectionsScreen(c: AppContainer, nav: NavController) {
     val rec = c.recitation
     Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Красивое чтение", onBack = { nav.popBackStack() }) }) { pad ->
-        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(Content.selections) { s ->
-                SCard(onClick = {
-                    rec.play(s.reciter.takeIf { r -> Content.reciters.any { it.folder == r } } ?: c.prefs.reciter, s.sura, s.from, s.to)
-                    nav.navigate("reader/${s.sura}/${s.from}")
-                }) {
-                    Text("${Quran.sura(s.sura).transcription} ${s.sura}:${s.from}–${s.to}", style = MaterialTheme.typography.titleMedium)
-                    Text(RichText.plain(s.title), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(Content.reciters.firstOrNull { it.folder == s.reciter }?.title ?: s.reciter.replace('_', ' '), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            itemsIndexed(Content.selections) { i, s ->
+                val (c1, c2) = selGradients[i % selGradients.size]
+                val reciterName = Content.reciters.firstOrNull { it.folder == s.reciter }?.title ?: s.reciter.replace('_', ' ')
+                val ayah = remember(s.sura, s.from) { RichText.plain(Quran.arabic(Script.Uthmani, s.sura, s.from)).trim() }
+                Box(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+                        .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(androidx.compose.ui.graphics.Color(c1), androidx.compose.ui.graphics.Color(c2))))
+                        .drawBehind {
+                            drawCircle(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f), radius = size.height * 0.9f, center = androidx.compose.ui.geometry.Offset(size.width * 0.95f, -size.height * 0.1f))
+                            drawCircle(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.07f), radius = size.height * 0.6f, center = androidx.compose.ui.geometry.Offset(size.width * 0.05f, size.height * 1.05f))
+                        }
+                        .clickable {
+                            rec.play(s.reciter.takeIf { r -> Content.reciters.any { it.folder == r } } ?: c.prefs.reciter, s.sura, s.from, s.to)
+                            nav.navigate("reader/${s.sura}/${s.from}")
+                        }.padding(20.dp),
+                ) {
+                    Image(painterResource(selProps[i % selProps.size]), null, Modifier.size(72.dp).align(Alignment.TopEnd))
+                    Column(Modifier.padding(end = 70.dp)) {
+                        Text("${Quran.sura(s.sura).transcription} · ${s.sura}:${s.from}–${s.to}", style = MaterialTheme.typography.labelLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f))
+                        Spacer(Modifier.height(4.dp))
+                        Text(RichText.plain(s.title), style = MaterialTheme.typography.titleLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontWeight = FontWeight.Medium), color = androidx.compose.ui.graphics.Color.White)
+                    }
+                    Column(Modifier.padding(top = 78.dp)) {
+                        CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
+                            Text(ayah, Modifier.fillMaxWidth(), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                style = TextStyle(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 48.sp, color = androidx.compose.ui.graphics.Color.White))
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(40.dp).clip(CircleShape).background(androidx.compose.ui.graphics.Color.White), contentAlignment = Alignment.Center) {
+                                Icon(Icons.Rounded.PlayArrow, "Слушать", tint = androidx.compose.ui.graphics.Color(c1))
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Text(reciterName, style = MaterialTheme.typography.labelMedium, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f))
+                        }
+                    }
                 }
             }
         }

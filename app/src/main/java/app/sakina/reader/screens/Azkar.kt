@@ -88,7 +88,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                     Spacer(Modifier.height(4.dp))
                     RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya).let { if (isQuran && c.prefs.mainTranslation.lang == "ru") DuaCut.translation(it, b.sura, b.aya) else it }, link), style = bodyStyle, onLink = links::open)
                     Spacer(Modifier.height(6.dp))
-                    val playingThis = c.listen.active && c.listen.sura == b.sura && c.listen.aya == b.aya
+                    val playingThis = (c.listen.active || c.recitation.isPlaying) && c.recitation.current?.let { it.sura == b.sura && it.aya == b.aya } == true
                     FilledTonalIconButton({ if (playingThis) c.listen.stop() else c.listen.play(b.sura, b.aya, b.aya) }) {
                         Icon(if (playingThis) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playingThis) "Пауза" else "Слушать аят")
                     }
