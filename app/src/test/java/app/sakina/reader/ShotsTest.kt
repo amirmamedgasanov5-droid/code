@@ -30,13 +30,13 @@ class ShotsTest {
 
     fun txt(name: String) { runCatching { File(out, "$name.txt").writeText(rule.onRoot(useUnmergedTree = true).printToString(200)) } }
     fun click(t: String): Boolean = runCatching {
-        rule.onAllNodesWithText(t, substring = false, useUnmergedTree = true).onFirst().performClick(); rule.waitForIdle(); true
+        rule.onAllNodesWithText(t, substring = false, useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle(); true
     }.getOrDefault(false)
     fun back() { rule.activity.onBackPressedDispatcher.onBackPressed(); rule.waitForIdle() }
     fun step(name: String, vararg c: String) { for (x in c) click(x); Thread.sleep(600); rule.waitForIdle(); shot(name); txt(name) }
 
     val prefs get() = (rule.activity.application as SakinaApp).container.prefs
-    fun tab(t: String) { runCatching { rule.onAllNodesWithText(t, useUnmergedTree = true).onLast().performClick() }; rule.waitForIdle(); Thread.sleep(400) }
+    fun tab(t: String) { repeat(4) { if (rule.onAllNodesWithText("Главная", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) back() }; runCatching { rule.onAllNodesWithText(t, useUnmergedTree = true).onLast().performClick() }; rule.waitForIdle(); Thread.sleep(400) }
     fun swipe(n: Int, name: String, dy: Float = 0.28f) {
         repeat(n) { k ->
             rule.onRoot().performTouchInput { swipeUp(startY = height * 0.78f, endY = height * (0.78f - dy), durationMillis = 120) }
