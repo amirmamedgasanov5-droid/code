@@ -26,10 +26,10 @@ object AzkarEmoji {
         R.drawable.fig_sujud,  // 19 во время земного поклона (суджуд)
         R.drawable.fig_sujud,  // 20 между двумя земными поклонами
         R.drawable.fig_sujud,  // 21 суджуд при чтении корана - ۩
-        R.drawable.fig_tashahhud,  // 22 слова ташаххуда
-        R.drawable.fig_tashahhud,  // 23 салават после ташаххуда
-        R.drawable.fig_tashahhud,  // 24 перед приветствием (таслимом)
-        R.drawable.fig_tashahhud,  // 25 после таслима - в конце молитвы
+        R.drawable.em_c_1f4ff,  // 22 слова ташаххуда
+        R.drawable.em_c_1f4ff,  // 23 салават после ташаххуда
+        R.drawable.em_c_1f4ff,  // 24 перед приветствием (таслимом)
+        R.drawable.em_c_1f4ff,  // 25 после таслима - в конце молитвы
         R.drawable.fig_qiyam,  // 26 испрошение благословения (истихара)
         R.drawable.em_c_1f305,  // 27 утром и вечером
         R.drawable.fig_sleep,  // 28 перед сном
@@ -38,12 +38,12 @@ object AzkarEmoji {
         R.drawable.fig_sleep,  // 31 видение или бессвязный сон
         R.drawable.fig_qiyam,  // 32 во время витра
         R.drawable.fig_qiyam,  // 33 после витра
-        R.drawable.fig_sad,  // 34 беспокойство и грусть
-        R.drawable.fig_sad,  // 35 скорбь
+        R.drawable.em_c_1f327_fe0f,  // 34 беспокойство и грусть
+        R.drawable.em_c_1f327_fe0f,  // 35 скорбь
         R.drawable.em_c_1f6e1_fe0f,  // 36 враг или несправедливый правитель
         R.drawable.em_c_1f6e1_fe0f,  // 37 несправедливость правителя
         R.drawable.em_c_1f6e1_fe0f,  // 38 проклятие на врага
-        R.drawable.fig_sad,  // 39 страх перед человеком
+        R.drawable.em_c_1f327_fe0f,  // 39 страх перед человеком
         R.drawable.em_c_1f932,  // 40 испытание сомнения в вере
         R.drawable.em_c_1f4b0,  // 41 уплата долга
         R.drawable.fig_qiyam,  // 42 во время молитвы и чтения корана
@@ -57,7 +57,7 @@ object AzkarEmoji {
         R.drawable.em_c_1fa7a,  // 50 польза посещения больного
         R.drawable.em_c_1fa7a,  // 51 больному потерявщему надежду выжить
         R.drawable.em_c_1faa6,  // 52 напоминание умирающему
-        R.drawable.fig_sad,  // 53 несчастье
+        R.drawable.em_c_1f327_fe0f,  // 53 несчастье
         R.drawable.em_c_1faa6,  // 54 за покойного после закрытия глаз
         R.drawable.em_c_1faa6,  // 55 за умершего
         R.drawable.em_c_1faa6,  // 56 за умершего ребёнка
@@ -96,7 +96,7 @@ object AzkarEmoji {
         R.drawable.em_c_2764_fe0f,  // 89 «поистине, я люблю тебя ради аллаха»
         R.drawable.em_c_1f4b0,  // 90 за предложенные деньги
         R.drawable.em_c_1f4b0,  // 91 должник - возвращая долг
-        R.drawable.fig_sad,  // 92 боязнь многобожия
+        R.drawable.em_c_1f327_fe0f,  // 92 боязнь многобожия
         R.drawable.em_c_1f44b,  // 93 ответ на благословление
         R.drawable.em_c_1f31f,  // 94 "дурное" знамение
         R.drawable.em_c_1f9f3,  // 95 садясь верхом
@@ -130,7 +130,7 @@ object AzkarEmoji {
         R.drawable.em_c_2600_fe0f,  // 123 радость
         R.drawable.em_c_1fa7a,  // 124 боль
         R.drawable.em_c_1f6e1_fe0f,  // 125 сглаз
-        R.drawable.fig_sad,  // 126 испуг
+        R.drawable.em_c_1f327_fe0f,  // 126 испуг
         R.drawable.em_c_1f969,  // 127 жертвоприношение
         R.drawable.em_c_1f6e1_fe0f,  // 128 защита от козней шайтанов
         R.drawable.em_c_1f932,  // 129 принесение покаяния
