@@ -30,6 +30,19 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        runCatching {
+            val f = java.io.File(filesDir, "last_crash.txt")
+            if (f.exists()) {
+                val txt = f.readText(); f.delete()
+                android.app.AlertDialog.Builder(this)
+                    .setTitle("Приложение закрылось с ошибкой")
+                    .setMessage(txt.take(3000))
+                    .setPositiveButton("Копировать") { _, _ ->
+                        (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("crash", txt))
+                    }
+                    .setNegativeButton("Закрыть", null).show()
+            }
+        }
         val container = (application as SakinaApp).container
         setContent {
             val prefs = container.prefs

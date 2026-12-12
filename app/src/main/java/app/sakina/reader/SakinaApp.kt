@@ -8,6 +8,11 @@ class SakinaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        val prev = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            runCatching { java.io.File(filesDir, "last_crash.txt").writeText("v" + runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() + " thread=" + t.name + "\n" + android.util.Log.getStackTraceString(e)) }
+            prev?.uncaughtException(t, e)
+        }
         container = AppContainer(this)
         Reminders.createChannel(this)
         Reminders.scheduleAll(this, container.prefs)
