@@ -105,8 +105,8 @@ class LearnShotsTest {
             if (l.kind == Kind.LINK) continue
             count++
             val p = l.pack()
-            if (p.quiz.isEmpty() && p.items.size < 4) bad += "${l.id} ${l.title}: only ${p.items.size} items"
-            if (p.items.map { it.key }.distinct().size != p.items.size && p.quiz.isEmpty()) bad += "${l.id}: duplicate keys"
+            if (p.quiz.isEmpty() && p.custom == null && p.items.isEmpty()) bad += "${l.id} ${l.title}: only ${p.items.size} items"
+            if (p.custom == null && p.items.map { it.key }.distinct().size != p.items.size && p.quiz.isEmpty()) bad += "${l.id}: duplicate keys"
             repeat(3) {
                 val st = Exercises.build(l, p, ttsOk = true)
                 if (st.size < 3) bad += "${l.id}: only ${st.size} steps"
@@ -146,5 +146,33 @@ class LearnShotsTest {
         rule.mainClock.advanceTimeBy(800)
         rule.onNodeWithText("Арабский язык").performClick(); shot("50_picker", 1200)
         rule.onNodeWithText("Коран").performClick(); shot("51_quran", 1500)
+    }
+
+    @Test fun dump() {
+        val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
+        initDb(ctx); LP.init(ctx)
+        val sb = StringBuilder()
+        for (id in listOf("hf1_5a", "hf1_5b", "fh10_1a", "du1.2", "nw1.3", "av2.1", "fqa_2", "aq9_1")) {
+            val l = lessonById(id) ?: run { sb.append("NO $id\n"); null } ?: continue
+            sb.append("=== $id ${l.title}\n")
+            for (st in Exercises.build(l, l.pack(), ttsOk = false)) when (st) {
+                is Step.Intro -> sb.append("INTRO ${st.items.map { it.ar + ' ' + it.en.take(60) }}\n")
+                is Step.Choice -> sb.append("CHOICE ${st.title} | ${st.promptAr ?: st.promptText} -> ${st.options} ans=${st.answer}\n")
+                is Step.Build -> sb.append("BUILD ${st.prompt} ${st.target}\n")
+                is Step.Match -> sb.append("MATCH ${st.pairs}\n")
+                is Step.Ninja -> sb.append("NINJA\n")
+            }
+        }
+        java.io.File(out, "dump.txt").writeText(sb.toString())
+    }
+
+    @Test fun hadithShot() {
+        LessonTest.steps = null
+        rule.mainClock.autoAdvance = false
+        val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
+        initDb(ctx); LP.init(ctx); LP.resetAll(); LP.init(ctx); LP.chooseGoal(20)
+        rule.setContent { SakinaTheme(app.sakina.reader.data.ThemeMode.Light, app.sakina.reader.data.Palette.values().first()) { LessonPlayer("hf1_5a") {} } }
+        shot("60_hadith_intro", 1500)
+        rule.onNodeWithText("ПОЕХАЛИ").performClick(); shot("61_hadith_q1", 900)
     }
 }

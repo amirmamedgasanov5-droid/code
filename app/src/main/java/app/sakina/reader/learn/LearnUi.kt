@@ -216,48 +216,119 @@ fun Twinkle(modifier: Modifier = Modifier, count: Int = 26) {
 
 /** Plays Arabic through the system voice if one is installed. */
 object Voice {
-    private var tts: TextToSpeech? = null
-    var ready by mutableStateOf(false); private set
+    /** Нейросетевой арабский голос (Piper через sherpa-onnx). Системный синтезатор телефона не используется. */
     var available by mutableStateOf(false); private set
-    private var toastShown = false
+    var progress by mutableStateOf<Float?>(null); private set
+    var error by mutableStateOf(false); private set
+    private var engine: com.k2fsa.sherpa.onnx.OfflineTts? = null
+    private var track: android.media.AudioTrack? = null
     private val urls = java.util.concurrent.ConcurrentHashMap<String, String>()
     private var player: android.media.MediaPlayer? = null
     private val io = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private val synth = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     @Volatile private var gen = 0
+    var ready by mutableStateOf(false); private set
+
+    private const val BASE = "https://huggingface.co/csukuangfj/vits-piper-ar_JO-kareem-medium/resolve/main/"
+    private fun dir(ctx: Context) = java.io.File(ctx.filesDir, "tts/ar").also { it.mkdirs() }
+    fun modelReady(ctx: Context) = java.io.File(dir(ctx), "model.onnx").length() > 1_000_000 && java.io.File(dir(ctx), "tokens.txt").exists()
 
     /** Запись живого чтеца для текста (слова и аяты Корана). */
     fun register(text: String, url: String) { urls[text] = url }
     fun hasRecording(text: String) = urls.containsKey(text)
 
     fun init(ctx: Context) {
-        if (tts != null) return
-        tts = TextToSpeech(ctx.applicationContext) { st ->
-            if (st == TextToSpeech.SUCCESS) {
-                val t = tts
-                val r = t?.setLanguage(Locale("ar"))
-                available = r != null && r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
-                // лучший по качеству арабский голос из установленных (сетевые и нейронные обычно выше)
-                runCatching {
-                    val best = t?.voices?.filter { it.locale.language == "ar" }
-                        ?.maxByOrNull { it.quality * 10 + (if (it.isNetworkConnectionRequired) 0 else 1) }
-                    if (best != null) t?.voice = best
-                }
-                tts?.setSpeechRate(0.8f)
+        ready = true
+        available = modelReady(ctx)
+    }
+
+    fun download(ctx: Context) {
+        if (progress != null) return
+        error = false; progress = 0f
+        Thread {
+            try {
+                fetch(BASE + "tokens.txt", java.io.File(dir(ctx), "tokens.txt")) { }
+                fetch(BASE + "ar_JO-kareem-medium.onnx", java.io.File(dir(ctx), "model.onnx")) { p -> main.post { progress = p } }
+                main.post { available = true }
+            } catch (e: Exception) { java.io.File(dir(ctx), "model.onnx").delete(); main.post { error = true } }
+            finally { main.post { progress = null } }
+        }.start()
+    }
+
+    private fun fetch(url: String, to: java.io.File, on: (Float) -> Unit) {
+        val tmp = java.io.File(to.path + ".part")
+        val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+        c.connectTimeout = 20000; c.readTimeout = 30000; c.instanceFollowRedirects = true
+        val total = c.contentLengthLong
+        c.inputStream.use { i -> tmp.outputStream().use { o ->
+            val buf = ByteArray(64 * 1024); var done = 0L; var n: Int
+            while (i.read(buf).also { n = it } > 0) { o.write(buf, 0, n); done += n; if (total > 0) on(done.toFloat() / total) }
+        } }
+        tmp.renameTo(to)
+    }
+
+    private fun espeak(ctx: Context): String {
+        val d = java.io.File(ctx.filesDir, "tts/espeak-ng-data")
+        val mark = java.io.File(ctx.filesDir, "tts/espeak2.ok")
+        if (!mark.exists()) {
+            d.deleteRecursively()
+            fun copy(path: String, to: java.io.File) {
+                val l = ctx.assets.list(path)
+                if (l.isNullOrEmpty()) { to.parentFile?.mkdirs(); ctx.assets.open(path).use { i -> to.outputStream().use { i.copyTo(it) } } }
+                else { to.mkdirs(); l.forEach { copy("$path/$it", java.io.File(to, it)) } }
             }
-            ready = true
+            copy("espeak-ng-data", d); mark.writeText("1")
         }
+        return d.path
+    }
+
+    @Synchronized private fun load(ctx: Context): com.k2fsa.sherpa.onnx.OfflineTts {
+        engine?.let { return it }
+        val dd = dir(ctx)
+        val vits = com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig(model = java.io.File(dd, "model.onnx").path, tokens = java.io.File(dd, "tokens.txt").path, dataDir = espeak(ctx))
+        val cfg = com.k2fsa.sherpa.onnx.OfflineTtsConfig(model = com.k2fsa.sherpa.onnx.OfflineTtsModelConfig(vits = vits, numThreads = 3, debug = false, provider = "cpu"))
+        return com.k2fsa.sherpa.onnx.OfflineTts(null, cfg).also { engine = it }
     }
 
     fun say(ctx: Context, text: String) {
         val my = ++gen
+        runCatching { player?.release(); player = null; track?.pause(); track?.flush() }
         val url = urls[text]
         if (url != null) {
             io.execute {
                 val f = runCatching { cached(ctx.applicationContext, url) }.getOrNull()
-                main.post { if (my == gen) { if (f != null && play(f)) Unit else tts(ctx, text) } }
+                main.post { if (my == gen) { if (f == null || !play(f)) speak(ctx.applicationContext, text, my) } }
             }
-        } else tts(ctx, text)
+        } else speak(ctx.applicationContext, text, my)
+    }
+
+    private fun speak(ctx: Context, text: String, my: Int) {
+        if (!modelReady(ctx)) { notice(ctx); return }
+        synth.execute {
+            if (my != gen) return@execute
+            try {
+                val t = load(ctx)
+                val a = t.generate(text, 0, 0.85f)
+                if (my != gen || a.samples.isEmpty()) return@execute
+                val sr = t.sampleRate()
+                val min = android.media.AudioTrack.getMinBufferSize(sr, android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_FLOAT)
+                val at = android.media.AudioTrack.Builder()
+                    .setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                    .setAudioFormat(android.media.AudioFormat.Builder().setSampleRate(sr).setEncoding(android.media.AudioFormat.ENCODING_PCM_FLOAT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build())
+                    .setBufferSizeInBytes(maxOf(min, sr * 4)).setTransferMode(android.media.AudioTrack.MODE_STREAM).build()
+                track?.release(); track = at
+                at.play()
+                var off = 0
+                while (off < a.samples.size && my == gen) { val n = at.write(a.samples, off, minOf(4096, a.samples.size - off), android.media.AudioTrack.WRITE_BLOCKING); if (n <= 0) break; off += n }
+            } catch (e: Throwable) { }
+        }
+    }
+
+    private var noticed = false
+    private fun notice(ctx: Context) {
+        if (noticed) return; noticed = true
+        main.post { Toast.makeText(ctx, "Голос диктора не скачан. Скачайте его на вкладке «Профиль», раздел «Настройки».", Toast.LENGTH_LONG).show() }
     }
 
     private fun cached(ctx: Context, url: String): java.io.File {
@@ -278,15 +349,6 @@ object Voice {
         }
         true
     }.getOrDefault(false)
-
-    private fun tts(ctx: Context, text: String) {
-        val t = tts
-        if (t == null || !available) {
-            if (ready && !toastShown) { toastShown = true; Toast.makeText(ctx, "Нет интернета для живой записи и нет арабского голоса на устройстве. Установите голос в настройках синтеза речи.", Toast.LENGTH_LONG).show() }
-            return
-        }
-        t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "u")
-    }
 }
 
 /** Short feedback beeps, off if the learner turned sound off. */

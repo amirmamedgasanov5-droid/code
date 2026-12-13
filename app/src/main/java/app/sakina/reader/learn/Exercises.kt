@@ -36,12 +36,23 @@ object Exercises {
         val kind = kindOverride ?: def?.kind ?: Kind.WORDS
         val items = pack.items
         val steps = ArrayList<Step>()
+        pack.custom?.let { return it(rnd) }
         if (pack.quiz.isNotEmpty()) {
             if (def != null) steps += Step.Intro(items, pack.tip)
             val qs = pack.quiz.shuffled(rnd)
+            val all = pack.qpool.ifEmpty { pack.quiz }
+            fun qtype(q: String) = q.trim().split(" ").first().lowercase().trimEnd(',', '?')
             qs.forEach { (q, a) ->
-                val wrong = pack.quiz.map { it.second }.filter { it != a }.distinct().shuffled(rnd).take(3)
-                val opts = (wrong + a).shuffled(rnd)
+                val yn = a.startsWith("Да") || a.startsWith("Нет")
+                val opts: List<String>
+                if (yn) {
+                    opts = listOf(a, if (a.startsWith("Да")) "Нет" else "Да, это так").shuffled(rnd)
+                } else {
+                    val same = all.filter { it.second != a && it.second.isNotBlank() && !it.second.startsWith("Да") && !it.second.startsWith("Нет") && qtype(it.first) == qtype(q) }.map { it.second }.distinct()
+                    val rest = all.map { it.second }.filter { it != a && !it.startsWith("Да") && !it.startsWith("Нет") }.distinct()
+                    val src = (same.shuffled(rnd).sortedBy { Math.abs(it.length - a.length) / 4 } + rest.shuffled(rnd).sortedBy { Math.abs(it.length - a.length) / 4 }).distinct()
+                    opts = (src.take(3) + a).shuffled(rnd)
+                }
                 steps += Step.Choice(pack.quizTitle.ifBlank { "Кто это?" }, null, q, null, opts, opts.indexOf(a), false, null, null)
             }
             return steps
@@ -53,18 +64,18 @@ object Exercises {
         val order = items.shuffled(rnd)
 
         fun meaningChoice(it: Item): Step {
-            val (opts, ans) = optionsFor(it, items.ifEmpty { pack.sentences }, rnd) { x -> if (letters) x.tr else x.en }
+            val (opts, ans) = optionsFor(it, pack.pool.ifEmpty { items.ifEmpty { pack.sentences } }, rnd) { x -> if (letters) x.tr else x.en }
             val title = when { letters -> "Как называется эта буква?"; vowels -> "Как это читается?"; else -> "Что это значит?" }
             return Step.Choice(title, it.ar, null, it.speak, opts, ans, false, it, it.note.ifBlank { if (letters) it.en else it.tr })
         }
         fun arabicChoice(it: Item): Step {
-            val (opts, ans) = optionsFor(it, items, rnd) { x -> x.ar }
+            val (opts, ans) = optionsFor(it, pack.pool.ifEmpty { items }, rnd) { x -> x.ar }
             val title = if (letters) "Какая это буква?" else "Выберите арабский вариант"
             val text = if (letters) "“${it.tr}”  ·  ${it.en}" else if (vowels) "${it.en}  ·  ${it.tr}" else it.en
             return Step.Choice(title, null, text, null, opts, ans, true, it, if (it.tr.isNotBlank() && !letters) it.tr else null)
         }
         fun listenChoice(it: Item): Step {
-            val (opts, ans) = optionsFor(it, items, rnd) { x -> x.ar }
+            val (opts, ans) = optionsFor(it, pack.pool.ifEmpty { items }, rnd) { x -> x.ar }
             return Step.Choice("Нажмите на то, что услышите", null, null, it.speak, opts, ans, true, it, it.tr.ifBlank { null })
         }
 
@@ -84,7 +95,7 @@ object Exercises {
         // 5) sentence building
         pack.sentences.shuffled(rnd).take(3).forEach { s ->
             val toks = s.ar.split(" ").filter { it.isNotBlank() }
-            if (toks.size >= 2) steps += Step.Build("Расставьте слова по порядку", s.en, s.tr, toks, (toks + extraWords(toks, items, rnd)).shuffled(rnd), true, s)
+            if (toks.size in 2..10) steps += Step.Build("Расставьте слова по порядку", s.en, s.tr, toks, (toks + extraWords(toks, pack.pool.ifEmpty { items }, rnd)).shuffled(rnd), true, s)
         }
         // 6) one more match for longer lessons
         if (items.size >= 8) matchOf(order.drop(5).ifEmpty { order })?.let { steps += it }

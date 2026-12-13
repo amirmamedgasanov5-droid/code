@@ -12,7 +12,7 @@ class Item(val ar: String, val en: String, val tr: String = "", val note: String
 enum class Kind { LETTERS, VOWELS, WORDS, SENTENCES, QURAN, QUIZ, LINK }
 
 /** Содержимое урока. [quiz] — пары «вопрос — ответ» для уроков без арабского (личности). */
-class Pack(val items: List<Item>, val sentences: List<Item> = emptyList(), val tip: String? = null, val quiz: List<Pair<String, String>> = emptyList(), val quizTitle: String = "")
+class Pack(val items: List<Item>, val sentences: List<Item> = emptyList(), val tip: String? = null, val quiz: List<Pair<String, String>> = emptyList(), val quizTitle: String = "", val pool: List<Item> = emptyList(), val custom: ((kotlin.random.Random) -> List<Step>)? = null, val qpool: List<Pair<String, String>> = emptyList())
 
 class LessonDef(val id: String, val title: String, val kind: Kind, val glyph: String, val link: String? = null, val pack: () -> Pack = { Pack(emptyList()) })
 
@@ -825,6 +825,9 @@ private fun suraNameLessons(): List<LessonDef> = (1..114).chunked(10).mapIndexed
     }
 }
 
+/** Личности, чьи взгляды в вопросах акиды расходятся с ахль ас-сунна, или философы: в курс не входят. */
+private val peopleSkip = setOf("rumi", "abdulqadir", "ghazali", "ibnsina", "ibnrushd", "farabi", "kindi", "iqbal", "nursi", "rabia", "ashari", "maturidi", "mohammad")
+
 private fun peopleLessons(): List<LessonDef> {
     val cats = listOf(0 to "Пророки", 1 to "Сподвижники", 2 to "Имамы и учёные")
     val out = ArrayList<LessonDef>()
@@ -836,14 +839,14 @@ private fun peopleLessons(): List<LessonDef> {
             else -> { p -> p.cat != "Пророк" && p.cat != "Сподвижник" && p.cat != "Семья пророка" }
         }
         val ctx0 = CourseCtx.app
-        val count = if (ctx0 != null) app.sakina.reader.screens.People.all(ctx0).count(filter) else 0
+        val count = if (ctx0 != null) app.sakina.reader.screens.People.all(ctx0).filter { it.id !in peopleSkip }.count(filter) else 0
         val lessonsN = maxOf(1, Math.round(count / 8f))
         val chunk = (count + lessonsN - 1) / maxOf(1, lessonsN)
         for (k in 0 until lessonsN) {
             val idx = k
             out += LessonDef("pp${n++}", "$label ${idx + 1}", Kind.QUIZ, "؟") {
                 val ctx = CourseCtx.app
-                val all = if (ctx != null) app.sakina.reader.screens.People.all(ctx).filter(filter) else emptyList()
+                val all = if (ctx != null) app.sakina.reader.screens.People.all(ctx).filter { it.id !in peopleSkip }.filter(filter) else emptyList()
                 val part = all.drop(idx * chunk).take(chunk)
                 Pack(part.map { Item("", it.blurb, it.name) }, tip = "Тексты написаны для приложения и требуют проверки знающим человеком.",
                     quiz = part.map { it.blurb to it.name }, quizTitle = "Кто это?")
@@ -928,11 +931,11 @@ class CourseDef(val id: String, val title: String, val subtitle: String, val col
 }
 
 val courses: List<CourseDef> by lazy {
-    fun pick(vararg ids: String) = ids.mapNotNull { id -> baseUnits.firstOrNull { it.id == id } }
+    val pick = { ids: Array<String> -> ids.mapNotNull { id -> baseUnits.firstOrNull { it.id == id } } }
     listOf(
-        CourseDef("arabic", "Арабский язык", "Буквы, слова, грамматика, чтение", 0xFF1E8E63, "ع", pick("alpha", "vowels", "greet", "people", "numcol", "food", "world", "adj", "grammar1", "verbs", "sent", "teacher", "gram2")),
-        CourseDef("islam", "Ислам", "Вера, намаз, личности, названия сур", 0xFF2E9E8F, "ص", pick("faith") + islamQuizUnits() + pick("prayer", "suras", "people2", "und")),
-        CourseDef("fiqh", "Фикх", "Термины и основы: очищение, намаз, пост, закят, хадж", 0xFF8E6BD0, "ف", fiqhUnits()),
+        CourseDef("arabic", "Арабский язык", "Буквы, слова, грамматика, аяты, дуа и хадисы с переводом", 0xFF1E8E63, "ع", arabicUnitsNew(pick)),
+        CourseDef("islam", "Ислам", "Акида ахль ас-сунна, хадисы, вера и нравы", 0xFF2E9E8F, "ص", islamUnitsNew(pick)),
+        CourseDef("fiqh", "Фикх", "Очищение, намаз, пост, закят, хадж, сделки и хадисы-доводы", 0xFF8E6BD0, "ف", fiqhUnitsNew()),
         CourseDef("quran", "Коран", "Весь Коран по словам: 114 сур, живое чтение", 0xFF0E5A43, "ق", quranUnits()),
     )
 }
@@ -940,6 +943,12 @@ val allUnits: List<UnitDef> by lazy { courses.flatMap { it.units } }
 val allLessons: List<LessonDef> by lazy { allUnits.flatMap { it.lessons } }
 /** Только уроки с упражнениями. */
 val exerciseLessons: List<LessonDef> by lazy { allLessons.filter { it.kind != Kind.LINK } }
-fun courseOf(lessonId: String): CourseDef? = courses.firstOrNull { c -> c.lessons.any { it.id == lessonId } }
-fun lessonById(id: String): LessonDef? = allLessons.firstOrNull { it.id == id }
-fun unitOf(lessonId: String): UnitDef? = allUnits.firstOrNull { u -> u.lessons.any { it.id == lessonId } }
+private val courseIndex: Map<String, CourseDef> by lazy { HashMap<String, CourseDef>().also { m -> courses.forEach { cd -> cd.lessons.forEach { m[it.id] = cd } } } }
+private val lessonIndex: Map<String, LessonDef> by lazy { allLessons.associateBy { it.id } }
+private val unitIndex: Map<String, UnitDef> by lazy { HashMap<String, UnitDef>().also { m -> allUnits.forEach { u -> u.lessons.forEach { l -> m[l.id] = u } } } }
+fun courseOf(lessonId: String): CourseDef? = courseIndex[lessonId]
+fun lessonById(id: String): LessonDef? = lessonIndex[id]
+fun unitOf(lessonId: String): UnitDef? = unitIndex[lessonId]
+/** Номер урока среди уроков с упражнениями своего курса. */
+fun exerciseIndex(id: String): Int = exIdx[id] ?: -1
+private val exIdx: Map<String, Int> by lazy { HashMap<String, Int>().also { m -> courses.forEach { cd -> cd.exercises.forEachIndexed { i, l -> m[l.id] = i } } } }

@@ -123,7 +123,7 @@ object LP {
         if (l.kind == Kind.LINK) return true
         if (id in done) return true
         val ex = (courseOf(id) ?: course).exercises
-        val i = ex.indexOfFirst { it.id == id }
+        val i = exerciseIndex(id)
         return i == 0 || (i > 0 && ex[i - 1].id in done)
     }
     val current: LessonDef? get() = course.exercises.firstOrNull { it.id !in done }
@@ -147,7 +147,7 @@ object LP {
         if (!practice) done = done + (lessonId to maxOf(done[lessonId] ?: 0, if (perfect) 3 else if (acc >= 80) 2 else 1))
         val ed = epochDay()
         val m = seen.toMutableMap()
-        for (it in learned) {
+        for (it in learned.filter { x -> x.ar.isNotBlank() }) {
             val old = m[it.key]
             val lvl = if (old == null) 0 else if (mistakes == 0) minOf(5, old.level + 1) else maxOf(0, old.level - 1)
             val gap = longArrayOf(1, 2, 4, 8, 16, 30)[lvl]

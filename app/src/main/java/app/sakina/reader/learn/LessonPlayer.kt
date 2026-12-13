@@ -201,7 +201,7 @@ private fun IntroStep(s: Step.Intro, def: LessonDef?, onContinue: () -> Unit) {
                     Sakin(76.dp, hop = true)
                     Column {
                         Text(def?.title ?: "Повтор", color = c.ink, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
-                        Text("Новое в этом уроке. Нажмите на карточку, чтобы услышать.", color = c.sub, fontSize = 14.sp)
+                        Text(if (s.items.any { it.ar.isNotBlank() }) "Новое в этом уроке. Нажмите на карточку, чтобы услышать." else "Прочитайте внимательно перед вопросами.", color = c.sub, fontSize = 14.sp)
                     }
                 }
             }
@@ -219,13 +219,18 @@ private fun IntroStep(s: Step.Intro, def: LessonDef?, onContinue: () -> Unit) {
                 Row(
                     Modifier.graphicsLayer { alpha = a.value.coerceIn(0f, 1f); translationX = (1 - a.value) * 120f; scaleX = 0.9f + 0.1f * a.value; scaleY = 0.9f + 0.1f * a.value }
                         .fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(BorderStroke(2.dp, c.cardEdge), RoundedCornerShape(20.dp))
-                        .clickable { Voice.say(ctx, it.speak) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                        .clickable { if (it.ar.isNotBlank()) Voice.say(ctx, it.speak) }.padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Icon(Icons.Rounded.VolumeUp, null, tint = c.green, modifier = Modifier.size(24.dp))
+                    if (it.ar.isNotBlank()) Icon(Icons.Rounded.VolumeUp, null, tint = c.green, modifier = Modifier.size(24.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(if (it.tr.isNotBlank()) it.tr else it.en, color = c.ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                        if (it.tr.isNotBlank()) Text(it.en, color = c.sub, fontSize = 13.sp, lineHeight = 17.sp)
+                        if (it.note == "H") {
+                            Text(it.en, color = c.ink, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp)
+                            Text(it.tr, color = c.sub, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                        } else {
+                            Text(if (it.tr.isNotBlank()) it.tr else it.en, color = c.ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            if (it.tr.isNotBlank()) Text(it.en, color = c.sub, fontSize = 13.sp, lineHeight = 17.sp)
+                        }
                     }
                     if (it.ar.isNotBlank()) ArabicText(it.ar, if (it.ar.length > 14) 20 else 30, c.deep.let { d -> if (c.dark) Color(0xFFBFE8D2) else d })
                 }

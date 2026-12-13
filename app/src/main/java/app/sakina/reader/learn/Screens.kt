@@ -59,9 +59,13 @@ fun LearnHome(nav: NavController) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     if (!LP.onboarded) { Onboarding(); return }
     var picker by rememberSaveable { mutableStateOf(false) }
+    var loaded by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { courses; lessonById("a1"); exerciseIndex("a1") }; loaded = true }
+    if (!loaded) { Box(Modifier.fillMaxSize().background(c.bg), contentAlignment = Alignment.Center) { Column(horizontalAlignment = Alignment.CenterHorizontally) { Sakin(110.dp, hop = true); Text("Готовим уроки…", color = c.sub, fontWeight = FontWeight.SemiBold) } }; return }
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(c.bgTop, c.bg))).statusBarsPadding()) {
         TopStats(nav) { picker = true }
+        VoiceBanner()
         Box(Modifier.weight(1f)) {
             AnimatedContent(
                 tab,
@@ -80,6 +84,24 @@ fun LearnHome(nav: NavController) {
         BottomBar(tab) { tab = it }
     }
     AnimatedVisibility(picker, enter = fadeIn() + slideInVertically { it / 6 }, exit = fadeOut()) { CoursePicker { picker = false; tab = 0 } }
+    }
+}
+
+@Composable
+private fun VoiceBanner() {
+    val c = lc(); val ctx = LocalContext.current
+    var hide by rememberSaveable { mutableStateOf(false) }
+    val pr = Voice.progress
+    if (Voice.available || hide) return
+    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(RoundedCornerShape(16.dp)).background(c.green.copy(alpha = 0.12f)).border(1.dp, c.green.copy(alpha = 0.4f), RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text("Голос диктора", color = c.ink, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+            Text(if (pr != null) "Загрузка ${(pr * 100).toInt()}%" else if (Voice.error) "Не удалось скачать. Проверьте интернет." else "Чтобы слышать буквы, слова и дуа, скачайте голос один раз (63 МБ).", color = c.sub, fontSize = 12.sp)
+        }
+        if (pr == null) {
+            Text("СКАЧАТЬ", color = c.green, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, modifier = Modifier.clickable { Voice.download(ctx) }.padding(8.dp))
+            Icon(Icons.Rounded.Close, "Скрыть", tint = c.sub, modifier = Modifier.size(24.dp).clickable { hide = true })
+        }
     }
 }
 
@@ -715,7 +737,13 @@ private fun SettingsCard() {
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Арабский голос", color = c.ink, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
-            Text(if (Voice.available) "Доступен" else "Не установлен", color = if (Voice.available) c.green else c.red, fontSize = 13.sp)
+            val pr = Voice.progress
+            val ctx = LocalContext.current
+            when {
+                pr != null -> Text("Загрузка ${(pr * 100).toInt()}%", color = c.sub, fontSize = 13.sp)
+                Voice.available -> Text("Скачан", color = c.green, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                else -> Text(if (Voice.error) "Ошибка, повторить (63 МБ)" else "Скачать (63 МБ)", color = c.green, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, modifier = Modifier.clickable { Voice.download(ctx) })
+            }
         }
         if (!confirm) Text("Сбросить весь прогресс", color = c.red, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { confirm = true })
         else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
