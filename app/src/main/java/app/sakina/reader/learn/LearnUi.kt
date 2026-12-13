@@ -315,20 +315,27 @@ object Voice {
             if (my != gen) return@execute
             try {
                 val t = load(ctx)
-                val a = t.generate(text, 0, 0.85f)
+                // короткие слова (названия букв) произносим дважды, иначе клип длится 0,3 с и не слышен
+                val bare = text.filter { !it.isWhitespace() }
+                val src = if (bare.length <= 6) "$text، $text" else text
+                val a = t.generate(src, 0, 0.85f)
                 main.post { lastInfo = "отсчётов ${a.samples.size}, ${t.sampleRate()} Гц, ${"%.1f".format(a.samples.size / t.sampleRate().toFloat())} с" }
                 if (a.samples.isEmpty()) { toast(ctx, "Голос вернул пустой звук для этого текста."); return@execute }
                 if (my != gen) return@execute
                 val sr = t.sampleRate()
-                val min = android.media.AudioTrack.getMinBufferSize(sr, android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_FLOAT)
+                var peak = 0f; for (x in a.samples) { val v = Math.abs(x); if (v > peak) peak = v }
+                val gain = if (peak > 0.001f) minOf(4f, 0.9f / peak) else 1f
+                val lead = sr / 5; val tail = sr / 3
+                val pcm = FloatArray(lead + a.samples.size + tail)
+                for (k in a.samples.indices) pcm[lead + k] = a.samples[k] * gain
                 val at = android.media.AudioTrack.Builder()
                     .setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
                     .setAudioFormat(android.media.AudioFormat.Builder().setSampleRate(sr).setEncoding(android.media.AudioFormat.ENCODING_PCM_FLOAT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build())
-                    .setBufferSizeInBytes(maxOf(min, sr * 4)).setTransferMode(android.media.AudioTrack.MODE_STREAM).build()
+                    .setBufferSizeInBytes(pcm.size * 4).setTransferMode(android.media.AudioTrack.MODE_STATIC).build()
                 track?.release(); track = at
-                at.play()
-                var off = 0
-                while (off < a.samples.size && my == gen) { val n = at.write(a.samples, off, minOf(4096, a.samples.size - off), android.media.AudioTrack.WRITE_BLOCKING); if (n <= 0) break; off += n }
+                at.write(pcm, 0, pcm.size, android.media.AudioTrack.WRITE_BLOCKING)
+                at.setVolume(1f)
+                if (my == gen) at.play()
             } catch (e: Throwable) { toast(ctx, "Голос не запустился: ${e.javaClass.simpleName} ${e.message?.take(80) ?: ""}") }
         }
     }
