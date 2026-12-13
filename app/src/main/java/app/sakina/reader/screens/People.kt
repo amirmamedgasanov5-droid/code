@@ -175,6 +175,8 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
             val wide = maxWidth >= 840.dp
             Row(Modifier.fillMaxSize()) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
+                    val compact = graphMode && !wide && selected != null
+                    androidx.compose.animation.AnimatedVisibility(!compact) { Column {
                     Text("Изучено $studied из ${people.size}", Modifier.padding(horizontal = 16.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     LinearProgressIndicator(progress = { studied / people.size.toFloat() }, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
                     Box {
@@ -186,12 +188,13 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
                             matches.forEach { m -> Text("${m.name} · ${m.cat}", Modifier.fillMaxWidth().clickable { select(m) }.padding(14.dp)) }
                         }
                     }
+                    } }
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("Паутина" to Icons.Rounded.Hub, "Эпохи" to Icons.Rounded.Timeline, "Цепочка" to Icons.Rounded.AccountTree, "Родство" to Icons.Rounded.FamilyRestroom, "Список" to Icons.Rounded.FormatListBulleted).forEachIndexed { i, (t, ic) ->
                             FilterChip(mode == i, { mode = i }, { Text(t) }, leadingIcon = { Icon(ic, null, Modifier.size(18.dp)) })
                         }
                     }
-                    if (mode == 0 || mode == 1 || mode == 4) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (!compact && (mode == 0 || mode == 1 || mode == 4)) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(era == -1, { era = -1 }, { Text("Все эпохи") })
                         People.eras.forEachIndexed { i, t -> FilterChip(era == i, { era = i }, { Text(t) }, leadingIcon = { Box(Modifier.size(10.dp).clip(CircleShape).background(People.eraColors[i])) }) }
                     }
@@ -213,7 +216,7 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
                                 }
                             }
                         }
-                    } else Box(Modifier.fillMaxSize().padding(top = 6.dp).onSizeChanged { boxSize = it }) {
+                    } else Box(Modifier.weight(1f).fillMaxWidth().padding(top = 6.dp).onSizeChanged { boxSize = it }) {
                         val ps = pos
                         if (ps == null) CircularProgressIndicator(Modifier.align(Alignment.Center))
                         else {
@@ -283,6 +286,15 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
                             Text("Щипок — масштаб, перетаскивание — сдвиг, касание — карточка", Modifier.align(Alignment.BottomStart).padding(12.dp), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                         }
                     }
+                    val ps0 = selected
+                    if (ps0 != null && graphMode && !wide) androidx.compose.animation.AnimatedVisibility(true, enter = androidx.compose.animation.slideInVertically { it }) {
+                        Surface(Modifier.fillMaxWidth().heightIn(max = this@BoxWithConstraints.maxHeight * 0.4f), shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp), tonalElevation = 3.dp, shadowElevation = 8.dp) {
+                            Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 20.dp)) {
+                                Box(Modifier.align(Alignment.CenterHorizontally).size(width = 36.dp, height = 4.dp).clip(CircleShape).background(colors.onSurfaceVariant.copy(alpha = 0.4f)))
+                                PersonDetail(nav, ps0, onPick = { select(it) }, onClose = { selected = null })
+                            }
+                        }
+                    }
                 }
                 val s = selected
                 if (wide && s != null && graphMode) {
@@ -290,7 +302,7 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
                 }
             }
             val s = selected
-            if (s != null && (!wide || !graphMode)) {
+            if (s != null && !graphMode) {
                 ModalBottomSheet({ selected = null }) {
                     Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) { PersonDetail(nav, s, onPick = { selected = it; if (graphMode) focus(it) }, onClose = { selected = null }) }
                 }

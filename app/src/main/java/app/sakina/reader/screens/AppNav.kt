@@ -18,13 +18,13 @@ fun AppNav(c: AppContainer) {
     val reduced = app.sakina.reader.ui.rememberReducedMotion()
     val none = androidx.compose.animation.EnterTransition.None
     val noneX = androidx.compose.animation.ExitTransition.None
-    val ms = 250
+    val ms = 400
     androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background)) {
     NavHost(nav, startDestination = "home",
-        enterTransition = { if (reduced) none else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms)) + androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(ms, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it / 14 } },
-        exitTransition = { if (reduced) noneX else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(150)) },
-        popEnterTransition = { if (reduced) none else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms)) },
-        popExitTransition = { if (reduced) noneX else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(150)) + androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(150)) { it / 14 } },
+        enterTransition = { if (reduced) none else androidx.compose.animation.slideInHorizontally(iosSpec()) { it } },
+        exitTransition = { if (reduced) noneX else androidx.compose.animation.slideOutHorizontally(iosSpec()) { -it / 3 } + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(ms), targetAlpha = 0.55f) },
+        popEnterTransition = { if (reduced) none else androidx.compose.animation.slideInHorizontally(iosSpec()) { -it / 3 } + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms), initialAlpha = 0.55f) },
+        popExitTransition = { if (reduced) noneX else androidx.compose.animation.slideOutHorizontally(iosSpec()) { it } },
     ) {
         composable("home") { HomeScreen(c, nav) }
         composable("reader/{sura}/{aya}", listOf(int("sura"), int("aya"))) {
@@ -92,3 +92,5 @@ fun AppNav(c: AppContainer) {
     }
     }
 }
+
+private fun <T> iosSpec() = androidx.compose.animation.core.tween<T>(400, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f))
