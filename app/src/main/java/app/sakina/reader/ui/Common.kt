@@ -1,5 +1,11 @@
 package app.sakina.reader.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.composed
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.BorderStroke
@@ -142,3 +148,70 @@ fun androidx.compose.ui.Modifier.swipeNav(onLeft: () -> Unit, onRight: () -> Uni
             onDrag = { _, d -> dx += d.x; dy += d.y },
         )
     })
+
+/** Scaffold with iOS-like rubber-band overscroll and a soft dissolve on first appearance. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@androidx.compose.runtime.Composable
+fun IosScaffold(
+    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+    topBar: @androidx.compose.runtime.Composable () -> Unit = {},
+    bottomBar: @androidx.compose.runtime.Composable () -> Unit = {},
+    snackbarHost: @androidx.compose.runtime.Composable () -> Unit = {},
+    floatingActionButton: @androidx.compose.runtime.Composable () -> Unit = {},
+    floatingActionButtonPosition: androidx.compose.material3.FabPosition = androidx.compose.material3.FabPosition.End,
+    containerColor: androidx.compose.ui.graphics.Color = androidx.compose.material3.MaterialTheme.colorScheme.background,
+    contentColor: androidx.compose.ui.graphics.Color = androidx.compose.material3.contentColorFor(containerColor),
+    contentWindowInsets: androidx.compose.foundation.layout.WindowInsets = androidx.compose.material3.ScaffoldDefaults.contentWindowInsets,
+    content: @androidx.compose.runtime.Composable (androidx.compose.foundation.layout.PaddingValues) -> Unit,
+) {
+    androidx.compose.material3.Scaffold(modifier, topBar, bottomBar, snackbarHost, floatingActionButton, floatingActionButtonPosition, containerColor, contentColor, contentWindowInsets) { pad ->
+        val ld = androidx.compose.ui.platform.LocalLayoutDirection.current
+        val inner = androidx.compose.foundation.layout.PaddingValues(start = pad.calculateStartPadding(ld), end = pad.calculateEndPadding(ld), top = 0.dp, bottom = pad.calculateBottomPadding())
+        val reduced = app.sakina.reader.ui.rememberReducedMotion()
+        val fade = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(if (reduced) 1f else 0f) }
+        androidx.compose.runtime.LaunchedEffect(Unit) { fade.animateTo(1f, androidx.compose.animation.core.tween(320)) }
+        androidx.compose.foundation.layout.Box(
+            androidx.compose.ui.Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()).clipToBounds()
+                .then(if (reduced) androidx.compose.ui.Modifier else androidx.compose.ui.Modifier.iosBounce())
+                .graphicsLayer { alpha = fade.value },
+        ) { content(inner) }
+    }
+}
+
+/** Rubber-band: leftover vertical drag/fling is shown as a damped offset that springs back on release. */
+fun androidx.compose.ui.Modifier.iosBounce(): androidx.compose.ui.Modifier = composed {
+    var disp by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val jobRef = androidx.compose.runtime.remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
+    val limit = with(androidx.compose.ui.platform.LocalDensity.current) { 160.dp.toPx() }
+    val conn = androidx.compose.runtime.remember {
+        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+            override fun onPreScroll(available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                if (disp != 0f && available.y != 0f && (available.y > 0f) != (disp > 0f)) {
+                    jobRef[0]?.cancel()
+                    val take = if (kotlin.math.abs(available.y) >= kotlin.math.abs(disp)) -disp else available.y
+                    disp += take
+                    return androidx.compose.ui.geometry.Offset(0f, take)
+                }
+                return androidx.compose.ui.geometry.Offset.Zero
+            }
+            override fun onPostScroll(consumed: androidx.compose.ui.geometry.Offset, available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                if (available.y == 0f) return androidx.compose.ui.geometry.Offset.Zero
+                jobRef[0]?.cancel()
+                val k = 0.5f * (1f - (kotlin.math.abs(disp) / limit).coerceAtMost(0.92f))
+                val add = if (source == androidx.compose.ui.input.nestedscroll.NestedScrollSource.Fling) (available.y * 0.12f).coerceIn(-40f, 40f) else available.y * k
+                disp = (disp + add).coerceIn(-limit, limit)
+                return androidx.compose.ui.geometry.Offset(0f, available.y)
+            }
+            override suspend fun onPostFling(consumed: androidx.compose.ui.unit.Velocity, available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+                if (disp != 0f) {
+                    val start = disp
+                    androidx.compose.animation.core.Animatable(start).animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.62f, stiffness = 170f)) { disp = value }
+                    disp = 0f
+                }
+                return androidx.compose.ui.unit.Velocity.Zero
+            }
+        }
+    }
+    this.nestedScroll(conn).graphicsLayer { translationY = disp }
+}

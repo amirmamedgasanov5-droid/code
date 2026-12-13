@@ -69,6 +69,7 @@ private val type = Typography().run {
     )
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Unit) {
     val dark = when (mode) {
@@ -86,7 +87,7 @@ fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Un
         shapes = Shapes(
             extraSmall = RoundedCornerShape(10.dp), small = RoundedCornerShape(16.dp), medium = RoundedCornerShape(24.dp), large = RoundedCornerShape(30.dp),
         ),
-        content = { androidx.compose.runtime.CompositionLocalProvider(androidx.compose.foundation.LocalIndication provides IosIndication, content = content) },
+        content = { androidx.compose.runtime.CompositionLocalProvider(androidx.compose.foundation.LocalIndication provides IosIndication, androidx.compose.foundation.LocalOverscrollConfiguration provides null, content = content) },
     )
 }
 

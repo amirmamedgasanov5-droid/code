@@ -2,6 +2,8 @@
 
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,7 +53,7 @@ private fun ArabicBig(t: String, size: Int = 28) = Rtl { Text(t, Modifier.fillMa
 @Composable
 fun UnderstandListScreen(c: AppContainer, nav: NavController) {
     val done = LearnStore.done
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Понимай свой намаз", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Понимай свой намаз", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SCard {
                 Text("Пословный разбор всего, что звучит в намазе — от первого такбира до зикров после салама", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -133,7 +135,7 @@ private fun BlockView(b: UBlock) {
 fun UnderstandLessonScreen(c: AppContainer, nav: NavController, n: Int) {
     val l = understandLessons.firstOrNull { it.n == n } ?: return
     val done = "u:$n" in LearnStore.done
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Урок %02d".format(n), onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Урок %02d".format(n), onBack = { nav.popBackStack() }) }) { pad ->
         BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
             val wide = maxWidth > 900.dp
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).widthIn(max = 860.dp).align(if (wide) Alignment.TopCenter else Alignment.TopStart), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -170,7 +172,7 @@ fun UnderstandLessonScreen(c: AppContainer, nav: NavController, n: Int) {
 
 @Composable
 fun UnderstandRootsScreen(c: AppContainer, nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Корни намаза", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Корни намаза", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Шестнадцать корней — и почти весь словарь намаза. Выучив корень, вы узнаете слово в любой форме.", style = MaterialTheme.typography.bodyMedium)
             understandRoots.forEach { r ->
@@ -191,7 +193,7 @@ fun UnderstandRootsScreen(c: AppContainer, nav: NavController) {
 fun UnderstandTrackerScreen(c: AppContainer, nav: NavController) {
     val prayers = listOf("Фаджр", "Зухр", "Аср", "Магриб", "Иша")
     var tick by remember { mutableIntStateOf(0) }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("30 дней с пониманием", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("30 дней с пониманием", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Отмечайте намаз, в котором вы осознанно понимали хотя бы одну фразу. Справа запишите фразу дня.", style = MaterialTheme.typography.bodyMedium)
             val total = remember(tick) { (1..30).sumOf { Integer.bitCount(c.prefs.intOf("utrk_$it", 0)) } }

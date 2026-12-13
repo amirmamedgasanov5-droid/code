@@ -2,6 +2,8 @@
 
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -136,7 +138,7 @@ private fun KindChip(kind: String) {
 @Composable
 fun SalahGuideScreen(c: AppContainer, nav: NavController) {
     var sel by rememberSaveable { mutableStateOf("fajr") }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Руководство по намазу", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Руководство по намазу", onBack = { nav.popBackStack() }) }) { pad ->
         BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
             val wide = maxWidth >= 820.dp
             val list: @Composable ColumnScope.() -> Unit = {
@@ -222,7 +224,7 @@ private fun PrayerDetail(p: Prayer) {
 @Composable
 fun SalahPrayerScreen(c: AppContainer, nav: NavController, id: String) {
     val p = prayers.firstOrNull { it.id == id } ?: return
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(p.name, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(p.name, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
             PrayerDetail(p)
             FilledTonalButton({ nav.navigate("salah/steps") }, Modifier.fillMaxWidth()) { Icon(Icons.Rounded.PlayCircle, null); Spacer(Modifier.width(8.dp)); Text("Как совершается ракаат — по шагам") }
@@ -232,7 +234,7 @@ fun SalahPrayerScreen(c: AppContainer, nav: NavController, id: String) {
 
 @Composable
 fun SalahReadingsScreen(c: AppContainer, nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Чтения в намазе", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Чтения в намазе", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             readings.forEach { r -> ReadingCard(r, nav, expanded = false) }
         }
@@ -258,7 +260,7 @@ private fun ReadingCard(r: Reading, nav: NavController?, expanded: Boolean = tru
 
 @Composable
 fun SalahMenWomenScreen(c: AppContainer, nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мужчины и женщины", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мужчины и женщины", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SCard { Text("Порядок и чтения намаза одинаковы для мужчин и женщин; различаются некоторые положения тела. Ниже — по ханафитскому мазхабу.") }
             diffs.forEach { d ->
@@ -358,7 +360,7 @@ fun SalahStepsScreen(c: AppContainer, nav: NavController) {
     val st = steps[i]
     val note = ""
     val rak = if (i < 8) 1 else 2
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Как совершается ракаат", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Как совершается ракаат", onBack = { nav.popBackStack() }) }) { pad ->
         BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
             val wide = maxWidth >= 760.dp
             val figure: @Composable (Modifier) -> Unit = { m ->

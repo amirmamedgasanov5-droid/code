@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import android.graphics.Bitmap
@@ -120,7 +122,7 @@ fun LibraryScreen(c: AppContainer, nav: NavController) {
             else -> true
         }
     }
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = { TopBar("Библиотека", onBack = { nav.popBackStack() }) },
         floatingActionButton = { ExtendedFloatingActionButton(text = { Text("Добавить файл") }, icon = { Icon(Icons.Rounded.Add, null) }, onClick = { addMenu = true }) },
@@ -215,10 +217,10 @@ fun LibBookScreen(c: AppContainer, nav: NavController, id: String) {
     var tick by remember { mutableIntStateOf(0) }
     var progress by remember { mutableStateOf<Float?>(null) }
     var failed by remember { mutableStateOf(false) }
-    if (b == null) { Scaffold(topBar = { TopBar("Книга", onBack = { nav.popBackStack() }) }) { Box(Modifier.padding(it)) { Empty("Книга не найдена") } }; return }
+    if (b == null) { IosScaffold(topBar = { TopBar("Книга", onBack = { nav.popBackStack() }) }) { Box(Modifier.padding(it)) { Empty("Книга не найдена") } }; return }
     val has = remember(tick) { Library.downloaded(ctx, b) }
     val audio = remember(tick) { Library.audioFile(ctx, b.id).takeIf { it.exists() } }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(b.title, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(b.title, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             BookCover(b, Modifier.width(180.dp).height(250.dp), big = true)
             Text(b.title, style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
@@ -439,8 +441,8 @@ fun PdfReaderScreen(c: AppContainer, nav: NavController, id: String) {
     val p = c.prefs
     val renderer = remember(id) { try { PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)) } catch (e: Exception) { null } }
     DisposableEffect(id) { onDispose { runCatching { renderer?.close() } } }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(b?.title ?: "Книга", onBack = { nav.popBackStack() }) }) { pad ->
-        if (renderer == null) { Box(Modifier.padding(pad)) { Empty("Не удалось открыть файл. Скачайте книгу заново.") }; return@Scaffold }
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(b?.title ?: "Книга", onBack = { nav.popBackStack() }) }) { pad ->
+        if (renderer == null) { Box(Modifier.padding(pad)) { Empty("Не удалось открыть файл. Скачайте книгу заново.") }; return@IosScaffold }
         val count = renderer.pageCount
         val state = rememberLazyListState(initialFirstVisibleItemIndex = p.intOf("lib_page_$id", 0).coerceIn(0, (count - 1).coerceAtLeast(0)))
         LaunchedEffect(state) {

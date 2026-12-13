@@ -2,6 +2,8 @@
 
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationManager
@@ -103,7 +105,7 @@ fun PermissionsScreen(c: AppContainer, nav: NavController) {
     val h by rememberHealth()
     val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     fun open(i: Intent) { runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { runCatching { ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Уведомления без ограничений", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Уведомления без ограничений", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Чтобы напоминания приходили всегда — даже когда приложение закрыто и телефон «спит» — разрешите всё ниже. Статус обновляется, когда вы возвращаетесь на этот экран.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             Item("Показ уведомлений", "Без этого разрешения приложение не сможет ничего показать.", h.notifications, "Разрешить") {

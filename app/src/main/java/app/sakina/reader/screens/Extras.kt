@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import android.app.DatePickerDialog
@@ -47,7 +49,7 @@ fun TasksScreen(c: AppContainer, nav: NavController) {
     val ctx = LocalContext.current
     var adding by remember { mutableStateOf(false) }
     val fmt = remember { SimpleDateFormat("d MMMM, HH:mm", Locale("ru")) }
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = { TopBar("Мои напоминания", onBack = { nav.popBackStack() }) },
         floatingActionButton = { FloatingActionButton({ adding = true }) { Icon(Icons.Rounded.Add, "Добавить") } },
@@ -226,7 +228,7 @@ fun ImportScreen(c: AppContainer, nav: NavController) {
         }
     }
     val legacyPerm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok -> if (ok) autoScan() }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Перенос данных", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Перенос данных", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 SCard {
@@ -299,7 +301,7 @@ fun TranslationPicker(prefs: Prefs) {
 /** Shown once on first launch. */
 @Composable
 fun LanguageScreen(prefs: Prefs, onDone: () -> Unit) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background) { pad ->
         LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Column(Modifier.padding(vertical = 16.dp)) {

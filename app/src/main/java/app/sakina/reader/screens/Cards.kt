@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
@@ -274,7 +276,7 @@ fun CardEditorScreen(c: AppContainer, nav: NavController) {
         if (uri != null && Cards.importImage(ctx, uri, Cards.bgFile(ctx), 1600, false)) { bg = true; p.putInt("card_bg", 1) }
     }
     val spec = Cards.Spec(CardContent(text, arabic, source), theme, font, scale, logo, bg, pattern)
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Карточка", onBack = { nav.popBackStack() }) },
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Карточка", onBack = { nav.popBackStack() }) },
         bottomBar = {
             Surface(tonalElevation = 3.dp, shadowElevation = 6.dp) {
                 Row(Modifier.navigationBarsPadding().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -378,7 +380,7 @@ fun WisdomScreen(c: AppContainer, nav: NavController) {
     val content = remember(cat, seed) { wisdomPick(ctx, c, cat, kotlin.random.Random(seed * 31 + cat)) }
     var current by remember { mutableStateOf<Bitmap?>(null) }
     val spec = specFrom(c.prefs, content)
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мудрость", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мудрость", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 wisdomCats.forEachIndexed { i, n -> Pill(n, cat == i) { cat = i; seed = (0..1_000_000).random() } }

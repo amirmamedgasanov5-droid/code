@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.layout.*
@@ -61,7 +63,7 @@ private fun HadithBody(h: HItem, title: String, onOpen: (() -> Unit)?, c: AppCon
 
 @Composable
 fun HadithBooksScreen(nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сборники хадисов", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сборники хадисов", onBack = { nav.popBackStack() }) }) { pad ->
         Box(Modifier.padding(pad)) { HadithBooksList(nav) }
     }
 }
@@ -124,7 +126,7 @@ fun HadithBookScreen(nav: NavController, book: String) {
     val title = rememberLoad(book) { HadithDb.title(ctx, book) }.value ?: ""
     val chapsState = rememberLoad(book) { HadithDb.chapters(ctx, book) }
     val chaps = chapsState.value ?: emptyList()
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad)) {
         LoadBar(chapsState.value == null)
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -150,7 +152,7 @@ fun HadithChapterScreen(nav: NavController, book: String, chap: Int) {
     val name = rememberLoad(book to chap) { HadithDb.chapters(ctx, book).firstOrNull { it.idx == chap }?.title ?: "" }.value ?: ""
     val listState = rememberLoad(book to chap) { HadithDb.inChapter(ctx, book, chap) }
     val list = listState.value ?: emptyList()
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(name.ifBlank { title }, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(name.ifBlank { title }, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad)) {
         LoadBar(listState.value == null)
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -167,7 +169,7 @@ fun HadithOneScreen(nav: NavController, book: String, num: Int) {
     val title = rememberLoad(book) { HadithDb.title(ctx, book) }.value ?: ""
     val hState = rememberLoad(book to num) { listOfNotNull(HadithDb.one(ctx, book, num)) }
     val h = hState.value?.firstOrNull()
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp)) {
             if (hState.value == null) SkeletonText(lines = 9) else if (h == null) Empty("Хадис не найден") else HadithBody(h, title, null, null)
         }

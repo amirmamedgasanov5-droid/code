@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
@@ -67,7 +69,7 @@ fun MixedContent(items: List<String>, nav: NavController, links: LinkHandler, c:
 
 @Composable
 fun NamesScreen(nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("99 имён Аллаха", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("99 имён Аллаха", onBack = { nav.popBackStack() }) }) { pad ->
         Box(Modifier.padding(pad)) { NamesList(nav) }
     }
 }
@@ -107,7 +109,7 @@ fun NameScreen(c: AppContainer, nav: NavController, index: Int) {
     val link = MaterialTheme.colorScheme.primary
     val links = rememberLinks(nav)
     val body = remember(index) { Content.nameContent(index) }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(n.meaning, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(n.meaning, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad)) {
             SCard(Modifier.padding(16.dp)) {
                 Text(n.arabic, Modifier.fillMaxWidth(), fontFamily = ArabicFont, fontSize = 48.sp, color = link, textAlign = TextAlign.Center)
@@ -125,7 +127,7 @@ fun NameScreen(c: AppContainer, nav: NavController, index: Int) {
 
 @Composable
 fun HadithListScreen(nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сорок хадисов", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Сорок хадисов", onBack = { nav.popBackStack() }) }) { pad ->
         Box(Modifier.padding(pad)) { HadithList(nav) }
     }
 }
@@ -154,7 +156,7 @@ fun HadithScreen(nav: NavController, index: Int) {
     var memorize by remember { mutableStateOf(false) }
     val fragments = remember(index) { Content.hadithFragments(index) }
     var revealed by remember { mutableStateOf(setOf<Int>()) }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Хадис $index", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Хадис $index", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text(RichText.parse(h.title, link), style = MaterialTheme.typography.titleLarge) }
             if (fragments.isNotEmpty()) item {
@@ -200,7 +202,7 @@ fun SayingsScreen(c: AppContainer, nav: NavController) {
     var idx by rememberSaveable { mutableIntStateOf(if (all.isEmpty()) 0 else kotlin.random.Random.nextInt(all.size)) }
     val text = remember(idx) { RichText.plain(all.getOrElse(idx) { "" }).trim() }
     val spec = specFrom(c.prefs, CardContent(text, "", "Слова учёных"))
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Слова учёных", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Слова учёных", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -222,7 +224,7 @@ fun SayingsScreen(c: AppContainer, nav: NavController) {
 fun RamadanScreen(nav: NavController) {
     val link = MaterialTheme.colorScheme.primary
     val items = remember { Content.ramadanHadith }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Хадисы о Рамадане", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Хадисы о Рамадане", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(items.size / 2) { i ->
                 SCard {
@@ -244,7 +246,7 @@ private val selProps = listOf(R.drawable.p_quran, R.drawable.p_moon, R.drawable.
 @Composable
 fun SelectionsScreen(c: AppContainer, nav: NavController) {
     val rec = c.recitation
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Красивое чтение", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Красивое чтение", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             itemsIndexed(Content.selections) { i, s ->
                 val (c1, c2) = selGradients[i % selGradients.size]
@@ -293,7 +295,7 @@ fun SelectionsScreen(c: AppContainer, nav: NavController) {
 
 @Composable
 fun BooksScreen(nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Книги и статьи", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Книги и статьи", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(Content.books) { b ->
                 SCard(onClick = { nav.navigate("book/${b.id}") }) {
@@ -309,7 +311,7 @@ fun BooksScreen(nav: NavController) {
 fun BookScreen(nav: NavController, id: String) {
     val book = Content.books.first { it.id == id }
     val link = MaterialTheme.colorScheme.primary
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(book.title, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(book.title, onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             itemsIndexed(book.chapters) { i, ch ->
                 SCard(onClick = { nav.navigate("bookRead/$id/$i") }) {
@@ -328,7 +330,7 @@ fun BookReadScreen(c: AppContainer, nav: NavController, id: String, chapter: Int
     val book = Content.books.first { it.id == id }
     val links = rememberLinks(nav)
     val items = remember(id, chapter) { Content.bookContent(book.sources.getOrElse(chapter) { "" }) }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(RichText.plain(book.chapters.getOrElse(chapter) { book.title }), onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(RichText.plain(book.chapters.getOrElse(chapter) { book.title }), onBack = { nav.popBackStack() }) }) { pad ->
         Box(Modifier.padding(pad)) {
             if (items.isEmpty()) Empty("Текст раздела недоступен.") else MixedContent(items, nav, links, c)
         }

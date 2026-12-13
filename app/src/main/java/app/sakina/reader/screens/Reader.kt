@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import android.content.Intent
@@ -60,7 +62,7 @@ fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) 
         }
     }
 
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopBar(info.transcription, onBack = { nav.popBackStack() }) {

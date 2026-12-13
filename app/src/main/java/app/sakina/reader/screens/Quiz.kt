@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.BorderStroke
@@ -206,7 +208,7 @@ fun QuizScreen(c: AppContainer, nav: NavController) {
     var picked by remember { mutableStateOf<Int?>(null) }
     val link = MaterialTheme.colorScheme.primary
     val questions = remember(run) { if (started) buildQuiz(c, cat, total) else emptyList() }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Викторина", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Викторина", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             when {
                 !started -> {

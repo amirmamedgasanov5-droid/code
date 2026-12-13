@@ -2,6 +2,8 @@
 
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.background
@@ -43,7 +45,7 @@ private val mentorSuras = listOf(1) + (78..114).toList()
 fun MentorListScreen(c: AppContainer, nav: NavController) {
     LaunchedEffect(Unit) { LearnStore.init(c.appContext) }
     val done = LearnStore.count("m:")
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Чтение с наставником", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Чтение с наставником", onBack = { nav.popBackStack() }) }) { pad ->
         BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
             val wide = maxWidth >= 700.dp
             val header: @Composable ColumnScope.() -> Unit = {
@@ -100,7 +102,7 @@ fun MentorScreen(c: AppContainer, nav: NavController, sura: Int) {
     DisposableEffect(Unit) { onDispose { WordAudio.stop() } }
     val big = TextStyle(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize + 14).sp, color = MaterialTheme.colorScheme.onSurface)
     fun nextWord() { if (wi < words.size - 1) wi++ else whole = true }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("${info.ruTranscription} · $aya/${info.ayahCount}", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("${info.ruTranscription} · $aya/${info.ayahCount}", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             LinearProgressIndicator(progress = { ((aya - 1) + (if (whole) 1f else (wi + 1f) / words.size.coerceAtLeast(1))) / info.ayahCount }, Modifier.fillMaxWidth())
             CompositionLocalRtl {
@@ -236,7 +238,7 @@ fun LessonListScreen(c: AppContainer, nav: NavController, title: String, subtitl
     val done = all.count { LearnStore.has(it.id) }
     val next = all.firstUndone() ?: all.first()
     val secs = all.groupBy { it.sec }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(title, onBack = { nav.popBackStack() }) }) { pad ->
         BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
             val wide = maxWidth >= 760.dp
             val left: @Composable ColumnScope.() -> Unit = {
@@ -307,7 +309,7 @@ fun LessonScreen(c: AppContainer, nav: NavController, route: String, all: List<L
     val i = all.indexOf(l)
     val ok = LearnStore.has(l.id)
     val ar = TextStyle(fontFamily = ArabicFont, color = MaterialTheme.colorScheme.onSurface)
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(l.title, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(l.title, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             LinearProgressIndicator(progress = { (i + 1) / all.size.toFloat() }, Modifier.fillMaxWidth())
             if (l.big != null) Text(l.big, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = ar.copy(fontSize = 96.sp))

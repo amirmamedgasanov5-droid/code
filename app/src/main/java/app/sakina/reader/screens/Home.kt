@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.Canvas
@@ -108,7 +110,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                         }
                     }
                 }
-                Scaffold(
+                IosScaffold(
                     modifier = Modifier.weight(1f),
                     containerColor = MaterialTheme.colorScheme.background,
                     topBar = {

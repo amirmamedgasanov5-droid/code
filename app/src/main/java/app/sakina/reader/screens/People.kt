@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -163,7 +165,7 @@ fun PeopleScreen(c: AppContainer, nav: NavController) {
     }
     fun select(p: Person) { selected = p; query = ""; focus(p) }
 
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopBar("Личности ислама", onBack = { nav.popBackStack() }) {

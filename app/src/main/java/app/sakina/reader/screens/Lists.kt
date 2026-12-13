@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.clickable
@@ -38,7 +40,7 @@ fun SearchScreen(c: AppContainer, nav: NavController) {
         results = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Quran.search(query, t) }
     }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Поиск", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Поиск", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).padding(horizontal = 16.dp)) {
             OutlinedTextField(
                 query, { query = it }, Modifier.fillMaxWidth().focusRequester(focus), singleLine = true,
@@ -82,7 +84,7 @@ fun BookmarksScreen(c: AppContainer, nav: NavController) {
             "${b.sura}:${b.aya}" == q || Quran.sura(b.sura).transcription.lowercase().contains(q) || Quran.sura(b.sura).arabic.contains(q) ||
             RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)).lowercase().contains(q))
     }.let { l -> if (newestFirst) l.sortedByDescending { it.time } else l.sortedWith(compareBy({ it.sura }, { it.aya })) }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopBar("Закладки", onBack = { nav.popBackStack() }) {
             TextButton({ newGroup = true }) { Text("Новая группа") }
         }

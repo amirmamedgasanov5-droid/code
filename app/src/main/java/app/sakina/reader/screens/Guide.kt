@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
@@ -69,7 +71,7 @@ object Prophets {
 fun GuideScreen(c: AppContainer, nav: NavController) {
     val tabs = listOf("Сира", "Шахада", "Таухид", "Ширк", "Дуа", "Коран", "Суджуд", "Раскрытие груди", "Основы")
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Указатели", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Указатели", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad)) {
             ScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.surface) {
                 tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t, maxLines = 1) }) }
@@ -138,7 +140,7 @@ fun ProphetScreen(c: AppContainer, nav: NavController, index: Int) {
     val p = Prophets.all[index]
     val link = MaterialTheme.colorScheme.primary
     val arabicStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = (c.prefs.arabicSize - 2).sp, lineHeight = (c.prefs.arabicSize * 1.7f).sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface)
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(p.name, onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(p.name, onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
             item {
                 Box(Modifier.fillMaxWidth().height(120.dp).background(Brush.linearGradient(listOf(barColor(), MaterialTheme.colorScheme.primary))), contentAlignment = Alignment.BottomStart) {
@@ -180,7 +182,7 @@ internal val letters = listOf(
 @Composable
 fun AlphabetScreen(nav: NavController) {
     val big = MaterialTheme.typography.headlineMedium.copy(fontFamily = ArabicFont, fontSize = 30.sp, fontWeight = FontWeight.Normal)
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Алфавит", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Алфавит", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Text("28 букв арабского письма. Справа налево: отдельная форма, начало, середина, конец слова.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall) }
             itemsIndexed(letters) { i, l ->

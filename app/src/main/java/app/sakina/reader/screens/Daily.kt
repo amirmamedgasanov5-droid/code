@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -123,7 +125,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, startEvening: Boolean)
             if (n + 1 >= t && i < items.lastIndex) scope.launch { kotlinx.coroutines.delay(350); pager.animateScrollToPage(i + 1) }
         } else if (i < items.lastIndex) scope.launch { pager.animateScrollToPage(i + 1) }
     }
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopBar("${if (evening) "Вечерние" else "Утренние"} азкары", onBack = { nav.popBackStack() }) {

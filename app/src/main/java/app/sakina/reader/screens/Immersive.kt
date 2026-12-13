@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -44,7 +46,7 @@ fun ImmersiveScreen(c: AppContainer, nav: NavController, sura: Int, startAya: In
         if (playing != null && playing.sura == sura && playing.aya - 1 != pager.currentPage) pager.animateScrollToPage(playing.aya - 1)
     }
     LaunchedEffect(pager.currentPage) { prefs.setLast(sura, pager.currentPage + 1) }
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopBar("${info.transcription} · ${pager.currentPage + 1}/${info.ayahCount}", onBack = { nav.popBackStack() }) {

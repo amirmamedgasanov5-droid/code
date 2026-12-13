@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -45,7 +47,7 @@ fun MushafScreen(c: AppContainer, nav: NavController, startPage: Int) {
             if (p != pager.currentPage) pager.animateScrollToPage(p)
         }
     }
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopBar("Страница $page", onBack = { nav.popBackStack() }) {

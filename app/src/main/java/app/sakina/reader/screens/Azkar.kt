@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -140,7 +142,7 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
     val paged = c.prefs.azkarPager && duas.size > 1
     val pager = androidx.compose.foundation.pager.rememberPagerState { duas.size }
     val scope = rememberCoroutineScope()
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopBar(if (chapter == Content.QURAN_CHAPTER) "Дуа из Корана" else Content.duaChapterShort.getOrElse(chapter - 1) { "Азкары" }, onBack = { nav.popBackStack() }) {
             if (duas.size > 1) IconButton({ c.prefs.setAzkarPager(!c.prefs.azkarPager) }) {
                 Icon(if (paged) Icons.AutoMirrored.Rounded.ViewList else Icons.Rounded.ViewCarousel, if (paged) "Списком" else "Листать")
@@ -176,7 +178,7 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
 
 @Composable
 fun MoreDuasScreen(c: AppContainer, nav: NavController) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мольбы пророков ﷺ", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мольбы пророков ﷺ", onBack = { nav.popBackStack() }) }) { pad ->
         Box(Modifier.padding(pad)) { MoreDuasList(c, nav) }
     }
 }
@@ -195,7 +197,7 @@ fun MyDuasScreen(c: AppContainer, nav: NavController) {
     val user = c.user
     var adding by remember { mutableStateOf(false) }
     val links = rememberLinks(nav)
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = { TopBar("Мои азкары", onBack = { nav.popBackStack() }) },
         floatingActionButton = { FloatingActionButton({ adding = true }) { Icon(Icons.Rounded.Add, "Добавить") } },

@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import app.sakina.reader.ui.Text
 
 import androidx.compose.foundation.BorderStroke
@@ -69,7 +71,7 @@ fun CalendarScreen(c: AppContainer, nav: NavController) {
     fun fastState(d: LocalDate) = p.intOf("fs_${key(d)}", 0)
 
     val upcoming = remember(adj) { HijriCal.upcoming(today, adj, 12) }
-    Scaffold(
+    IosScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = { TopBar("Календарь", onBack = { nav.popBackStack() }, actions = { IconButton({ showSettings = true }) { Icon(Icons.Rounded.Settings, "Настройки", tint = Color.White) } }) },
     ) { pad ->

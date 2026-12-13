@@ -1,5 +1,7 @@
 package app.sakina.reader.screens
 
+import app.sakina.reader.ui.IosScaffold
+
 import android.content.Context
 import android.content.Intent
 import android.util.Base64
@@ -131,7 +133,7 @@ fun BroadcastAdminScreen(c: AppContainer, nav: NavController) {
     val clip = androidx.compose.ui.platform.LocalClipboardManager.current
     fun make() = Announcement(System.currentTimeMillis().toString(), title.trim(), body.trim(), effect)
     val filled = title.isNotBlank() || body.isNotBlank()
-    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Панель администратора", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Панель администратора", onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 SCard {
