@@ -250,8 +250,8 @@ object Voice {
             try {
                 fetch(BASE + "tokens.txt", java.io.File(dir(ctx), "tokens.txt")) { }
                 fetch(BASE + "ar_JO-kareem-medium.onnx", java.io.File(dir(ctx), "model.onnx")) { p -> main.post { progress = p } }
-                main.post { available = true }
-            } catch (e: Exception) { java.io.File(dir(ctx), "model.onnx").delete(); main.post { error = true } }
+                main.post { available = true; Toast.makeText(ctx, "Голос скачан", Toast.LENGTH_SHORT).show() }
+            } catch (e: Exception) { java.io.File(dir(ctx), "model.onnx").delete(); main.post { error = true; Toast.makeText(ctx, "Не удалось скачать голос. Проверьте интернет.", Toast.LENGTH_LONG).show() } }
             finally { main.post { progress = null } }
         }.start()
     }
@@ -304,7 +304,11 @@ object Voice {
     }
 
     private fun speak(ctx: Context, text: String, my: Int) {
-        if (!modelReady(ctx)) { notice(ctx); return }
+        if (!modelReady(ctx)) {
+            if (progress != null) toast(ctx, "Голос скачивается: ${((progress ?: 0f) * 100).toInt()}%. Подождите.")
+            else { toast(ctx, "Скачиваю арабский голос (63 МБ). Нужен интернет."); download(ctx) }
+            return
+        }
         synth.execute {
             if (my != gen) return@execute
             try {
@@ -321,15 +325,11 @@ object Voice {
                 at.play()
                 var off = 0
                 while (off < a.samples.size && my == gen) { val n = at.write(a.samples, off, minOf(4096, a.samples.size - off), android.media.AudioTrack.WRITE_BLOCKING); if (n <= 0) break; off += n }
-            } catch (e: Throwable) { }
+            } catch (e: Throwable) { toast(ctx, "Голос не запустился: ${e.javaClass.simpleName} ${e.message?.take(80) ?: ""}") }
         }
     }
 
-    private var noticed = false
-    private fun notice(ctx: Context) {
-        if (noticed) return; noticed = true
-        main.post { Toast.makeText(ctx, "Голос диктора не скачан. Скачайте его на вкладке «Профиль», раздел «Настройки».", Toast.LENGTH_LONG).show() }
-    }
+    private fun toast(ctx: Context, t: String) { main.post { Toast.makeText(ctx, t, Toast.LENGTH_LONG).show() } }
 
     private fun cached(ctx: Context, url: String): java.io.File {
         val dir = java.io.File(ctx.cacheDir, "aud").apply { mkdirs() }
