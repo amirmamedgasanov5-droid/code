@@ -156,12 +156,15 @@ fun LessonPlayer(lessonId: String?, onClose: () -> Unit) {
 
         // feedback bar / check bar
         val showFeedback = phase != Phase.Ask
+        // Запоминаем итог, чтобы при уходе панели она не мигала красным (phase уже сброшен в Ask).
+        val hold = remember { object { var p = Phase.Right; var st: Step? = null } }
+        if (phase != Phase.Ask) { hold.p = phase; hold.st = step }
         AnimatedVisibility(
             visible = showFeedback,
             enter = slideInVertically(spring(dampingRatio = 0.7f, stiffness = 380f)) { it } + fadeIn(),
             exit = slideOutVertically(tween(160)) { it } + fadeOut(tween(120)),
         ) {
-            val ok = phase == Phase.Right
+            val ok = hold.p == Phase.Right
             val tint = if (ok) c.green else c.red
             Column(Modifier.fillMaxWidth().background(if (ok) c.okBg else c.badBg).padding(horizontal = 20.dp, vertical = 16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -169,7 +172,7 @@ fun LessonPlayer(lessonId: String?, onClose: () -> Unit) {
                     Column {
                         Text(if (ok) feedback else "Не совсем", color = if (ok) c.greenDark else c.redDark, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
                         if (!ok) { Text("Правильный ответ", color = c.redDark.copy(alpha = 0.8f), fontSize = 12.sp); if (isArabic(feedback)) ArabicText(feedback, 22, c.redDark, align = TextAlign.Start) else Text(feedback, color = c.redDark, fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
-                        val ex = (step as? Step.Choice)?.explain
+                        val ex = (hold.st as? Step.Choice)?.explain
                         if (ok && ex != null) Text(ex, color = c.greenDark.copy(alpha = 0.9f), fontSize = 13.sp)
                     }
                 }

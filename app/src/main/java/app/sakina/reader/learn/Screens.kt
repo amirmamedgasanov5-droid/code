@@ -109,7 +109,7 @@ private fun VoiceBanner() {
 private fun CoursePicker(onClose: () -> Unit) {
     val c = lc()
     androidx.activity.compose.BackHandler { onClose() }
-    Column(Modifier.fillMaxSize().background(c.bg).statusBarsPadding().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().background(c.bg).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Выберите курс", color = c.ink, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
             Icon(Icons.Rounded.Close, "Закрыть", tint = c.sub, modifier = Modifier.size(32.dp).clip(CircleShape).clickable { onClose() }.padding(4.dp))
@@ -743,6 +743,16 @@ private fun SettingsCard() {
                 pr != null -> Text("Загрузка ${(pr * 100).toInt()}%", color = c.sub, fontSize = 13.sp)
                 Voice.available -> Text("Скачан", color = c.green, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 else -> Text(if (Voice.error) "Ошибка, повторить (63 МБ)" else "Скачать (63 МБ)", color = c.green, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, modifier = Modifier.clickable { Voice.download(ctx) })
+            }
+        }
+        if (Voice.available) {
+            val ctx2 = LocalContext.current
+            Row(Modifier.fillMaxWidth().clickable { Voice.say(ctx2, "مَرْحَبًا بِكُمْ") }, verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Проверить голос", color = c.ink, fontWeight = FontWeight.SemiBold)
+                    if (Voice.lastInfo.isNotBlank()) Text(Voice.lastInfo, color = c.sub, fontSize = 12.sp)
+                }
+                Icon(Icons.Rounded.VolumeUp, null, tint = c.green)
             }
         }
         if (!confirm) Text("Сбросить весь прогресс", color = c.red, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { confirm = true })

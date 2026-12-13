@@ -229,6 +229,8 @@ object Voice {
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     @Volatile private var gen = 0
     var ready by mutableStateOf(false); private set
+    /** Последний результат синтеза для диагностики: показывается в настройках. */
+    var lastInfo by mutableStateOf(""); private set
 
     private const val BASE = "https://huggingface.co/csukuangfj/vits-piper-ar_JO-kareem-medium/resolve/main/"
     private fun dir(ctx: Context) = java.io.File(ctx.filesDir, "tts/ar").also { it.mkdirs() }
@@ -314,7 +316,9 @@ object Voice {
             try {
                 val t = load(ctx)
                 val a = t.generate(text, 0, 0.85f)
-                if (my != gen || a.samples.isEmpty()) return@execute
+                main.post { lastInfo = "отсчётов ${a.samples.size}, ${t.sampleRate()} Гц, ${"%.1f".format(a.samples.size / t.sampleRate().toFloat())} с" }
+                if (a.samples.isEmpty()) { toast(ctx, "Голос вернул пустой звук для этого текста."); return@execute }
+                if (my != gen) return@execute
                 val sr = t.sampleRate()
                 val min = android.media.AudioTrack.getMinBufferSize(sr, android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_FLOAT)
                 val at = android.media.AudioTrack.Builder()

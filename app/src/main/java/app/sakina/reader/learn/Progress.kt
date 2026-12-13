@@ -118,14 +118,8 @@ object LP {
 
     // ---- lessons ----
     fun isDone(l: LessonDef) = if (l.kind == Kind.LINK) app.sakina.reader.screens.LearnStore.has(l.id) else l.id in done
-    fun unlocked(id: String): Boolean {
-        val l = lessonById(id) ?: return false
-        if (l.kind == Kind.LINK) return true
-        if (id in done) return true
-        val ex = (courseOf(id) ?: course).exercises
-        val i = exerciseIndex(id)
-        return i == 0 || (i > 0 && ex[i - 1].id in done)
-    }
+    /** Все уроки открыты: можно начинать с любого места курса. */
+    fun unlocked(id: String): Boolean = lessonById(id) != null
     val current: LessonDef? get() = course.exercises.firstOrNull { it.id !in done }
     val finished: Int get() = course.exercises.count { it.id in done }
 
