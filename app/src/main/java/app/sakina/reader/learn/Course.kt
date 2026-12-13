@@ -4,8 +4,9 @@ import app.sakina.reader.data.Quran
 import app.sakina.reader.data.Translation
 
 /** Что учим: буква, слово, фраза или предложение. [en] хранит русский перевод (имя поля историческое). */
-class Item(val ar: String, val en: String, val tr: String = "", val note: String = "", val speak: String = ar) {
+class Item(val ar: String, val en: String, val tr: String = "", val note: String = "", val speak: String = ar, val audio: String? = null) {
     val key: String get() = ar
+    init { if (audio != null) Voice.register(speak, audio) }
 }
 
 enum class Kind { LETTERS, VOWELS, WORDS, SENTENCES, QURAN, QUIZ, LINK }
@@ -789,23 +790,31 @@ private fun quranLesson(id: String, title: String, sura: Int, first: Int, last: 
             if (ws.isEmpty() || ws.size != ms.size) continue
             ws.forEachIndexed { i, ar ->
                 val clean = Quran.clean(ar)
-                if (seen.add(clean)) items += Item(clean, ms[i].trim().replace(Regex("^\\((.*?)\\)\\s*"), ""), ts.getOrElse(i) { "" }.trim())
+                if (seen.add(clean)) items += Item(clean, ms[i].trim().replace(Regex("^\\((.*?)\\)\\s*"), ""), ts.getOrElse(i) { "" }.trim(), audio = "https://audio.qurancdn.com/wbw/%03d_%03d_%03d.mp3".format(sura, a, i + 1))
             }
             val ru = cleanRu(Quran.translated(Translation.Kuliev, sura, a))
-            if (ws.size in 2..12) verses += Item(ws.joinToString(" ") { Quran.clean(it) }, ru.ifBlank { ms.joinToString(" ") }, ts.joinToString(" "))
+            if (ws.size in 2..12) verses += Item(ws.joinToString(" ") { Quran.clean(it) }, ru.ifBlank { ms.joinToString(" ") }, ts.joinToString(" "), audio = "https://everyayah.com/data/Alafasy_128kbps/%03d%03d.mp3".format(sura, a))
         }
         Pack(items, verses, "Перевод аята дан по Э. Кулиеву, значения слов в базе английские. Для заучивания и точного понимания обратитесь к учителю.")
     }
 
-private fun quranUnitLessons(): List<LessonDef> = suraOrder.flatMap { n ->
-    val total = suraAyat[n] ?: 0
+private fun suraLessons(n: Int): List<LessonDef> {
+    val total = runCatching { Quran.sura(n).ayahCount }.getOrDefault(suraAyat[n] ?: 0)
     val ar = runCatching { Quran.sura(n).arabic }.getOrDefault("")
-    val name = suraRu[n] ?: "Сура $n"
     val parts = (1..total).chunked(5).let { if (it.size > 1 && it.last().size < 3) it.dropLast(2) + listOf(it[it.size - 2] + it.last()) else it }
-    parts.mapIndexed { i, r ->
-        val t = if (parts.size == 1) "Сура «$name»" else "«$name»: аяты ${r.first()}–${r.last()}"
+    return parts.mapIndexed { i, r ->
+        val t = if (parts.size == 1) "Вся сура" else "Аяты ${r.first()}–${r.last()}"
         quranLesson("q$n.${i + 1}", t, n, r.first(), r.last(), if (i == 0) ar else "${r.first()}–${r.last()}")
     }
+}
+
+private val quranOrder = listOf(1) + (114 downTo 78).toList() + (2..77).toList()
+private val unitColors = listOf(0xFF0E5A43, 0xFF1E8E63, 0xFF2E7D9B, 0xFF8E6BD0, 0xFFC25B7A, 0xFFD9962B, 0xFF2E9E8F, 0xFF4F7DDB)
+
+private fun quranUnits(): List<UnitDef> = quranOrder.mapIndexed { idx, n ->
+    val si = runCatching { Quran.sura(n) }.getOrNull()
+    val name = si?.ruTranscription ?: suraRu[n] ?: "Сура $n"
+    UnitDef("qs$n", "Сура $n. $name", (si?.ruMeaning ?: "") + (if (si != null) " · ${si.ayahCount} аятов" else ""), unitColors[idx % unitColors.size], suraLessons(n))
 }
 
 private fun suraNameLessons(): List<LessonDef> = (1..114).chunked(10).mapIndexed { i, r ->
@@ -847,7 +856,7 @@ private fun peopleLessons(): List<LessonDef> {
 private fun linkLessons(prefix: String, route: String, list: List<app.sakina.reader.screens.Les>, glyph: String) =
     list.map { l -> LessonDef(l.id, l.title, Kind.LINK, l.big ?: glyph, link = "$route/${l.id.replace(":", "_")}") }
 
-val allUnits: List<UnitDef> by lazy {
+private val baseUnits: List<UnitDef> by lazy {
     val tipLetters = "Арабский пишется справа налево. Буквы меняют форму в зависимости от места в слове, но сначала выучим каждую отдельно."
     val teacher = app.sakina.reader.screens.teacherAll
     val grammar = app.sakina.reader.screens.grammarAll
@@ -905,7 +914,6 @@ val allUnits: List<UnitDef> by lazy {
             chunks("pz", "Время молитв", "صَلَاةٌ", prayer1, tip = CHECK) + chunks("pw", "Подготовка к намазу", "وُضُوءٌ", prayer2, tip = CHECK) + chunks("pm", "Положения намаза", "سُجُودٌ", prayer3, tip = CHECK) +
             chunks("px", "Слова в намазе", "رُكُوعٌ", prayer4, Kind.SENTENCES, size = 6, sentences = true, tip = CHECK) + chunks("pi", "Пост и хадж", "صَوْمٌ", pillars, tip = CHECK)),
         UnitDef("suras", "Названия сур", "114 сур: арабское название, значение и число аятов", 0xFF0E5A43, suraNameLessons()),
-        UnitDef("quran", "Слова Корана", "Читайте суры по словам: собирайте аяты из слов", 0xFF0B4A38, quranUnitLessons()),
         UnitDef("people2", "Личности ислама", "Пророки, сподвижники, учёные: узнайте по описанию", 0xFFB5651D, peopleLessons()),
         UnitDef("teacher", "Учитель Корана", "Чтение: буквы, знаки, таджвид (читаем и отмечаем)", 0xFF35708C, linkLessons("t", "teacher", teacher, "ق")),
         UnitDef("gram2", "Арабская грамматика", "${grammar.size} уроков: от основ до синтаксиса (читаем и отмечаем)", 0xFF5B4B9A, linkLessons("g", "grammar", grammar, "ن")),
@@ -914,8 +922,24 @@ val allUnits: List<UnitDef> by lazy {
     )
 }
 
+class CourseDef(val id: String, val title: String, val subtitle: String, val color: Long, val glyph: String, val units: List<UnitDef>) {
+    val lessons: List<LessonDef> by lazy { units.flatMap { it.lessons } }
+    val exercises: List<LessonDef> by lazy { lessons.filter { it.kind != Kind.LINK } }
+}
+
+val courses: List<CourseDef> by lazy {
+    fun pick(vararg ids: String) = ids.mapNotNull { id -> baseUnits.firstOrNull { it.id == id } }
+    listOf(
+        CourseDef("arabic", "Арабский язык", "Буквы, слова, грамматика, чтение", 0xFF1E8E63, "ع", pick("alpha", "vowels", "greet", "people", "numcol", "food", "world", "adj", "grammar1", "verbs", "sent", "teacher", "gram2")),
+        CourseDef("islam", "Ислам", "Вера, намаз, личности, названия сур", 0xFF2E9E8F, "ص", pick("faith") + islamQuizUnits() + pick("prayer", "suras", "people2", "und")),
+        CourseDef("fiqh", "Фикх", "Термины и основы: очищение, намаз, пост, закят, хадж", 0xFF8E6BD0, "ف", fiqhUnits()),
+        CourseDef("quran", "Коран", "Весь Коран по словам: 114 сур, живое чтение", 0xFF0E5A43, "ق", quranUnits()),
+    )
+}
+val allUnits: List<UnitDef> by lazy { courses.flatMap { it.units } }
 val allLessons: List<LessonDef> by lazy { allUnits.flatMap { it.lessons } }
-/** Только уроки с упражнениями: они открываются по порядку. */
+/** Только уроки с упражнениями. */
 val exerciseLessons: List<LessonDef> by lazy { allLessons.filter { it.kind != Kind.LINK } }
+fun courseOf(lessonId: String): CourseDef? = courses.firstOrNull { c -> c.lessons.any { it.id == lessonId } }
 fun lessonById(id: String): LessonDef? = allLessons.firstOrNull { it.id == id }
 fun unitOf(lessonId: String): UnitDef? = allUnits.firstOrNull { u -> u.lessons.any { it.id == lessonId } }

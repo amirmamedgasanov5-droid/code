@@ -40,6 +40,10 @@ object LP {
     var claimed by mutableStateOf<Set<String>>(emptySet()); private set
     var seen by mutableStateOf<Map<String, Seen>>(emptyMap()); private set
     var heartTs = 0L; private set
+    var courseId by mutableStateOf("arabic"); private set
+    val course: CourseDef get() = courses.firstOrNull { it.id == courseId } ?: courses[0]
+    fun chooseCourse(id: String) { courseId = id; save() }
+    fun courseDone(c: CourseDef) = c.exercises.count { it.id in done }
     var tick by mutableIntStateOf(0); private set
 
     fun init(ctx: Context) {
@@ -48,7 +52,7 @@ object LP {
         app.sakina.reader.screens.LearnStore.init(ctx)
         val p = ctx.applicationContext.getSharedPreferences("learn2", Context.MODE_PRIVATE).also { sp = it }
         xp = p.getInt("xp", 0); gems = p.getInt("gems", 0); hearts = p.getInt("hearts", MAX_HEARTS); freezes = p.getInt("freezes", 0)
-        goal = p.getInt("goal", 20); onboarded = p.getBoolean("onboarded", false); sound = p.getBoolean("sound", true); heartTs = p.getLong("heartTs", 0L)
+        goal = p.getInt("goal", 20); onboarded = p.getBoolean("onboarded", false); sound = p.getBoolean("sound", true); heartTs = p.getLong("heartTs", 0L); courseId = p.getString("course", "arabic") ?: "arabic"
         done = readMap(p.getString("done", "")); dayXp = readMap(p.getString("dayXp", "")); dayLessons = readMap(p.getString("dayLessons", "")); dayPerfect = readMap(p.getString("dayPerfect", ""))
         days = p.getStringSet("days", emptySet())!!.toSet(); frozen = p.getStringSet("frozen", emptySet())!!.toSet()
         badges = p.getStringSet("badges", emptySet())!!.toSet(); claimed = p.getStringSet("claimed", emptySet())!!.toSet()
@@ -71,7 +75,7 @@ object LP {
     private fun save() {
         sp?.edit()
             ?.putInt("xp", xp)?.putInt("gems", gems)?.putInt("hearts", hearts)?.putInt("freezes", freezes)?.putInt("goal", goal)
-            ?.putBoolean("onboarded", onboarded)?.putBoolean("sound", sound)?.putLong("heartTs", heartTs)
+            ?.putBoolean("onboarded", onboarded)?.putBoolean("sound", sound)?.putLong("heartTs", heartTs)?.putString("course", courseId)
             ?.putString("done", writeMap(done))?.putString("dayXp", writeMap(dayXp.trimmed()))?.putString("dayLessons", writeMap(dayLessons.trimmed()))?.putString("dayPerfect", writeMap(dayPerfect.trimmed()))
             ?.putStringSet("days", days)?.putStringSet("frozen", frozen)?.putStringSet("badges", badges)?.putStringSet("claimed", claimed)
             ?.putStringSet("seen", seen.values.map { writeSeen(it) }.toSet())
@@ -117,11 +121,13 @@ object LP {
     fun unlocked(id: String): Boolean {
         val l = lessonById(id) ?: return false
         if (l.kind == Kind.LINK) return true
-        val i = exerciseLessons.indexOfFirst { it.id == id }
-        return i == 0 || (i > 0 && exerciseLessons[i - 1].id in done)
+        if (id in done) return true
+        val ex = (courseOf(id) ?: course).exercises
+        val i = ex.indexOfFirst { it.id == id }
+        return i == 0 || (i > 0 && ex[i - 1].id in done)
     }
-    val current: LessonDef? get() = exerciseLessons.firstOrNull { it.id !in done }
-    val finished: Int get() = exerciseLessons.count { it.id in done }
+    val current: LessonDef? get() = course.exercises.firstOrNull { it.id !in done }
+    val finished: Int get() = course.exercises.count { it.id in done }
 
     fun todayXp() = dayXp[today()] ?: 0
     fun weekXp(): Int { val t = LocalDate.now(); return (0..6).sumOf { dayXp[t.minusDays(it.toLong()).toString()] ?: 0 } }
@@ -185,7 +191,7 @@ object LP {
     val badgeDefs: List<Badge> by lazy {
         listOf(
             Badge("first", "Первые шаги", "Пройдите первый урок", "1") { done.isNotEmpty() },
-            Badge("alpha", "Знаток букв", "Пройдите все уроки букв", "ا") { allUnits[0].lessons.all { it.id in done } },
+            Badge("alpha", "Знаток букв", "Пройдите все уроки букв", "ا") { allUnits.first { it.id == "alpha" }.lessons.all { it.id in done } },
             Badge("streak3", "В ритме", "Серия 3 дня", "3") { streak >= 3 },
             Badge("streak7", "Неделя подряд", "Серия 7 дней", "7") { streak >= 7 },
             Badge("streak30", "Не остановить", "Серия 30 дней", "30") { streak >= 30 },

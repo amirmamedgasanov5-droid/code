@@ -58,8 +58,10 @@ fun LearnHome(nav: NavController) {
     LaunchedEffect(Unit) { while (true) { delay(15000); LP.regenHearts() } }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     if (!LP.onboarded) { Onboarding(); return }
+    var picker by rememberSaveable { mutableStateOf(false) }
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(c.bgTop, c.bg))).statusBarsPadding()) {
-        TopStats(nav)
+        TopStats(nav) { picker = true }
         Box(Modifier.weight(1f)) {
             AnimatedContent(
                 tab,
@@ -76,6 +78,44 @@ fun LearnHome(nav: NavController) {
             }
         }
         BottomBar(tab) { tab = it }
+    }
+    AnimatedVisibility(picker, enter = fadeIn() + slideInVertically { it / 6 }, exit = fadeOut()) { CoursePicker { picker = false; tab = 0 } }
+    }
+}
+
+@Composable
+private fun CoursePicker(onClose: () -> Unit) {
+    val c = lc()
+    androidx.activity.compose.BackHandler { onClose() }
+    Column(Modifier.fillMaxSize().background(c.bg).statusBarsPadding().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Выберите курс", color = c.ink, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+            Icon(Icons.Rounded.Close, "Закрыть", tint = c.sub, modifier = Modifier.size(32.dp).clip(CircleShape).clickable { onClose() }.padding(4.dp))
+        }
+        courses.forEachIndexed { i, cd ->
+            val on = cd.id == LP.courseId
+            val col = Color(cd.color)
+            val n = cd.exercises.size; val d = LP.courseDone(cd)
+            val a = remember { Animatable(0f) }
+            LaunchedEffect(Unit) { delay(i * 80L); a.animateTo(1f, spring(0.7f, 260f)) }
+            Box(
+                Modifier.graphicsLayer { alpha = a.value.coerceIn(0f, 1f); translationY = (1 - a.value) * 60f }.fillMaxWidth().clip(RoundedCornerShape(22.dp))
+                    .background(Brush.linearGradient(listOf(col, androidx.compose.ui.graphics.lerp(col, Color.Black, 0.3f)))).border(if (on) 3.dp else 0.dp, c.gold, RoundedCornerShape(22.dp))
+                    .clickable { LP.chooseCourse(cd.id); onClose() },
+            ) {
+                ArabicText(cd.glyph, 96, Color.White.copy(alpha = 0.16f), Modifier.align(Alignment.CenterEnd).padding(end = 16.dp))
+                Column(Modifier.padding(18.dp)) {
+                    Text(cd.title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(cd.subtitle, color = Color.White.copy(alpha = 0.92f), fontSize = 13.sp, modifier = Modifier.padding(end = 70.dp, top = 2.dp))
+                    Spacer(Modifier.height(10.dp))
+                    Text("$d из $n уроков", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.fillMaxWidth(0.6f).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.25f))) {
+                        Box(Modifier.fillMaxHeight().fillMaxWidth((d / n.toFloat()).coerceAtLeast(0.02f)).clip(CircleShape).background(Color.White))
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -98,16 +138,17 @@ private fun BottomBar(sel: Int, onSel: (Int) -> Unit) {
 }
 
 @Composable
-private fun TopStats(nav: NavController) {
+private fun TopStats(nav: NavController, onCourse: () -> Unit) {
     val c = lc()
     LP.tick
     val streakBump = remember { Animatable(1f) }
     LaunchedEffect(LP.streak) { streakBump.snapTo(1.4f); streakBump.animateTo(1f, spring(dampingRatio = 0.35f, stiffness = 300f)) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.clip(RoundedCornerShape(14.dp)).clickable { onCourse() }.padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Image(R_LOGO, 34.dp)
-            Spacer(Modifier.width(2.dp))
-            Text("Sakina Learn", color = c.deep.let { if (c.dark) Color(0xFFBFE8D2) else it }, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+            Spacer(Modifier.width(6.dp))
+            Text(LP.course.title, color = c.deep.let { if (c.dark) Color(0xFFBFE8D2) else it }, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, maxLines = 1)
+            Icon(Icons.Rounded.KeyboardArrowDown, "Курсы", tint = c.sub)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
             StatChip({ Flame(24.dp, LP.streak > 0, Modifier.scale(streakBump.value)) }, "${LP.streak}", if (LP.streak > 0) Color(0xFFFF8A3D) else c.sub)
@@ -177,14 +218,14 @@ private sealed class Row_ {
 @Composable
 private fun PathTab(nav: NavController) {
     val c = lc()
-    val rows = remember {
+    val rows = remember(LP.courseId) {
         val l = ArrayList<Row_>(); var g = 0
-        allUnits.forEachIndexed { ui, u -> l += Row_.Header(u, ui); u.lessons.forEach { l += Row_.Node(it, u, g++) } }
+        LP.course.units.forEachIndexed { ui, u -> l += Row_.Header(u, ui); u.lessons.forEach { l += Row_.Node(it, u, g++) } }
         l += Row_.End(); l
     }
     val state = rememberLazyListState()
     val cur = LP.current
-    LaunchedEffect(Unit) { val idx = rows.indexOfFirst { it is Row_.Node && it.lesson.id == cur?.id }; if (idx > 1) state.scrollToItem(idx - 2) }
+    LaunchedEffect(LP.courseId) { val idx = rows.indexOfFirst { it is Row_.Node && it.lesson.id == cur?.id }; state.scrollToItem(if (idx > 1) idx - 2 else 0) }
     var picked by remember { mutableStateOf<LessonDef?>(null) }
     Box(Modifier.fillMaxSize()) {
         Twinkle(Modifier.fillMaxSize())
@@ -545,7 +586,7 @@ private fun ProfileTab() {
             BigStat("Кристаллы", "${LP.gems}", Modifier.weight(1f)) { Gem(24.dp) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            BigStat("Уроки", "${LP.finished}/${exerciseLessons.size}", Modifier.weight(1f)) { Icon(Icons.Rounded.School, null, tint = c.green, modifier = Modifier.size(24.dp)) }
+            BigStat("Уроки", "${LP.finished}/${LP.course.exercises.size}", Modifier.weight(1f)) { Icon(Icons.Rounded.School, null, tint = c.green, modifier = Modifier.size(24.dp)) }
             BigStat("Слов встречено", "${LP.seen.size}", Modifier.weight(1f)) { Icon(Icons.Rounded.AutoStories, null, tint = c.gold, modifier = Modifier.size(24.dp)) }
         }
         StreakCalendar()

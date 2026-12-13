@@ -220,22 +220,69 @@ object Voice {
     var ready by mutableStateOf(false); private set
     var available by mutableStateOf(false); private set
     private var toastShown = false
+    private val urls = java.util.concurrent.ConcurrentHashMap<String, String>()
+    private var player: android.media.MediaPlayer? = null
+    private val io = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    @Volatile private var gen = 0
+
+    /** Запись живого чтеца для текста (слова и аяты Корана). */
+    fun register(text: String, url: String) { urls[text] = url }
+    fun hasRecording(text: String) = urls.containsKey(text)
 
     fun init(ctx: Context) {
         if (tts != null) return
         tts = TextToSpeech(ctx.applicationContext) { st ->
             if (st == TextToSpeech.SUCCESS) {
-                val r = tts?.setLanguage(Locale("ar"))
+                val t = tts
+                val r = t?.setLanguage(Locale("ar"))
                 available = r != null && r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
+                // лучший по качеству арабский голос из установленных (сетевые и нейронные обычно выше)
+                runCatching {
+                    val best = t?.voices?.filter { it.locale.language == "ar" }
+                        ?.maxByOrNull { it.quality * 10 + (if (it.isNetworkConnectionRequired) 0 else 1) }
+                    if (best != null) t?.voice = best
+                }
                 tts?.setSpeechRate(0.8f)
             }
             ready = true
         }
     }
+
     fun say(ctx: Context, text: String) {
+        val my = ++gen
+        val url = urls[text]
+        if (url != null) {
+            io.execute {
+                val f = runCatching { cached(ctx.applicationContext, url) }.getOrNull()
+                main.post { if (my == gen) { if (f != null && play(f)) Unit else tts(ctx, text) } }
+            }
+        } else tts(ctx, text)
+    }
+
+    private fun cached(ctx: Context, url: String): java.io.File {
+        val dir = java.io.File(ctx.cacheDir, "aud").apply { mkdirs() }
+        val f = java.io.File(dir, url.hashCode().toUInt().toString(16) + ".mp3")
+        if (f.exists() && f.length() > 500) return f
+        val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+        c.connectTimeout = 6000; c.readTimeout = 8000
+        c.inputStream.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+        if (f.length() < 500) { f.delete(); error("bad") }
+        return f
+    }
+
+    private fun play(f: java.io.File): Boolean = runCatching {
+        player?.release()
+        player = android.media.MediaPlayer().apply {
+            setDataSource(f.absolutePath); setOnCompletionListener { it.release(); if (player === it) player = null }; prepare(); start()
+        }
+        true
+    }.getOrDefault(false)
+
+    private fun tts(ctx: Context, text: String) {
         val t = tts
         if (t == null || !available) {
-            if (ready && !toastShown) { toastShown = true; Toast.makeText(ctx, "На устройстве нет арабского голоса. Установите его в настройках синтеза речи.", Toast.LENGTH_LONG).show() }
+            if (ready && !toastShown) { toastShown = true; Toast.makeText(ctx, "Нет интернета для живой записи и нет арабского голоса на устройстве. Установите голос в настройках синтеза речи.", Toast.LENGTH_LONG).show() }
             return
         }
         t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "u")

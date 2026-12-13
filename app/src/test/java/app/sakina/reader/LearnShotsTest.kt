@@ -118,7 +118,33 @@ class LearnShotsTest {
                 }
             }
         }
-        java.io.File(out, "course.txt").writeText("exercise lessons: $count, link lessons: ${allLessons.size - count}\n" + allUnits.joinToString("\n") { "${it.title}: ${it.lessons.size}" } + "\n\nPROBLEMS:\n" + bad.joinToString("\n"))
+        java.io.File(out, "course.txt").writeText("exercise lessons: $count, link lessons: ${allLessons.size - count}\n" + courses.joinToString("\n") { "COURSE ${it.title}: ${it.exercises.size} exercise, ${it.lessons.size} total" } + "\n" + allUnits.joinToString("\n") { "${it.title}: ${it.lessons.size}" } + "\n\nPROBLEMS:\n" + bad.joinToString("\n"))
         org.junit.Assert.assertTrue(bad.take(30).joinToString("\n"), bad.isEmpty())
+    }
+
+    @Test fun matchFinishesAndNinja() {
+        rule.mainClock.autoAdvance = false
+        val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
+        initDb(ctx); LP.init(ctx); LP.resetAll(); LP.init(ctx); LP.chooseGoal(20)
+        val its = listOf("مَرْحَبًا" to "Здравствуйте", "شُكْرًا" to "Спасибо", "نَعَمْ" to "Да", "لَا" to "Нет", "مَاءٌ" to "вода", "بَيْتٌ" to "дом", "كِتَابٌ" to "книга").map { Item(it.first, it.second) }
+        LessonTest.steps = listOf(Step.Match(its.take(4).map { it.ar to it.en }, its.take(4)), Step.Ninja(its.take(2), its.drop(2).take(4), its.associate { it.ar to it.en }))
+        rule.setContent { SakinaTheme(app.sakina.reader.data.ThemeMode.Light, app.sakina.reader.data.Palette.values().first()) { LessonPlayer("zz") {} } }
+        rule.mainClock.advanceTimeBy(800)
+        for (it in its.take(4)) { rule.onNodeWithText(it.ar).performClick(); rule.mainClock.advanceTimeBy(100); rule.onNodeWithText(it.en).performClick(); rule.mainClock.advanceTimeBy(500) }
+        rule.mainClock.advanceTimeBy(1500)
+        rule.onNodeWithText("ДАЛЬШЕ").assertExists()
+        shot("40_match_done", 100)
+        rule.onNodeWithText("ДАЛЬШЕ").performClick(); rule.mainClock.advanceTimeBy(1800)
+        shot("41_ninja", 1500)
+    }
+
+    @Test fun picker() {
+        rule.mainClock.autoAdvance = false
+        val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
+        initDb(ctx); LP.init(ctx); LP.resetAll(); LP.init(ctx); LP.chooseGoal(20)
+        rule.setContent { SakinaTheme(app.sakina.reader.data.ThemeMode.Light, app.sakina.reader.data.Palette.values().first()) { LearnHome(rememberNavController()) } }
+        rule.mainClock.advanceTimeBy(800)
+        rule.onNodeWithText("Арабский язык").performClick(); shot("50_picker", 1200)
+        rule.onNodeWithText("Коран").performClick(); shot("51_quran", 1500)
     }
 }

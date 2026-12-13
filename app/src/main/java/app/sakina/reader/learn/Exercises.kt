@@ -13,6 +13,9 @@ sealed class Step {
     /** Match Arabic tiles with their meanings. */
     class Match(val pairs: List<Pair<String, String>>, val items: List<Item>) : Step()
 
+    /** Fruit-Ninja-style: slice the flying [targets] (named by [labels]), avoid the [decoys]. */
+    class Ninja(val targets: List<Item>, val decoys: List<Item>, val labels: Map<String, String>) : Step()
+
     /** Arrange word tiles into the right order. [prompt] is the English meaning, [target] the correct word list. */
     class Build(val title: String, val prompt: String, val translit: String, val target: List<String>, val bank: List<String>, val arabicBank: Boolean, val item: Item?) : Step()
 }
@@ -37,7 +40,7 @@ object Exercises {
             if (def != null) steps += Step.Intro(items, pack.tip)
             val qs = pack.quiz.shuffled(rnd)
             qs.forEach { (q, a) ->
-                val wrong = pack.quiz.map { it.second }.filter { it != a }.shuffled(rnd).take(3)
+                val wrong = pack.quiz.map { it.second }.filter { it != a }.distinct().shuffled(rnd).take(3)
                 val opts = (wrong + a).shuffled(rnd)
                 steps += Step.Choice(pack.quizTitle.ifBlank { "Кто это?" }, null, q, null, opts, opts.indexOf(a), false, null, null)
             }
@@ -85,7 +88,18 @@ object Exercises {
         }
         // 6) one more match for longer lessons
         if (items.size >= 8) matchOf(order.drop(5).ifEmpty { order })?.let { steps += it }
-        return interleave(steps, rnd)
+        val out = interleave(steps, rnd)
+        if (def != null && kind != Kind.QUIZ && items.size >= 6 && (def.id.hashCode() and 3) == 0) {
+            val label = { x: Item -> if (letters) x.tr else x.en }
+            val uniq = items.shuffled(rnd).distinctBy(label)
+            if (uniq.size >= 5) {
+                val t = uniq.take(2); val d = uniq.drop(2).take(4)
+                val n = Step.Ninja(t, d, (t + d).associate { it.ar to label(it) })
+                val at = (out.size * 2 / 3).coerceIn(1, out.size)
+                return out.take(at) + n + out.drop(at)
+            }
+        }
+        return out
     }
 
     private fun extraWords(target: List<String>, items: List<Item>, rnd: Random): List<String> =

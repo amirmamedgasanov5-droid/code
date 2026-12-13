@@ -57,10 +57,10 @@ fun LessonPlayer(lessonId: String?, onClose: () -> Unit) {
     val practice = lessonId == null
     val def = remember(lessonId) { lessonId?.let { lessonById(it) } }
     LaunchedEffect(Unit) { Voice.init(ctx) }
-    val ttsOk = Voice.available
+    val ttsOk = Voice.available || (lessonId?.startsWith("q") == true)
     val steps = remember(lessonId) {
         mutableStateListOf<Step>().apply {
-            addAll(LessonTest.steps ?: if (def != null) Exercises.build(def, def.pack(), Voice.available) else Exercises.practice(LP.dueWords(10), Voice.available))
+            addAll(LessonTest.steps ?: if (def != null) Exercises.build(def, def.pack(), ttsOk) else Exercises.practice(LP.dueWords(10), ttsOk))
         }
     }
     val retried = remember { HashSet<Step>() }
@@ -145,6 +145,9 @@ fun LessonPlayer(lessonId: String?, onClose: () -> Unit) {
                     is Step.Choice -> ChoiceStep(s, phase, onCheck = { sel -> judge(sel == s.answer, s, s.item, if (s.arabicOptions) s.options[s.answer] else s.options[s.answer]) })
                     is Step.Match -> MatchStep(s, onMistake = { mistakes++; if (!practice) LP.loseHeart(); heartPulse++; Beep.bad(); haptic.performHapticFeedback(HapticFeedbackType.LongPress); if (LP.hearts <= 0 && !practice) scope.launch { delay(700); dead = true } }, onDone = {
                         s.items.forEach { learned[it.key] = it }; answered++; feedback = "Пары найдены!"; phase = Phase.Right; Beep.ok()
+                    })
+                    is Step.Ninja -> NinjaStep(s, onMistake = { mistakes++; if (!practice) LP.loseHeart(); heartPulse++; Beep.bad(); haptic.performHapticFeedback(HapticFeedbackType.LongPress); if (LP.hearts <= 0 && !practice) scope.launch { delay(700); dead = true } }, onDone = {
+                        s.targets.forEach { learned[it.key] = it }; answered++; feedback = "Чисто разрезано!"; phase = Phase.Right; Beep.ok()
                     })
                     is Step.Build -> BuildStep(s, phase, onCheck = { ok -> judge(ok, s, s.item, s.target.joinToString(" ")) })
                 }
@@ -233,7 +236,7 @@ private fun IntroStep(s: Step.Intro, def: LessonDef?, onContinue: () -> Unit) {
 }
 
 @Composable
-private fun PromptHeader(title: String) {
+internal fun PromptHeader(title: String) {
     val c = lc()
     Text(title, color = c.ink, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
 }
@@ -314,10 +317,11 @@ private fun MatchStep(s: Step.Match, onMistake: () -> Unit, onDone: () -> Unit) 
         val l = selL; val r = selR
         if (l != null && r != null) {
             val ok = s.pairs.any { it.first == l && it.second == r }
-            if (ok) { matched = matched + l; selL = null; selR = null; if (matched.size == s.pairs.size) { delay(250); onDone() } }
+            if (ok) { matched = matched + l; selL = null; selR = null }
             else { onMistake(); wrong = l to r }
         }
     }
+    LaunchedEffect(matched.size) { if (matched.size == s.pairs.size) { delay(300); onDone() } }
     Column(Modifier.fillMaxSize()) {
         PromptHeader("Найдите пары")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
