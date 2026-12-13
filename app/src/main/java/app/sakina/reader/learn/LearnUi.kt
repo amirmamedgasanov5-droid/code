@@ -315,10 +315,7 @@ object Voice {
             if (my != gen) return@execute
             try {
                 val t = load(ctx)
-                // короткие слова (названия букв) произносим дважды, иначе клип длится 0,3 с и не слышен
-                val bare = text.filter { !it.isWhitespace() }
-                val src = if (bare.length <= 6) "$text، $text" else text
-                val a = t.generate(src, 0, 0.85f)
+                val a = t.generate(text, 0, 0.85f)
                 main.post { lastInfo = "отсчётов ${a.samples.size}, ${t.sampleRate()} Гц, ${"%.1f".format(a.samples.size / t.sampleRate().toFloat())} с" }
                 if (a.samples.isEmpty()) { toast(ctx, "Голос вернул пустой звук для этого текста."); return@execute }
                 if (my != gen) return@execute
@@ -343,6 +340,12 @@ object Voice {
     private fun toast(ctx: Context, t: String) { main.post { Toast.makeText(ctx, t, Toast.LENGTH_LONG).show() } }
 
     private fun cached(ctx: Context, url: String): java.io.File {
+        if (url.startsWith("asset:")) {
+            val name = url.removePrefix("asset:")
+            val f = java.io.File(ctx.cacheDir, "aud/" + name.replace('/', '_')).also { it.parentFile?.mkdirs() }
+            if (!f.exists() || f.length() < 500) ctx.assets.open(name).use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+            return f
+        }
         val dir = java.io.File(ctx.cacheDir, "aud").apply { mkdirs() }
         val f = java.io.File(dir, url.hashCode().toUInt().toString(16) + ".mp3")
         if (f.exists() && f.length() > 500) return f

@@ -74,7 +74,7 @@ private val letters = listOf(
     L("ء", "хамза", "همزة", "резкая остановка звука в горле"),
 )
 
-private fun letterItems(from: Int, to: Int) = letters.subList(from, to).map { Item(it.ar, it.sound, it.name, speak = it.nameAr) }
+private fun letterItems(from: Int, to: Int) = letters.subList(from, to).map { Item(it.ar, it.sound, it.name, speak = it.nameAr, audio = "asset:letters/${letters.indexOf(it)}.mp3") }
 
 private val fatha = "َ"; private val damma = "ُ"; private val kasra = "ِ"
 private val sukun = "ْ"; private val shadda = "ّ"
@@ -860,7 +860,7 @@ private fun linkLessons(prefix: String, route: String, list: List<app.sakina.rea
     list.map { l -> LessonDef(l.id, l.title, Kind.LINK, l.big ?: glyph, link = "$route/${l.id.replace(":", "_")}") }
 
 private val baseUnits: List<UnitDef> by lazy {
-    val tipLetters = "Арабский пишется справа налево. Буквы меняют форму в зависимости от места в слове, но сначала выучим каждую отдельно."
+    val tipLetters = "Арабский пишется справа налево. Буквы меняют форму в зависимости от места в слове, но сначала выучим каждую отдельно. Нажмите на карточку: чтец произнесёт слово из Корана, которое начинается с этой буквы (например, «рабби» для ر)."
     val teacher = app.sakina.reader.screens.teacherAll
     val grammar = app.sakina.reader.screens.grammarAll
     listOf(
