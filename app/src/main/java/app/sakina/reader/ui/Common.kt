@@ -1,8 +1,10 @@
 package app.sakina.reader.ui
 
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.composed
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -137,17 +139,36 @@ fun NoteBox(note: String, modifier: Modifier = Modifier) {
 }
 
 
-/** Swipe left/right on a screen; vertical scrolling and horizontal scrollers in children keep working. */
-fun androidx.compose.ui.Modifier.swipeNav(onLeft: () -> Unit, onRight: () -> Unit): androidx.compose.ui.Modifier =
-    this.then(androidx.compose.ui.Modifier.pointerInput(onLeft, onRight) {
+/** Swipe left/right: the screen follows the finger, then the next one dissolves in from the side. */
+fun androidx.compose.ui.Modifier.swipeNav(onLeft: () -> Unit, onRight: () -> Unit): androidx.compose.ui.Modifier = composed {
+    var offX by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    var alphaV by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+    this.pointerInput(onLeft, onRight) {
         var dx = 0f; var dy = 0f
+        val w = this.size.width.toFloat()
         detectDragGestures(
             onDragStart = { dx = 0f; dy = 0f },
-            onDragEnd = { if (kotlin.math.abs(dx) > 120f && kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.6f) { if (dx < 0) onLeft() else onRight() } },
-            onDragCancel = { dx = 0f; dy = 0f },
-            onDrag = { _, d -> dx += d.x; dy += d.y },
+            onDragEnd = {
+                val commit = kotlin.math.abs(dx) > 80f && kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.4f
+                if (commit) {
+                    val toLeft = dx < 0
+                    if (toLeft) onLeft() else onRight()
+                    offX = if (toLeft) w * 0.22f else -w * 0.22f; alphaV = 0f
+                    scope.launch { androidx.compose.animation.core.Animatable(0f).animateTo(1f, androidx.compose.animation.core.tween(280)) { alphaV = value } }
+                    val from = offX
+                    scope.launch { androidx.compose.animation.core.Animatable(from).animateTo(0f, androidx.compose.animation.core.tween(320, easing = ease)) { offX = value } }
+                } else {
+                    val from = offX
+                    scope.launch { androidx.compose.animation.core.Animatable(from).animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.8f, stiffness = 400f)) { offX = value } }
+                }
+            },
+            onDragCancel = { val from = offX; scope.launch { androidx.compose.animation.core.Animatable(from).animateTo(0f) { offX = value } } },
+            onDrag = { _, d -> dx += d.x; dy += d.y; if (kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.4f) offX = dx * 0.35f },
         )
-    })
+    }.graphicsLayer { translationX = offX; alpha = alphaV }
+}
 
 /** Scaffold with iOS-like rubber-band overscroll and a soft dissolve on first appearance. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -170,16 +191,28 @@ fun IosScaffold(
         val reduced = app.sakina.reader.ui.rememberReducedMotion()
         val fade = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(if (reduced) 1f else 0f) }
         androidx.compose.runtime.LaunchedEffect(Unit) { fade.animateTo(1f, androidx.compose.animation.core.tween(320)) }
+        val edge = androidx.compose.runtime.remember { EdgeState() }
         androidx.compose.foundation.layout.Box(
             androidx.compose.ui.Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()).clipToBounds()
-                .then(if (reduced) androidx.compose.ui.Modifier else androidx.compose.ui.Modifier.iosBounce())
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    val h = 26.dp.toPx(); val a = (edge.pos / (h * 2)).coerceIn(0f, 1f)
+                    if (a > 0f) {
+                        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Black.copy(alpha = 1f - a), Color.Black), startY = 0f, endY = h), size = androidx.compose.ui.geometry.Size(size.width, h), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+                        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 1f - a)), startY = size.height - h, endY = size.height), topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - h), size = androidx.compose.ui.geometry.Size(size.width, h), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+                    }
+                }
+                .then(if (reduced) androidx.compose.ui.Modifier else androidx.compose.ui.Modifier.iosBounce(edge))
                 .graphicsLayer { alpha = fade.value },
         ) { content(inner) }
     }
 }
 
 /** Rubber-band: leftover vertical drag/fling is shown as a damped offset that springs back on release. */
-fun androidx.compose.ui.Modifier.iosBounce(): androidx.compose.ui.Modifier = composed {
+class EdgeState { var pos by androidx.compose.runtime.mutableFloatStateOf(0f) }
+
+fun androidx.compose.ui.Modifier.iosBounce(edge: EdgeState? = null): androidx.compose.ui.Modifier = composed {
     var disp by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val jobRef = androidx.compose.runtime.remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
@@ -196,6 +229,7 @@ fun androidx.compose.ui.Modifier.iosBounce(): androidx.compose.ui.Modifier = com
                 return androidx.compose.ui.geometry.Offset.Zero
             }
             override fun onPostScroll(consumed: androidx.compose.ui.geometry.Offset, available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                edge?.let { it.pos = (it.pos - consumed.y).coerceAtLeast(0f) }
                 if (available.y == 0f) return androidx.compose.ui.geometry.Offset.Zero
                 jobRef[0]?.cancel()
                 val k = 0.5f * (1f - (kotlin.math.abs(disp) / limit).coerceAtMost(0.92f))

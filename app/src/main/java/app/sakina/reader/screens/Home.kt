@@ -1,5 +1,6 @@
 package app.sakina.reader.screens
 
+import androidx.compose.animation.togetherWith
 import app.sakina.reader.ui.IosScaffold
 
 import app.sakina.reader.ui.Text
@@ -139,13 +140,20 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                 ) { pad ->
                     Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         Box(Modifier.widthIn(max = if (panel) 1100.dp else 820.dp).fillMaxSize()) {
-                            when (tab) {
+                            val reducedM = app.sakina.reader.ui.rememberReducedMotion()
+                            androidx.compose.animation.AnimatedContent(tab, Modifier.fillMaxSize(), label = "tab", transitionSpec = {
+                                val sp = androidx.compose.animation.core.tween<androidx.compose.ui.unit.IntOffset>(320, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f))
+                                val fs = androidx.compose.animation.core.tween<Float>(260)
+                                if (reducedM) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                                else if (targetState > initialState) (androidx.compose.animation.slideInHorizontally(sp) { it / 4 } + androidx.compose.animation.fadeIn(fs)) togetherWith (androidx.compose.animation.slideOutHorizontally(sp) { -it / 4 } + androidx.compose.animation.fadeOut(fs))
+                                else (androidx.compose.animation.slideInHorizontally(sp) { -it / 4 } + androidx.compose.animation.fadeIn(fs)) togetherWith (androidx.compose.animation.slideOutHorizontally(sp) { it / 4 } + androidx.compose.animation.fadeOut(fs))
+                            }) { tabNow -> when (tabNow) {
                                 0 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 1 }, {})) { TodayTab(c, nav) { tab = it } }
                                 1 -> QuranTab(c, nav, { tab = 2 }, { tab = 0 })
                                 2 -> AzkarTab(c, nav, { tab = 3 }, { tab = 1 })
                                 3 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 4 }, { tab = 2 })) { NamesList(nav) }
                                 else -> Box(Modifier.fillMaxSize().swipeNav({}, { tab = 3 })) { HadithBooksList(nav) }
-                            }
+                            } }
                         }
                     }
                 }
