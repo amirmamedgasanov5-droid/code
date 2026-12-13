@@ -1,11 +1,18 @@
-<div align="center">
+# Sakina Learn
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Приложение для изучения арабского языка, Корана и основ ислама в стиле Duolingo. Android, Kotlin, Jetpack Compose.
 
-  <h1>Built with AI Studio</h2>
+## Что внутри
+- Путь обучения: 239 уроков с упражнениями (буквы, огласовки, слова, фразы, сборка предложений, названия 114 сур, чтение сур по словам, викторины по личностям ислама) и 154 урока для чтения (учитель Корана, 82 урока грамматики, «Понимай свой намаз»).
+- Очки XP, серия дней, цель дня, сердца, кристаллы, задания дня, награды, заморозка серии, интервальное повторение слов.
+- Лиги: экран есть, сервера пока нет (помечено «в разработке»).
+- Сакин (треугольник) и анимации на всех экранах. Логотипы в `brand/`.
+- Из основного приложения «Сакина» доступны через вкладку «Ещё»: Коран, руководство по намазу, личности ислама, чтение с наставником.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Код нового приложения: `app/src/main/java/app/sakina/reader/learn/`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Сборка
+`gradle :app:assembleDebug -PabiOnly=arm64-v8a` (нужен Android SDK, путь в `local.properties`).
+Скриншот-тесты: `gradle :app:testDebugUnitTest --tests app.sakina.reader.LearnShotsTest`.
 
-</div>
+Тексты уроков написаны для приложения и требуют проверки знающим человеком.

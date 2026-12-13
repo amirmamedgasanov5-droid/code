@@ -1,0 +1,5 @@
+-dontwarn **
+-keep class app.sakina.reader.PlaybackService { *; }
+-keep class app.sakina.reader.ReminderReceiver { *; }
+-keep class app.sakina.reader.BootReceiver { *; }
+-keep class com.k2fsa.sherpa.onnx.** { *; }
