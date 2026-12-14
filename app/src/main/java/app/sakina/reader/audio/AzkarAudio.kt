@@ -91,6 +91,7 @@ fun AzkarPlayButton(name: String?, modifier: Modifier = Modifier) {
     if (name == null) return
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { AzkarAudio.init(ctx) }
+    LaunchedEffect(Unit) { AzkarAudio.init(ctx) }
     val on = AzkarAudio.current == name
     DisposableEffect(name) { onDispose { if (AzkarAudio.current == name) AzkarAudio.stop() } }
     FilledTonalIconButton({ AzkarAudio.toggle(ctx, name) }, modifier) {
@@ -102,7 +103,7 @@ fun AzkarPlayButton(name: String?, modifier: Modifier = Modifier) {
     }
 }
 
-/** Кнопка слушать + выбор чтеца (1 — быстрый, 2 — медленный, лучшее качество). */
+/** Кнопка слушать + выбор чтеца (просто два разных чтеца; скорость у них не постоянная). */
 @Composable
 fun AzkarListenRow(name: String?) {
     if (name == null) return
@@ -111,7 +112,7 @@ fun AzkarListenRow(name: String?) {
     androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
         AzkarPlayButton(name)
         TextButton({ AzkarAudio.setPack(ctx, if (AzkarAudio.pack == 1) 2 else 1) }) {
-            androidx.compose.material3.Text(if (AzkarAudio.pack == 1) "Чтец 1 · быстро" else "Чтец 2 · медленно")
+            androidx.compose.material3.Text(if (AzkarAudio.pack == 1) "Чтец 1" else "Чтец 2")
         }
         if (AzkarAudio.failed) androidx.compose.material3.Text("Нет сети", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelMedium)
     }

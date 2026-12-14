@@ -338,7 +338,7 @@ fun UniverseScreen(c: AppContainer, nav: NavController, startFocus: Int = IDX_EA
                             val n = ev.changes.count { it.pressed }
                             val pan = ev.calculatePan(); val zoom = ev.calculateZoom()
                             if (n >= 2) {
-                                if (zoom != 1f) { val lz = -log10(zoom.toDouble()); logD += lz; logT = logD; if (stage != 0) stage = 0 }
+                                if (zoom != 1f) { val lz = -log10(zoom.toDouble()) * 3.0; logD += lz; logT = logD; if (stage != 0) stage = 0 }
                                 // двумя пальцами можно сдвинуть центр: свободный полёт
                                 if (pan != Offset.Zero) {
                                     free = true; lost = true
@@ -522,6 +522,12 @@ fun UniverseScreen(c: AppContainer, nav: NavController, startFocus: Int = IDX_EA
                 if (lost) "Вы в свободном полёте. Нажмите «Домой», чтобы вернуться к Земле." else "Один палец — вращать, щипок — приблизить/отдалить, два пальца — сдвинуть",
                 Modifier.align(Alignment.TopCenter).padding(10.dp), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.55f),
             )
+            Row(Modifier.align(Alignment.CenterEnd).padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White.copy(alpha = 0.14f)).clickable { stage = 0; logT = (logD - 0.8).coerceIn(-5.5, 16.0) }, contentAlignment = Alignment.Center) { Text("+", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+                    Box(Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White.copy(alpha = 0.14f)).clickable { stage = 0; logT = (logD + 0.8).coerceIn(-5.5, 16.0) }, contentAlignment = Alignment.Center) { Text("−", color = Color.White, style = MaterialTheme.typography.titleLarge) }
+                }
+            }
             Text("Приближено/отдалено: " + "10^" + "%.1f".format(logD).replace('.', ','), Modifier.align(Alignment.BottomStart).padding(10.dp), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.35f))
         }
         val lvl = levelOf(logD)
