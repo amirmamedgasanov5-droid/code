@@ -184,6 +184,9 @@ fun CosmosScreen(c: AppContainer, nav: NavController, startLevel: Int = 0) {
                     IconButton({ go(idx + 1) }, enabled = idx < levels.lastIndex) { Icon(Icons.Rounded.Remove, "Отдалить", tint = Color.White) }
                 }
                 Text(lv.scale, style = MaterialTheme.typography.labelLarge, color = Color(0xFFF3DE9F))
+                if (idx == 1) Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(Color(0xFFF3DE9F)).clickable { nav.navigate("cosmos3d") }.padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
+                    Text("Исследовать в 3D: лететь к планетам, Вояджер-1", color = Color.Black, fontWeight = FontWeight.Bold)
+                }
                 Text(lv.fact, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.92f))
                 lv.verses.forEach { (s, a) ->
                     val ar = remember(s, a) { RichText.plain(Quran.arabic(Script.Uthmani, s, a)).trim() }

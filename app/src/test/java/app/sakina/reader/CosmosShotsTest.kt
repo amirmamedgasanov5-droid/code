@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import app.sakina.reader.screens.CosmosScreen
+import app.sakina.reader.screens.Solar3DScreen
 import app.sakina.reader.ui.SakinaTheme
 import app.sakina.reader.data.Palette
 import app.sakina.reader.data.ThemeMode
@@ -35,6 +36,15 @@ class CosmosShotsTest {
         v.draw(android.graphics.Canvas(bmp))
         File("/tmp/shots").mkdirs()
         File("/tmp/shots/cosmos_$lv.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    @Test fun s3d() {
+        rule.mainClock.autoAdvance = false
+        rule.runOnUiThread { rule.activity.setContent { SakinaTheme(ThemeMode.Dark, Palette.Green) { Solar3DScreen(rememberNavController()) } } }
+        rule.mainClock.advanceTimeBy(3000)
+        val v = rule.activity.window.decorView
+        val bmp = Bitmap.createBitmap(v.width.coerceAtLeast(1), v.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+        v.draw(android.graphics.Canvas(bmp))
+        File("/tmp/shots/s3d.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
     @Test fun s1() = shot(1)
     @Test fun s4() = shot(4)
