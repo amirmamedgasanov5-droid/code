@@ -43,7 +43,7 @@ object Db {
         latch.await()
         val out = ArrayList<String>()
         db.rawQuery("select v from arr where name=? order by i", arrayOf(name)).use { c ->
-            while (c.moveToNext()) out.add(c.getString(0).replace("\u06DD", "").replace("\u06DE", "").replace("\u060C", ","))
+            while (c.moveToNext()) out.add(c.getString(0).replace("\u06DD", "").replace("\u06DE", "").replace("\u06DF", "").replace("\u06E0", "").replace("\u060C", ","))
         }
         out
     }

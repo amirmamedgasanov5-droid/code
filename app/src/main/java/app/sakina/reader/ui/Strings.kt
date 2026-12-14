@@ -38,21 +38,28 @@ fun tr(s: String): String {
     return out
 }
 
-/** Marks that some fonts draw as a dotted circle: Arabic comma/semicolon/question mark and the end-of-ayah ornaments. Same length, so spans stay valid. */
+private fun badMark(ch: Char) = ch == '\u060C' || ch == '\u061B' || ch == '\u061F' || ch == '\u06DD' || ch == '\u06DE' || ch == '\u06DF' || ch == '\u06E0'
+private fun dropMark(ch: Char) = ch == '\u06DD' || ch == '\u06DE' || ch == '\u06DF' || ch == '\u06E0'
+
+/** Marks that fonts draw as a dotted circle (Arabic comma/semicolon/question mark, end-of-ayah ornaments, small round zero after alef). */
 fun cleanMarks(s: String): String {
-    if (s.none { it == '\u060C' || it == '\u061B' || it == '\u061F' || it == '\u06DD' || it == '\u06DE' }) return s
+    if (s.none(::badMark)) return s
     val b = StringBuilder(s.length)
-    for (ch in s) b.append(when (ch) { '\u060C' -> ','; '\u061B' -> ';'; '\u061F' -> '?'; '\u06DD', '\u06DE' -> '\u200B'; else -> ch })
+    for (ch in s) when (ch) { '\u060C' -> b.append(','); '\u061B' -> b.append(';'); '\u061F' -> b.append('?'); else -> if (!dropMark(ch)) b.append(ch) }
     return b.toString()
 }
 
 fun cleanMarks(a: androidx.compose.ui.text.AnnotatedString): androidx.compose.ui.text.AnnotatedString {
+    if (a.text.none(::badMark)) return a
     val t = cleanMarks(a.text)
-    if (t == a.text) return a
+    // new offset = old offset minus removed characters before it
+    val shift = IntArray(a.text.length + 1)
+    for (i in a.text.indices) shift[i + 1] = shift[i] + if (dropMark(a.text[i])) 1 else 0
+    fun m(o: Int) = (o - shift[o.coerceIn(0, a.text.length)]).coerceIn(0, t.length)
     val b = androidx.compose.ui.text.AnnotatedString.Builder(t)
-    a.spanStyles.forEach { b.addStyle(it.item, it.start, it.end) }
-    a.paragraphStyles.forEach { b.addStyle(it.item, it.start, it.end) }
-    a.getStringAnnotations(0, a.length).forEach { b.addStringAnnotation(it.tag, it.item, it.start, it.end) }
+    a.spanStyles.forEach { if (m(it.end) > m(it.start)) b.addStyle(it.item, m(it.start), m(it.end)) }
+    a.paragraphStyles.forEach { if (m(it.end) > m(it.start)) b.addStyle(it.item, m(it.start), m(it.end)) }
+    a.getStringAnnotations(0, a.length).forEach { b.addStringAnnotation(it.tag, it.item, m(it.start), m(it.end)) }
     return b.toAnnotatedString()
 }
 
