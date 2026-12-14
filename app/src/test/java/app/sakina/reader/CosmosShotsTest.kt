@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import app.sakina.reader.screens.CosmosScreen
 import app.sakina.reader.screens.Solar3DScreen
+import app.sakina.reader.screens.Space3DScreen
 import app.sakina.reader.ui.SakinaTheme
 import app.sakina.reader.data.Palette
 import app.sakina.reader.data.ThemeMode
@@ -37,6 +38,18 @@ class CosmosShotsTest {
         File("/tmp/shots").mkdirs()
         File("/tmp/shots/cosmos_$lv.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+    private fun k3(k: String) {
+        rule.mainClock.autoAdvance = false
+        rule.runOnUiThread { rule.activity.setContent { SakinaTheme(ThemeMode.Dark, Palette.Green) { Space3DScreen(rememberNavController(), k) } } }
+        rule.mainClock.advanceTimeBy(3000)
+        val v = rule.activity.window.decorView
+        val bmp = Bitmap.createBitmap(v.width.coerceAtLeast(1), v.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+        v.draw(android.graphics.Canvas(bmp))
+        File("/tmp/shots/k3_$k.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    @Test fun kEarth() = k3("earth")
+    @Test fun kGalaxy() = k3("galaxy")
+    @Test fun kWeb() = k3("web")
     @Test fun s3d() {
         rule.mainClock.autoAdvance = false
         rule.runOnUiThread { rule.activity.setContent { SakinaTheme(ThemeMode.Dark, Palette.Green) { Solar3DScreen(rememberNavController()) } } }

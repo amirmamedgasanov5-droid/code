@@ -87,6 +87,7 @@ fun AppNav(c: AppContainer) {
         composable("sayings") { SayingsScreen(c, nav) }
         composable("cosmos") { CosmosScreen(c, nav) }
         composable("cosmos3d") { Solar3DScreen(nav) }
+        composable("cosmos3d/{k}") { Space3DScreen(nav, it.arguments?.getString("k") ?: "earth") }
         composable("favorites") { FavoritesScreen(c, nav) }
         composable("saying/{i}", listOf(int("i"))) { SayingScreen(c, nav, it.arguments!!.getInt("i")) }
         composable("ramadan") { RamadanScreen(nav) }
