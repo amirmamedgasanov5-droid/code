@@ -196,13 +196,14 @@ fun HadithScreen(nav: NavController, index: Int) {
 
 @Composable
 fun SayingsScreen(c: AppContainer, nav: NavController) {
+    Favs.init(c.prefs)
     val link = MaterialTheme.colorScheme.primary
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val all = Content.scholarSayings
     var idx by rememberSaveable { mutableIntStateOf(if (all.isEmpty()) 0 else kotlin.random.Random.nextInt(all.size)) }
     val text = remember(idx) { RichText.plain(all.getOrElse(idx) { "" }).trim() }
     val spec = specFrom(c.prefs, CardContent(text, "", "Слова учёных"))
-    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Слова учёных", onBack = { nav.popBackStack() }) }) { pad ->
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Слова учёных", onBack = { nav.popBackStack() }) { FavButton(text, "Слова учёных", tint = androidx.compose.ui.graphics.Color.White); IconButton({ nav.navigate("favorites") }) { Icon(Icons.Rounded.Bookmarks, "Избранное") } } }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -215,7 +216,20 @@ fun SayingsScreen(c: AppContainer, nav: NavController) {
                     Text("Проведите по карточке — другая фраза, нажмите на неё — поделиться картинкой.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            items(all) { s -> SCard { Text(RichText.parse(s, link), style = MaterialTheme.typography.bodyLarge) } }
+            itemsIndexed(all) { i, s ->
+                val plain = RichText.plain(s.substringBefore("<small>")).trim()
+                val src = RichText.plain(s.substringAfter("<small>", "")).trim()
+                SCard(onClick = { nav.navigate("saying/$i") }) {
+                    Text(RichText.parse(s, link), style = MaterialTheme.typography.bodyLarge)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        val clip = androidx.compose.ui.platform.LocalClipboardManager.current
+                        IconButton({ clip.setText(androidx.compose.ui.text.AnnotatedString(if (src.isBlank()) plain else "$plain\n\n— $src")); android.widget.Toast.makeText(ctx, "Скопировано", android.widget.Toast.LENGTH_SHORT).show() }) { Icon(Icons.Rounded.ContentCopy, "Копировать") }
+                        FavButton(plain, src)
+                        Spacer(Modifier.weight(1f))
+                        Text("Подробнее", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            }
         }
     }
 }

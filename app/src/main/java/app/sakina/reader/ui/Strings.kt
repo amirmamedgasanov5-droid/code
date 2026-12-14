@@ -38,6 +38,24 @@ fun tr(s: String): String {
     return out
 }
 
+/** Marks that some fonts draw as a dotted circle: Arabic comma/semicolon/question mark and the end-of-ayah ornaments. Same length, so spans stay valid. */
+fun cleanMarks(s: String): String {
+    if (s.none { it == '\u060C' || it == '\u061B' || it == '\u061F' || it == '\u06DD' || it == '\u06DE' }) return s
+    val b = StringBuilder(s.length)
+    for (ch in s) b.append(when (ch) { '\u060C' -> ','; '\u061B' -> ';'; '\u061F' -> '?'; '\u06DD', '\u06DE' -> '\u200B'; else -> ch })
+    return b.toString()
+}
+
+fun cleanMarks(a: androidx.compose.ui.text.AnnotatedString): androidx.compose.ui.text.AnnotatedString {
+    val t = cleanMarks(a.text)
+    if (t == a.text) return a
+    val b = androidx.compose.ui.text.AnnotatedString.Builder(t)
+    a.spanStyles.forEach { b.addStyle(it.item, it.start, it.end) }
+    a.paragraphStyles.forEach { b.addStyle(it.item, it.start, it.end) }
+    a.getStringAnnotations(0, a.length).forEach { b.addStringAnnotation(it.tag, it.item, it.start, it.end) }
+    return b.toAnnotatedString()
+}
+
 /** Drop-in replacement for material3 Text(String) that translates the string first. */
 @Composable
 fun Text(
@@ -60,7 +78,7 @@ fun Text(
     style: TextStyle = androidx.compose.material3.LocalTextStyle.current,
 ) {
     androidx.compose.material3.Text(
-        tr(text), modifier, color, fontSize, fontStyle, fontWeight, fontFamily, letterSpacing, textDecoration,
+        cleanMarks(tr(text)), modifier, color, fontSize, fontStyle, fontWeight, fontFamily, letterSpacing, textDecoration,
         textAlign, lineHeight, overflow, softWrap, maxLines, minLines, onTextLayout, style,
     )
 }
@@ -86,7 +104,7 @@ fun Text(
     style: TextStyle = androidx.compose.material3.LocalTextStyle.current,
 ) {
     androidx.compose.material3.Text(
-        text, modifier, color, fontSize, fontStyle, fontWeight, fontFamily, letterSpacing, textDecoration,
+        cleanMarks(text), modifier, color, fontSize, fontStyle, fontWeight, fontFamily, letterSpacing, textDecoration,
         textAlign, lineHeight, overflow, softWrap, maxLines, minLines, emptyMap(), onTextLayout ?: {}, style,
     )
 }

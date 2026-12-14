@@ -56,7 +56,11 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /** Содержимое карточки + способ открыть редактор из любого места приложения. */
-class CardContent(val text: String, val arabic: String = "", val source: String = "")
+class CardContent(text: String, arabic: String = "", source: String = "") {
+    val text = app.sakina.reader.ui.cleanMarks(text)
+    val arabic = app.sakina.reader.ui.cleanMarks(arabic)
+    val source = app.sakina.reader.ui.cleanMarks(source)
+}
 
 object Cards {
     var draft: CardContent = CardContent("")
@@ -380,7 +384,8 @@ fun WisdomScreen(c: AppContainer, nav: NavController) {
     val content = remember(cat, seed) { wisdomPick(ctx, c, cat, kotlin.random.Random(seed * 31 + cat)) }
     var current by remember { mutableStateOf<Bitmap?>(null) }
     val spec = specFrom(c.prefs, content)
-    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мудрость", onBack = { nav.popBackStack() }) }) { pad ->
+    Favs.init(c.prefs)
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Мудрость", onBack = { nav.popBackStack() }) { FavButton(content.text, content.source, tint = androidx.compose.ui.graphics.Color.White); IconButton({ nav.navigate("favorites") }) { Icon(Icons.Rounded.Bookmarks, "Избранное") } } }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 wisdomCats.forEachIndexed { i, n -> Pill(n, cat == i) { cat = i; seed = (0..1_000_000).random() } }

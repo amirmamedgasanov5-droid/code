@@ -58,6 +58,7 @@ fun AppNav(c: AppContainer) {
         composable("understand/tracker") { UnderstandTrackerScreen(c, nav) }
         composable("understand/{n}", listOf(navArgument("n") { type = NavType.IntType })) { UnderstandLessonScreen(c, nav, it.arguments!!.getInt("n")) }
         composable("salah") { SalahGuideScreen(c, nav) }
+        composable("salah/audio") { SalahAudioScreen(c, nav) }
         composable("salah/steps") { SalahStepsScreen(c, nav) }
         composable("salah/readings") { SalahReadingsScreen(c, nav) }
         composable("salah/mf") { SalahMenWomenScreen(c, nav) }
@@ -80,6 +81,8 @@ fun AppNav(c: AppContainer) {
         composable("libbook/{id}", listOf(navArgument("id") { type = NavType.StringType })) { LibBookScreen(c, nav, it.arguments!!.getString("id")!!) }
         composable("pdf/{id}", listOf(navArgument("id") { type = NavType.StringType })) { PdfReaderScreen(c, nav, it.arguments!!.getString("id")!!) }
         composable("sayings") { SayingsScreen(c, nav) }
+        composable("favorites") { FavoritesScreen(c, nav) }
+        composable("saying/{i}", listOf(int("i"))) { SayingScreen(c, nav, it.arguments!!.getInt("i")) }
         composable("ramadan") { RamadanScreen(nav) }
         composable("selections") { SelectionsScreen(c, nav) }
         composable("books") { BooksScreen(nav) }

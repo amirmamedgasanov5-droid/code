@@ -82,7 +82,9 @@ private val readings = listOf(
     Reading("auza", "Истиаза и басмала", "Перед Фатихой в первом ракаате; про себя", "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ · بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "А‘узу би-Лляхи мина-ш-шайтани-р-раджим. Би-сми-Лляхи-р-рахмани-р-рахим", "Прибегаю к защите Аллаха от шайтана, побиваемого камнями. Во имя Аллаха, Милостивого, Милосердного."),
     Reading("fatiha", "Сура аль-Фатиха", "В каждом ракаате", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Аль-хамду ли-Ллахи рабби-ль-‘алямин…", "Открывающая Книгу. Читается полностью в каждом ракаате.", "mentor/1"),
     Reading("ruku", "Поясной поклон (руку‘)", "В поясном поклоне, 3 раза", "سُبْحَانَ رَبِّيَ الْعَظِيمِ", "Субхана раббияль-‘азым", "Пречист мой Господь Великий."),
-    Reading("qawma", "Выпрямление после руку‘", "При подъёме из поясного поклона", "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ · رَبَّنَا وَلَكَ الْحَمْدُ", "Сами‘а-Ллаху ли-ман хамидах. Раббана ва ля-кя-ль-хамд", "Аллах услышал того, кто восхвалил Его. Господь наш, и Тебе хвала. (Встречается также без «ва»: «Раббана ля-кя-ль-хамд».)"),
+    Reading("qawma", "Подъём из руку‘: слова имама и одиноко молящегося", "При выпрямлении из поясного поклона", "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ", "Сами‘а-Ллаху ли-ман хамидах", "Аллах услышал того, кто восхвалил Его."),
+    Reading("qawma2", "«Раббана ва ля-кя-ль-хамд»", "Сразу после «Сами‘а-Ллаху ли-ман хамидах», когда выпрямился", "رَبَّنَا وَلَكَ الْحَمْدُ", "Раббана ва ля-кя-ль-хамд", "Господь наш, и Тебе хвала. (Встречается также без «ва»: «Раббана ля-кя-ль-хамд».)"),
+    Reading("qawma3", "Дополнение к «Раббана ва ля-кя-ль-хамд»", "По желанию, в той же позе (аль-Бухари, со слов Рифа‘а ибн Рафи‘а)", "رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ", "Раббана ва ля-кя-ль-хамду хамдан касиран таййибан мубаракан фи́хи", "Господь наш, и Тебе хвала: хвала многая, благая и благословенная."),
     Reading("sajda", "Земной поклон (саджда)", "В каждой саджде, 3 раза", "سُبْحَانَ رَبِّيَ الْأَعْلَى", "Субхана раббияль-а‘ля", "Пречист мой Господь Всевышний."),
     Reading("tashahhud", "Ташаххуд (ат-тахият)", "В сидении после второго ракаата и в последнем", "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ, السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ, السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ, أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "Ат-тахиййату ли-Лляхи ва-с-салявату ва-т-таййибат. Ас-саляму ‘алейка аййуха-н-набиййу ва рахмату-Ллахи ва баракатух. Ас-саляму ‘аляйна ва ‘аля ‘ибади-Ллахи-с-салихин. Ашхаду ан ля иляха илля-Ллаху ва ашхаду анна Мухаммадан ‘абдуху ва расулух", "Приветствия Аллаху, молитвы и благие слова. Мир тебе, о Пророк, милость Аллаха и Его благословения. Мир нам и праведным рабам Аллаха. Свидетельствую, что нет божества, кроме Аллаха, и свидетельствую, что Мухаммад — Его раб и посланник."),
     Reading("salawat", "Салават (Ибрахимийя)", "В последнем сидении после ташаххуда", "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ, اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ", "Аллахумма солли ‘аля Мухаммадин ва ‘аля али Мухаммад, кя-ма салляйта ‘аля Ибрахима ва ‘аля али Ибрахим, иннака хамидун маджид. Аллахумма барик ‘аля Мухаммадин ва ‘аля али Мухаммад, кя-ма барактa ‘аля Ибрахима ва ‘аля али Ибрахим, иннака хамидун маджид", "О Аллах, благослови Мухаммада и семью Мухаммада, как Ты благословил Ибрахима и семью Ибрахима. Поистине, Ты Достохвальный, Славный. О Аллах, ниспошли благодать Мухаммаду и его семье, как Ты ниспослал благодать Ибрахиму и его семье. Поистине, Ты Достохвальный, Славный."),
@@ -108,13 +110,13 @@ private val steps = listOf(
     Step("Такбир аль-ихрам", "تَكْبِيرَةُ الْإِحْرَام", "Открывающий такбир", "Поднимите руки, произнесите такбир и сложите руки. С этого момента вы в намазе.", "takbir", "Ладони до уровня ушей, большие пальцы касаются мочек.", "Поднимите руки только до плеч.", listOf("takbir")),
     Step("Кыям", "قِيَام", "Стояние", "Чтение стоя: сана — только в первом ракаате, затем истиаза и басмала, Фатиха и ещё одна сура или несколько аятов.", "fold", "Руки сложены ниже пупка.", "Руки сложены на груди.", listOf("sana", "auza", "fatiha")),
     Step("Руку‘", "رُكُوع", "Поясной поклон", "Скажите «Аллаху акбар» и наклонитесь так, чтобы тело образовало прямой угол — как буква «Г»: спина ровная и параллельная полу, голова на одной линии со спиной, ладони лежат на коленях, пальцы раздвинуты. Трижды произнесите тасбих.", "ruku", "", "", listOf("ruku")),
-    Step("Кавма", "قَوْمَة", "Выпрямление из поясного поклона", "Поднимаясь из поясного поклона, скажите «Сами‘а-Ллаху ли-ман хамидах» (Аллах услышал того, кто восхвалил Его). Выпрямившись, скажите «Раббана ва ля-кя-ль-хамд». Ибн ‘Умар передал, что Пророк ﷺ поднимал руки до уровня плеч при вступительном такбире, при поясном поклоне и при подъёме из него (аль-Бухари, Муслим). Ханафиты руки при руку‘ и кавме не поднимают — это разногласие мазхабов. Имам произносит «Сами‘а-Ллаху…» вслух; о том, что произносит муктади, мазхабы расходятся.", "qawma", "", "", listOf("qawma")),
+    Step("Кавма", "قَوْمَة", "Выпрямление из поясного поклона", "Поднимаясь из поясного поклона, скажите «Сами‘а-Ллаху ли-ман хамидах» (Аллах услышал того, кто восхвалил Его). Выпрямившись, скажите «Раббана ва ля-кя-ль-хамд». Ибн ‘Умар передал, что Пророк ﷺ поднимал руки до уровня плеч при вступительном такбире, при поясном поклоне и при подъёме из него (аль-Бухари, Муслим). Ханафиты руки при руку‘ и кавме не поднимают — это разногласие мазхабов. Имам произносит «Сами‘а-Ллаху…» вслух; о том, что произносит муктади, мазхабы расходятся.", "qawma", "", "", listOf("qawma", "qawma2", "qawma3")),
     Step("Саджда", "سُجُود", "Земной поклон", "Скажите «Аллаху акбар» и опуститесь: колени, ладони, затем нос и лоб. Трижды произнесите тасбих.", "sajda", "Локти приподняты, живот не касается бёдер.", "Предплечья на полу, живот прижат к бёдрам.", listOf("sajda")),
     Step("Джальса", "جَلْسَة", "Сидение между поклонами", "Поднимите голову, скажите «Аллаху акбар» и сядьте спокойно.", "sit", "Сидите на левой ступне, правая стоит.", "Обе ступни вправо, сидите на левом бедре."),
     Step("Вторая саджда", "سَجْدَة ثَانِيَة", "Второй земной поклон", "Снова «Аллаху акбар», второй земной поклон; трижды тасбих.", "sajda", "Так же, как в первой саджде.", "Так же, как в первой саджде.", listOf("sajda")),
     Step("Второй ракаат: кыям", "قِيَام", "Начало второго ракаата", "Встаньте без помощи рук, сложите руки. Читаются басмала, Фатиха и сура. Сана и истиаза — только в первом ракаате.", "fold", "Руки ниже пупка.", "Руки на груди.", listOf("fatiha")),
     Step("Руку‘", "رُكُوع", "Поясной поклон", "Как в первом ракаате.", "ruku", "Как раньше.", "Как раньше.", listOf("ruku")),
-    Step("Кавма", "قَوْمَة", "Выпрямление", "Как в первом ракаате.", "qawma", "", "", listOf("qawma")),
+    Step("Кавма", "قَوْمَة", "Выпрямление", "Как в первом ракаате.", "qawma", "", "", listOf("qawma", "qawma2", "qawma3")),
     Step("Саджда", "سُجُود", "Земной поклон", "Как в первом ракаате.", "sajda", "", "", listOf("sajda")),
     Step("Джальса", "جَلْسَة", "Сидение между поклонами", "Как в первом ракаате.", "sit", "", ""),
     Step("Вторая саджда", "سَجْدَة ثَانِيَة", "Второй земной поклон", "Как в первом ракаате.", "sajda", "", "", listOf("sajda")),
@@ -155,6 +157,8 @@ fun SalahGuideScreen(c: AppContainer, nav: NavController) {
                 naflList.forEach { n -> SCard { Text(n.title, fontWeight = FontWeight.SemiBold); Text(n.sub, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium); Spacer(Modifier.height(4.dp)); Text(n.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }; Spacer(Modifier.height(8.dp)) }
                 SectionLabel("Справка")
                 BigLink(Icons.Rounded.Translate, "Понимай свой намаз", "13 уроков: пословный разбор всех слов намаза, шафиитский и ханафитский варианты.") { nav.navigate("understand") }
+                Spacer(Modifier.height(8.dp))
+                BigLink(Icons.Rounded.GraphicEq, "Слова намаза с аудио", "Фатиха, «Сами‘а-Ллаху», «Раббана ва ля-кя-ль-хамд», тасбих, ташаххуд, салават: послушай и повтори.") { nav.navigate("salah/audio") }
                 Spacer(Modifier.height(8.dp))
                 BigLink(Icons.Rounded.MenuBook, "Чтения", "Такбир, сана, Фатиха, тасбих, ташаххуд, салават, кунут — с переводом.") { nav.navigate("salah/readings") }
                 Spacer(Modifier.height(12.dp))
@@ -243,18 +247,94 @@ fun SalahReadingsScreen(c: AppContainer, nav: NavController) {
 
 @Composable
 private fun ReadingCard(r: Reading, nav: NavController?, expanded: Boolean = true) {
-    var show by rememberSaveable(r.id) { mutableStateOf(expanded) }
     SCard {
         Text(r.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Text(r.when_, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
+        if (r.id == "fatiha") { FatihaFull(); return@SCard }
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
             Text(r.ar, Modifier.fillMaxWidth(), style = TextStyle(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, color = MaterialTheme.colorScheme.onSurface))
         }
         Text(r.tr, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = MaterialTheme.colorScheme.primary)
-        TextButton({ show = !show }, contentPadding = PaddingValues(0.dp)) { Text(if (show) "Скрыть перевод" else "Показать перевод") }
-        if (show) Text(r.ru, style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(4.dp))
+        Text(r.ru, style = MaterialTheme.typography.bodyMedium)
         if (r.link != null && nav != null) TextButton({ nav.navigate(r.link) }, contentPadding = PaddingValues(0.dp)) { Text("Прочитать по словам") }
+    }
+}
+
+private val fatihaTr = listOf(
+    "Би-сми-Ллахи р-рахмани р-рахим",
+    "Аль-хамду ли-Ллахи рабби-ль-‘алямин",
+    "Ар-рахмани р-рахим",
+    "Малики йаум-ид-дин",
+    "Ийя-кя на‘буду ва ийя-кя наста‘ин",
+    "Ихдина с-сырата-ль-мустакым",
+    "Сырата-ль-лязина ан‘амта ‘алейхим, гайри-ль-магдуби ‘алейхим ва ля-д-даллин",
+)
+
+/** Al-Fatiha in full: tajweed text, transliteration, Russian meaning and audio for each ayah. */
+@Composable
+private fun FatihaFull() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(Unit) { app.sakina.reader.audio.AzkarAudio.init(ctx) }
+    val link = MaterialTheme.colorScheme.primary
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        for (n in 1..7) {
+            val ar = remember(n) { app.sakina.reader.data.RichText.parse(app.sakina.reader.data.Quran.arabic(app.sakina.reader.data.Script.Tajweed, 1, n), link, true) }
+            val ru = remember(n) { app.sakina.reader.data.RichText.plain(app.sakina.reader.data.Quran.translated(app.sakina.reader.data.Translation.Kuliev, 1, n)).trim() }
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Аят $n", style = MaterialTheme.typography.labelMedium, color = link, modifier = Modifier.weight(1f))
+                    val name = "fatiha_$n"
+                    val on = app.sakina.reader.audio.AzkarAudio.current == name
+                    IconButton({ app.sakina.reader.audio.AzkarAudio.toggle(ctx, name, "https://everyayah.com/data/Alafasy_128kbps/00100$n.mp3") }) {
+                        when {
+                            on && app.sakina.reader.audio.AzkarAudio.loading -> CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            on -> Icon(Icons.Rounded.Pause, "Пауза")
+                            else -> Icon(Icons.Rounded.PlayArrow, "Слушать")
+                        }
+                    }
+                }
+                RtlText(ar, style = TextStyle(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, color = MaterialTheme.colorScheme.onSurface))
+                Text(fatihaTr[n - 1], style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = link)
+                Text(ru, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Text("После Фатихи имам и молящийся про себя говорят «Амин» (Ами́н). Текст с таджвидом, перевод смыслов Э. Кулиева.", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+fun SalahAudioScreen(c: AppContainer, nav: NavController) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(Unit) { app.sakina.reader.audio.AzkarAudio.init(ctx) }
+    val chapters = listOf(
+        16 to "Начало намаза: дуа аль-истифтах (сана)", 17 to "Поясной поклон (руку‘)", 18 to "Подъём из поясного поклона", 19 to "Земной поклон (саджда)",
+        20 to "Между двумя земными поклонами", 22 to "Ташаххуд", 23 to "Салават Пророку ﷺ", 24 to "Мольбы перед саляймом", 25 to "Поминание после намаза",
+    )
+    IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Слова намаза с аудио", onBack = { nav.popBackStack() }) }) { pad ->
+        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            SectionLabel("Сура аль-Фатиха")
+            SCard { FatihaFull() }
+            SectionLabel("Подъём из поясного поклона")
+            readings.filter { it.id.startsWith("qawma") }.forEachIndexed { i, r ->
+                SCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(r.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        app.sakina.reader.audio.AzkarPlayButton(app.sakina.reader.audio.AzkarAudio.file(18, i + 1))
+                    }
+                    Text(r.when_, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(6.dp))
+                    RtlText(r.ar, style = TextStyle(fontFamily = ArabicFont, fontSize = 26.sp, lineHeight = 46.sp, color = MaterialTheme.colorScheme.onSurface))
+                    Text(r.tr, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = MaterialTheme.colorScheme.primary)
+                    Text(r.ru, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            Text("Озвучка к «Раббана ва ля-кя-ль-хамд» читает фразу вместе с дополнением («хамдан касиран…»). Записи те же, что в приложении «Коран и Сунна», скачиваются при первом нажатии и дальше играют без сети.", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SectionLabel("Остальные слова намаза: арабский, транскрипция, перевод, аудио")
+            chapters.forEach { (n, t) -> BigLink(Icons.Rounded.GraphicEq, t, "Открыть и послушать") { nav.navigate("azkar/$n") } }
+            Spacer(Modifier.height(12.dp))
+        }
     }
 }
 

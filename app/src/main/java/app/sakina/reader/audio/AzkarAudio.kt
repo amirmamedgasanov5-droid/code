@@ -51,10 +51,10 @@ object AzkarAudio {
     private lateinit var dir: java.io.File
 
     /** Файл скачивается один раз и дальше играет с устройства: без интернета и без зависимости от сервера. */
-    fun toggle(ctx: Context, name: String) {
+    fun toggle(ctx: Context, name: String, url: String? = null) {
         if (current == name) { stop(); return }
         stop()
-        dir = java.io.File(ctx.filesDir, "azkar/$pack").also { it.mkdirs() }
+        dir = java.io.File(ctx.filesDir, if (url != null) "prayer" else "azkar/$pack").also { it.mkdirs() }
         current = name; loading = true; failed = false
         val g = ++gen
         val f = java.io.File(dir, "$name.mp3")
@@ -62,7 +62,7 @@ object AzkarAudio {
         Thread {
             val ok = f.length() > 1000 || runCatching {
                 val tmp = java.io.File(f.path + ".part")
-                val con = java.net.URL("https://www.quran.ink/mp3/krepost/$packNow/$name.mp3").openConnection() as java.net.HttpURLConnection
+                val con = java.net.URL(url ?: "https://www.quran.ink/mp3/krepost/$packNow/$name.mp3").openConnection() as java.net.HttpURLConnection
                 con.connectTimeout = 10_000; con.readTimeout = 15_000
                 con.inputStream.use { i -> tmp.outputStream().use { i.copyTo(it) } }
                 if (tmp.length() > 1000) tmp.renameTo(f) else { tmp.delete(); false }
