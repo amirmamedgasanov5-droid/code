@@ -284,6 +284,7 @@ fun UniverseScreen(c: AppContainer, nav: NavController, startFocus: Int = IDX_EA
     var tgt by remember { mutableStateOf(objs[startFocus].pos(0.0)) }
     var flyTo by remember { mutableIntStateOf(-1) }  // цель перелёта
     var lost by remember { mutableStateOf(false) }
+    var panMode by remember { mutableStateOf(false) }
     val stars = remember { List(300) { Triple(Random.nextFloat(), Random.nextFloat(), 0.4f + Random.nextFloat() * 1.3f) } }
     val measurer = rememberTextMeasurer()
     val reduced = rememberReducedMotion()
@@ -337,20 +338,17 @@ fun UniverseScreen(c: AppContainer, nav: NavController, startFocus: Int = IDX_EA
                             val ev = awaitPointerEvent()
                             val n = ev.changes.count { it.pressed }
                             val pan = ev.calculatePan(); val zoom = ev.calculateZoom()
-                            if (n >= 2) {
-                                if (zoom != 1f) { val lz = -log10(zoom.toDouble()) * 3.0; logD += lz; logT = logD; if (stage != 0) stage = 0 }
-                                // двумя пальцами можно сдвинуть центр: свободный полёт
-                                if (pan != Offset.Zero) {
-                                    free = true; lost = true
-                                    val d = 10.0.pow(logD); val f = min(size.width, size.height) * 1.05
-                                    val cy = cos(yaw); val sy = sin(yaw); val cp = cos(pitch); val sp2 = sin(pitch)
-                                    val sx = -pan.x / f * d; val sy2 = pan.y / f * d
-                                    // экранные оси -> мир
-                                    val rx = doubleArrayOf(cy.toDouble(), 0.0, sy.toDouble())
-                                    val ux = doubleArrayOf((sy * sp2).toDouble(), cp.toDouble(), (-cy * sp2).toDouble())
-                                    tgt = doubleArrayOf(tgt[0] + rx[0] * sx + ux[0] * sy2, tgt[1] + rx[1] * sx + ux[1] * sy2, tgt[2] + rx[2] * sx + ux[2] * sy2)
-                                }
-                            } else if (pan != Offset.Zero) { yaw -= pan.x * 0.008f; pitch = (pitch + pan.y * 0.008f).coerceIn(-1.45f, 1.45f) }
+                            if (n >= 2 && zoom != 1f) { val lz = -log10(zoom.toDouble()) * 3.0; logD += lz; logT = logD; if (stage != 0) stage = 0 }
+                            if (panMode && pan != Offset.Zero) {
+                                // режим «Сдвиг»: палец двигает центр, можно улететь и потеряться
+                                free = true; lost = true
+                                val d = 10.0.pow(logD); val f = min(size.width, size.height) * 1.05
+                                val cy = cos(yaw); val sy = sin(yaw); val cp = cos(pitch); val sp2 = sin(pitch)
+                                val sx = -pan.x / f * d; val sy2 = pan.y / f * d
+                                val rx = doubleArrayOf(cy.toDouble(), 0.0, sy.toDouble())
+                                val ux = doubleArrayOf((sy * sp2).toDouble(), cp.toDouble(), (-cy * sp2).toDouble())
+                                tgt = doubleArrayOf(tgt[0] + rx[0] * sx + ux[0] * sy2, tgt[1] + rx[1] * sx + ux[1] * sy2, tgt[2] + rx[2] * sx + ux[2] * sy2)
+                            } else if (!panMode && n == 1 && pan != Offset.Zero) { yaw -= pan.x * 0.008f; pitch = (pitch + pan.y * 0.008f).coerceIn(-1.45f, 1.45f) }
                             logD = logD.coerceIn(-5.5, 16.0); logT = logT.coerceIn(-5.5, 16.0)
                             ev.changes.forEach { if (it.positionChange() != Offset.Zero) it.consume() }
                         } while (ev.changes.any { it.pressed })
@@ -509,7 +507,7 @@ fun UniverseScreen(c: AppContainer, nav: NavController, startFocus: Int = IDX_EA
                                 } else drawCircle(Color(ob.dot()), max(rp, 1.8f), Offset(cx, cyy))
                             }
                         }
-                        if (rp > 2f || i == focus || ob.tex in listOf("probe", "gc", "andromeda", "cluster") || (d / 1.0 < 3e4 && ob.tex != "earth" && ob.tex != "moon")) {
+                        if (rp > 2f || i == focus || ob.tex in listOf("probe", "gc", "andromeda", "cluster") || (ob.tex == "sun" && logD > 0)) {
                             val tl = measurer.measure(ob.name, TextStyle(color = Color.White.copy(alpha = if (i == focus) 1f else 0.7f), fontSize = 12.sp, fontWeight = if (i == focus) FontWeight.Bold else FontWeight.Normal))
                             drawText(tl, topLeft = Offset(cx - tl.size.width / 2f, cyy + max(rp, 6f) + 6f))
                         }
@@ -519,11 +517,12 @@ fun UniverseScreen(c: AppContainer, nav: NavController, startFocus: Int = IDX_EA
                 items.forEach { it.draw() }
             }
             Text(
-                if (lost) "Вы в свободном полёте. Нажмите «Домой», чтобы вернуться к Земле." else "Один палец — вращать, щипок — приблизить/отдалить, два пальца — сдвинуть",
+                if (lost) "Вы в свободном полёте. Нажмите «Домой», чтобы вернуться к Земле." else "Палец — вращать, щипок или +/− — масштаб. Кнопка ✥ — режим сдвига (можно улететь)",
                 Modifier.align(Alignment.TopCenter).padding(10.dp), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.55f),
             )
             Row(Modifier.align(Alignment.CenterEnd).padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape).background(if (panMode) Color(0xFFF3DE9F) else Color.White.copy(alpha = 0.14f)).clickable { panMode = !panMode; if (!panMode) lost = free }, contentAlignment = Alignment.Center) { Text("✥", color = if (panMode) Color.Black else Color.White, style = MaterialTheme.typography.titleMedium) }
                     Box(Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White.copy(alpha = 0.14f)).clickable { stage = 0; logT = (logD - 0.8).coerceIn(-5.5, 16.0) }, contentAlignment = Alignment.Center) { Text("+", color = Color.White, style = MaterialTheme.typography.titleLarge) }
                     Box(Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color.White.copy(alpha = 0.14f)).clickable { stage = 0; logT = (logD + 0.8).coerceIn(-5.5, 16.0) }, contentAlignment = Alignment.Center) { Text("−", color = Color.White, style = MaterialTheme.typography.titleLarge) }
                 }
