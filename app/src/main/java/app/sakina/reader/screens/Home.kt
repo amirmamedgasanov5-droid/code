@@ -79,6 +79,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     DrawerRow("Красивое чтение", Icons.Rounded.GraphicEq) { go("selections") }
                     DrawerRow("Все книги", Icons.Rounded.LibraryBooks) { go("books") }
+                    DrawerRow("Чудеса Аллаха и то, что Он создал", Icons.Rounded.Public) { go("cosmos") }
                     DrawerRow("Слова учёных", Icons.Rounded.FormatQuote) { go("sayings") }
                     DrawerRow("Хадисы о Рамадане", Icons.Rounded.NightsStay) { go("ramadan") }
                     DrawerRow("Мои азкары", Icons.Rounded.EditNote) { go("azkarMine") }
@@ -191,6 +192,7 @@ private fun SidePanel(tab: Int, onTab: (Int) -> Unit, onGo: (String) -> Unit) {
         item("Закладки", Icons.Rounded.BookmarkBorder) { onGo("bookmarks") }
         item("Красивое чтение", Icons.Rounded.GraphicEq) { onGo("selections") }
         item("Библиотека", Icons.Rounded.LibraryBooks) { onGo("library") }
+        item("Чудеса Аллаха", Icons.Rounded.Public) { onGo("cosmos") }
         item("Слова учёных", Icons.Rounded.FormatQuote) { onGo("sayings") }
         group("Изучение")
         item("Учитель Корана", Icons.Rounded.School) { onGo("teacher") }
@@ -549,6 +551,7 @@ private fun KnowledgeTab(nav: NavController) {
         Entry("Красивое чтение", "Подборка отрывков с чтецами", Icons.Rounded.GraphicEq, "selections"),
         Entry("Книги и статьи", "Таухид, сира, рукъя, мольбы", Icons.Rounded.LibraryBooks, "books"),
         Entry("Мои напоминания", "Свои заметки со временем", Icons.Rounded.Alarm, "tasks"),
+        Entry("Чудеса Аллаха и то, что Он создал", "От Земли до края видимой Вселенной", Icons.Rounded.Public, "cosmos"),
         Entry("Слова учёных", "Изречения богословов", Icons.Rounded.FormatQuote, "sayings"),
         Entry("Хадисы о Рамадане", "Из «Сахиха» аль-Бухари", Icons.Rounded.NightsStay, "ramadan"),
     )
@@ -689,6 +692,7 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Item(R.drawable.em_calendar, "Календарь") { nav.navigate("calendar") },
         Item(R.drawable.em_guide, "Руководство по намазу") { nav.navigate("salah") },
         Item(R.drawable.em_wisdom, "Мудрость") { nav.navigate("wisdom") },
+        Item(R.drawable.em_sunrise, "Чудеса Аллаха") { nav.navigate("cosmos") },
         Item(R.drawable.em_card, "Своя карточка") { Cards.open(CardContent("")) },
         Item(R.drawable.em_scholars, "Слова учёных") { nav.navigate("sayings") },
     )

@@ -1,0 +1,5 @@
+Earth: NASA, Apollo 17 crew, AS17-148-22727 (images.nasa.gov).
+Andromeda: NASA/JPL-Caltech, GALEX, PIA04921.
+Hubble eXtreme Deep Field: NASA, ESA, G. Illingworth, D. Magee, P. Oesch (UCSC), R. Bouwens (Leiden), HUDF09 Team.
+Cosmic microwave background map: ESA and the Planck Collaboration, PIA16873 (NASA/JPL).
+Solar system and Milky Way views are drawn by the app (schematic).
