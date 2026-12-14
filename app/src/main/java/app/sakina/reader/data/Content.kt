@@ -70,6 +70,7 @@ object Content {
     /** Сквозной номер записи (как в старом приложении), 1-based; 0 — не найдено. */
     private val altFont = Regex("<font[^>]*>([^<]*)</font>\\s*/\\s*<font[^>]*>([^<]*)</font>")
     private val altArabic = Regex("(\u0623\u064E?\u0635\u0652?\u0628\u064E?\u062D\\S*)\\s*/\\s*(\u0623\u064E?\u0645\u0652?\u0633\\S*)")
+    private val altBoth = Regex("([Уу])тром и[\\s\u00A0]+вечером")
     private val altPlain = Regex("(утром|ранним утром)/(вечером)")
 
     /** Entries written as «утром/вечером» (and «أصبح / أمسى») keep only the form that fits [evening]. */
@@ -77,6 +78,7 @@ object Content {
         var r = altFont.replace(t) { m -> m.groupValues[if (evening) 2 else 1] }
         r = altArabic.replace(r) { m -> m.groupValues[if (evening) 2 else 1] }
         r = altPlain.replace(r) { m -> m.groupValues[if (evening) 2 else 1] }
+        r = altBoth.replace(r) { m -> (if (m.groupValues[1] == "У") (if (evening) "В" else "У") else (if (evening) "в" else "у")) + (if (evening) "ечером" else "тром") }
         return r
     }
 

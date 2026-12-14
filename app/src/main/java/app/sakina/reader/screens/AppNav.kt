@@ -40,7 +40,11 @@ fun AppNav(c: AppContainer) {
         composable("admin") { BroadcastAdminScreen(c, nav) }
         composable("tasks") { TasksScreen(c, nav) }
         composable("settings") { SettingsScreen(c, nav) }
-        composable("azkar/{chapter}", listOf(int("chapter"))) { AzkarScreen(c, nav, it.arguments!!.getInt("chapter")) }
+        composable("azkar/{chapter}", listOf(int("chapter"))) {
+            val ch = it.arguments!!.getInt("chapter")
+            // «Утром и вечером» больше не показывается одной главой: открывается утренний или вечерний список по времени суток
+            if (ch == 27) DailyAzkarScreen(c, nav, app.sakina.reader.data.Content.isEveningNow()) else AzkarScreen(c, nav, ch)
+        }
         composable("azkarMore") { MoreDuasScreen(c, nav) }
         composable("azkarMine") { MyDuasScreen(c, nav) }
         composable("names") { NamesScreen(nav) }
