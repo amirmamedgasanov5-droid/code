@@ -80,7 +80,7 @@ private val readings = listOf(
     Reading("takbir", "Такбир", "В начале намаза и при переходах между положениями", "اللَّهُ أَكْبَرُ", "Аллаху акбар", "Аллах велик."),
     Reading("sana", "Сана (Субханака)", "Первый ракаат, после такбира; про себя", "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ", "Субханака-Ллахумма ва би-хамдика ва табаракасмука ва та‘аля джаддука ва ля иляха гайрук", "Пречист Ты, Аллах, и хвала Тебе, благословенно имя Твоё, возвышенно величие Твоё, и нет божества, кроме Тебя."),
     Reading("auza", "Истиаза и басмала", "Перед Фатихой в первом ракаате; про себя", "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ · بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "А‘узу би-Лляхи мина-ш-шайтани-р-раджим. Би-сми-Лляхи-р-рахмани-р-рахим", "Прибегаю к защите Аллаха от шайтана, побиваемого камнями. Во имя Аллаха, Милостивого, Милосердного."),
-    Reading("fatiha", "Сура аль-Фатиха", "В каждом ракаате", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Аль-хамду ли-Ллахи рабби-ль-‘алямин…", "Открывающая Книгу. Читается полностью в каждом ракаате.", "mentor/1"),
+    Reading("fatiha", "Сура аль-Фатиха", "В каждом ракаате", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Аль-хамду ли-Ллахи рабби-ль-‘алямин…", "Открывающая Книгу. Читается полностью в каждом ракаате: нажмите «Фатиха с таджвидом», чтобы увидеть и услышать все 7 аятов.", "salah/fatiha"),
     Reading("ruku", "Поясной поклон (руку‘)", "В поясном поклоне, 3 раза", "سُبْحَانَ رَبِّيَ الْعَظِيمِ", "Субхана раббияль-‘азым", "Пречист мой Господь Великий."),
     Reading("qawma", "Выпрямление после руку‘", "При подъёме из поясного поклона", "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ · رَبَّنَا وَلَكَ الْحَمْدُ", "Сами‘а-Ллаху ли-ман хамидах. Раббана ва ля-кя-ль-хамд", "Аллах услышал того, кто восхвалил Его. Господь наш, и Тебе хвала. (Встречается также без «ва»: «Раббана ля-кя-ль-хамд».)"),
     Reading("sajda", "Земной поклон (саджда)", "В каждой саджде, 3 раза", "سُبْحَانَ رَبِّيَ الْأَعْلَى", "Субхана раббияль-а‘ля", "Пречист мой Господь Всевышний."),
@@ -156,6 +156,7 @@ fun SalahGuideScreen(c: AppContainer, nav: NavController) {
                 SectionLabel("Справка")
                 BigLink(Icons.Rounded.Translate, "Понимай свой намаз", "13 уроков: пословный разбор всех слов намаза, шафиитский и ханафитский варианты.") { nav.navigate("understand") }
                 Spacer(Modifier.height(8.dp))
+                BigLink(Icons.Rounded.MenuBook, "Слушать слова намаза", "Фатиха и все чтения: Раббана ва ля-кя-ль-хамд, ташаххуд, салават, дуа — с аудио.") { nav.navigate("salah/audio") }
                 BigLink(Icons.Rounded.MenuBook, "Чтения", "Такбир, сана, Фатиха, тасбих, ташаххуд, салават, кунут — с переводом.") { nav.navigate("salah/readings") }
                 Spacer(Modifier.height(12.dp))
             }
@@ -241,11 +242,19 @@ fun SalahReadingsScreen(c: AppContainer, nav: NavController) {
     }
 }
 
+private val readingAudio = mapOf("sana" to (16 to 2), "ruku" to (17 to 1), "qawma" to (18 to 2), "sajda" to (19 to 1), "tashahhud" to (22 to 1), "salawat" to (23 to 1))
+
 @Composable
 private fun ReadingCard(r: Reading, nav: NavController?, expanded: Boolean = true) {
-    var show by rememberSaveable(r.id) { mutableStateOf(expanded) }
+    var show by rememberSaveable(r.id) { mutableStateOf(true) }
     SCard {
-        Text(r.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        val au = readingAudio[r.id]
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        androidx.compose.runtime.LaunchedEffect(Unit) { app.sakina.reader.audio.AzkarAudio.init(ctx) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(r.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (au != null) app.sakina.reader.audio.AzkarPlayButton(app.sakina.reader.audio.AzkarAudio.file(au.first, au.second))
+        }
         Text(r.when_, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
@@ -254,7 +263,7 @@ private fun ReadingCard(r: Reading, nav: NavController?, expanded: Boolean = tru
         Text(r.tr, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = MaterialTheme.colorScheme.primary)
         TextButton({ show = !show }, contentPadding = PaddingValues(0.dp)) { Text(if (show) "Скрыть перевод" else "Показать перевод") }
         if (show) Text(r.ru, style = MaterialTheme.typography.bodyMedium)
-        if (r.link != null && nav != null) TextButton({ nav.navigate(r.link) }, contentPadding = PaddingValues(0.dp)) { Text("Прочитать по словам") }
+        if (r.link != null && nav != null) TextButton({ nav.navigate(r.link) }, contentPadding = PaddingValues(0.dp)) { Text(if (r.link == "salah/fatiha") "Фатиха с таджвидом и аудио" else "Прочитать по словам") }
     }
 }
 

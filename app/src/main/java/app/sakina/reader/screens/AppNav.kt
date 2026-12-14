@@ -62,6 +62,8 @@ fun AppNav(c: AppContainer) {
         composable("understand/{n}", listOf(navArgument("n") { type = NavType.IntType })) { UnderstandLessonScreen(c, nav, it.arguments!!.getInt("n")) }
         composable("salah") { SalahGuideScreen(c, nav) }
         composable("salah/steps") { SalahStepsScreen(c, nav) }
+        composable("salah/fatiha") { SalahFatihaScreen(c, nav) }
+        composable("salah/audio") { SalahAudioScreen(c, nav) }
         composable("salah/readings") { SalahReadingsScreen(c, nav) }
         composable("salah/mf") { SalahMenWomenScreen(c, nav) }
         composable("salah/{id}", listOf(navArgument("id") { type = NavType.StringType })) { SalahPrayerScreen(c, nav, it.arguments!!.getString("id")!!) }

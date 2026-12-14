@@ -38,12 +38,13 @@ object Db {
     }
 
     /** All items of the named list in order; empty when the list does not exist. */
+    private val stopMarks = Regex("[\u06D6-\u06DE\u06E9]")
     @Synchronized
     fun list(name: String): List<String> = cache.getOrPut(name) {
         latch.await()
         val out = ArrayList<String>()
         db.rawQuery("select v from arr where name=? order by i", arrayOf(name)).use { c ->
-            while (c.moveToNext()) out.add(c.getString(0).replace("\u06DD", "").replace("\u06DE", "").replace("\u060C", ","))
+            while (c.moveToNext()) out.add(c.getString(0).replace(stopMarks, "").replace("\u060C", ","))
         }
         out
     }
