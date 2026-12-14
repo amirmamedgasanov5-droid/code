@@ -68,6 +68,20 @@ object Content {
     private fun refOrNull(s: String): AyahRef? = Quran.refOrNull(s)
 
     /** Сквозной номер записи (как в старом приложении), 1-based; 0 — не найдено. */
+    private val altFont = Regex("<font[^>]*>([^<]*)</font>\\s*/\\s*<font[^>]*>([^<]*)</font>")
+    private val altArabic = Regex("(\u0623\u064E?\u0635\u0652?\u0628\u064E?\u062D\\S*)\\s*/\\s*(\u0623\u064E?\u0645\u0652?\u0633\\S*)")
+    private val altPlain = Regex("(утром|ранним утром)/(вечером)")
+
+    /** Entries written as «утром/вечером» (and «أصبح / أمسى») keep only the form that fits [evening]. */
+    fun dayPart(t: String, evening: Boolean): String {
+        var r = altFont.replace(t) { m -> m.groupValues[if (evening) 2 else 1] }
+        r = altArabic.replace(r) { m -> m.groupValues[if (evening) 2 else 1] }
+        r = altPlain.replace(r) { m -> m.groupValues[if (evening) 2 else 1] }
+        return r
+    }
+
+    fun isEveningNow(): Boolean = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) >= 15
+
     fun duaGlobal(chapter: Int, k: Int): Int = duaKeys.indexOf("krepost_content${chapter}_$k") + 1
 
     fun duas(chapter: Int): List<Dua> {
@@ -77,7 +91,7 @@ object Content {
         var k = 1
         while (true) {
             val key = "krepost_content${chapter}_$k"
-            val item = Db.list(key)
+            val item = Db.list(key).let { l -> if (chapter == 27) l.map { dayPart(it, isEveningNow()) } else l }
             if (item.isEmpty()) break
             val idx = duaKeys.indexOf(key)
             val c = if (idx >= 0) duaCounters.getOrNull(idx)?.toIntOrNull() ?: -1 else -1

@@ -47,7 +47,7 @@ private val morningOnly = setOf(21, 22)
 private val eveningOnly = setOf(24)
 
 private fun adapt(t: String, kind: Char, evening: Boolean): String {
-    var r = t
+    var r = Content.dayPart(t, evening)
     if (kind == 'P') r = r.replace("утром/вечером", if (evening) "вечером" else "утром").replace("этим утром/вечером", if (evening) "этим вечером" else "этим утром")
     return r
 }
@@ -70,8 +70,8 @@ private fun dailyItems(evening: Boolean): List<Pair<Int, List<DuaBlock>>> {
         recipe.forEachIndexed { i, r ->
             when {
                 r == "Perevod" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('P', eveningFix(k, 'P', adapt(it, 'P', evening), evening))) }
-                r == "Arabic" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('A', eveningFix(k, 'A', it, evening))) }
-                r == "Transcrip" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('T', eveningFix(k, 'T', it, evening))) }
+                r == "Arabic" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('A', eveningFix(k, 'A', adapt(it, 'A', evening), evening))) }
+                r == "Transcrip" -> texts.getOrNull(i)?.let { blocks.add(DuaBlock.Text('T', eveningFix(k, 'T', adapt(it, 'T', evening), evening))) }
                 r == "Divider" -> blocks.add(DuaBlock.Divider)
                 r.contains(',') -> Quran.refOrNull(r)?.let { blocks.add(DuaBlock.Verse(it.sura, it.aya, first)); first = false }
             }
