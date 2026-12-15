@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -21,10 +23,12 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("sakina-release.jks")
-            storePassword = "sakina2026"
-            keyAlias = "sakina"
-            keyPassword = "sakina2026"
+            // Ключ и пароли лежат только у владельца: app/sakina-release.jks и app/keystore.properties, в репозиторий не попадают.
+            val kp = Properties().also { p -> file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { p.load(it) } }
+            storeFile = file(kp.getProperty("storeFile", "sakina-release.jks"))
+            storePassword = kp.getProperty("storePassword")
+            keyAlias = kp.getProperty("keyAlias", "sakina")
+            keyPassword = kp.getProperty("keyPassword")
         }
     }
 
