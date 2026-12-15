@@ -78,5 +78,9 @@ for bid, name, cls, h, fl, roof, rc, g, src in json.load(open('data/ov_buildings
 
 out = {'origin': [LON0, LAT0], 'area': [CX, CZ, SIZE], 'roads': roads, 'areas': areas, 'buildings': blds, 'pois': pois,
        'signs': signs, 'mainStreet': '186251227'}
+import os
+if os.path.exists('data/mly_features.json'):
+    m = json.load(open('data/mly_features.json'))
+    out['mly'] = [f for f in m['features'] if inside(f['p'])]; out['cov'] = m['coverage']
 json.dump(out, open('data/world.json', 'w'), separators=(',', ':'), ensure_ascii=False)
 print({k: (len(v) if isinstance(v, list) else v) for k, v in out.items()})

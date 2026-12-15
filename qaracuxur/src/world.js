@@ -12,6 +12,7 @@ const LAMP_ROADS = new Set(['living_street', 'residential', 'tertiary', 'unclass
 const TINTS = ['#e9dfc8', '#d8c9a5', '#efe9da', '#cdb88e', '#e4cfae', '#bfc2b8', '#e7d4b8', '#d9bda0', '#f2eee4', '#c8b79a', '#b9a58a', '#e0d0c0'];
 const ROOFS = ['#8e3b30', '#70747a', '#44614a', '#7a4f3a', '#5a6068', '#9a4a36'];
 const CHUNK = 250;
+const PANEL = ['#cbbfa6', '#d1c7b0', '#c2b9a6', '#bdb7aa', '#d6c9ae']; // Soviet-era panel blocks, as seen on Mapillary
 
 /** growable typed-array geometry accumulator (21k buildings need to stay lean) */
 class Bucket {
@@ -204,13 +205,13 @@ export function buildWorld(scene, data, opts) {
       else if (area < 45) floors = 1;
       else if (area < 130) floors = r < 0.55 ? 1 : r < 0.92 ? 2 : 3;
       else if (area < 320) floors = r < 0.25 ? 2 : r < 0.75 ? 3 : 4;
-      else floors = r < 0.3 ? 3 : r < 0.7 ? 5 : 7;
+      else floors = r < 0.25 ? 3 : r < 0.7 ? 5 : area > 600 && r < 0.9 ? 9 : 5;
     }
     const ind = ['industrial', 'manufacture', 'garages', 'warehouse', 'commercial', 'retail', 'service'].includes(b.c) || area > 900;
     const fh = ind ? 4.2 : 3.1;
     const h = b.h || floors * fh;
     const variant = ind ? 2 : (floors >= 4 || b.c === 'apartments') ? 0 : 1;
-    const col = jitterCol(TINTS[Math.floor(rnd() * TINTS.length)], rnd, 0.05);
+    const col = jitterCol(variant === 0 ? PANEL[Math.floor(rnd() * PANEL.length)] : TINTS[Math.floor(rnd() * TINTS.length)], rnd, 0.05);
     const ch = chunkOf(cx, cz);
     let base = 1e9; for (const q of poly) base = Math.min(base, H(q[0], q[1]));
     addWalls(ch.w[variant], poly, base - 1.2, base + h, col, variant === 2 ? 12.6 : 9.3, rnd() * 12, 12, base);
@@ -298,6 +299,28 @@ export function buildWorld(scene, data, opts) {
       if (!inb(x, z) || solid.get(x, z)) continue;
       lamps.push({ x, z, dx: m.tz * flip, dz: -m.tx * flip });
     }
+  }
+  // Mapillary: real street lights replace generated ones wherever street-level coverage exists
+  {
+    const mly = data.mly || [], cov = data.cov || [];
+    const covIdx = new Map();
+    for (const c of cov) { const k = Math.round(c[0] / 60) + ',' + Math.round(c[1] / 60); (covIdx.get(k) || covIdx.set(k, []).get(k)).push(c); }
+    const near = (x, z, list, r) => { for (const c of list) if ((c[0] - x) ** 2 + (c[1] - z) ** 2 < r * r) return true; return false; };
+    const inCov = (x, z) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const l = covIdx.get((Math.round(x / 60) + a) + ',' + (Math.round(z / 60) + b)); if (l && near(x, z, l, 70)) return true; } return false; };
+    const real = mly.filter((f) => f.k === 'light' && inb(f.p[0], f.p[1]));
+    const kept = lamps.filter((l) => !inCov(l.x, l.z));
+    lamps.length = 0; lamps.push(...kept);
+    for (const f of real) {
+      const [x, z] = f.p; let dx = 0, dz = 1;
+      const { seg } = nearSeg(x, z, 1, NOWALK);
+      if (seg) {
+        const sx = seg.bx - seg.ax, sz = seg.bz - seg.az, l2 = sx * sx + sz * sz || 1;
+        const t = Math.max(0, Math.min(1, ((x - seg.ax) * sx + (z - seg.az) * sz) / l2));
+        const qx = seg.ax + sx * t - x, qz = seg.az + sz * t - z, ql = Math.hypot(qx, qz) || 1; dx = qx / ql; dz = qz / ql;
+      }
+      lamps.push({ x, z, dx, dz, real: true });
+    }
+    world.stats.realLights = real.length;
   }
   world.lampPos = lamps;
   const parked = [];
@@ -670,6 +693,115 @@ export function buildWorld(scene, data, opts) {
       m.position.set(c.x, H(c.x, c.z) + 4.0, c.z); m.rotation.y = c.ang;
       world.group.add(m); world.gates.push(m);
     });
+  }
+
+  // ---------- real Mapillary objects: utility poles + wires, signs, bins, traffic lights ----------
+  {
+    const mly = (data.mly || []).filter((f) => inb(f.p[0], f.p[1]));
+    const yawToRoad = (x, z) => {
+      const { seg } = nearSeg(x, z, 1, NOWALK); if (!seg) return 0;
+      const sx = seg.bx - seg.ax, sz = seg.bz - seg.az, l2 = sx * sx + sz * sz || 1;
+      const t = Math.max(0, Math.min(1, ((x - seg.ax) * sx + (z - seg.az) * sz) / l2));
+      return Math.atan2(seg.ax + sx * t - x, seg.az + sz * t - z);
+    };
+    const metal = new THREE.MeshStandardMaterial({ color: '#7d8086', metalness: 0.7, roughness: 0.5 });
+    const wood = new THREE.MeshStandardMaterial({ color: '#6b5a48', roughness: 0.95 });
+    const ups = mly.filter((f) => f.k === 'upole');
+    const poleG = new THREE.CylinderGeometry(0.1, 0.15, 9.4, 6).translate(0, 4.7, 0);
+    const armG = new THREE.BoxGeometry(2.2, 0.1, 0.1).translate(0, 8.7, 0);
+    const poles = ups.concat(mly.filter((f) => f.k === 'pole'));
+    const pm = new THREE.InstancedMesh(mergeGeometries([poleG, armG]), wood, Math.max(1, ups.length));
+    const wires = [], seen = new Set(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+    ups.forEach((f, i) => {
+      let best = [], arm = 0;
+      ups.forEach((g, j) => { if (j !== i) { const d = Math.hypot(g.p[0] - f.p[0], g.p[1] - f.p[1]); if (d < 60) best.push([d, j]); } });
+      best.sort((a, b) => a[0] - b[0]);
+      arm = best.length ? Math.atan2(ups[best[0][1]].p[0] - f.p[0], ups[best[0][1]].p[1] - f.p[1]) : yawToRoad(f.p[0], f.p[1]);
+      f.arm = arm;
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), arm + Math.PI / 2);
+      m4.compose(new THREE.Vector3(f.p[0], H(f.p[0], f.p[1]), f.p[1]), q, new THREE.Vector3(1, 1, 1));
+      pm.setMatrixAt(i, m4);
+      for (const [d, j] of best.slice(0, 2)) {
+        const key = i < j ? i + '-' + j : j + '-' + i; if (seen.has(key)) continue; seen.add(key);
+        const g = ups[j], a = [f.p[0], H(f.p[0], f.p[1]) + 8.6, f.p[1]], b = [g.p[0], H(g.p[0], g.p[1]) + 8.6, g.p[1]];
+        const px = Math.cos(arm), pz = -Math.sin(arm);
+        for (const off of [-0.9, 0, 0.9]) {
+          let prev = null;
+          for (let k = 0; k <= 6; k++) {
+            const t = k / 6, sag = (0.004 * d * d) * 4 * t * (1 - t);
+            const pt = [a[0] + (b[0] - a[0]) * t + px * off, a[1] + (b[1] - a[1]) * t - sag, a[2] + (b[2] - a[2]) * t + pz * off];
+            if (prev) wires.push(...prev, ...pt); prev = pt;
+          }
+        }
+      }
+    });
+    if (ups.length) { pm.castShadow = true; pm.frustumCulled = false; world.group.add(pm); }
+    if (wires.length) {
+      const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wires, 3));
+      const wl = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#1a1a1c' })); wl.frustumCulled = false; world.group.add(wl);
+    }
+    // plain steel poles
+    const sp = mly.filter((f) => f.k === 'pole');
+    if (sp.length) {
+      const g = new THREE.CylinderGeometry(0.06, 0.09, 6, 6).translate(0, 3, 0);
+      const im = new THREE.InstancedMesh(g, metal, sp.length);
+      sp.forEach((f, i) => { m4.compose(new THREE.Vector3(f.p[0], H(f.p[0], f.p[1]), f.p[1]), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, m4); });
+      im.frustumCulled = false; world.group.add(im);
+    }
+    const hashCol = (a, b) => ['#c0392b', '#2471a3', '#1e8449', '#d68910', '#7d3c98', '#117a65', '#a93226'][Math.abs(Math.floor(a * 7 + b * 13)) % 7];
+    const pole3 = new THREE.CylinderGeometry(0.04, 0.04, 3.4, 6).translate(0, 1.7, 0);
+    const plateG2 = new THREE.PlaneGeometry(1, 1);
+    for (const f of mly) {
+      const [x, z] = f.p, gh = H(x, z);
+      if (f.k === 'store' || f.k === 'ad' || f.k.startsWith('sign:')) {
+        const ad = f.k === 'ad', sg = f.k.startsWith('sign:');
+        const kind = sg ? f.k.split(':')[1] : '';
+        const col = sg ? { regulatory: '#d62c2c', warning: '#f2c200', information: '#1b5fb4', general: '#e8e8e8', complementary: '#f4f4f4' }[kind] || '#cccccc' : hashCol(x, z);
+        const w = ad ? 3.2 : sg ? 0.7 : 1.8, h = ad ? 1.6 : sg ? 0.7 : 0.55, y = ad ? gh + 4.4 : sg ? gh + 2.3 : gh + 3.1;
+        const pole = new THREE.Mesh(ad ? new THREE.CylinderGeometry(0.06, 0.06, 4.4, 6).translate(0, 2.2, 0) : pole3, metal);
+        pole.position.set(x, gh, z); world.group.add(pole);
+        const pl = new THREE.Mesh(plateG2, new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, side: THREE.DoubleSide, emissive: col, emissiveIntensity: 0.12 }));
+        pl.scale.set(w, h, 1); pl.position.set(x, y, z); pl.rotation.y = yawToRoad(x, z) + Math.PI; world.group.add(pl);
+      } else if (f.k === 'bin') {
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.9, 8).translate(0, 0.45, 0), new THREE.MeshStandardMaterial({ color: '#2f6b3a', roughness: 0.7 }));
+        b.position.set(x, gh, z); world.group.add(b);
+      } else if (f.k === 'tlight') {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 4.5, 6).translate(0, 2.25, 0), metal); pole.position.set(x, gh, z);
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.0, 0.3).translate(0, 4.2, 0.2), new THREE.MeshStandardMaterial({ color: '#222', roughness: 0.6 }));
+        box.position.set(x, gh, z); box.rotation.y = yawToRoad(x, z) + Math.PI;
+        world.group.add(pole, box);
+      }
+    }
+    world.stats.mlyObjects = mly.length;
+  }
+
+  // ---------- edge lines on wide roads (visible on Mapillary photos of the main roads) ----------
+  {
+    const g = new THREE.PlaneGeometry(0.14, 3.3).rotateX(-Math.PI / 2);
+    const mat = new THREE.MeshStandardMaterial({ color: '#dcdcd2', roughness: 0.55, polygonOffset: true, polygonOffsetFactor: -2 });
+    const list = [];
+    for (const r of roads) {
+      if (!['secondary', 'tertiary'].includes(r.t) && !(r.t === 'unclassified' && r.w >= 7)) continue;
+      const cum = pathLen(r.p), L = cum[cum.length - 1];
+      for (let sd = 1.5; sd < L - 1.5; sd += 3.2) {
+        const m = pointAt(r.p, cum, sd);
+        for (const side of [-1, 1]) {
+          const ox = -m.tz * side * (r.w / 2 - 0.35), oz = m.tx * side * (r.w / 2 - 0.35);
+          if (inb(m.x + ox, m.z + oz)) list.push([m.x + ox, m.z + oz, Math.atan2(m.tx, m.tz)]);
+        }
+      }
+    }
+    if (list.length) {
+      const im = new THREE.InstancedMesh(g, mat, list.length);
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+      list.forEach((d, i) => {
+        const tx = Math.sin(d[2]), tz = Math.cos(d[2]); const dh = H(d[0] + tx * 1.6, d[1] + tz * 1.6) - H(d[0] - tx * 1.6, d[1] - tz * 1.6);
+        q.setFromEuler(new THREE.Euler(-Math.atan2(dh, 3.2), d[2], 0, 'YXZ'));
+        m4.compose(new THREE.Vector3(d[0], H(d[0], d[1]) + 0.05, d[1]), q, new THREE.Vector3(1, 1, 1));
+        im.setMatrixAt(i, m4);
+      });
+      im.frustumCulled = false; im.receiveShadow = true; world.group.add(im);
+    }
   }
 
   // per-frame
