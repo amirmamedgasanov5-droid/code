@@ -5,6 +5,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import data from '../data/world.json';
+import hUrl from '../data/height.bin?url';
+import { Terrain } from './terrain.js';
 import { Sky, Rain, PRESETS } from './sky.js';
 import { Ground, CX, CZ, SIZE } from './ground.js';
 import { buildWorld } from './world.js';
@@ -81,6 +83,7 @@ if (Q.bloom) {
 }
 
 // ------------------------------------------------------------ world
+Terrain.init(await (await fetch(hUrl)).arrayBuffer());
 const ground = new Ground(data, renderer, Q);
 scene.add(ground.mesh, ground.far);
 ground.initReflector(renderer, Q);
@@ -264,19 +267,19 @@ function updateCamera(dt, snap) {
   let tp, tl, fov;
   if (camMode === 1) { // hood / driver
     const cy = car.yaw;
-    tp = new THREE.Vector3(car.x - Math.sin(cy) * -0.15 + Math.cos(cy) * -0.32, 1.22 + car.pitch * 2, car.z - Math.cos(cy) * -0.15 - Math.sin(cy) * -0.32);
-    tl = new THREE.Vector3(car.x - Math.sin(cy) * 12, 1.1, car.z - Math.cos(cy) * 12);
+    tp = new THREE.Vector3(car.x - Math.sin(cy) * -0.15 + Math.cos(cy) * -0.32, car.gy + 1.22 + car.pitch * 2, car.z - Math.cos(cy) * -0.15 - Math.sin(cy) * -0.32);
+    tl = new THREE.Vector3(car.x - Math.sin(cy) * 12, car.gy + 1.1, car.z - Math.cos(cy) * 12);
     camera.position.copy(tp); camera.lookAt(tl); camera.rotateZ(-car.roll * 1.5);
     fov = 70 + sp * 0.25;
     car.group.visible = true;
   } else {
     const dist = (camMode === 2 ? 11.5 : 6.6) + sp * 0.035;
     const h = camMode === 2 ? 4.8 : 2.35 + sp * 0.008;
-    tp = new THREE.Vector3(car.x - fx * dist, h, car.z - fz * dist);
-    tl = new THREE.Vector3(car.x + fx * 4.5, 1.2, car.z + fz * 4.5);
+    tp = new THREE.Vector3(car.x - fx * dist, Math.max(car.gy + h, Terrain.h(car.x - fx * dist, car.z - fz * dist) + 1.2), car.z - fz * dist);
+    tl = new THREE.Vector3(car.x + fx * 4.5, car.gy + 1.2, car.z + fz * 4.5);
     camPos.lerp(tp, snap ? 1 : 1 - Math.exp(-14 * dt));
     camLook.lerp(tl, snap ? 1 : 1 - Math.exp(-14 * dt));
-    camera.position.copy(camPos); camera.position.y = Math.max(0.6, camera.position.y);
+    camera.position.copy(camPos);
     camera.lookAt(camLook);
     fov = 62 + Math.min(sp, 45) * 0.35;
     car.group.visible = true;
@@ -326,11 +329,11 @@ function frame() {
   world.update(dt, t, car, currentPreset.lamps > 0.3);
   sky.update(t, camera.position);
   rain.update(t, camera.position, !!currentPreset.rain);
-  ground.update(t, camera.position);
+  ground.update(t, camera.position, car.x, car.z);
   // sun follows car
   const sd = sky.uniforms.uSunDir.value;
-  sun.position.set(car.x + sd.x * 150, sd.y * 150 + 20, car.z + sd.z * 150);
-  sun.target.position.set(car.x, 0, car.z);
+  sun.position.set(car.x + sd.x * 150, car.gy + sd.y * 150 + 20, car.z + sd.z * 150);
+  sun.target.position.set(car.x, car.gy, car.z);
   if (!menuOpen || params.get('auto')) sound.update(car, currentPreset.rain, currentPreset.wet);
   Vignette.uniforms.uTime.value = t;
   world.gates.forEach((g) => { if (g.visible) g.rotation.z += dt * 0.8; });

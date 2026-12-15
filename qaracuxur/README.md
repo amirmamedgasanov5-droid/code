@@ -7,7 +7,7 @@
 - Улицы, названия, заведения, знаки — OpenStreetMap (© OpenStreetMap contributors, ODbL): `data/osm_*.osm`.
 - Контуры зданий (~7 800 в зоне игры) и заведения — Overture Maps (Microsoft ML Buildings, OSM, Meta/Microsoft places): `data/ov_*.json`.
 - `tools/convert2.py` собирает всё в `data/world.json`.
-Этажность и фасады оценочные; фонари, деревья и припаркованные машины расставлены автоматически. Рельефа нет (плоская земля).
+Этажность и фасады оценочные; фонари, деревья и припаркованные машины расставлены автоматически. Рельеф реальный (SRTM через AWS Terrarium, сетка 10 м): `tools/fetch_height.py` → `data/height.bin`.
 
 ## Запуск
     npm install

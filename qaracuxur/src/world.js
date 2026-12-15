@@ -3,6 +3,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32, polyArea, pointInPoly, Grid, segDist } from './util.js';
 import { facadeTexture, glowTexture, signTexture, flagTexture, roofTexture, shopSignTexture } from './textures.js';
 import { CX, CZ, SIZE } from './ground.js';
+import { Terrain } from './terrain.js';
+const H = (x, z) => Terrain.h(x, z);
 import { carGeometries, CAR_COLORS } from './car.js';
 
 const HALF = SIZE / 2;
@@ -124,14 +126,14 @@ export function buildWorld(scene, data, opts) {
   };
   const V = (x, y, z) => [x, y, z];
 
-  function addWalls(bucket, poly, y0, y1, col, vScale, uOff = 0, uScale = 12) {
+  function addWalls(bucket, poly, y0, y1, col, vScale, uOff = 0, uScale = 12, vBase = 0) {
     let u = uOff;
     for (let i = 0; i < poly.length; i++) {
       const a = poly[i], b = poly[(i + 1) % poly.length];
       const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
       if (len < 0.01) continue;
       const n = [dz / len, 0, -dx / len];
-      const u0 = u / uScale, u1 = (u + len) / uScale, v0 = y0 / vScale, v1 = y1 / vScale;
+      const u0 = u / uScale, u1 = (u + len) / uScale, v0 = (y0 - vBase) / vScale, v1 = (y1 - vBase) / vScale;
       bucket.tri(V(a[0], y0, a[1]), V(a[0], y1, a[1]), V(b[0], y1, b[1]), n, [u0, v0], [u0, v1], [u1, v1], col);
       bucket.tri(V(a[0], y0, a[1]), V(b[0], y1, b[1]), V(b[0], y0, b[1]), n, [u0, v0], [u1, v1], [u1, v0], col);
       u += len;
@@ -210,7 +212,8 @@ export function buildWorld(scene, data, opts) {
     const variant = ind ? 2 : (floors >= 4 || b.c === 'apartments') ? 0 : 1;
     const col = jitterCol(TINTS[Math.floor(rnd() * TINTS.length)], rnd, 0.05);
     const ch = chunkOf(cx, cz);
-    addWalls(ch.w[variant], poly, 0, h, col, variant === 2 ? 12.6 : 9.3, rnd() * 12);
+    let base = 1e9; for (const q of poly) base = Math.min(base, H(q[0], q[1]));
+    addWalls(ch.w[variant], poly, base - 1.2, base + h, col, variant === 2 ? 12.6 : 9.3, rnd() * 12, 12, base);
     // roof: hip for small near-rectangular houses, parapet roof otherwise
     let done = false;
     if (area < 230 && floors <= 2 && rnd() < 0.5 && poly.length <= 6) {
@@ -223,17 +226,17 @@ export function buildWorld(scene, data, opts) {
       const rw = mxx - mnx, rd = mxz - mnz;
       if (rw * rd > 0 && area / (rw * rd) > 0.86 && rw >= rd) {
         const ox = (mxx + mnx) / 2, oz = (mxz + mnz) / 2;
-        addHip(ch.r, cx + ox * c - oz * s, cz + ox * s + oz * c, ang, rw / 2, rd / 2, h, 1.2 + rnd() * 1.4, jitterCol(ROOFS[Math.floor(rnd() * ROOFS.length)], rnd), 0.35);
+        addHip(ch.r, cx + ox * c - oz * s, cz + ox * s + oz * c, ang, rw / 2, rd / 2, base + h, 1.2 + rnd() * 1.4, jitterCol(ROOFS[Math.floor(rnd() * ROOFS.length)], rnd), 0.35);
         done = true;
       }
     }
     if (!done) {
       const rc = jitterCol(['#7d7f80', '#6f7274', '#8a8780', '#5f6366'][Math.floor(rnd() * 4)], rnd);
-      addFlatRoof(ch.r, poly, h + 0.05, rc);
-      addWalls(ch.r, poly, h, h + 0.55, rc, 4);
+      addFlatRoof(ch.r, poly, base + h + 0.05, rc);
+      addWalls(ch.r, poly, base + h, base + h + 0.55, rc, 4);
     }
     solid.stampPoly(poly, 1, 0.15);
-    blds.push({ poly, cx, cz, h, floors, area });
+    blds.push({ poly, cx, cz, h, floors, area, base });
     nB++;
   }
   // keep every real road drivable: carve the corridor out of the collision grid
@@ -376,7 +379,7 @@ export function buildWorld(scene, data, opts) {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     list.forEach((t, i) => {
       q.setFromEuler(new THREE.Euler(0, rnd() * 6.28, 0));
-      m4.compose(new THREE.Vector3(t[0], 0, t[1]), q, new THREE.Vector3(t[2], t[2] * (0.9 + rnd() * 0.3), t[2]));
+      m4.compose(new THREE.Vector3(t[0], H(t[0], t[1]), t[1]), q, new THREE.Vector3(t[2], t[2] * (0.9 + rnd() * 0.3), t[2]));
       im.setMatrixAt(i, m4); im.setColorAt(i, colFn(c, i));
       if (stamp) solid.set(t[0], t[1], 1);
     });
@@ -401,7 +404,8 @@ export function buildWorld(scene, data, opts) {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
     lamps.forEach((l, i) => {
       q.setFromAxisAngle(up, Math.atan2(l.dx, l.dz));
-      m4.compose(new THREE.Vector3(l.x, 0, l.z), q, new THREE.Vector3(1, 1, 1));
+      l.gy = H(l.x, l.z);
+      m4.compose(new THREE.Vector3(l.x, l.gy, l.z), q, new THREE.Vector3(1, 1, 1));
       pm.setMatrixAt(i, m4); hm.setMatrixAt(i, m4);
       l.hx = l.x + l.dx * 1.55; l.hz = l.z + l.dz * 1.55;
     });
@@ -409,7 +413,7 @@ export function buildWorld(scene, data, opts) {
     world.group.add(pm, hm);
     const gt = glowTexture();
     const gp = new Float32Array(lamps.length * 3);
-    lamps.forEach((l, i) => gp.set([l.hx, 7.1, l.hz], i * 3));
+    lamps.forEach((l, i) => gp.set([l.hx, l.gy + 7.1, l.hz], i * 3));
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
     world.lampGlow = new THREE.Points(gg, new THREE.PointsMaterial({ map: gt, size: 3.2, sizeAttenuation: true, color: '#ffb766', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
     world.lampGlow.frustumCulled = false; world.lampGlow.renderOrder = 20;
@@ -417,7 +421,7 @@ export function buildWorld(scene, data, opts) {
     const poolM = new THREE.MeshBasicMaterial({ map: gt, color: '#ff9f4a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
     const pool = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), poolM, lamps.length);
     lamps.forEach((l, i) => {
-      m4.compose(new THREE.Vector3(l.hx - l.dx * 0.4, 0.05, l.hz - l.dz * 0.4), new THREE.Quaternion(), new THREE.Vector3(17, 1, 17));
+      m4.compose(new THREE.Vector3(l.hx - l.dx * 0.4, H(l.hx - l.dx * 0.4, l.hz - l.dz * 0.4) + 0.06, l.hz - l.dz * 0.4), new THREE.Quaternion(), new THREE.Vector3(17, 1, 17));
       pool.setMatrixAt(i, m4);
     });
     pool.frustumCulled = false; pool.renderOrder = 3;
@@ -440,8 +444,9 @@ export function buildWorld(scene, data, opts) {
     const wm = new THREE.InstancedMesh(wheelsG, new THREE.MeshStandardMaterial({ color: '#121212', roughness: 0.9 }), n);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     parked.forEach((p, i) => {
-      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.yaw);
-      m4.compose(new THREE.Vector3(p.x, 0, p.z), q, new THREE.Vector3(1, 0.85 + (i % 3) * 0.07, 1));
+      { const fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw); const hf = H(p.x + fx * 2, p.z + fz * 2), hb = H(p.x - fx * 2, p.z - fz * 2);
+        q.setFromEuler(new THREE.Euler(Math.atan2(hf - hb, 4), p.yaw, 0, 'YXZ'));
+        m4.compose(new THREE.Vector3(p.x, (hf + hb) / 2, p.z), q, new THREE.Vector3(1, 0.85 + (i % 3) * 0.07, 1)); }
       bm.setMatrixAt(i, m4); cm.setMatrixAt(i, m4); wm.setMatrixAt(i, m4);
       bm.setColorAt(i, c.set(CAR_COLORS[p.c]));
       solid.stampRect(p.x, p.z, 2.2, 0.9, Math.atan2(-Math.cos(p.yaw), -Math.sin(p.yaw)), 1);
@@ -456,10 +461,11 @@ export function buildWorld(scene, data, opts) {
     const cache = new Map();
     const plateG = new THREE.PlaneGeometry(1.5, 0.47);
     for (const p of plates) {
-      const pole = new THREE.Mesh(poleG, poleMat); pole.position.set(p.x, 0, p.z); world.group.add(pole);
+      const gh = H(p.x, p.z);
+      const pole = new THREE.Mesh(poleG, poleMat); pole.position.set(p.x, gh, p.z); world.group.add(pole);
       if (!cache.has(p.name)) cache.set(p.name, new THREE.MeshStandardMaterial({ map: signTexture(p.name, 'Bakı · Qaraçuxur'), roughness: 0.5, side: THREE.DoubleSide }));
       const m = new THREE.Mesh(plateG, cache.get(p.name));
-      m.position.set(p.x, 2.65, p.z); m.rotation.y = p.ang + Math.PI / 2;
+      m.position.set(p.x, gh + 2.65, p.z); m.rotation.y = p.ang + Math.PI / 2;
       world.group.add(m);
     }
     const cum = pathLen(main.p), L = cum[cum.length - 1];
@@ -468,9 +474,10 @@ export function buildWorld(scene, data, opts) {
       const m = pointAt(main.p, cum, s);
       const x = m.x - m.tz * (main.w / 2 + 1.0), z = m.z + m.tx * (main.w / 2 + 1.0);
       if (solid.get(x, z)) continue;
-      const pole = new THREE.Mesh(poleG, poleMat); pole.position.set(x, 0, z); world.group.add(pole);
+      const gh = H(x, z);
+      const pole = new THREE.Mesh(poleG, poleMat); pole.position.set(x, gh, z); world.group.add(pole);
       const pl = new THREE.Mesh(plateG, mat16);
-      pl.position.set(x, 2.65, z); pl.rotation.y = Math.atan2(m.tx, m.tz) + Math.PI;
+      pl.position.set(x, gh + 2.65, z); pl.rotation.y = Math.atan2(m.tx, m.tz) + Math.PI;
       world.group.add(pl);
     }
   }
@@ -521,9 +528,9 @@ export function buildWorld(scene, data, opts) {
       t = Math.max(margin, Math.min(1 - margin, t));
       const w = Math.max(2.4, Math.min(len - 0.4, Math.min(6.5, 0.34 * p.n.length + 1.2)));
       const px = A[0] + (C[0] - A[0]) * t + nx * 0.07, pz = A[1] + (C[1] - A[1]) * t + nz * 0.07;
-      poi.mount = { x: px, z: pz, nx, nz, w, y: Math.min(3.3, B.h * 0.62 + 0.9) };
+      poi.mount = { x: px, z: pz, nx, nz, w, y: H(px, pz) + Math.min(3.3, B.h * 0.62 + 0.9) };
     } else {
-      poi.mount = { x: poi.x, z: poi.z, nx: 0, nz: 1, w: Math.max(2.2, Math.min(5, 0.3 * p.n.length + 1)), y: 3.0, stand: true };
+      poi.mount = { x: poi.x, z: poi.z, nx: 0, nz: 1, w: Math.max(2.2, Math.min(5, 0.3 * p.n.length + 1)), y: H(poi.x, poi.z) + 3.0, stand: true };
     }
     pois.push(poi);
   }
@@ -534,7 +541,7 @@ export function buildWorld(scene, data, opts) {
     mesh.scale.set(m.w, m.w * 0.27 < 0.8 ? 0.8 : Math.min(1.2, m.w * 0.27), 1);
     mesh.position.set(m.x, m.y, m.z);
     mesh.rotation.y = Math.atan2(m.nx, m.nz);
-    if (m.stand) { const pole = new THREE.Mesh(standPole, poleM2); pole.position.set(m.x, 0, m.z); world.group.add(pole); }
+    if (m.stand) { const pole = new THREE.Mesh(standPole, poleM2); pole.position.set(m.x, m.y - 3.0, m.z); world.group.add(pole); }
     mesh.userData.poi = poi; mesh.userData.hasTex = false;
     world.group.add(mesh);
     poiSigns.push(mesh);
@@ -580,7 +587,7 @@ export function buildWorld(scene, data, opts) {
       for (let i = 0; i < n; i++) {
         const m = new THREE.Mesh(stripeG, stripeM);
         const off = (i - (n - 1) / 2) * 0.9;
-        m.position.set(z.x + (-s) * off, 0.045, z.z + c * off);
+        m.position.set(z.x + (-s) * off, H(z.x + (-s) * off, z.z + c * off) + 0.05, z.z + c * off);
         m.rotation.y = -z.ang + Math.PI / 2;
         world.group.add(m);
       }
@@ -589,8 +596,9 @@ export function buildWorld(scene, data, opts) {
     const stopM = new THREE.MeshStandardMaterial({ color: '#c8211f', roughness: 0.4, side: THREE.DoubleSide, emissive: '#400', emissiveIntensity: 0.2 });
     for (const s of stops) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.6, 6).translate(0, 1.3, 0), new THREE.MeshStandardMaterial({ color: '#888', metalness: 0.7 }));
-      pole.position.set(s.x, 0, s.z); world.group.add(pole);
-      const m = new THREE.Mesh(stopG, stopM); m.position.set(s.x, 2.5, s.z); m.rotation.y = s.ang; world.group.add(m);
+      const gh = H(s.x, s.z);
+      pole.position.set(s.x, gh, s.z); world.group.add(pole);
+      const m = new THREE.Mesh(stopG, stopM); m.position.set(s.x, gh + 2.5, s.z); m.rotation.y = s.ang; world.group.add(m);
     }
     for (const b of buses) {
       const gr = new THREE.Group();
@@ -598,7 +606,7 @@ export function buildWorld(scene, data, opts) {
       gr.add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.1, 1.5).translate(0, 2.5, 0), frame));
       gr.add(new THREE.Mesh(new THREE.BoxGeometry(3.3, 2.2, 0.05).translate(0, 1.2, -0.7), new THREE.MeshPhysicalMaterial({ color: '#9ec3d6', transparent: true, opacity: 0.35, roughness: 0.1 })));
       for (const sx of [-1.6, 1.6]) gr.add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.5, 0.08).translate(sx, 1.25, -0.7), frame));
-      gr.position.set(b.x, 0, b.z); gr.rotation.y = -b.ang;
+      gr.position.set(b.x, H(b.x, b.z), b.z); gr.rotation.y = -b.ang;
       gr.traverse((o) => { o.castShadow = true; });
       world.group.add(gr);
     }
@@ -622,8 +630,9 @@ export function buildWorld(scene, data, opts) {
       const im = new THREE.InstancedMesh(dashG, dashM, list.length);
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
       list.forEach((d, i) => {
-        q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), d[2]);
-        m4.compose(new THREE.Vector3(d[0], 0.045, d[1]), q, new THREE.Vector3(1, 1, 1));
+        { const tx = Math.sin(d[2]), tz = Math.cos(d[2]); const dh = H(d[0] + tx * 1.2, d[1] + tz * 1.2) - H(d[0] - tx * 1.2, d[1] - tz * 1.2);
+          q.setFromEuler(new THREE.Euler(-Math.atan2(dh, 2.4), d[2], 0, 'YXZ'));
+          m4.compose(new THREE.Vector3(d[0], H(d[0], d[1]) + 0.05, d[1]), q, new THREE.Vector3(1, 1, 1)); }
         im.setMatrixAt(i, m4);
       });
       im.frustumCulled = false; im.receiveShadow = true;
@@ -636,7 +645,8 @@ export function buildWorld(scene, data, opts) {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 9, 8).translate(0, 4.5, 0), new THREE.MeshStandardMaterial({ color: '#bbb', metalness: 0.8, roughness: 0.3 }));
     const s = world.spawn;
     const px = s.x - Math.cos(s.yaw) * 3.4, pz = s.z + Math.sin(s.yaw) * 3.4;
-    pole.position.set(px, 0, pz); pole.castShadow = true;
+    const fgh = H(px, pz);
+    pole.position.set(px, fgh, pz); pole.castShadow = true;
     world.group.add(pole);
     const uni = { uT: { value: 0 } };
     const fm = new THREE.MeshStandardMaterial({ map: flagTexture(), side: THREE.DoubleSide, roughness: 0.7 });
@@ -646,7 +656,7 @@ export function buildWorld(scene, data, opts) {
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat w = (position.x + 1.5)/3.0; transformed.z += sin(position.x*3.2 - uT*4.0 + position.y*2.0) * 0.18 * w; transformed.y += sin(position.x*2.0 - uT*3.0)*0.05*w;');
     };
     const flag = new THREE.Mesh(new THREE.PlaneGeometry(3, 1.5, 24, 6), fm);
-    flag.position.set(px + 1.55, 8.0, pz); flag.castShadow = true;
+    flag.position.set(px + 1.55, fgh + 8.0, pz); flag.castShadow = true;
     world.group.add(flag);
     world.flagUni = uni;
   }
@@ -657,7 +667,7 @@ export function buildWorld(scene, data, opts) {
     const torus = new THREE.TorusGeometry(3.8, 0.09, 8, 48);
     world.checkpoints.forEach((c) => {
       const m = new THREE.Mesh(torus, new THREE.MeshBasicMaterial({ color: '#22d3ee' }));
-      m.position.set(c.x, 4.0, c.z); m.rotation.y = c.ang;
+      m.position.set(c.x, H(c.x, c.z) + 4.0, c.z); m.rotation.y = c.ang;
       world.group.add(m); world.gates.push(m);
     });
   }
@@ -679,7 +689,7 @@ export function buildWorld(scene, data, opts) {
       cand.sort((a, b) => a[0] - b[0]);
       world.lampLights.forEach((L, i) => {
         const c = cand[i];
-        if (c) L.position.set(c[1].hx, 6.8, c[1].hz);
+        if (c) L.position.set(c[1].hx, c[1].gy + 6.8, c[1].hz);
         L.userData.on = !!c;
       });
     }

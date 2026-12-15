@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp, damp } from './util.js';
+import { Terrain } from './terrain.js';
 
 const W = 1.78;
 
@@ -146,6 +147,8 @@ export class Car {
       if (vf > 0.6) { acc -= brk * 11; this.braking = true; }
       else acc -= brk * clamp(1 + vf / 9, 0, 1) * 3.4 * (vf > -9 ? 1 : 0); // reverse
     }
+    // slope: real hills pull the car back / push it downhill
+    { const sl = (Terrain.h(this.x + fx * 1.5, this.z + fz * 1.5) - Terrain.h(this.x - fx * 1.5, this.z - fz * 1.5)) / 3; this.slope = sl; acc -= 9.8 * sl * 0.8; }
     // resistance
     const res = 0.35 + 0.0016 * vf * Math.abs(vf);
     acc -= Math.sign(vf) * Math.min(Math.abs(vf) / dt, res + (thr === 0 && brk === 0 ? 0.9 : 0));
@@ -200,8 +203,15 @@ export class Car {
     this.tailMat.emissiveIntensity = (this.braking ? 3.2 : on ? 0.9 : 0.15) + (vf < -0.5 ? 0 : 0);
   }
   apply() {
-    this.group.position.set(this.x, 0, this.z);
+    const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw), rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw);
+    const hF = Terrain.h(this.x + fx * 1.4, this.z + fz * 1.4), hB = Terrain.h(this.x - fx * 1.4, this.z - fz * 1.4);
+    const hR = Terrain.h(this.x + rx * 0.85, this.z + rz * 0.85), hL = Terrain.h(this.x - rx * 0.85, this.z - rz * 0.85);
+    this.gy = (hF + hB + hR + hL) / 4;
+    this.gPitch = damp(this.gPitch || 0, Math.atan2(hF - hB, 2.8), 12, 0.016);
+    this.gRoll = damp(this.gRoll || 0, -Math.atan2(hR - hL, 1.7), 12, 0.016);
+    this.group.position.set(this.x, this.gy, this.z);
     this.group.rotation.set(0, this.yaw, 0, 'YXZ');
+    this.group.rotateX(this.gPitch); this.group.rotateZ(this.gRoll);
     this.body.rotation.set(this.pitch, 0, this.roll);
     for (const w of this.wheels) {
       w.spin.rotation.x = this.wheelAng;
