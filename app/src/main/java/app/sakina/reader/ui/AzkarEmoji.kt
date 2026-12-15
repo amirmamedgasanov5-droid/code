@@ -2,7 +2,7 @@ package app.sakina.reader.ui
 
 import app.sakina.reader.R
 
-/** Плоские строгие иконки OpenMoji (CC BY-SA 4.0, openmoji.org), без лиц, животных и глаз для глав азкаров: номер главы (с 1) → картинка. */
+/** Плоские цветные иконки Noto v1 (Apache 2.0), без лиц, животных и глаз для глав азкаров: номер главы (с 1) → картинка. */
 object AzkarEmoji {
     private val byIndex = intArrayOf(
         R.drawable.em_c_1f305,  // 1 пробуждение ото сна
