@@ -213,7 +213,7 @@ function updateGates() {
 
 // ------------------------------------------------------------ minimap
 const mini = $('mini'), mg = mini.getContext('2d');
-const MMS = 0.5, MMW = Math.round(SIZE * MMS);
+const MMS = 0.4, MMW = Math.round(SIZE * MMS);
 const mmBase = document.createElement('canvas'); mmBase.width = mmBase.height = MMW;
 {
   const g = mmBase.getContext('2d');
@@ -293,6 +293,7 @@ let t = 0, hudT = 0, lastCrash = 0;
 applyPreset(wxIdx);
 car.setColor(8);
 resetRun();
+ground.ensureTiles(car.x, car.z, true);
 updateCamera(0.016, true);
 $('load').style.display = 'none';
 if (params.get('auto')) { $('go').click(); }

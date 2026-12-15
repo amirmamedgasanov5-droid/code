@@ -4,7 +4,7 @@ import io, math, struct, urllib.request, sys
 from PIL import Image
 LON0, LAT0 = 49.98568, 40.40449
 KX = 111320 * math.cos(math.radians(LAT0)); KY = 110540
-CX, CZ, SIZE, STEP = -320, 825, 2750, 10
+CX, CZ, SIZE, STEP = -1575, 1200, 5200, 10
 Z = 14
 def tile_xy(lon, lat):
     n = 2 ** Z

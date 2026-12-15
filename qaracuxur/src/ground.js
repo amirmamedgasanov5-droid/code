@@ -3,8 +3,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mulberry32 } from './util.js';
 import { Terrain } from './terrain.js';
 
-export const SIZE = 2750;           // metres covered by ground texture (all of Qaracuxur)
-export const CX = -320, CZ = 825;   // centre of the playable area
+export const SIZE = 5200;           // metres covered (Qaracuxur + Ahmadli + Razin)
+export const CX = -1575, CZ = 1200; // centre of the playable area
 
 const NOISE = /* glsl */ `
 float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
@@ -116,7 +116,7 @@ function drawTile(data, x0, z0, size, S, seed) {
 }
 
 function makeMask(data) {
-  const M = 2048, m = document.createElement('canvas'); m.width = m.height = M;
+  const M = 3072, m = document.createElement('canvas'); m.width = m.height = M;
   const gm = m.getContext('2d');
   gm.fillStyle = '#000'; gm.fillRect(0, 0, M, M);
   const f = (x) => ((x - CX) / SIZE + 0.5) * M, fz = (z) => ((z - CZ) / SIZE + 0.5) * M;
@@ -139,7 +139,7 @@ function heightTexture() {
   return t;
 }
 
-const TILES = 3;
+const TILES = 6;
 
 export class Ground {
   constructor(data, renderer, quality) {
@@ -193,14 +193,15 @@ export class Ground {
           `);
       };
     };
-    // terrain tiles (displaced by real elevation), crisp per-tile road textures
+    // terrain tiles (displaced by real elevation); road textures are painted lazily near the car
     this.group = new THREE.Group();
-    const ts = SIZE / TILES, S = quality.name === 'high' ? 2048 : 1024;
-    const segs = Math.round(ts / 10);
+    this.data = data; this.S = quality.name === 'high' ? 2048 : 1024; this.ts = SIZE / TILES; this.tiles = [];
+    const ts = this.ts, segs = Math.round(ts / 10);
+    const ph = new THREE.DataTexture(new Uint8Array([122, 112, 88, 255]), 1, 1); ph.colorSpace = THREE.SRGBColorSpace; ph.needsUpdate = true;
+    this.placeholder = ph;
     for (let tj = 0; tj < TILES; tj++) for (let ti = 0; ti < TILES; ti++) {
       const x0 = Terrain.x0 + ti * ts, z0 = Terrain.z0 + tj * ts;
-      const tex = drawTile(data, x0, z0, ts, S, 7 + ti * 13 + tj * 5);
-      const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0, envMapIntensity: 1 });
+      const mat = new THREE.MeshStandardMaterial({ map: ph, roughness: 0.92, metalness: 0, envMapIntensity: 1 });
       patch(mat);
       const g = new THREE.PlaneGeometry(ts, ts, segs, segs);
       g.rotateX(-Math.PI / 2);
@@ -211,6 +212,7 @@ export class Ground {
       m.position.set(x0 + ts / 2, 0, z0 + ts / 2);
       m.receiveShadow = true;
       this.group.add(m);
+      this.tiles.push({ m, x0, z0, ti, tj, tex: null });
     }
     this.mesh = this.group;
     const far = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000).rotateX(-Math.PI / 2),
@@ -277,8 +279,19 @@ export class Ground {
     this.shared.uPuddle.value = p.puddle;
     this.shared.uRain.value = p.rain ? 1 : 0;
   }
+  ensureTiles(x, z, sync) {
+    let budget = sync ? 99 : 1;
+    for (const t of this.tiles) {
+      const d = Math.hypot(t.x0 + this.ts / 2 - x, t.z0 + this.ts / 2 - z);
+      if (d < this.ts * 0.5 + 900 && !t.tex && budget > 0) {
+        t.tex = drawTile(this.data, t.x0, t.z0, this.ts, this.S, 7 + t.ti * 13 + t.tj * 5);
+        t.m.material.map = t.tex; budget--;
+      } else if (d > this.ts * 0.5 + 2400 && t.tex) { t.tex.dispose(); t.tex = null; t.m.material.map = this.placeholder; }
+    }
+  }
   update(t, camPos, carX, carZ) {
     this.shared.uTime.value = t;
+    this.tileT = (this.tileT || 0) - 0.016; if (this.tileT <= 0) { this.tileT = 0.4; this.ensureTiles(carX, carZ, false); }
     if (this.reflector) this.reflector.position.set(carX, Terrain.h(carX, carZ) + 0.02, carZ);
   }
 }

@@ -6,13 +6,13 @@ import glob, json, math, sys, xml.etree.ElementTree as ET
 LON0, LAT0 = 49.98568, 40.40449          # origin: middle of 16-ci Qaracuxur kuc.
 KX = 111320 * math.cos(math.radians(LAT0))
 KY = 110540
-CX, CZ, SIZE = -320, 825, 2750
+CX, CZ, SIZE = -1575, 1200, 5200
 H = SIZE / 2
 def loc(lon, lat): return [round((lon - LON0) * KX, 1), round(-(lat - LAT0) * KY, 1)]
 def inside(p, m=0): return abs(p[0] - CX) < H + m and abs(p[1] - CZ) < H + m
 
 nodes, ntags, ways = {}, {}, {}
-for f in sorted(glob.glob('data/osm_*.osm')):
+for f in sorted(glob.glob('data/osm_*.osm') + glob.glob('data/osm2/*.osm')):
     root = ET.parse(f).getroot()
     for n in root.iter('node'):
         nodes[n.get('id')] = (float(n.get('lon')), float(n.get('lat')))

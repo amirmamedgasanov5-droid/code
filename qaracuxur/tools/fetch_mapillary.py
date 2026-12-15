@@ -10,9 +10,9 @@ def get(path, **q):
     return json.load(urllib.request.urlopen('https://graph.mapillary.com/' + path + '?' + urllib.parse.urlencode(q), timeout=90))
 def loc(c): return [round((c[0] - LON0) * KX, 1), round(-(c[1] - LAT0) * KY, 1)]
 feats, cov = {}, {}
-lo0, la0 = 49.964, 40.383
-for i in range(6):
-    for j in range(5):
+lo0, la0 = 49.936, 40.3695
+for i in range(11):
+    for j in range(9):
         bb = f"{lo0+i*0.006:.4f},{la0+j*0.0056:.4f},{lo0+(i+1)*0.006:.4f},{la0+(j+1)*0.0056:.4f}"
         for x in get('map_features', bbox=bb, fields='id,object_value,geometry', limit=2000).get('data', []): feats[x['id']] = x
         for x in get('images', bbox=bb, fields='id,computed_geometry', limit=2000).get('data', []):
