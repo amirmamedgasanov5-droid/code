@@ -795,7 +795,7 @@ private fun quranLesson(id: String, title: String, sura: Int, first: Int, last: 
             val ru = cleanRu(Quran.translated(Translation.Kuliev, sura, a))
             if (ws.size in 2..12) verses += Item(ws.joinToString(" ") { Quran.clean(it) }, ru.ifBlank { ms.joinToString(" ") }, ts.joinToString(" "), audio = "https://everyayah.com/data/Alafasy_128kbps/%03d%03d.mp3".format(sura, a))
         }
-        Pack(items, verses, "Перевод аята дан по Э. Кулиеву, значения слов в базе английские. Для заучивания и точного понимания обратитесь к учителю.")
+        Pack(items, verses, "Перевод аята дан по Э. Кулиеву, значения слов составлены по подстрочнику и могут быть неточными. Для заучивания и точного понимания обратитесь к учителю.")
     }
 
 private fun suraLessons(n: Int): List<LessonDef> {

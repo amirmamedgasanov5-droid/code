@@ -44,7 +44,7 @@ object Corpus {
     val faithHadiths: List<Hadith> by lazy { hadiths.filter { it.topic.isEmpty() } }
 
     private fun cleanAr(s: String) = s.replace(Regex("[‪-‮‎‏\"“”«»]"), "").replace(Regex("\\s+"), " ").trim()
-    fun cleanRu(s: String) = s.replace("&nbsp;", " ").replace(Regex("<[^>]*>"), "").replace("▲", "").replace("◢", "").replace(Regex("\\s+"), " ").trim()
+    fun cleanRu(s: String) = s.replace(Regex("&nbsp;?"), " ").replace(Regex("<[^>]*>"), "").replace("▲", "").replace("◢", "").replace(Regex("\\s+"), " ").trim()
 
     /** Фразы 40 хадисов ан-Навави: арабский текст и перевод построчно. */
     class NHadith(val n: Int, val phrases: List<Item>)

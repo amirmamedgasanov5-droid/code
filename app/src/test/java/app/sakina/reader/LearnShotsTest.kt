@@ -107,6 +107,7 @@ class LearnShotsTest {
             val p = l.pack()
             if (p.quiz.isEmpty() && p.custom == null && p.items.isEmpty()) bad += "${l.id} ${l.title}: only ${p.items.size} items"
             if (p.custom == null && p.items.map { it.key }.distinct().size != p.items.size && p.quiz.isEmpty()) bad += "${l.id}: duplicate keys"
+            p.items.forEach { if ((Regex("[A-Za-z]{3,}").containsMatchIn(it.en.replace("th в английском think","").replace("th в английском this","")))) bad += "${l.id}: English meaning '${it.en}'" }
             repeat(3) {
                 val st = Exercises.build(l, p, ttsOk = true)
                 if (st.size < 3) bad += "${l.id}: only ${st.size} steps"
