@@ -124,6 +124,8 @@ object LP {
     val finished: Int get() = course.exercises.count { it.id in done }
 
     fun todayXp() = dayXp[today()] ?: 0
+    /** XP с понедельника текущей недели: по нему считаются лиги. */
+    fun calWeekXp(): Int { val t = LocalDate.now(); return (0 until t.dayOfWeek.value).sumOf { dayXp[t.minusDays(it.toLong()).toString()] ?: 0 } }
     fun weekXp(): Int { val t = LocalDate.now(); return (0..6).sumOf { dayXp[t.minusDays(it.toLong()).toString()] ?: 0 } }
 
     fun complete(lessonId: String, mistakes: Int, total: Int, learned: List<Item>, practice: Boolean): LessonResult {
