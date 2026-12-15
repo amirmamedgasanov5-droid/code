@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f16">
+<title>Qaraçuxur · 16-cı küç. — 3D Drive</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+  html,body{margin:0;height:100%;background:#05070b;color:#e8edf5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+  canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #hud{position:fixed;inset:0;pointer-events:none;display:none}
+  #speed{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));text-align:right;text-shadow:0 2px 12px #000}
+  #speed b{font-size:54px;font-weight:700;letter-spacing:-1px;line-height:1}
+  #speed small{display:block;font-size:13px;opacity:.7;letter-spacing:2px}
+  #gear{font-size:13px;opacity:.8}
+  #street{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);background:rgba(10,79,168,.88);border:2px solid #fff;border-radius:6px;padding:6px 18px;font-weight:700;font-size:17px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5);max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+  #run{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));font-size:14px;line-height:1.5;text-shadow:0 2px 8px #000;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:10px}
+  #mini{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+  #toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:26px;font-weight:700;text-shadow:0 3px 16px #000;opacity:0;transition:opacity .4s;text-align:center}
+  #btns{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
+  #btns button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:20px}
+  #touch{position:fixed;inset:0;pointer-events:none;display:none}
+  .tb{position:absolute;pointer-events:auto;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+  .tb.on{background:rgba(255,255,255,.38)}
+  #tl{left:max(18px,env(safe-area-inset-left));bottom:180px}
+  #tr{left:calc(max(18px,env(safe-area-inset-left)) + 108px);bottom:180px}
+  #tg{right:max(18px,env(safe-area-inset-right));bottom:120px;width:110px;height:110px;background:rgba(80,200,120,.25)}
+  #tb{right:calc(max(18px,env(safe-area-inset-right)) + 124px);bottom:100px;background:rgba(230,80,80,.25)}
+  #th{right:calc(max(18px,env(safe-area-inset-right)) + 10px);bottom:250px;width:64px;height:64px;font-size:14px}
+  #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(30,40,60,.82),rgba(3,5,9,.96));z-index:10;padding:16px}
+  .card{width:min(560px,100%);max-height:100%;overflow:auto;background:rgba(14,19,29,.92);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px;box-shadow:0 20px 80px rgba(0,0,0,.6);touch-action:pan-y}
+  .card h1{margin:0 0 4px;font-size:28px;letter-spacing:-.5px}
+  .card .sub{opacity:.7;margin:0 0 16px;font-size:14px}
+  .row{display:flex;gap:10px;align-items:center;margin:10px 0}
+  .row label{flex:0 0 130px;font-size:14px;opacity:.85}
+  select{flex:1;background:#1b2434;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px;font-size:15px}
+  #go{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#1fb6e3,#2a7be4);color:#fff;font-size:18px;font-weight:700;touch-action:manipulation}
+  .keys{font-size:13px;line-height:1.7;opacity:.82;margin-top:12px;columns:2}
+  kbd{background:#1b2434;border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:1px 6px;font-size:12px}
+  #load{position:fixed;inset:0;background:#05070b;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:15px}
+  .bar{width:240px;height:4px;background:#1b2434;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:30%;background:#2a9be4;animation:ld 1.1s infinite}
+  @keyframes ld{0%{margin-left:-30%}100%{margin-left:100%}}
+  .note{font-size:12px;opacity:.55;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div style="font-size:22px;font-weight:700">Qaraçuxur · 16-cı küç.</div><div class="bar"><i></i></div><div id="loadmsg">Строю район…</div></div>
+<div id="hud">
+  <div id="street">—</div>
+  <div id="run"></div>
+  <div id="speed"><b id="kmh">0</b><small>КМ/Ч</small><div id="gear">N</div></div>
+  <canvas id="mini" width="300" height="300"></canvas>
+  <div id="toast"></div>
+  <div id="btns"><button id="bCam" title="Камера (V)">🎥</button><button id="bWx" title="Погода (T)">🌧</button><button id="bLight" title="Фары (H)">💡</button><button id="bReset" title="Сброс (R)">↺</button><button id="bMenu" title="Меню (Esc)">☰</button></div>
+</div>
+<div id="touch">
+  <div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div>
+  <div class="tb" id="tb">⏷</div><div class="tb" id="tg">⏶</div><div class="tb" id="th">РУЧ</div>
+</div>
+<div id="menu"><div class="card">
+  <h1>Qaraçuxur · 16-cı küç.</h1>
+  <p class="sub">Баку, посёлок Гарачухур. Планировка улиц — реальные данные OpenStreetMap. Дождь, лужи, ночные фонари.</p>
+  <div class="row"><label>Погода / время</label><select id="selWx"></select></div>
+  <div class="row"><label>Графика</label><select id="selQ"><option value="high">Высокая (отражения, тени, bloom)</option><option value="med">Средняя</option><option value="low">Низкая (слабые телефоны)</option></select></div>
+  <div class="row"><label>Машина</label><select id="selCar"></select></div>
+  <button id="go">Ехать</button>
+  <div class="keys"><div><kbd>W</kbd>/<kbd>↑</kbd> газ</div><div><kbd>S</kbd>/<kbd>↓</kbd> тормоз / назад</div><div><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> руль</div><div><kbd>Пробел</kbd> ручник</div><div><kbd>V</kbd> камера</div><div><kbd>T</kbd> погода/время</div><div><kbd>H</kbd> фары</div><div><kbd>C</kbd> цвет</div><div><kbd>R</kbd> на старт</div><div><kbd>M</kbd> звук</div><div><kbd>Esc</kbd> меню</div></div>
+  <div class="note">Задача: проехать 16-ю улицу через все чекпоинты как можно быстрее. Можно и просто кататься по району.<br>Дома между улицами сгенерированы по улицам района: в OSM для Гарачухура почти нет контуров зданий, поэтому это не копия каждого дома.</div>
+</div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

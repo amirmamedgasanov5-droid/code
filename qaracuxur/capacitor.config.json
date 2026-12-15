@@ -1,0 +1,8 @@
+{
+  "appId": "az.qaracuxur.drive",
+  "appName": "Qaraçuxur Drive",
+  "webDir": "dist",
+  "backgroundColor": "#05070b",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
