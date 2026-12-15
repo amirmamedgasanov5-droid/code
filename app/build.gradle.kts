@@ -16,8 +16,8 @@ android {
         applicationId = "app.sakina.reader"
         minSdk = 26
         targetSdk = 34
-        versionCode = 104
-        versionName = "0.1.0-beta31"
+        versionCode = 105
+        versionName = "0.1.0-beta32"
         ndk { abiFilters += ((project.findProperty("abiOnly") as String?)?.let { listOf(it) } ?: listOf("arm64-v8a", "armeabi-v7a")) }
     }
 

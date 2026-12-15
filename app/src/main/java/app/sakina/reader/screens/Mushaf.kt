@@ -86,6 +86,7 @@ fun MushafScreen(c: AppContainer, nav: NavController, startPage: Int) {
                     }
                 }
                 RtlText(text, style = MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, fontSize = (prefs.arabicSize - 2).sp, lineHeight = (prefs.arabicSize * 2.0f).sp, fontWeight = FontWeight.Normal, color = onSurface, textAlign = TextAlign.Justify))
+                if (idx == 603) EndDuaCard()
                 Spacer(Modifier.height(24.dp))
             }
         }

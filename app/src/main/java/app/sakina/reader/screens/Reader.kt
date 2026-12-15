@@ -86,6 +86,7 @@ fun ReaderScreen(c: AppContainer, nav: NavController, sura: Int, startAya: Int) 
                     c.listen.play(sura, aya)
                 })
             }
+            if (sura == 114) item(key = "enddua") { EndDuaCard() }
             item { Spacer(Modifier.height(24.dp)) }
         }
     }
@@ -351,5 +352,24 @@ fun MemorizeSheet(c: AppContainer, sura: Int, currentAya: Int, onDismiss: () -> 
                 c.recitation.play(c.prefs.reciter, sura, from.toInt(), to.toInt(), each.toInt(), loops.toInt()); onDismiss()
             }, Modifier.fillMaxWidth()) { Text("Начать") }
         }
+    }
+}
+
+/** Просьба автора в конце Корана. Это не аят и не хадис: обычная просьба помянуть в дуа. */
+@Composable
+fun EndDuaCard() {
+    Column(
+        Modifier.fillMaxWidth().padding(16.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)).padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text("Просьба автора приложения", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        RtlText(
+            "اللَّهُمَّ اغْفِرْ لِصَاحِبِ هَذَا التَّطْبِيقِ وَلِوَالِدَيْهِ وَلِأَهْلِهِ وَلِجَمِيعِ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ",
+            Modifier.fillMaxWidth(),
+            MaterialTheme.typography.headlineSmall.copy(fontFamily = ArabicFont, textAlign = TextAlign.Center, lineHeight = 46.sp, fontWeight = FontWeight.Normal),
+        )
+        Text("«О Аллах, прости создателя этого приложения, его родителей, его семью и всех верующих мужчин и женщин».", style = MaterialTheme.typography.bodyLarge)
+        Text("Если приложение было вам полезно, помяните в дуа его создателя и его семью, чтобы Аллах простил его. Пусть Аллах примет от всех нас и воздаст вам благом.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Это просьба автора, а не аят и не хадис.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
