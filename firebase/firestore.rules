@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Один документ на человека: users/{uid}. Читать и писать его может только сам владелец.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt', 'v', 'email'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000
+        && request.resource.data.v is int;
+    }
+    // Всё остальное закрыто.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

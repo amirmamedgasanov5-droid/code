@@ -46,6 +46,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
     fun reschedule() = Reminders.scheduleAll(ctx, p)
     IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Настройки", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            AccountCard()
             SCard {
                 SectionLabel("Язык / Language")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Languages.all.forEach { l -> Pill(l.native, p.language == l.code) { p.setLanguage(l.code) } } }

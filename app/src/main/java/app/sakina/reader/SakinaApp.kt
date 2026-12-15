@@ -14,6 +14,7 @@ class SakinaApp : Application() {
             prev?.uncaughtException(t, e)
         }
         container = AppContainer(this)
+        runCatching { app.sakina.reader.data.Cloud.init(this) }
         Reminders.createChannel(this)
         Reminders.scheduleAll(this, container.prefs)
         // Copy the big hadith database in the background so the first visit to "Хадисы" is instant.
