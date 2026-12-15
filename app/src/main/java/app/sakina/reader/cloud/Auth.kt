@@ -1,7 +1,11 @@
 package app.sakina.reader.cloud
 
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -60,7 +64,7 @@ object Account {
 }
 
 @Composable
-private fun AuthForm(onDone: () -> Unit) {
+internal fun AuthForm(onDone: () -> Unit) {
     var mail by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
     var err by remember { mutableStateOf<String?>(null) }
@@ -76,20 +80,22 @@ private fun AuthForm(onDone: () -> Unit) {
     }
 }
 
-/** Окно регистрации: на втором запуске, через пару секунд. «Позже» — через 3 дня, «Не нужно» — больше не показывать. */
+/** Без аккаунта войти в приложение нельзя: пока человек не вошёл, показывается только экран входа и регистрации.
+ *  Если облако не подключено (нет google-services.json), регистрироваться негде и приложение открывается как раньше. */
 @Composable
-fun AccountHost() {
+fun AccountGate(content: @Composable () -> Unit) {
     val ctx = LocalContext.current
-    LaunchedEffect(Unit) { Account.init(ctx) }
-    var ready by remember { mutableStateOf(false) }
-    LaunchedEffect(Account.showPrompt) { if (Account.showPrompt) { delay(2500); ready = true } }
-    if (Account.showPrompt && ready) AlertDialog(
-        onDismissRequest = { Account.later() },
-        title = { Text("Один аккаунт на все приложения Сакины") },
-        text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Text("Зарегистрируйтесь по почте, чтобы входить в Сакину и Сакину Learn с одним аккаунтом. Приложение работает и без регистрации."); AuthForm {} } },
-        confirmButton = { TextButton({ Account.later() }) { Text("Позже") } },
-        dismissButton = { TextButton({ Account.never() }) { Text("Не нужно") } },
-    )
+    remember { Account.init(ctx); true }
+    if (!Account.available || Account.email != null) { content(); return }
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding().imePadding(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.sakina.reader.R.drawable.learn_logo), null, Modifier.size(110.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp)))
+            Text("Сакина Learn", style = MaterialTheme.typography.headlineMedium)
+            Text("Чтобы начать, войдите или зарегистрируйтесь по почте. Один аккаунт подходит для всех приложений Сакины.", style = MaterialTheme.typography.bodyMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            AuthForm {}
+            Text("Нужен интернет только для первого входа. Дальше приложение откроется без него.", style = MaterialTheme.typography.labelMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
 }
 
 /** Карточка для настроек. */
