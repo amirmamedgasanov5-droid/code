@@ -4,9 +4,10 @@
 (OSM way 186251227). Дождь, мокрый асфальт, лужи с планарными отражениями и рябью, ночные фонари, фары.
 
 ## Данные
-Планировка улиц — OpenStreetMap (© OpenStreetMap contributors, ODbL). `data/map.osm` → `tools/convert.py` → `data/world.json`.
-В OSM для района почти нет контуров зданий, поэтому дома, заборы, ворота, фонари и деревья
-сгенерированы процедурно вдоль реальных улиц. Это не копия каждого дома.
+- Улицы, названия, заведения, знаки — OpenStreetMap (© OpenStreetMap contributors, ODbL): `data/osm_*.osm`.
+- Контуры зданий (~7 800 в зоне игры) и заведения — Overture Maps (Microsoft ML Buildings, OSM, Meta/Microsoft places): `data/ov_*.json`.
+- `tools/convert2.py` собирает всё в `data/world.json`.
+Этажность и фасады оценочные; фонари, деревья и припаркованные машины расставлены автоматически. Рельефа нет (плоская земля).
 
 ## Запуск
     npm install

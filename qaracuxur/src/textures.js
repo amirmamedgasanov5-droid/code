@@ -186,3 +186,26 @@ export function flagTexture() {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+
+export function shopSignTexture(name, icon, bg, kind) {
+  const c = mkCanvas(512, 136), g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 136);
+  const gr = g.createLinearGradient(0, 0, 0, 136);
+  gr.addColorStop(0, 'rgba(255,255,255,0.22)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.3)');
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 136);
+  g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 5; g.strokeRect(6, 6, 500, 124);
+  g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  g.font = '56px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  g.fillText(icon, 24, 70);
+  g.textAlign = 'center';
+  let fs = 54;
+  g.font = `800 ${fs}px Arial, sans-serif`;
+  while (g.measureText(name).width > 360 && fs > 20) { fs -= 2; g.font = `800 ${fs}px Arial, sans-serif`; }
+  g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 6;
+  g.fillText(name, 300, kind ? 56 : 68);
+  g.shadowBlur = 0;
+  if (kind) { g.font = '500 24px Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillText(String(kind).replace(/_/g, ' '), 300, 104); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}

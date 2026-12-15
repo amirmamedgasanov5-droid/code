@@ -15,6 +15,7 @@
   #speed small{display:block;font-size:13px;opacity:.7;letter-spacing:2px}
   #gear{font-size:13px;opacity:.8}
   #street{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);background:rgba(10,79,168,.88);border:2px solid #fff;border-radius:6px;padding:6px 18px;font-weight:700;font-size:17px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5);max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+  #poi{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 44px));transform:translateX(-50%);background:rgba(20,26,40,.82);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:5px 14px;font-weight:600;font-size:15px;display:none;white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis}
   #run{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));font-size:14px;line-height:1.5;text-shadow:0 2px 8px #000;background:rgba(0,0,0,.35);padding:8px 12px;border-radius:10px}
   #mini{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.5)}
   #toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:26px;font-weight:700;text-shadow:0 3px 16px #000;opacity:0;transition:opacity .4s;text-align:center}
@@ -49,11 +50,12 @@
 <div id="load"><div style="font-size:22px;font-weight:700">Qaraçuxur · 16-cı küç.</div><div class="bar"><i></i></div><div id="loadmsg">Строю район…</div></div>
 <div id="hud">
   <div id="street">—</div>
+  <div id="poi"></div>
   <div id="run"></div>
   <div id="speed"><b id="kmh">0</b><small>КМ/Ч</small><div id="gear">N</div></div>
   <canvas id="mini" width="300" height="300"></canvas>
   <div id="toast"></div>
-  <div id="btns"><button id="bCam" title="Камера (V)">🎥</button><button id="bWx" title="Погода (T)">🌧</button><button id="bLight" title="Фары (H)">💡</button><button id="bReset" title="Сброс (R)">↺</button><button id="bMenu" title="Меню (Esc)">☰</button></div>
+  <div id="btns"><button id="bCam" title="Камера (V)">🎥</button><button id="bWx" title="Погода (T)">🌧</button><button id="bLight" title="Фары (H)">💡</button><button id="bReset" title="Сброс (R)">↺</button><button id="bUnstick" title="На дорогу (F)">⤒</button><button id="bMenu" title="Меню (Esc)">☰</button></div>
 </div>
 <div id="touch">
   <div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div>
@@ -61,13 +63,13 @@
 </div>
 <div id="menu"><div class="card">
   <h1>Qaraçuxur · 16-cı küç.</h1>
-  <p class="sub">Баку, посёлок Гарачухур. Планировка улиц — реальные данные OpenStreetMap. Дождь, лужи, ночные фонари.</p>
+  <p class="sub">Баку, посёлок Гарачухур. Весь Карачухур: улицы, контуры ~7 800 зданий и ~300 заведений из открытых данных. Дождь, лужи, ночные фонари.</p>
   <div class="row"><label>Погода / время</label><select id="selWx"></select></div>
   <div class="row"><label>Графика</label><select id="selQ"><option value="high">Высокая (отражения, тени, bloom)</option><option value="med">Средняя</option><option value="low">Низкая (слабые телефоны)</option></select></div>
   <div class="row"><label>Машина</label><select id="selCar"></select></div>
   <button id="go">Ехать</button>
-  <div class="keys"><div><kbd>W</kbd>/<kbd>↑</kbd> газ</div><div><kbd>S</kbd>/<kbd>↓</kbd> тормоз / назад</div><div><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> руль</div><div><kbd>Пробел</kbd> ручник</div><div><kbd>V</kbd> камера</div><div><kbd>T</kbd> погода/время</div><div><kbd>H</kbd> фары</div><div><kbd>C</kbd> цвет</div><div><kbd>R</kbd> на старт</div><div><kbd>M</kbd> звук</div><div><kbd>Esc</kbd> меню</div></div>
-  <div class="note">Задача: проехать 16-ю улицу через все чекпоинты как можно быстрее. Можно и просто кататься по району.<br>Дома между улицами сгенерированы по улицам района: в OSM для Гарачухура почти нет контуров зданий, поэтому это не копия каждого дома.</div>
+  <div class="keys"><div><kbd>W</kbd>/<kbd>↑</kbd> газ</div><div><kbd>S</kbd>/<kbd>↓</kbd> тормоз / назад</div><div><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> руль</div><div><kbd>Пробел</kbd> ручник</div><div><kbd>V</kbd> камера</div><div><kbd>T</kbd> погода/время</div><div><kbd>H</kbd> фары</div><div><kbd>C</kbd> цвет</div><div><kbd>R</kbd> на старт</div><div><kbd>F</kbd> поставить на дорогу</div><div><kbd>M</kbd> звук</div><div><kbd>Esc</kbd> меню</div></div>
+  <div class="note">Задача: проехать 16-ю улицу через все чекпоинты как можно быстрее. Можно и просто кататься по району.<br>Здания — реальные контуры (Overture Maps / OSM), названия заведений — из OSM и Overture. Фонари, деревья и припаркованные машины расставлены автоматически, фасады и этажность — оценочные.</div>
 </div></div>
 <script type="module" src="/src/main.js"></script>
 </body>

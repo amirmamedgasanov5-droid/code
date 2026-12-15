@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mulberry32 } from './util.js';
 
-export const SIZE = 1600;           // metres covered by ground texture
-export const CX = 60, CZ = 0;       // centre of the playable area
+export const SIZE = 2750;           // metres covered by ground texture (all of Qaracuxur)
+export const CX = -320, CZ = 825;   // centre of the playable area
 
 const NOISE = /* glsl */ `
 float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }

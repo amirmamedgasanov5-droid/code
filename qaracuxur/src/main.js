@@ -136,6 +136,7 @@ addEventListener('keydown', (e) => {
     case 'KeyH': car.setLights(!car.lightsOn, currentPreset.lamps > 0.5); break;
     case 'KeyC': car.setColor(car.colorIdx + 1); selCar.value = car.colorIdx; break;
     case 'KeyR': resetRun(); break;
+    case 'KeyF': unstick(); break;
     case 'KeyM': sound.setMuted(!sound.muted); toast(sound.muted ? 'Звук выкл.' : 'Звук вкл.'); break;
     case 'Escape': openMenu(); break;
   }
@@ -153,6 +154,7 @@ tap('bCam', () => { camMode = (camMode + 1) % 3; });
 tap('bWx', () => { applyPreset(wxIdx + 1); toast(PRESETS[wxIdx].name); });
 tap('bLight', () => car.setLights(!car.lightsOn, currentPreset.lamps > 0.5));
 tap('bReset', () => resetRun());
+tap('bUnstick', () => unstick());
 tap('bMenu', () => openMenu());
 const auto = { throttle: null, steer: null };
 function readInput() {
@@ -192,6 +194,12 @@ function resetRun() {
   run = { idx: 0, t: 0, going: false, done: false, best: run.best };
   updateGates(); toast('Старт: 16-cı Qaraçuxur küç.');
 }
+function unstick() {
+  const r = world.nearestRoadPoint(car.x, car.z, car.yaw);
+  if (!r) return resetRun();
+  car.place(r.x, r.z, r.yaw); camHeading = r.yaw; car.stuckT = 0; car.needUnstick = false;
+  toast('Поставил на дорогу');
+}
 function updateGates() {
   world.gates.forEach((g, i) => {
     g.visible = !run.done && (i === run.idx || i === run.idx + 1);
@@ -202,33 +210,41 @@ function updateGates() {
 
 // ------------------------------------------------------------ minimap
 const mini = $('mini'), mg = mini.getContext('2d');
-const MM = 1600;
-const mmBase = document.createElement('canvas'); mmBase.width = mmBase.height = MM;
+const MMS = 0.5, MMW = Math.round(SIZE * MMS);
+const mmBase = document.createElement('canvas'); mmBase.width = mmBase.height = MMW;
 {
   const g = mmBase.getContext('2d');
-  g.fillStyle = 'rgba(20,26,36,0.9)'; g.fillRect(0, 0, MM, MM);
+  g.scale(MMS, MMS);
+  const X = (x) => x - CX + SIZE / 2, Z = (z) => z - CZ + SIZE / 2;
+  g.fillStyle = 'rgba(20,26,36,0.92)'; g.fillRect(0, 0, SIZE, SIZE);
+  g.fillStyle = 'rgba(150,150,150,0.5)';
+  for (const b of data.buildings) {
+    g.beginPath();
+    for (let i = 0; i < b.p.length; i += 2) (i ? g.lineTo(X(b.p[i]), Z(b.p[i + 1])) : g.moveTo(X(b.p[i]), Z(b.p[i + 1])));
+    g.fill();
+  }
   g.lineCap = g.lineJoin = 'round';
   for (const r of data.roads) {
     if (r.t === 'footway' || r.t === 'path') continue;
     g.strokeStyle = r.id === data.mainStreet ? '#3fb6ff' : r.t === 'secondary' ? '#e8d27a' : r.t === 'tertiary' ? '#cfcfc4' : '#7c8594';
     g.lineWidth = r.id === data.mainStreet ? 9 : Math.max(3, r.w * 0.8);
     g.beginPath();
-    r.p.forEach((q, i) => (i ? g.lineTo(q[0] - CX + MM / 2, q[1] - CZ + MM / 2) : g.moveTo(q[0] - CX + MM / 2, q[1] - CZ + MM / 2)));
+    r.p.forEach((q, i) => (i ? g.lineTo(X(q[0]), Z(q[1])) : g.moveTo(X(q[0]), Z(q[1]))));
     g.stroke();
   }
-  g.fillStyle = 'rgba(190,190,190,0.45)';
-  for (const b of data.buildings) { g.beginPath(); b.p.forEach((q, i) => (i ? g.lineTo(q[0] - CX + MM / 2, q[1] - CZ + MM / 2) : g.moveTo(q[0] - CX + MM / 2, q[1] - CZ + MM / 2))); g.fill(); }
+  g.fillStyle = '#ff7a59';
+  for (const p of data.pois) { g.beginPath(); g.arc(X(p.p[0]), Z(p.p[1]), 5, 0, 7); g.fill(); }
 }
 function drawMini() {
   mg.clearRect(0, 0, 300, 300);
   mg.save();
   mg.translate(150, 150); mg.rotate(car.yaw); mg.scale(1.7, 1.7);
-  mg.translate(-(car.x - CX + MM / 2), -(car.z - CZ + MM / 2));
-  mg.drawImage(mmBase, 0, 0);
+  mg.translate(-(car.x - CX + SIZE / 2), -(car.z - CZ + SIZE / 2));
+  mg.drawImage(mmBase, 0, 0, SIZE, SIZE);
   world.checkpoints.forEach((c, i) => {
     if (run.done || i < run.idx) return;
     mg.fillStyle = i === run.idx ? '#ffb020' : '#22d3ee';
-    mg.beginPath(); mg.arc(c.x - CX + MM / 2, c.z - CZ + MM / 2, i === run.idx ? 6 : 4, 0, 7); mg.fill();
+    mg.beginPath(); mg.arc(c.x - CX + SIZE / 2, c.z - CZ + SIZE / 2, i === run.idx ? 6 : 4, 0, 7); mg.fill();
   });
   mg.restore();
   mg.fillStyle = '#fff'; mg.strokeStyle = '#000'; mg.lineWidth = 2;
@@ -288,6 +304,7 @@ function frame() {
   if (!menuOpen) {
     car.update(dt, inp, world, currentPreset.wet);
     if (car.crash > 0 && t - lastCrash > 0.3) { sound.thump(car.crash); lastCrash = t; }
+    if (car.needUnstick) unstick();
     if (!world.inBounds(car.x, car.z)) { car.place(world.spawn.x, world.spawn.z, world.spawn.yaw); toast('Край карты'); }
     // run logic
     if (!run.done) {
@@ -324,7 +341,10 @@ function frame() {
     $('kmh').textContent = Math.round(Math.abs(car.speed) * 3.6);
     $('gear').textContent = car.speed < -0.5 ? 'R' : Math.abs(car.speed) < 0.4 ? 'N' : car.gear;
     const nm = world.nameAt(car.x, car.z);
+    const poi = world.nearPoi(car.x, car.z, 28);
     $('street').textContent = nm || '—';
+    $('poi').textContent = poi ? `${poi.ic} ${poi.n}` : '';
+    $('poi').style.display = poi ? 'block' : 'none';
     $('run').innerHTML = run.done ? `🏁 ${fmt(run.t)}` + (run.best ? `<br>Рекорд ${fmt(run.best)}` : '')
       : `⏱ ${fmt(run.t)}<br>Чекпоинт ${Math.min(run.idx + 1, world.checkpoints.length)}/${world.checkpoints.length}` + (run.best ? `<br>Рекорд ${fmt(run.best)}` : '');
     drawMini();

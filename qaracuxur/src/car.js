@@ -100,7 +100,15 @@ export class Car {
     this.pitch = 0; this.roll = 0; this.steer = 0; this.wheelAng = 0;
     this.lightsOn = true; this.braking = false;
     this.crash = 0; this.skid = 0; this.rpm = 900; this.gear = 1; this.throttle = 0;
-    this.grip = 6.5;
+    this.grip = 6.5; this.stuckT = 0; this.needUnstick = false;
+  }
+  escape(world) {
+    for (let r = 0.25; r <= 3; r += 0.25)
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2, x = this.x + Math.cos(a) * r, z = this.z + Math.sin(a) * r;
+        if (!this.blocked(x, z, this.yaw, world)) { this.x = x; this.z = z; return; }
+      }
+    this.needUnstick = true;
   }
   setColor(i) { this.colorIdx = (i + CAR_COLORS.length) % CAR_COLORS.length; this.bodyMat.color.set(CAR_COLORS[this.colorIdx]); }
   place(x, z, yaw) { this.x = x; this.z = z; this.yaw = yaw; this.vx = this.vz = this.speed = this.latSpeed = 0; this.yawRate = 0; this.apply(); }
@@ -108,7 +116,7 @@ export class Car {
 
   blocked(x, z, yaw, world) {
     const c = Math.cos(yaw), s = Math.sin(yaw);
-    const P = [[-0.85, -2.2], [0.85, -2.2], [-0.85, 2.2], [0.85, 2.2], [-0.9, 0], [0.9, 0], [0, -2.3], [0, 2.3], [-0.9, -1], [0.9, -1], [-0.9, 1], [0.9, 1]];
+    const P = [[-0.78, -2.15], [0.78, -2.15], [-0.78, 2.15], [0.78, 2.15], [-0.85, 0], [0.85, 0], [0, -2.25], [0, 2.25], [-0.85, -1], [0.85, -1], [-0.85, 1], [0.85, 1]];
     for (const p of P) if (world.solidAt(x + p[0] * c + p[1] * s, z - p[0] * s + p[1] * c)) return true;
     return false;
   }
@@ -155,7 +163,7 @@ export class Car {
     const maxAng = 0.62 / (1 + Math.abs(vf) * 0.065) + 0.05;
     const ang = this.steer * maxAng;
     const wb = 2.8;
-    let yr = (vf / wb) * Math.tan(ang);
+    let yr = -(vf / wb) * Math.tan(ang); // steer>0 = right = clockwise from above = negative yaw
     if (inp.hand) yr *= 1.35;
     yr = clamp(yr, -2.4, 2.4);
     this.yawRate = damp(this.yawRate, yr, 12, dt);
@@ -165,19 +173,21 @@ export class Car {
     this.vx = fx * vf + rx * vl; this.vz = fz * vf + rz * vl;
     let nx = this.x + this.vx * dt, nz = this.z + this.vz * dt;
     let hit = 0;
+    if (this.blocked(this.x, this.z, this.yaw, world)) this.escape(world);
     if (!this.blocked(nx, nz, yawN, world)) { this.x = nx; this.z = nz; this.yaw = yawN; }
+    else if (!this.blocked(nx, nz, this.yaw, world)) { this.x = nx; this.z = nz; this.yawRate *= 0.5; }
     else {
       const sp = Math.hypot(this.vx, this.vz);
       if (!this.blocked(nx, this.z, this.yaw, world)) { this.x = nx; this.vz *= 0.5; hit = sp * 0.3; }
       else if (!this.blocked(this.x, nz, this.yaw, world)) { this.z = nz; this.vx *= 0.5; hit = sp * 0.3; }
-      else { this.vx *= -0.25; this.vz *= -0.25; hit = sp; }
-      vf *= 0.55; this.yawRate *= 0.4;
-      // push away if stuck inside
-      if (this.blocked(this.x, this.z, this.yaw, world)) {
-        this.x -= this.vx * dt * 3; this.z -= this.vz * dt * 3;
-      }
+      else if (!this.blocked(this.x, this.z, yawN, world) && sp < 2.5) { this.yaw = yawN; }
+      else { hit = sp; vf *= -0.2; }
+      vf *= 0.6; this.yawRate *= 0.5;
       this.vx = fx * vf; this.vz = fz * vf;
     }
+    // stuck detector: gas pressed but not moving
+    if ((thr > 0 || brk > 0) && Math.abs(vf) < 0.4) this.stuckT += dt; else this.stuckT = Math.max(0, this.stuckT - dt * 2);
+    if (this.stuckT > 1.6) { this.needUnstick = true; this.stuckT = 0; }
     this.crash = hit > 2.5 ? Math.min(hit / 12, 1) : 0;
     this.speed = vf;
     // body motion
