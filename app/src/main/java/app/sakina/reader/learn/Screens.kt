@@ -442,6 +442,7 @@ private val leagueTiers = listOf(
 private fun LeaguesTab() {
     val c = lc()
     val week = LP.weekXp()
+    val tier = app.sakina.reader.cloud.Leagues.tier(LP.xp)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Лиги", color = c.ink, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
         // tier row
@@ -451,45 +452,60 @@ private fun LeaguesTab() {
                     val inf = rememberInfiniteTransition(label = "lt")
                     val sh by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(2600, delayMillis = i * 120, easing = LinearEasing)), label = "sh")
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Box(Modifier.size(64.dp).graphicsLayer { scaleX = if (i == 0) 1.1f else 1f; scaleY = if (i == 0) 1.1f else 1f }.clip(CircleShape).background(if (i == 0) Brush.linearGradient(listOf(l.color, androidx.compose.ui.graphics.lerp(l.color, Color.Black, 0.3f))) else Brush.linearGradient(listOf(c.locked, c.lockedDark))), contentAlignment = Alignment.Center) {
-                            if (i == 0) Icon(Icons.Rounded.EmojiEvents, null, tint = Color.White, modifier = Modifier.size(32.dp).graphicsLayer { rotationZ = sin(sh * 2 * PI).toFloat() * 8f })
+                        Box(Modifier.size(64.dp).graphicsLayer { scaleX = if (i == tier) 1.1f else 1f; scaleY = if (i == tier) 1.1f else 1f }.clip(CircleShape).background(if (i <= tier) Brush.linearGradient(listOf(l.color, androidx.compose.ui.graphics.lerp(l.color, Color.Black, 0.3f))) else Brush.linearGradient(listOf(c.locked, c.lockedDark))), contentAlignment = Alignment.Center) {
+                            if (i <= tier) Icon(Icons.Rounded.EmojiEvents, null, tint = Color.White, modifier = Modifier.size(32.dp).graphicsLayer { rotationZ = sin(sh * 2 * PI).toFloat() * 8f })
                             else Icon(Icons.Rounded.Lock, null, tint = c.sub, modifier = Modifier.size(22.dp))
                         }
-                        Text(l.name, color = if (i == 0) c.ink else c.sub, fontSize = 11.sp, fontWeight = if (i == 0) FontWeight.ExtraBold else FontWeight.Medium, modifier = Modifier.padding(top = 4.dp))
+                        Text(l.name, color = if (i == tier) c.ink else c.sub, fontSize = 11.sp, fontWeight = if (i == tier) FontWeight.ExtraBold else FontWeight.Medium, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
             }
         }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.card).border(2.dp, c.cardEdge, RoundedCornerShape(24.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Sakin(64.dp)
-                Column {
-                    Text("Лиги в разработке", color = c.ink, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
-                    Text("Сервер для недельных соревнований пока не запущен, поэтому соперников нет. Ваш XP уже считается и сохранится.", color = c.sub, fontSize = 13.sp, lineHeight = 18.sp)
-                }
-            }
-            // your row
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.green.copy(alpha = 0.12f)).border(2.dp, c.green, RoundedCornerShape(16.dp)).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("1", color = c.green, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, modifier = Modifier.width(22.dp))
-                Image(app.sakina.reader.R.drawable.learn_logo, 40.dp)
-                Text("Вы", color = c.ink, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
-                Text("$week XP", color = c.green, fontWeight = FontWeight.ExtraBold)
-            }
-            repeat(3) { k ->
-                val inf = rememberInfiniteTransition(label = "sk")
-                val a by inf.animateFloat(0.35f, 0.8f, infiniteRepeatable(tween(1100, delayMillis = k * 150), RepeatMode.Reverse), label = "a")
-                Row(Modifier.fillMaxWidth().alpha(a).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("${k + 2}", color = c.sub, fontWeight = FontWeight.ExtraBold, modifier = Modifier.width(22.dp))
-                    Box(Modifier.size(40.dp).clip(CircleShape).background(c.cardEdge))
-                    Box(Modifier.weight(1f).height(12.dp).clip(CircleShape).background(c.cardEdge))
-                    Box(Modifier.width(48.dp).height(12.dp).clip(CircleShape).background(c.cardEdge))
-                }
-            }
-            Text("Ждём сервер", color = c.sub, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-        }
+        LeagueBoard(tier, week)
         WeekChart()
         QuestsCard()
         Spacer(Modifier.height(10.dp))
+    }
+}
+
+@Composable
+private fun LeagueBoard(tier: Int, week: Int) {
+    val c = lc()
+    val ctx = LocalContext.current
+    val L = app.sakina.reader.cloud.Leagues
+    val A = app.sakina.reader.cloud.Account
+    LaunchedEffect(Unit) { A.init(ctx); L.init(ctx) }
+    LaunchedEffect(A.email, week, tier) { if (A.available && A.email != null) L.refresh(ctx, LP.xp, week) }
+    val me = runCatching { com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid }.getOrNull()
+    val next = L.thresholds.getOrNull(tier + 1)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.card).border(2.dp, c.cardEdge, RoundedCornerShape(24.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Sakin(64.dp)
+            Column {
+                Text("Лига «${leagueTiers[tier].name}»", color = c.ink, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+                Text(if (next != null) "Всего ${LP.xp} XP. До лиги «${leagueTiers[tier + 1].name}» осталось ${next - LP.xp} XP." else "Всего ${LP.xp} XP. Это высшая лига.", color = c.sub, fontSize = 13.sp)
+                Text("Лига зависит от всего набранного XP. Соревнуетесь на этой неделе с учениками своей лиги.", color = c.sub, fontSize = 12.sp)
+            }
+        }
+        when {
+            !A.available -> Text("Облако пока не подключено, поэтому таблицы нет. Ваш XP за неделю: $week.", color = c.sub, fontSize = 13.sp)
+            A.email == null -> Text("Чтобы попасть в таблицу, войдите в аккаунт: Ещё → Настройки → Аккаунт. Ваш XP за неделю: $week.", color = c.sub, fontSize = 13.sp)
+            else -> {
+                val rows = L.rivals
+                if (L.loading && rows.isEmpty()) Text("Загружаем таблицу…", color = c.sub, fontSize = 13.sp)
+                L.error?.let { Text(it, color = c.sub, fontSize = 13.sp) }
+                rows.forEachIndexed { i, r ->
+                    val mine = r.uid == me
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (mine) c.green.copy(alpha = 0.12f) else Color.Transparent).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("${i + 1}", color = if (mine) c.green else c.sub, fontWeight = FontWeight.ExtraBold, modifier = Modifier.width(26.dp))
+                        Text(if (mine) "${r.name} (вы)" else r.name, color = c.ink, fontWeight = if (mine) FontWeight.ExtraBold else FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1)
+                        Text("${r.xp} XP", color = if (mine) c.green else c.sub, fontWeight = FontWeight.ExtraBold)
+                    }
+                }
+                if (rows.size == 1) Text("Пока вы одни в этой лиге на этой неделе. Соперники появятся, когда в неё придут другие ученики.", color = c.sub, fontSize = 12.sp)
+                androidx.compose.material3.TextButton({ L.refresh(ctx, LP.xp, week, force = true) }) { Text("Обновить", color = c.green) }
+            }
+        }
     }
 }
 
@@ -731,6 +747,7 @@ private fun SettingsCard() {
     var confirm by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.card).border(2.dp, c.cardEdge, RoundedCornerShape(24.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Настройки", color = c.ink, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+        app.sakina.reader.cloud.AccountCard()
         Row(Modifier.fillMaxWidth().clickable { LP.chooseSound(!LP.sound) }, verticalAlignment = Alignment.CenterVertically) {
             Text("Звуковые эффекты", color = c.ink, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
             androidx.compose.material3.Switch(LP.sound, { LP.chooseSound(it) })

@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity() {
             SakinaTheme(prefs.themeMode, prefs.palette) {
                 androidx.compose.foundation.layout.Box {
                     if (!app.sakina.reader.data.Db.ready) StartupSkeleton() else AppNav(container)
+                    app.sakina.reader.cloud.AccountHost()
                 }
             }
         }

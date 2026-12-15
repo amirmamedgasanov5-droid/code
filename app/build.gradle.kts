@@ -4,6 +4,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
 android {
     namespace = "app.sakina.reader"
     compileSdk = 34
@@ -55,6 +57,9 @@ dependencies {
     implementation("com.github.k2-fsa:sherpa-onnx:v1.12.21")
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation(composeBom)
+    implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-compose:1.9.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.3")

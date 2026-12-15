@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "620623724643",
+    "project_id": "app-sakina-reader",
+    "storage_bucket": "app-sakina-reader.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:620623724643:android:0bdb23c7ee62cbe77f7856",
+        "android_client_info": {
+          "package_name": "app.sakina.learn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFq9WnUwLt9VW1wxhW6PCPlEwtnXlfOdU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:620623724643:android:535b163650aaf1847f7856",
+        "android_client_info": {
+          "package_name": "app.sakina.reader"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFq9WnUwLt9VW1wxhW6PCPlEwtnXlfOdU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

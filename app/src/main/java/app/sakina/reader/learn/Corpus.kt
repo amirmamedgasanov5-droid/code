@@ -139,8 +139,8 @@ object Corpus {
         return Step.Choice("В каком сборнике этот хадис?", null, h.text, null, opts, opts.indexOf(h.book), false, null, h.source)
     }
 
-    private fun build(h: Hadith, rnd: Random): Step.Build? {
-        val w = words(h.text); if (w.size < 6) return null
+    private fun build(h: Hadith, rnd: Random, minWords: Int = 6): Step.Build? {
+        val w = words(h.text); if (w.size < minWords) return null
         val target = w.take(minOf(9, w.size))
         val extra = hadiths.shuffled(rnd).take(30).flatMap { words(it.text) }.filter { it !in target && bare(it).length >= 3 }.distinct().take(3)
         return Step.Build("Соберите начало хадиса", "Хадис из сборника «${h.book}»", "", target, (target + extra).shuffled(rnd), false, Item("", h.text, h.source, note = "H"))
@@ -175,6 +175,7 @@ object Corpus {
                     }
                 }
                 if (st.none { it !is Step.Intro }) st += sourceQ(hs.first(), rnd)
+                if (st.size < 3) build(hs.first(), rnd, 3)?.let { st += it }
                 st
             })
         }
