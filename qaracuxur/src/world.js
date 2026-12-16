@@ -12,7 +12,8 @@ import { LANDMARK_SPECS, buildLandmark, buildSRMarket } from './landmarks.js';
 const HALF = SIZE / 2;
 const LAMP_ROADS = new Set(['living_street', 'residential', 'tertiary', 'unclassified', 'secondary']);
 const TINTS = ['#e9dfc8', '#d8c9a5', '#efe9da', '#cdb88e', '#e4cfae', '#bfc2b8', '#e7d4b8', '#d9bda0', '#f2eee4', '#c8b79a', '#b9a58a', '#e0d0c0'];
-const ROOFS = ['#8e3b30', '#70747a', '#44614a', '#7a4f3a', '#5a6068', '#9a4a36'];
+// roof colour mix read off the user's satellite screenshots: mostly grey-brown/dark metal tile, ~1/4 orange, some green/blue/teal/red
+const ROOFS = ['#5b5650', '#6a6058', '#4f4a47', '#5e5a55', '#3f3c3d', '#6d655c', '#4a4543', '#c0562f', '#bf5a34', '#b84e2c', '#a8452c', '#5f7a63', '#4a72b8', '#6aa8b0', '#8a3a30'];
 const CHUNK = 250;
 const PANEL = ['#cbbfa6', '#d1c7b0', '#c2b9a6', '#bdb7aa', '#d6c9ae']; // Soviet-era panel blocks, as seen on Mapillary
 
@@ -262,7 +263,7 @@ export function buildWorld(scene, data, opts) {
     addWalls(ch.w[variant], poly, base - 1.2, base + h, col, variant === 2 ? 12.6 : 9.3, rnd() * 12, 12, base);
     // roof: hip for small near-rectangular houses, parapet roof otherwise
     let done = false;
-    if (area < 230 && floors <= 2 && rnd() < 0.5 && poly.length <= 6) {
+    if (area < 260 && floors <= 2 && rnd() < 0.93 && poly.length <= 8) {
       let li = 0, lm = 0;
       for (let i = 0; i < poly.length; i++) { const a = poly[i], bb = poly[(i + 1) % poly.length]; const l = Math.hypot(bb[0] - a[0], bb[1] - a[1]); if (l > lm) { lm = l; li = i; } }
       const a0 = poly[li], a1 = poly[(li + 1) % poly.length];
