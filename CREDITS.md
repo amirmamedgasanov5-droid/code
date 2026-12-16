@@ -4,3 +4,7 @@ Twemoji — Twitter/X и контрибьюторы, лицензия CC BY 4.0 
 Использованы без лиц, животных и глаз. Файлы: app/src/main/res/drawable-nodpi/em_*.webp.
 
 Phosphor Icons (MIT, phosphoricons.com) — иконки режима «Картинки» в азкарах.
+
+Озвучка азкаров: «Hisnul Muslim Audio» (Greentech), публичная запись на archive.org/details/HisnulMuslimAudio_201510. Явной лицензии нет; используется по умолчанию из публичного доступа — при требовании правообладателя будет удалена.
+Арабская каллиграфия иконок: шрифты Aref Ruqaa и Amiri (SIL OFL 1.1).
+Фон: собственная анимация, сгенерирована для приложения.

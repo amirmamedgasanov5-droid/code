@@ -528,11 +528,7 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
                             modifier = Modifier.fillMaxWidth().height(150.dp),
                         ) {
                             Column(Modifier.padding(horizontal = 6.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Box(
-                                    Modifier.size(70.dp).clip(CircleShape).background(androidx.compose.ui.graphics.Color(0xFFF1EBDD))
-                                        .border(1.dp, androidx.compose.ui.graphics.Color(0xFF9AA79F), CircleShape),
-                                    contentAlignment = Alignment.Center,
-                                ) { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(e.icon), null, Modifier.size(44.dp)) }
+                                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(e.icon), null, Modifier.size(76.dp))
                                 Spacer(Modifier.height(8.dp))
                                 Text(e.title, maxLines = 3, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, lineHeight = 15.sp)
                             }

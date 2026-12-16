@@ -15,9 +15,10 @@ import androidx.compose.ui.unit.dp
 import app.sakina.reader.data.Content
 import org.json.JSONArray
 
-/** Озвучка азкаров: те же файлы, что в старом приложении (quran.ink/mp3/krepost). Потоковое воспроизведение. */
+/** Озвучка азкаров: записи «Hisnul Muslim Audio» (Greentech, archive.org/details/HisnulMuslimAudio_201510), лежат внутри приложения, интернет не нужен. */
 object AzkarAudio {
     private var files: Set<String>? = null
+    private var map: Map<String, Int> = emptyMap()
     private var mp: MediaPlayer? = null
     var current by mutableStateOf<String?>(null); private set
     var loading by mutableStateOf(false); private set
@@ -26,10 +27,11 @@ object AzkarAudio {
 
     fun init(ctx: Context) {
         if (files == null) {
-            files = runCatching {
-                val a = JSONArray(ctx.assets.open("azkar_audio.json").bufferedReader().use { it.readText() })
-                (0 until a.length()).map { a.getString(it) }.toSet()
-            }.getOrDefault(emptySet())
+            map = runCatching {
+                val o = org.json.JSONObject(ctx.assets.open("azkar_map.json").bufferedReader().use { it.readText() })
+                o.keys().asSequence().associate { "k_$it" to o.getInt(it) }
+            }.getOrDefault(emptyMap())
+            files = map.keys
             pack = ctx.getSharedPreferences("sakina_azkar", 0).getInt("pack", 1)
         }
     }
@@ -50,10 +52,25 @@ object AzkarAudio {
     private var gen = 0
     private lateinit var dir: java.io.File
 
+    private fun playAsset(ctx: Context, name: String) {
+        val n = map[name] ?: return
+        current = name; failed = false
+        val p = MediaPlayer()
+        mp = p
+        runCatching {
+            ctx.assets.openFd("azkar/n$n.mp3").use { afd -> p.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length) }
+            p.setAudioAttributes(AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).setUsage(AudioAttributes.USAGE_MEDIA).build())
+            p.setOnCompletionListener { if (mp === it) stop() }
+            p.setOnErrorListener { it2, _, _ -> if (mp === it2) { stop(); failed = true }; true }
+            p.prepare(); p.start()
+        }.onFailure { stop(); failed = true }
+    }
+
     /** Файл скачивается один раз и дальше играет с устройства: без интернета и без зависимости от сервера. */
     fun toggle(ctx: Context, name: String, url: String? = null) {
         if (current == name) { stop(); return }
         stop()
+        if (url == null) { playAsset(ctx, name); return }
         dir = java.io.File(ctx.filesDir, if (url != null) "prayer" else "azkar/$pack").also { it.mkdirs() }
         current = name; loading = true; failed = false
         val g = ++gen
@@ -62,7 +79,7 @@ object AzkarAudio {
         Thread {
             val ok = f.length() > 1000 || runCatching {
                 val tmp = java.io.File(f.path + ".part")
-                val con = java.net.URL(url ?: "https://www.quran.ink/mp3/krepost/$packNow/$name.mp3").openConnection() as java.net.HttpURLConnection
+                val con = java.net.URL(url!!).openConnection() as java.net.HttpURLConnection
                 con.connectTimeout = 10_000; con.readTimeout = 15_000
                 con.inputStream.use { i -> tmp.outputStream().use { i.copyTo(it) } }
                 if (tmp.length() > 1000) tmp.renameTo(f) else { tmp.delete(); false }
@@ -103,7 +120,7 @@ fun AzkarPlayButton(name: String?, modifier: Modifier = Modifier) {
     }
 }
 
-/** Кнопка слушать + выбор чтеца (просто два разных чтеца; скорость у них не постоянная). */
+/** Кнопка «слушать». */
 @Composable
 fun AzkarListenRow(name: String?) {
     if (name == null) return
@@ -111,9 +128,6 @@ fun AzkarListenRow(name: String?) {
     LaunchedEffect(Unit) { AzkarAudio.init(ctx) }
     androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
         AzkarPlayButton(name)
-        TextButton({ AzkarAudio.setPack(ctx, if (AzkarAudio.pack == 1) 2 else 1) }) {
-            androidx.compose.material3.Text(if (AzkarAudio.pack == 1) "Чтец 1" else "Чтец 2")
-        }
-        if (AzkarAudio.failed) androidx.compose.material3.Text("Нет сети", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelMedium)
+        if (AzkarAudio.failed) androidx.compose.material3.Text("Не удалось воспроизвести", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelMedium)
     }
 }

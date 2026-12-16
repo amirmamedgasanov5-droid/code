@@ -33,7 +33,7 @@ fun DrawableImage(name: String, modifier: Modifier) {
 fun VideoBackdrop(modifier: Modifier) {
     AndroidView(modifier = modifier, factory = { ctx ->
         VideoView(ctx).apply {
-            val id = ctx.resources.getIdentifier("lake", "raw", ctx.packageName)
+            val id = ctx.resources.getIdentifier("backdrop", "raw", ctx.packageName)
             setVideoPath("android.resource://${ctx.packageName}/$id")
             setOnPreparedListener { it.isLooping = true; it.setVolume(0f, 0f) }
             start()
