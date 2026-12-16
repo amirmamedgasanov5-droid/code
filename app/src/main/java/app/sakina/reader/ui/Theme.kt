@@ -63,9 +63,9 @@ private val type = Typography().run {
         displayLarge = displayLarge.ui(), displayMedium = displayMedium.ui(), displaySmall = displaySmall.ui(),
         headlineLarge = headlineLarge.ui(), headlineMedium = headlineMedium.ui().copy(fontWeight = FontWeight.Bold),
         headlineSmall = headlineSmall.ui().copy(fontWeight = FontWeight.Bold),
-        titleLarge = titleLarge.ui().copy(fontWeight = FontWeight.Bold), titleMedium = titleMedium.ui().copy(fontWeight = FontWeight.SemiBold),
+        titleLarge = titleLarge.ui().copy(fontWeight = FontWeight.Bold), titleMedium = titleMedium.ui().copy(fontWeight = FontWeight.Normal),
         titleSmall = titleSmall.ui(), bodyLarge = bodyLarge.ui().copy(fontSize = 16.sp, lineHeight = 26.sp), bodyMedium = bodyMedium.ui().copy(fontSize = 14.sp, lineHeight = 22.sp),
-        bodySmall = bodySmall.ui(), labelLarge = labelLarge.ui().copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp), labelMedium = labelMedium.ui().copy(fontWeight = FontWeight.Medium), labelSmall = labelSmall.ui().copy(fontWeight = FontWeight.Medium),
+        bodySmall = bodySmall.ui(), labelLarge = labelLarge.ui().copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp), labelMedium = labelMedium.ui().copy(fontWeight = FontWeight.Normal), labelSmall = labelSmall.ui().copy(fontWeight = FontWeight.Normal),
     )
 }
 

@@ -139,7 +139,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
             prefs.translations.sortedBy { it.ordinal }.forEach { t ->
                 RichLinkText(
                     RichText.parse(Quran.translated(t, sura, aya), link), Modifier.padding(start = 15.dp, end = 10.dp, bottom = 8.dp),
-                    style = androidx.compose.ui.text.TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Default, fontWeight = FontWeight.Bold, fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.35f).sp),
+                    style = androidx.compose.ui.text.TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Default, fontWeight = FontWeight.Normal, fontSize = prefs.textSize.sp, lineHeight = (prefs.textSize * 1.35f).sp),
                     onLink = links::open,
                 )
             }
@@ -149,7 +149,7 @@ fun AyahCard(c: AppContainer, sura: Int, aya: Int, highlighted: Boolean, links: 
             if (tafsir.isNotBlank()) {
                 var expanded by remember { mutableStateOf(false) }
                 Text(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади", Modifier.padding(start = 15.dp, top = 2.dp), style = MaterialTheme.typography.labelMedium, color = link)
-                Text(tafsir, Modifier.padding(start = 15.dp, end = 10.dp), style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 1).sp, lineHeight = ((prefs.textSize - 1) * 1.4f).sp, fontWeight = FontWeight.Medium), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f))
+                Text(tafsir, Modifier.padding(start = 15.dp, end = 10.dp), style = MaterialTheme.typography.bodyMedium.copy(fontSize = (prefs.textSize - 1).sp, lineHeight = ((prefs.textSize - 1) * 1.4f).sp, fontWeight = FontWeight.Normal), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f))
             }
         }
         c.user.bookmarkOf(sura, aya)?.note?.takeIf { it.isNotBlank() }?.let { Box(Modifier.padding(start = 15.dp, end = 10.dp, bottom = 6.dp)) { NoteBox(it) } }
@@ -208,7 +208,7 @@ fun AyahSheet(c: AppContainer, sura: Int, aya: Int, onPlay: () -> Unit, onDismis
             }
             if (tafsir.isNotBlank() && prefs.tafsirAvailable) {
                 SectionLabel(if (prefs.language == "az") "Təfsir (Əl-Muxtəsər)" else "Тафсир ас-Саади")
-                Text(tafsir, style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp, fontWeight = FontWeight.Medium))
+                Text(tafsir, style = MaterialTheme.typography.bodyMedium.copy(fontSize = prefs.textSize.sp, fontWeight = FontWeight.Normal))
             }
         }
     }
@@ -242,7 +242,7 @@ fun PlayerBar(c: AppContainer, sura: Int, onMemorize: () -> Unit, onReciter: () 
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
-                Text(if (cur != null) "${Quran.sura(cur.sura).transcription}, аят ${cur.aya}" else "Слушать суру", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(if (cur != null) "${Quran.sura(cur.sura).transcription}, аят ${cur.aya}" else "Слушать суру", maxLines = 1)
                 Text(if (rec.nowPart.isNotEmpty()) "Сейчас: ${rec.nowPart} (голос диктора)" else Content.reciters.firstOrNull { it.folder == c.prefs.reciter }?.title ?: c.prefs.reciter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }
             val ctx = androidx.compose.ui.platform.LocalContext.current

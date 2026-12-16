@@ -344,7 +344,7 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
             val dua = remember(ch) { Content.duas(ch).firstOrNull { it.arabic.isNotBlank() } ?: Content.duas(ch).firstOrNull { it.blocks.any { b -> b is DuaBlock.Verse } } }
             if (dua != null) SCard(onClick = { nav.navigate("azkar/$ch") }) {
                 Text("Мольба дня", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
-                Text(Content.duaChapterTitles.getOrElse(ch - 1) { "" }, fontWeight = FontWeight.SemiBold)
+                Text(Content.duaChapterTitles.getOrElse(ch - 1) { "" })
                 Spacer(Modifier.height(6.dp))
                 val verse0 = dua.blocks.filterIsInstance<DuaBlock.Verse>().firstOrNull()
                 RtlText(RichText.parse(if (dua.arabic.isNotBlank()) dua.arabic else verse0?.let { Quran.arabic(Script.Uthmani, it.sura, it.aya) } ?: "", link), style = MaterialTheme.typography.titleLarge.copy(fontFamily = ArabicFont, fontSize = 22.sp, lineHeight = 38.sp, fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface))
@@ -447,7 +447,7 @@ private fun DivisionList(list: List<Quran.Division>, nav: NavController) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     NumberBadge(i + 1)
                     Column(Modifier.padding(start = 14.dp)) {
-                        Text(d.title, fontWeight = FontWeight.SemiBold)
+                        Text(d.title)
                         Text("${Quran.sura(d.start.sura).transcription}, аят ${d.start.aya}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -515,22 +515,26 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
                 }
             }
             2 -> {
-                val tints = listOf(0xFFE8F5E9, 0xFFFFF3E0, 0xFFE3F2FD, 0xFFF3E5F5, 0xFFFFEBEE, 0xFFE0F7FA).map { androidx.compose.ui.graphics.Color(it) }
+                val pics = remember { azkarPics() }
                 androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
-                    androidx.compose.foundation.lazy.grid.GridCells.Fixed(2), contentPadding = PaddingValues(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+                    androidx.compose.foundation.lazy.grid.GridCells.Fixed(3), contentPadding = PaddingValues(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    val entries = azkarEntries()
-                    items(entries.size) { i ->
-                        val e = entries[i]
+                    items(pics.size) { i ->
+                        val e = pics[i]
                         Surface(
-                            onClick = { nav.navigate(e.route) }, shape = MaterialTheme.shapes.large, color = tints[i % tints.size],
-                            modifier = Modifier.fillMaxWidth().height(130.dp),
+                            onClick = { nav.navigate(e.route) }, shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                            modifier = Modifier.fillMaxWidth().height(150.dp),
                         ) {
-                            Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(e.icon), null, Modifier.size(64.dp))
-                                Spacer(Modifier.height(6.dp))
-                                Text(e.title, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color(0xFF263238))
+                            Column(Modifier.padding(horizontal = 6.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Box(
+                                    Modifier.size(70.dp).clip(CircleShape).background(androidx.compose.ui.graphics.Color(0xFFF1EBDD))
+                                        .border(1.dp, androidx.compose.ui.graphics.Color(0xFF9AA79F), CircleShape),
+                                    contentAlignment = Alignment.Center,
+                                ) { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(e.icon), null, Modifier.size(44.dp)) }
+                                Spacer(Modifier.height(8.dp))
+                                Text(e.title, maxLines = 3, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, lineHeight = 15.sp)
                             }
                         }
                     }
@@ -578,7 +582,7 @@ private fun MiniPlayer(c: AppContainer, nav: NavController) {
     Surface(tonalElevation = 6.dp, color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().clickable { nav.navigate("reader/${cur.sura}/${cur.aya}") }.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("${Quran.sura(cur.sura).transcription}, аят ${cur.aya}", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text("${Quran.sura(cur.sura).transcription}, аят ${cur.aya}", maxLines = 1)
                 Text(Content.reciters.firstOrNull { it.folder == c.prefs.reciter }?.title ?: c.prefs.reciter, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }
             IconButton(rec::previous) { Icon(Icons.Rounded.SkipPrevious, "Назад") }
@@ -768,3 +772,27 @@ private fun azkarEntries(): List<AzkarEntry> = buildList {
 }
 
 
+
+
+/** Режим «Картинки»: набор и порядок как в старом приложении; иконки свои, единым стилем. */
+private fun azkarPics(): List<AzkarEntry> {
+    fun ch(n: Int, icon: Int) = AzkarEntry(n, Content.duaChapterShort.getOrElse(n - 1) { "" }, "azkar/$n", icon)
+    return listOf(
+        AzkarEntry(27, "Утром", "daily/0", R.drawable.az_morning),
+        AzkarEntry(27, "Вечером", "daily/1", R.drawable.az_evening),
+        AzkarEntry(Content.QURAN_CHAPTER, "Дуа из Корана", "azkar/${Content.QURAN_CHAPTER}", R.drawable.az_quran),
+        AzkarEntry(Content.MORE_CHAPTER, "Дуа пророка ﷺ", "azkar/${Content.MORE_CHAPTER}", R.drawable.az_prophet),
+        AzkarEntry(0, "Рук'я ★", "book/rukya", R.drawable.az_ruqya),
+        ch(115, R.drawable.az_kaaba), ch(129, R.drawable.az_repent), ch(130, R.drawable.az_zikr),
+        ch(1, R.drawable.az_wake), ch(8, R.drawable.az_wudu), ch(69, R.drawable.az_eat), ch(10, R.drawable.az_exithome),
+        ch(95, R.drawable.az_ride), ch(98, R.drawable.az_market), ch(53, R.drawable.az_calamity),
+        ch(96, R.drawable.az_travel), ch(13, R.drawable.az_mosquein), ch(15, R.drawable.az_azan),
+        ch(16, R.drawable.az_prayerstart), ch(25, R.drawable.az_taslim), ch(21, R.drawable.az_sujud),
+        ch(14, R.drawable.az_mosqueout), ch(11, R.drawable.az_homein), ch(28, R.drawable.az_sleep),
+        ch(48, R.drawable.az_kids), ch(49, R.drawable.az_sick), ch(124, R.drawable.az_pain),
+        ch(80, R.drawable.az_wedding), ch(67, R.drawable.az_moon), ch(61, R.drawable.az_wind),
+        ch(64, R.drawable.az_rain), ch(26, R.drawable.az_istikhara), ch(62, R.drawable.az_thunder),
+        ch(35, R.drawable.az_grief), ch(42, R.drawable.az_shield), ch(36, R.drawable.az_enemy),
+        ch(123, R.drawable.az_joy), ch(34, R.drawable.az_worry), ch(68, R.drawable.az_iftar), ch(91, R.drawable.az_debt),
+    )
+}
