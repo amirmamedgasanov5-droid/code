@@ -6,7 +6,7 @@ import glob, json, math, sys, xml.etree.ElementTree as ET
 LON0, LAT0 = 49.98568, 40.40449          # origin: middle of 16-ci Qaracuxur kuc.
 KX = 111320 * math.cos(math.radians(LAT0))
 KY = 110540
-CX, CZ, SIZE = -1575, 1200, 5200
+CX, CZ, SIZE = -1575, -100, 5200
 H = SIZE / 2
 def loc(lon, lat): return [round((lon - LON0) * KX, 1), round(-(lat - LAT0) * KY, 1)]
 def inside(p, m=0): return abs(p[0] - CX) < H + m and abs(p[1] - CZ) < H + m
@@ -63,6 +63,12 @@ for pid, name, cat, conf, lon, lat, addr in json.load(open('data/ov_places.json'
     if key in seen: continue
     seen.add(key)
     pois.append({'n': name, 'k': cat or 'place', 'p': p, 's': 'ov'})
+
+# places named in the user's own map screenshots (positions estimated from them / public place data)
+for n, k, pos in [('Bull Gym', 'gym', loc(49.95364, 40.42734)), ('Qardaşlar market', 'convenience', [-1, 62]),
+                  ('SR Market', 'convenience', [12, 145]), ('AL Market', 'supermarket', [-233.2, 160.1]), ('OMİD', 'supermarket', [-1676.1, 1284.5])]:
+    pois = [q for q in pois if not (q['n'].lower() == n.lower() and abs(q['p'][0] - pos[0]) < 60 and abs(q['p'][1] - pos[1]) < 60)]
+    pois.append({'n': n, 'k': k, 'p': pos, 's': 'user'})
 
 # Overture buildings
 blds = []

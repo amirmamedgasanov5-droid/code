@@ -6,6 +6,7 @@ import { CX, CZ, SIZE } from './ground.js';
 import { Terrain } from './terrain.js';
 const H = (x, z) => Terrain.h(x, z);
 import { carGeometries, CAR_COLORS } from './car.js';
+import { LANDMARK_SPECS, buildLandmark, buildSRMarket } from './landmarks.js';
 
 const HALF = SIZE / 2;
 const LAMP_ROADS = new Set(['living_street', 'residential', 'tertiary', 'unclassified', 'secondary']);
@@ -182,7 +183,40 @@ export function buildWorld(scene, data, opts) {
   // ---------- real building footprints (Overture: Microsoft ML + OSM) ----------
   const blds = [];
   let nB = 0;
-  for (const b of data.buildings) {
+  // pick which real footprints become hand-modelled landmarks
+  const lmPick = new Map(); const lmMats = [];
+  {
+    const taken = new Set();
+    for (const sp of LANDMARK_SPECS) {
+      let bi = -1, bd = 1e9;
+      data.buildings.forEach((b, i) => {
+        if (taken.has(i) || !b.p || b.p.length < 6) return;
+        let sx = 0, sz = 0, n = 0; const P = [];
+        for (let k = 0; k < b.p.length; k += 2) { sx += b.p[k]; sz += b.p[k + 1]; n++; P.push([b.p[k], b.p[k + 1]]); }
+        const d = Math.hypot(sx / n - sp.x, sz / n - sp.z); if (d > sp.r || d >= bd) return;
+        const a = Math.abs(polyArea(P)); if (a < sp.min || a > sp.max) return;
+        bi = i; bd = d;
+      });
+      if (bi >= 0) { taken.add(bi); lmPick.set(bi, sp); }
+    }
+  }
+  const obb = (poly) => {
+    let li = 0, lm = 0;
+    for (let i = 0; i < poly.length; i++) { const a = poly[i], bb = poly[(i + 1) % poly.length]; const l = Math.hypot(bb[0] - a[0], bb[1] - a[1]); if (l > lm) { lm = l; li = i; } }
+    const a0 = poly[li], a1 = poly[(li + 1) % poly.length];
+    const ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]), c = Math.cos(ang), s = Math.sin(ang);
+    const cx = poly.reduce((q, p) => q + p[0], 0) / poly.length, cz = poly.reduce((q, p) => q + p[1], 0) / poly.length;
+    let mnx = 1e9, mxx = -1e9, mnz = 1e9, mxz = -1e9;
+    for (const p of poly) { const u = (p[0] - cx) * c + (p[1] - cz) * s, v = -(p[0] - cx) * s + (p[1] - cz) * c; mnx = Math.min(mnx, u); mxx = Math.max(mxx, u); mnz = Math.min(mnz, v); mxz = Math.max(mxz, v); }
+    const ou = (mxx + mnx) / 2, ov = (mxz + mnz) / 2;
+    return { cx: cx + ou * c - ov * s, cz: cz + ou * s + ov * c, ang, hx: (mxx - mnx) / 2, hz: (mxz - mnz) / 2 };
+  };
+  const roadFacing = (cx, cz, ang, hx, hz) => {
+    const c = Math.cos(ang), s = Math.sin(ang);
+    const q = (v) => nearSeg(cx - v * s, cz + v * c, 1, NOWALK).d;
+    return { side: q(hz + 6) <= q(-(hz + 6)) ? 1 : -1 };
+  };
+  for (const [bi, b] of data.buildings.entries()) {
     const f = b.p; const pts = [];
     for (let i = 0; i < f.length; i += 2) {
       const x = f[i], z = f[i + 1];
@@ -197,6 +231,16 @@ export function buildWorld(scene, data, opts) {
     if (area < 5) continue;
     const cx = poly.reduce((s, p) => s + p[0], 0) / poly.length, cz = poly.reduce((s, p) => s + p[1], 0) / poly.length;
     { const { seg, d } = nearSeg(cx, cz, 1, NOWALK); if (seg && d < 1.2) continue; } // footprint sits on a road: bad source data
+    const lmSp = lmPick.get(bi);
+    if (lmSp) {
+      let base0 = 1e9; for (const q of poly) base0 = Math.min(base0, H(q[0], q[1]));
+      const grp = buildLandmark(lmSp, poly, base0, 0, H, { obb, roadFacing });
+      world.group.add(grp); lmMats.push(...grp.userData.mats);
+      solid.stampPoly(poly, 1, 0.15);
+      blds.push({ poly, cx, cz, h: lmSp.kind === 'omid' ? 49 : lmSp.kind === 'panel' ? 27 : 8, floors: 3, area, base: base0 });
+      nB++; world.landmarks = (world.landmarks || []).concat([{ kind: lmSp.kind, x: cx, z: cz }]);
+      continue;
+    }
     const r = rnd();
     let floors = b.f || 0;
     if (!floors && b.h) floors = Math.max(1, Math.round(b.h / 3.1));
@@ -379,6 +423,20 @@ export function buildWorld(scene, data, opts) {
     }
     const m = pointAt(main.p, cum, L - 8);
     world.checkpoints.push({ x: m.x, z: m.z, ang: Math.atan2(m.tx, m.tz), finish: true });
+  }
+
+  // SR Market kiosk (user's photo); position estimated from the user's map screenshot, snapped to the nearest road edge
+  {
+    const ex = 12, ez = 145; const { seg } = nearSeg(ex, ez, 1, NOWALK);
+    if (seg) {
+      const sx = seg.bx - seg.ax, sz = seg.bz - seg.az, l2 = sx * sx + sz * sz || 1;
+      const t = Math.max(0, Math.min(1, ((ex - seg.ax) * sx + (ez - seg.az) * sz) / l2));
+      const qx = seg.ax + sx * t, qz = seg.az + sz * t; let dx = ex - qx, dz = ez - qz; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+      const px = qx + dx * 4.6, pz = qz + dz * 4.6;
+      const k = buildSRMarket(px, pz, Math.atan2(-dx, -dz), H(px, pz)); world.group.add(k);
+      solid.stampPoly([[px - 2.5, pz - 1], [px + 2.5, pz - 1], [px + 2.5, pz + 1], [px - 2.5, pz + 1]], 1, 0);
+      world.landmarks = (world.landmarks || []).concat([{ kind: 'sr', x: px, z: pz }]);
+    }
   }
 
   // ---------- meshes: chunked buildings ----------
@@ -830,6 +888,7 @@ export function buildWorld(scene, data, opts) {
   world.lampIntensity = 0;
   world.setLook = (p) => {
     for (const m of wallMats) m.emissiveIntensity = p.windows * 1.6;
+    for (const m of lmMats) if (!m.userData.sign) m.emissiveIntensity = p.windows * 1.6;
     world.lampMat.emissiveIntensity = p.lamps * 3.5;
     world.lampGlow.material.opacity = p.lamps * 0.7;
     world.lampPool.material.opacity = p.lamps * 0.22;

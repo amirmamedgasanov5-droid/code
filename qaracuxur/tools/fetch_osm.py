@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download OSM map data for the game area in small tiles (auto-splits if the API says too many nodes)."""
 import os, sys, time, urllib.request, urllib.error
-LON_A, LON_B, LAT_A, LAT_B = 49.9360, 50.0010, 40.3695, 40.4180
+LON_A, LON_B, LAT_A, LAT_B = 49.9360, 50.0010, 40.4180, 40.4295
 os.makedirs('data/osm2', exist_ok=True)
 def fetch(a, b, c, d, depth=0):
     f = f'data/osm2/osm_{a:.4f}_{b:.4f}.osm'

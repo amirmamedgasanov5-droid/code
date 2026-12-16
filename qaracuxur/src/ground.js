@@ -4,7 +4,7 @@ import { mulberry32 } from './util.js';
 import { Terrain } from './terrain.js';
 
 export const SIZE = 5200;           // metres covered (Qaracuxur + Ahmadli + Razin)
-export const CX = -1575, CZ = 1200; // centre of the playable area
+export const CX = -1575, CZ = -100; // centre of the playable area
 
 const NOISE = /* glsl */ `
 float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
