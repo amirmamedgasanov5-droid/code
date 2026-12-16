@@ -6,6 +6,7 @@ import { CX, CZ, SIZE } from './ground.js';
 import { Terrain } from './terrain.js';
 const H = (x, z) => Terrain.h(x, z);
 import { carGeometries, CAR_COLORS } from './car.js';
+import { MODELS, pickModel, modelGeometry } from './carmodels.js';
 import { LANDMARK_SPECS, buildLandmark, buildSRMarket } from './landmarks.js';
 
 const HALF = SIZE / 2;
@@ -367,6 +368,7 @@ export function buildWorld(scene, data, opts) {
     world.stats.realLights = real.length;
   }
   world.lampPos = lamps;
+  world.roadList = roads;
   const parked = [];
   for (const r of roads) {
     if (!['living_street', 'residential', 'tertiary', 'service', 'unclassified'].includes(r.t) || r.w < 6.4) continue;
@@ -514,25 +516,30 @@ export function buildWorld(scene, data, opts) {
     }
   }
 
-  // parked cars (instanced, solid)
+  // parked cars: six real models (VAZ-2107, Accent, Astra, E-class, Sorento, X5), instanced per model, solid
   if (parked.length) {
-    const g = carGeometries();
-    const bodyG = mergeGeometries([g.lower.clone(), g.roof.clone().toNonIndexed()]);
-    const wheelsG = mergeGeometries([[-0.86, -1.42], [0.86, -1.42], [-0.86, 1.38], [0.86, 1.38]].map(([x, z]) => g.tire.clone().translate(x, 0.34, z)));
-    const n = parked.length;
-    const bm = new THREE.InstancedMesh(bodyG, new THREE.MeshPhysicalMaterial({ color: '#fff', metalness: 0.6, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 }), n);
-    const cm = new THREE.InstancedMesh(g.cabin, new THREE.MeshPhysicalMaterial({ color: '#0b1218', metalness: 0.9, roughness: 0.08 }), n);
-    const wm = new THREE.InstancedMesh(wheelsG, new THREE.MeshStandardMaterial({ color: '#121212', roughness: 0.9 }), n);
+    const PAL = ['#d9d9dc', '#1a1d22', '#c8c9cc', '#d9d9dc', '#1a1d22', '#3a3d44', '#7a1620', '#1e3a66', '#2d4a3a', '#9a7d3c', '#b21f2a', '#c8c9cc'];
+    const groups = MODELS.map(() => []);
+    parked.forEach((p) => { p.m = pickModel(rnd()); groups[p.m].push(p); });
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-    parked.forEach((p, i) => {
-      { const fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw); const hf = H(p.x + fx * 2, p.z + fz * 2), hb = H(p.x - fx * 2, p.z - fz * 2);
+    MODELS.forEach((M, mi) => {
+      const list = groups[mi]; if (!list.length) return;
+      const g = modelGeometry(M), n = list.length;
+      const bm = new THREE.InstancedMesh(g.body, new THREE.MeshPhysicalMaterial({ color: '#fff', metalness: 0.6, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 }), n);
+      const cm = new THREE.InstancedMesh(g.glass, new THREE.MeshPhysicalMaterial({ color: '#0b1218', metalness: 0.9, roughness: 0.08 }), n);
+      const wm = new THREE.InstancedMesh(g.wheels, new THREE.MeshStandardMaterial({ color: '#121212', roughness: 0.9 }), n);
+      const hl = new THREE.InstancedMesh(g.lights, new THREE.MeshStandardMaterial({ color: '#f4f2e6', emissive: '#fff4c8', emissiveIntensity: 0.15 }), n);
+      const tl = new THREE.InstancedMesh(g.tails, new THREE.MeshStandardMaterial({ color: '#8a1118', emissive: '#a01018', emissiveIntensity: 0.2 }), n);
+      list.forEach((p, i) => {
+        const fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw); const hf = H(p.x + fx * 2, p.z + fz * 2), hb = H(p.x - fx * 2, p.z - fz * 2);
         q.setFromEuler(new THREE.Euler(Math.atan2(hf - hb, 4), p.yaw, 0, 'YXZ'));
-        m4.compose(new THREE.Vector3(p.x, (hf + hb) / 2, p.z), q, new THREE.Vector3(1, 0.85 + (i % 3) * 0.07, 1)); }
-      bm.setMatrixAt(i, m4); cm.setMatrixAt(i, m4); wm.setMatrixAt(i, m4);
-      bm.setColorAt(i, c.set(CAR_COLORS[p.c]));
-      solid.stampRect(p.x, p.z, 2.2, 0.9, Math.atan2(-Math.cos(p.yaw), -Math.sin(p.yaw)), 1);
+        m4.compose(new THREE.Vector3(p.x, (hf + hb) / 2, p.z), q, new THREE.Vector3(1, 1, 1));
+        for (const mm of [bm, cm, wm, hl, tl]) mm.setMatrixAt(i, m4);
+        bm.setColorAt(i, c.set(PAL[(p.c + mi * 5 + i) % PAL.length]));
+        solid.stampRect(p.x, p.z, M.L / 2, M.W / 2 + 0.05, Math.atan2(-Math.cos(p.yaw), -Math.sin(p.yaw)), 1);
+      });
+      for (const mm of [bm, cm, wm, hl, tl]) { mm.castShadow = mm === bm || mm === cm; mm.frustumCulled = false; world.group.add(mm); }
     });
-    for (const m of [bm, cm, wm]) { m.castShadow = true; m.frustumCulled = false; world.group.add(m); }
   }
 
   // street name plates

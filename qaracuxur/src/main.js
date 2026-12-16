@@ -10,6 +10,7 @@ import { Terrain } from './terrain.js';
 import { Sky, Rain, PRESETS } from './sky.js';
 import { Ground, CX, CZ, SIZE } from './ground.js';
 import { buildWorld } from './world.js';
+import { buildPeople } from './people.js';
 import { Car, CAR_COLORS } from './car.js';
 import { Sound } from './audio.js';
 import { clamp, damp } from './util.js';
@@ -18,9 +19,9 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
 const QUALITY = {
-  high: { name: 'high', pr: 2, shadow: 2048, reflect: true, reflectScale: 0.55, bloom: true, lampLights: 6, msaa: 4, aniso: 16 },
-  med: { name: 'med', pr: 1.5, shadow: 1024, reflect: false, reflectScale: 0.4, bloom: true, lampLights: 3, msaa: 0, aniso: 8 },
-  low: { name: 'low', pr: 1, shadow: 0, reflect: false, reflectScale: 0.3, bloom: false, lampLights: 0, msaa: 0, aniso: 4 },
+  high: { name: 'high', pr: 2, shadow: 2048, reflect: true, reflectScale: 0.55, bloom: true, lampLights: 6, msaa: 4, aniso: 16, people: 90 },
+  med: { name: 'med', pr: 1.5, shadow: 1024, reflect: false, reflectScale: 0.4, bloom: true, lampLights: 3, msaa: 0, aniso: 8, people: 60 },
+  low: { name: 'low', pr: 1, shadow: 0, reflect: false, reflectScale: 0.3, bloom: false, lampLights: 0, msaa: 0, aniso: 4, people: 30 },
 };
 let qName = params.get('q') || localStorage.getItem('qq-quality') || (isTouch ? 'med' : 'high');
 if (!QUALITY[qName]) qName = 'med';
@@ -88,6 +89,8 @@ const ground = new Ground(data, renderer, Q);
 scene.add(ground.mesh, ground.far);
 ground.initReflector(renderer, Q);
 const world = buildWorld(scene, data, { aniso: Q.aniso, lampLights: Q.lampLights });
+const crowd = buildPeople(world, data, { people: Q.people, shadows: Q.shadow > 0 });
+scene.add(crowd.group);
 const car = new Car();
 scene.add(car.group);
 car.group.traverse((o) => { if (o.isMesh) o.castShadow = Q.shadow > 0; });
@@ -328,6 +331,7 @@ function frame() {
   }
   updateCamera(dt, false);
   world.update(dt, t, car, currentPreset.lamps > 0.3);
+  crowd.update(dt, car);
   sky.update(t, camera.position);
   rain.update(t, camera.position, !!currentPreset.rain);
   ground.update(t, camera.position, car.x, car.z);
@@ -347,8 +351,9 @@ function frame() {
     const nm = world.nameAt(car.x, car.z);
     const poi = world.nearPoi(car.x, car.z, 28);
     $('street').textContent = nm || '—';
-    $('poi').textContent = poi ? `${poi.ic} ${poi.n}` : '';
-    $('poi').style.display = poi ? 'block' : 'none';
+    const mi = world.matchInfo ? world.matchInfo(car.x, car.z) : null;
+    $('poi').textContent = mi || (poi ? `${poi.ic} ${poi.n}` : '');
+    $('poi').style.display = (mi || poi) ? 'block' : 'none';
     $('run').innerHTML = run.done ? `🏁 ${fmt(run.t)}` + (run.best ? `<br>Рекорд ${fmt(run.best)}` : '')
       : `⏱ ${fmt(run.t)}<br>Чекпоинт ${Math.min(run.idx + 1, world.checkpoints.length)}/${world.checkpoints.length}` + (run.best ? `<br>Рекорд ${fmt(run.best)}` : '');
     drawMini();
