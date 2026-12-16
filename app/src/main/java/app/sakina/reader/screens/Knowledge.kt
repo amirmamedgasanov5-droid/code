@@ -95,7 +95,7 @@ fun NamesList(nav: NavController) {
                         }
                         Text(n.arabic, fontFamily = ArabicFont, fontSize = 26.sp, color = link)
                         val ctx = androidx.compose.ui.platform.LocalContext.current
-                        IconButton({ NameAudio.play(ctx, n.index) }) { Icon(Icons.Rounded.VolumeUp, "Произношение", tint = link) }
+                        if (NameAudio.has(ctx, n.index)) IconButton({ NameAudio.play(ctx, n.index) }) { Icon(Icons.Rounded.VolumeUp, "Произношение", tint = link) }
                     }
                 }
             }
@@ -115,7 +115,7 @@ fun NameScreen(c: AppContainer, nav: NavController, index: Int) {
                 Text(n.arabic, Modifier.fillMaxWidth(), fontFamily = ArabicFont, fontSize = 48.sp, color = link, textAlign = TextAlign.Center)
                 Text(RichText.parse(n.translit, link), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
                 val ctx = androidx.compose.ui.platform.LocalContext.current
-                OutlinedButton({ NameAudio.play(ctx, index) }, Modifier.align(Alignment.CenterHorizontally)) { Icon(Icons.Rounded.VolumeUp, null); Spacer(Modifier.width(8.dp)); Text("Послушать имя") }
+                if (NameAudio.has(ctx, index)) OutlinedButton({ NameAudio.play(ctx, index) }, Modifier.align(Alignment.CenterHorizontally)) { Icon(Icons.Rounded.VolumeUp, null); Spacer(Modifier.width(8.dp)); Text("Послушать имя") }
             }
             MixedContent(body.map { it.replace(',', ',') }, nav, links, c)
         }

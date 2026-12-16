@@ -55,6 +55,8 @@ object NameAudio {
         }
     }
 
+    fun has(ctx: Context, index: Int) = ctx.resources.getIdentifier("n_$index", "raw", ctx.packageName) != 0
+
     fun stop() { player?.release(); player = null }
 }
 
