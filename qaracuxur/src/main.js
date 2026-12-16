@@ -11,6 +11,7 @@ import { Sky, Rain, PRESETS } from './sky.js';
 import { Ground, CX, CZ, SIZE } from './ground.js';
 import { buildWorld } from './world.js';
 import { buildPeople } from './people.js';
+import { Nav } from './nav.js';
 import { Car, CAR_COLORS } from './car.js';
 import { Sound } from './audio.js';
 import { clamp, damp } from './util.js';
@@ -91,6 +92,7 @@ ground.initReflector(renderer, Q);
 const world = buildWorld(scene, data, { aniso: Q.aniso, lampLights: Q.lampLights });
 const crowd = buildPeople(world, data, { people: Q.people, shadows: Q.shadow > 0 });
 scene.add(crowd.group);
+const nav = new Nav(world, scene);
 const car = new Car();
 scene.add(car.group);
 car.group.traverse((o) => { if (o.isMesh) o.castShadow = Q.shadow > 0; });
@@ -191,6 +193,37 @@ $('go').addEventListener('click', () => {
 selQ_note();
 function selQ_note() { $('selQ').addEventListener('change', () => { /* applied on start (reload) */ }); }
 
+
+// ------------------------------------------------------------ navigator
+const LM = (k) => (world.landmarks || []).find((l) => l.kind === k);
+const DEST = [
+  ['OMİD · Əhmədli (оранжево-бирюзовый дом)', () => LM('omid'), 'ahm'],
+  ['Əhmədli · кольцо у Avtoyuma (въезд в Əhmədli)', () => ({ x: -833, z: 1700 })],
+  ['Bull Gym · Bakıxanov', () => LM('bull')],
+  ['Наш дом · 17-ci Qaraçuxur küç.', () => LM('dom')],
+  ['AL Market · Yusif Eyvazov', () => LM('al')],
+  ['SR Market (Səbuhi Raul)', () => LM('sr')],
+  ['Старт · 16-cı Qaraçuxur küç.', () => world.spawn],
+];
+function yawToward(x, z) { const s = nav.snap(x, z); if (!s) return 0; const A = nav.nodes[s.a], B = nav.nodes[s.b]; return Math.atan2(-(B[0] - A[0]), -(B[1] - A[1])); }
+function startAt(x, z) { const s = nav.snap(x, z); if (!s) return; car.place(s.x, s.z, yawToward(s.x, s.z)); camHeading = car.yaw; nav.cancel(); closeNav(); closeMenu(); toast('Вы на месте'); }
+function goTo(name, p, via) { const ok = nav.go(name, p.x, p.z, via); closeNav(); closeMenu(); toast(ok ? 'Маршрут построен: ' + name : 'Маршрут не найден', 2200); }
+function openNav() { $('navMenu').style.display = 'flex'; }
+function closeNav() { $('navMenu').style.display = 'none'; }
+{
+  const L = $('navList');
+  DEST.forEach(([name, get, flag], i) => {
+    const row = document.createElement('div'); row.className = 'nd';
+    row.innerHTML = `<span>${name}</span><button class="t">Старт тут</button><button>Ехать</button>`;
+    const [bt, bg] = row.querySelectorAll('button');
+    bt.onclick = () => { const p = get(); if (p) startAt(p.x, p.z); };
+    bg.onclick = () => { const p = get(); if (!p) return; goTo(name.split(' ·')[0], p, flag === 'ahm' ? [-833, 1700] : null); };
+    L.appendChild(row);
+  });
+  tap('bNav', () => openNav()); tap('navClose', () => closeNav()); tap('navCancel', () => { nav.cancel(); closeNav(); toast('Маршрут отменён'); });
+}
+addEventListener('keydown', (e) => { if (e.code === 'KeyN') { if ($('navMenu').style.display === 'flex') closeNav(); else openNav(); } });
+
 let run = { idx: 0, t: 0, going: false, done: false, best: parseFloat(localStorage.getItem('qq-best') || '0') || 0 };
 const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 function resetRun() {
@@ -252,6 +285,7 @@ function drawMini() {
     mg.fillStyle = i === run.idx ? '#ffb020' : '#22d3ee';
     mg.beginPath(); mg.arc(c.x - CX + SIZE / 2, c.z - CZ + SIZE / 2, i === run.idx ? 6 : 4, 0, 7); mg.fill();
   });
+  nav.drawMini(mg, CX, CZ, SIZE);
   mg.restore();
   mg.fillStyle = '#fff'; mg.strokeStyle = '#000'; mg.lineWidth = 2;
   mg.beginPath(); mg.moveTo(150, 136); mg.lineTo(158, 160); mg.lineTo(150, 155); mg.lineTo(142, 160); mg.closePath(); mg.fill(); mg.stroke();
@@ -332,6 +366,7 @@ function frame() {
   updateCamera(dt, false);
   world.update(dt, t, car, currentPreset.lamps > 0.3);
   crowd.update(dt, car);
+  nav.update(dt, car);
   sky.update(t, camera.position);
   rain.update(t, camera.position, !!currentPreset.rain);
   ground.update(t, camera.position, car.x, car.z);
@@ -370,5 +405,6 @@ addEventListener('resize', () => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && !menuOpen) openMenu(); });
 
+window.__nav = nav;
 window.__g = { car, world, camera, scene, renderer, auto, applyPreset, get t() { return t; }, stats: world.stats, setCam: (m) => { camMode = m; } };
 console.log('world', JSON.stringify(world.stats));

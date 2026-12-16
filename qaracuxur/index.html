@@ -43,6 +43,14 @@
   .bar{width:240px;height:4px;background:#1b2434;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:30%;background:#2a9be4;animation:ld 1.1s infinite}
   @keyframes ld{0%{margin-left:-30%}100%{margin-left:100%}}
   .note{font-size:12px;opacity:.55;margin-top:10px;line-height:1.5}
+  #nav{position:absolute;left:12px;top:78px;display:none;align-items:center;gap:12px;background:rgba(10,16,28,.82);border:1px solid rgba(23,224,255,.5);border-radius:14px;padding:10px 14px;color:#fff;max-width:min(72vw,420px);backdrop-filter:blur(6px)}
+  #navArrow{font-size:44px;line-height:1;color:#17e0ff;min-width:48px;text-align:center}
+  #navDist{font-weight:800;font-size:18px}#navStreet{font-size:13px;opacity:.8}#navTotal{font-size:12px;opacity:.6;margin-top:2px}
+  #navMenu{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:30}
+  #navMenu .card{background:#0f1726;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;width:min(92vw,460px);max-height:84vh;overflow:auto;color:#fff}
+  #navMenu h2{margin:0 0 10px;font-size:18px}
+  .nd{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .nd span{flex:1;font-size:14px}.nd button{background:#17e0ff;color:#012;border:0;border-radius:9px;padding:8px 12px;font-weight:700}.nd button.t{background:#2b3a55;color:#fff}
 </style>
 </head>
 <body>
@@ -51,11 +59,12 @@
 <div id="hud">
   <div id="street">—</div>
   <div id="poi"></div>
+  <div id="nav"><div id="navArrow">⬆</div><div><div id="navDist"></div><div id="navStreet"></div><div id="navTotal"></div></div></div>
   <div id="run"></div>
   <div id="speed"><b id="kmh">0</b><small>КМ/Ч</small><div id="gear">N</div></div>
   <canvas id="mini" width="300" height="300"></canvas>
   <div id="toast"></div>
-  <div id="btns"><button id="bCam" title="Камера (V)">🎥</button><button id="bWx" title="Погода (T)">🌧</button><button id="bLight" title="Фары (H)">💡</button><button id="bReset" title="Сброс (R)">↺</button><button id="bUnstick" title="На дорогу (F)">⤒</button><button id="bMenu" title="Меню (Esc)">☰</button></div>
+  <div id="btns"><button id="bCam" title="Камера (V)">🎥</button><button id="bWx" title="Погода (T)">🌧</button><button id="bLight" title="Фары (H)">💡</button><button id="bReset" title="Сброс (R)">↺</button><button id="bUnstick" title="На дорогу (F)">⤒</button><button id="bNav" title="Навигатор (N)">🧭</button><button id="bMenu" title="Меню (Esc)">☰</button></div>
 </div>
 <div id="touch">
   <div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div>
@@ -69,8 +78,9 @@
   <div class="row"><label>Машина</label><select id="selCar"></select></div>
   <button id="go">Ехать</button>
   <div class="keys"><div><kbd>W</kbd>/<kbd>↑</kbd> газ</div><div><kbd>S</kbd>/<kbd>↓</kbd> тормоз / назад</div><div><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> руль</div><div><kbd>Пробел</kbd> ручник</div><div><kbd>V</kbd> камера</div><div><kbd>T</kbd> погода/время</div><div><kbd>H</kbd> фары</div><div><kbd>C</kbd> цвет</div><div><kbd>R</kbd> на старт</div><div><kbd>F</kbd> поставить на дорогу</div><div><kbd>M</kbd> звук</div><div><kbd>Esc</kbd> меню</div></div>
-  <div class="note">Задача: проехать 16-ю улицу через все чекпоинты как можно быстрее. Можно и просто кататься по району.<br>Рельеф — SRTM. Фонари, столбы и знаки — реальные точки Mapillary (CC BY-SA). Здания — реальные контуры (Overture Maps / OSM), названия заведений — из OSM и Overture. Фонари, деревья и припаркованные машины расставлены автоматически, фасады и этажность — оценочные.</div>
+  <div class="note">Навигатор: кнопка 🧭 (или N) — выберите место и «Ехать»; «Старт тут» ставит машину туда.<br>Задача: проехать 16-ю улицу через все чекпоинты как можно быстрее. Можно и просто кататься по району.<br>Рельеф — SRTM. Фонари, столбы и знаки — реальные точки Mapillary (CC BY-SA). Здания — реальные контуры (Overture Maps / OSM), названия заведений — из OSM и Overture. Фонари, деревья и припаркованные машины расставлены автоматически, фасады и этажность — оценочные.</div>
 </div></div>
+<div id="navMenu"><div class="card"><h2>🧭 Навигатор</h2><div id="navList"></div><div class="nd"><span>Отменить маршрут</span><button id="navCancel">Отмена</button></div><div class="nd"><span></span><button class="t" id="navClose">Закрыть</button></div></div></div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

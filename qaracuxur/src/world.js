@@ -71,7 +71,7 @@ export function buildWorld(scene, data, opts) {
   const segs = [];
   const CELL = 40, sidx = new Map();
   for (const r of roads) for (let i = 0; i < r.p.length - 1; i++) {
-    const s = { ax: r.p[i][0], az: r.p[i][1], bx: r.p[i + 1][0], bz: r.p[i + 1][1], n: r.n, t: r.t, w: r.w };
+    const s = { ax: r.p[i][0], az: r.p[i][1], bx: r.p[i + 1][0], bz: r.p[i + 1][1], n: r.n, t: r.t, w: r.w, rid: r.id };
     segs.push(s);
     const x0 = Math.floor(Math.min(s.ax, s.bx) / CELL), x1 = Math.floor(Math.max(s.ax, s.bx) / CELL);
     const z0 = Math.floor(Math.min(s.az, s.bz) / CELL), z1 = Math.floor(Math.max(s.az, s.bz) / CELL);
@@ -289,7 +289,7 @@ export function buildWorld(scene, data, opts) {
   // keep every real road drivable: carve the corridor out of the collision grid
   for (const r of roads) {
     if (NOWALK.has(r.t)) continue;
-    for (let i = 0; i < r.p.length - 1; i++) solid.stampSeg(r.p[i][0], r.p[i][1], r.p[i + 1][0], r.p[i + 1][1], Math.max(1.4, r.w / 2 - 0.3), 0);
+    for (let i = 0; i < r.p.length - 1; i++) solid.stampSeg(r.p[i][0], r.p[i][1], r.p[i + 1][0], r.p[i + 1][1], Math.max(2.3, r.w / 2 - 0.3), 0);
   }
   world.stats.buildings = nB;
 
@@ -319,7 +319,7 @@ export function buildWorld(scene, data, opts) {
     const n = Math.min(500, Math.floor(Math.abs(polyArea(p)) * dens));
     for (let i = 0, tries = 0; i < n && tries < n * 6; tries++) {
       const x = minx + rnd() * (maxx - minx), z = minz + rnd() * (maxz - minz);
-      if (!inb(x, z) || !pointInPoly(x, z, p) || solid.get(x, z)) continue;
+      if (!inb(x, z) || !pointInPoly(x, z, p) || solid.get(x, z) || nearSeg(x, z, 1, NOWALK).d < 1.6) continue; // never on a carriageway
       (rnd() < (a.k === 'cemetery' ? 0.7 : 0.25) ? cypress : trees).push([x, z, 0.8 + rnd() * 0.9]); i++;
     }
   }
@@ -372,15 +372,27 @@ export function buildWorld(scene, data, opts) {
   world.roadList = roads;
   const parked = [];
   for (const r of roads) {
-    if (!['living_street', 'residential', 'tertiary', 'service', 'unclassified'].includes(r.t) || r.w < 6.4) continue;
+    if (!['living_street', 'residential', 'tertiary', 'service', 'unclassified'].includes(r.t) || r.w < 7.2) continue;
     const cum = pathLen(r.p), L = cum[cum.length - 1];
     for (let s = 6; s < L - 6; s += 7) {
       if (rnd() > 0.07) continue;
       const m = pointAt(r.p, cum, s), side = rnd() < 0.5 ? -1 : 1;
-      const off = r.w / 2 - 1.05;
+      const off = r.w / 2 - 0.95;
       const x = m.x - m.tz * side * off, z = m.z + m.tx * side * off;
       const yaw = Math.atan2(-m.tx, -m.tz) + (rnd() < 0.5 ? Math.PI : 0) + (rnd() - 0.5) * 0.05;
       if (!inb(x, z) || solid.get(x, z)) continue;
+      { // keep junctions and bends clear: no other road nearby, and no nearer stretch of its own road
+        let bad = false; const cx0 = Math.floor(x / CELL), cz0 = Math.floor(z / CELL);
+        for (let a = cx0 - 1; a <= cx0 + 1 && !bad; a++) for (let b = cz0 - 1; b <= cz0 + 1 && !bad; b++) {
+          const l = sidx.get(a + ',' + b); if (!l) continue;
+          for (const sg of l) {
+            if (NOWALK.has(sg.t)) continue;
+            const dd = segDist(x, z, sg.ax, sg.az, sg.bx, sg.bz);
+            if (sg.rid !== r.id ? dd < sg.w / 2 + 3.2 : dd < off - 0.35) { bad = true; break; }
+          }
+        }
+        if (bad) continue;
+      }
       parked.push({ x, z, yaw, c: Math.floor(rnd() * CAR_COLORS.length) });
     }
   }
@@ -537,7 +549,7 @@ export function buildWorld(scene, data, opts) {
         m4.compose(new THREE.Vector3(p.x, (hf + hb) / 2, p.z), q, new THREE.Vector3(1, 1, 1));
         for (const mm of [bm, cm, wm, hl, tl]) mm.setMatrixAt(i, m4);
         bm.setColorAt(i, c.set(PAL[(p.c + mi * 5 + i) % PAL.length]));
-        solid.stampRect(p.x, p.z, M.L / 2, M.W / 2 + 0.05, Math.atan2(-Math.cos(p.yaw), -Math.sin(p.yaw)), 1);
+        solid.stampRect(p.x, p.z, M.L / 2, M.W / 2, Math.atan2(-Math.cos(p.yaw), -Math.sin(p.yaw)), 1);
       });
       for (const mm of [bm, cm, wm, hl, tl]) { mm.castShadow = mm === bm || mm === cm; mm.frustumCulled = false; world.group.add(mm); }
     });
