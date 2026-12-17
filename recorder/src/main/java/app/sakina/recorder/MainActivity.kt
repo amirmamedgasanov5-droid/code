@@ -55,11 +55,12 @@ class MainActivity : ComponentActivity() {
             MaterialTheme(colorScheme = lightColorScheme(primary = Green, secondary = Color(0xFF7A5C00), surface = Color(0xFFFBFDF9), background = Color(0xFFFBFDF9))) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     var screen by remember { mutableIntStateOf(0) }   // 0 список, 1 запись, 2 настройки
-                    var cur by remember { mutableIntStateOf(1) }
+                    var cur by remember { mutableIntStateOf(0) }
+                    var dua by remember { mutableStateOf(false) }
                     when (screen) {
-                        1 -> RecordScreen(cur, cfg, store, { cur = it }) { screen = 0 }
+                        1 -> RecordScreen(cur, dua, cfg, store, { cur = it }) { screen = 0 }
                         2 -> SettingsScreen(cfg) { screen = 0 }
-                        else -> ListScreen(store, { cur = it; screen = 1 }) { screen = 2 }
+                        else -> ListScreen(store, dua, { dua = it }, { cur = it; screen = 1 }) { screen = 2 }
                     }
                 }
             }
@@ -71,16 +72,17 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ListScreen(store: Store, open: (Int) -> Unit, settings: () -> Unit) {
+fun ListScreen(store: Store, dua: Boolean, setDua: (Boolean) -> Unit, open: (Int) -> Unit, settings: () -> Unit) {
+    val list = if (dua) DUAS else NAMES
     val ctx = LocalContext.current
     var filter by remember { mutableIntStateOf(0) }
     var tick by remember { mutableIntStateOf(0) }
-    val done = remember(tick) { store.count() }
-    val shown = remember(filter, tick) {
-        when (filter) {
-            1 -> NAMES.filter { !store.has(it.n) }
-            2 -> NAMES.filter { it.n in PRIORITY }
-            else -> NAMES
+    val done = remember(tick, dua) { store.count(dua) }
+    val shown = remember(filter, tick, dua) {
+        when {
+            filter == 1 -> list.filter { !store.has(it.n, dua) }
+            filter == 2 && !dua -> list.filter { it.n in PRIORITY }
+            else -> list
         }
     }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -96,12 +98,17 @@ fun ListScreen(store: Store, open: (Int) -> Unit, settings: () -> Unit) {
             },
         )
         Column(Modifier.padding(horizontal = 16.dp)) {
-            Text("Записано $done из 99", fontWeight = FontWeight.Medium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(!dua, { setDua(false); filter = 0; tick++ }, { Text("Имена Аллаха") })
+                FilterChip(dua, { setDua(true); filter = 0; tick++ }, { Text("Азкары (${DUAS.size})") })
+            }
+            Spacer(Modifier.height(8.dp))
+            Text("Записано $done из ${list.size}", fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(progress = { done / 99f }, Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)))
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("Все", "Не записаны", "Нужны срочно (24)").forEachIndexed { i, t ->
+                (if (dua) listOf("Все", "Не записаны") else listOf("Все", "Не записаны", "Нужны срочно (24)")).forEachIndexed { i, t ->
                     FilterChip(filter == i, { filter = i; tick++ }, { Text(t, fontSize = 13.sp) })
                 }
             }
@@ -111,18 +118,18 @@ fun ListScreen(store: Store, open: (Int) -> Unit, settings: () -> Unit) {
         val st = androidx.compose.foundation.lazy.rememberLazyListState()
         LazyColumn(Modifier.fillMaxSize(), st, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(shown, key = { it.n }) { it ->
-                val has = store.has(it.n)
-                Surface(Modifier.fillMaxWidth().clickable { open(it.n) }, shape = RoundedCornerShape(16.dp), tonalElevation = 2.dp) {
+                val has = store.has(it.n, dua)
+                Surface(Modifier.fillMaxWidth().clickable { open(list.indexOf(it)) }, shape = RoundedCornerShape(16.dp), tonalElevation = 2.dp) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(34.dp).clip(CircleShape).background(if (has) Green else Color(0xFFE3E8E4)), contentAlignment = Alignment.Center) {
                             if (has) Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(20.dp))
                             else Text("${it.n}", fontSize = 13.sp)
                         }
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                            Text(it.tr, fontWeight = FontWeight.Medium)
-                            Text(it.ru + if (it.n in PRIORITY) "  ★ нужно срочно" else "", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                            Text(if (dua) "${it.n}. ${it.tr}" else it.tr, fontWeight = FontWeight.Medium, maxLines = 1)
+                            Text(it.ru + if (!dua && it.n in PRIORITY) "  ★ нужно срочно" else "", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
                         }
-                        Text(it.ar, fontSize = 24.sp, color = Green)
+                        if (!dua) Text(it.ar, fontSize = 24.sp, color = Green)
                     }
                 }
             }
@@ -147,9 +154,10 @@ private object Player {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RecordScreen(idx: Int, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: () -> Unit) {
+fun RecordScreen(pos: Int, dua: Boolean, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: () -> Unit) {
+    val list = if (dua) DUAS else NAMES
     val ctx = LocalContext.current
-    val item = NAMES[idx - 1]
+    val item = list[pos.coerceIn(0, list.size - 1)]
     var phase by remember { mutableIntStateOf(0) }          // 0 ждёт, 1 отсчёт, 2 запись
     var cd by remember { mutableIntStateOf(0) }
     var level by remember { mutableFloatStateOf(0f) }
@@ -158,7 +166,7 @@ fun RecordScreen(idx: Int, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: 
     var rec by remember { mutableStateOf<Rec?>(null) }
     var pending by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val data = remember(idx, ver) { Wav.read(store.file(idx)) }
+    val data = remember(pos, ver, dua) { Wav.read(store.file(item.n, dua)) }
     val bars = remember(data) { data?.first?.let { Dsp.bars(it, 90) } }
 
     fun finish() {
@@ -169,7 +177,7 @@ fun RecordScreen(idx: Int, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: 
         if (raw.size < r.sampleRate / 5) { info = "Слишком коротко, повторите"; return }
         val rawPeak = Dsp.peakDb(raw)
         val out = Dsp.process(raw, r.sampleRate, cfg)
-        Wav.write(store.file(idx), out, r.sampleRate)
+        Wav.write(store.file(item.n, dua), out, r.sampleRate)
         ver++
         val sec = out.size / r.sampleRate.toFloat()
         info = buildString {
@@ -179,11 +187,11 @@ fun RecordScreen(idx: Int, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: 
             if (r.notes.isNotEmpty()) append("\n" + r.notes.joinToString("; "))
         }
         Player.play(out, r.sampleRate)
-        if (cfg.autoNext && idx < 99) scope.launch { delay(1500); setIdx(idx + 1) }
+        if (cfg.autoNext && pos < list.size - 1) scope.launch { delay(1500); setIdx(pos + 1) }
     }
 
     fun begin() {
-        val r = Rec(cfg, { level = it }, { finish() })
+        val r = Rec(cfg, dua, { level = it }, { finish() })
         if (!r.start()) { info = "Не удалось открыть микрофон"; phase = 0; return }
         rec = r; phase = 2; info = ""
     }
@@ -213,13 +221,13 @@ fun RecordScreen(idx: Int, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: 
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         TopAppBar(
-            title = { Text("Имя ${item.n} из 99") },
+            title = { Text(if (dua) "Дуа ${pos + 1} из ${list.size}" else "Имя ${item.n} из 99") },
             navigationIcon = { IconButton({ rec?.stop(); rec = null; back() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Назад") } },
-            actions = { if (item.n in PRIORITY) Text("★ срочно  ", color = Color(0xFF7A5C00), fontWeight = FontWeight.Medium) },
+            actions = { if (!dua && item.n in PRIORITY) Text("★ срочно  ", color = Color(0xFF7A5C00), fontWeight = FontWeight.Medium) },
         )
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(item.ar, fontSize = 64.sp, color = Green, textAlign = TextAlign.Center)
-            Text(item.tr, fontSize = 26.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
+            Text(item.ar, fontSize = if (dua) (if (item.ar.length > 120) 22.sp else 30.sp) else 64.sp, lineHeight = if (dua) 46.sp else 70.sp, color = Green, textAlign = TextAlign.Center)
+            Text(if (dua) "№ ${item.n}. ${item.tr}" else item.tr, fontSize = if (dua) 18.sp else 26.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
             Text(item.ru, color = Color.Gray)
             Spacer(Modifier.height(4.dp))
             Text("Заглавные буквы — ударный слог. Читайте с «аль-», как в таблице.", style = MaterialTheme.typography.bodySmall, color = Color.Gray, textAlign = TextAlign.Center)
@@ -245,7 +253,7 @@ fun RecordScreen(idx: Int, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: 
             if (info.isNotEmpty()) { Spacer(Modifier.height(8.dp)); Text(info, textAlign = TextAlign.Center, color = if (info.contains("ПЕРЕГРУЗ") || info.contains("Не удалось")) Color(0xFFC62828) else Color.DarkGray) }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-            IconButton({ if (idx > 1) { rec?.stop(); rec = null; setIdx(idx - 1) } }, enabled = phase == 0 && idx > 1) { Icon(Icons.Rounded.SkipPrevious, "Предыдущее", Modifier.size(36.dp)) }
+            IconButton({ if (pos > 0) { rec?.stop(); rec = null; setIdx(pos - 1) } }, enabled = phase == 0 && pos > 0) { Icon(Icons.Rounded.SkipPrevious, "Предыдущее", Modifier.size(36.dp)) }
             IconButton({ data?.let { Player.play(it.first, it.second) } }, enabled = data != null && phase == 0) { Icon(Icons.Rounded.PlayArrow, "Прослушать", Modifier.size(40.dp)) }
             Box(Modifier.size(84.dp).clip(CircleShape).background(if (phase == 2) Color(0xFFC62828) else Green).clickable { toggle() }, contentAlignment = Alignment.Center) {
                 when (phase) {
@@ -254,8 +262,8 @@ fun RecordScreen(idx: Int, cfg: Cfg, store: Store, setIdx: (Int) -> Unit, back: 
                     else -> Icon(Icons.Rounded.Mic, "Запись", tint = Color.White, modifier = Modifier.size(42.dp))
                 }
             }
-            IconButton({ store.delete(idx); ver++; info = "Запись удалена" }, enabled = data != null && phase == 0) { Icon(Icons.Rounded.Delete, "Удалить", Modifier.size(32.dp)) }
-            IconButton({ if (idx < 99) { rec?.stop(); rec = null; setIdx(idx + 1) } }, enabled = phase == 0 && idx < 99) { Icon(Icons.Rounded.SkipNext, "Следующее", Modifier.size(36.dp)) }
+            IconButton({ store.delete(item.n, dua); ver++; info = "Запись удалена" }, enabled = data != null && phase == 0) { Icon(Icons.Rounded.Delete, "Удалить", Modifier.size(32.dp)) }
+            IconButton({ if (pos < list.size - 1) { rec?.stop(); rec = null; setIdx(pos + 1) } }, enabled = phase == 0 && pos < list.size - 1) { Icon(Icons.Rounded.SkipNext, "Следующее", Modifier.size(36.dp)) }
         }
         Text("Нажмите круг — отсчёт — читайте имя — запись сама остановится после паузы", Modifier.fillMaxWidth().padding(bottom = 10.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = Color.Gray)
     }

@@ -12,7 +12,7 @@ import kotlin.math.abs
 import kotlin.math.max
 
 /** Запись с микрофона: 16 бит, моно. Аппаратное шумоподавление/AGC/эхоподавление включаются по настройкам. */
-class Rec(private val c: Cfg, private val onLevel: (Float) -> Unit, private val onAutoStop: () -> Unit) {
+class Rec(private val c: Cfg, private val long: Boolean, private val onLevel: (Float) -> Unit, private val onAutoStop: () -> Unit) {
     private var ar: AudioRecord? = null
     private var thread: Thread? = null
     @Volatile private var running = false
@@ -44,7 +44,8 @@ class Rec(private val c: Cfg, private val onLevel: (Float) -> Unit, private val 
         thread = Thread {
             val chunk = ShortArray(sampleRate / 50)
             var voiced = false; var quiet = 0; var fired = false
-            val maxLen = sampleRate * 12
+            val maxLen = sampleRate * (if (long) 120 else 12)
+            val silenceNeed = if (long) max(c.silenceMs, 2200) else c.silenceMs
             while (running) {
                 val n = r.read(chunk, 0, chunk.size)
                 if (n <= 0) continue
@@ -55,7 +56,7 @@ class Rec(private val c: Cfg, private val onLevel: (Float) -> Unit, private val 
                 val lvl = p / 32768f
                 h.post { onLevel(lvl) }
                 if (p >= voiceThr) { voiced = true; quiet = 0 } else if (voiced) quiet += n * 1000 / sampleRate
-                if (!fired && ((c.autoStop && voiced && quiet >= c.silenceMs) || len >= maxLen)) { fired = true; h.post { onAutoStop() } }
+                if (!fired && ((c.autoStop && voiced && quiet >= silenceNeed) || len >= maxLen)) { fired = true; h.post { onAutoStop() } }
             }
         }.also { it.start() }
         return true
