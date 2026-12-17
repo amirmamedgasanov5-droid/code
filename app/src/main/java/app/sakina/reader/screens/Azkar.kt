@@ -1,5 +1,6 @@
 package app.sakina.reader.screens
 
+import androidx.compose.animation.animateContentSize
 import app.sakina.reader.ui.IosScaffold
 
 import app.sakina.reader.ui.Text
@@ -80,7 +81,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                     }
                     'T' -> {
                         TextButton({ showTranslit = !showTranslit }, contentPadding = PaddingValues(0.dp)) { Text(if (showTranslit) "Скрыть транскрипцию" else "Транскрипция") }
-                        if (showTranslit) { Text(RichText.parse(b.text, link), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.height(8.dp)) }
+                        androidx.compose.animation.AnimatedVisibility(showTranslit, enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.tween(380, easing = app.sakina.reader.ui.Motion.ease)) + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(300, 60)), exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.tween(280)) + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(150))) { Column { Text(RichText.parse(b.text, link), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.height(8.dp)) } }
                     }
                     else -> { RichLinkText(RichText.parse(b.text, link), style = bodyStyle, onLink = links::open); Spacer(Modifier.height(8.dp)) }
                 }
@@ -108,7 +109,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                                 Spacer(Modifier.height(8.dp))
                                 Text("Подробности · тафсир", style = MaterialTheme.typography.labelMedium, color = link)
-                                Text(tafsir, maxLines = if (expanded) Int.MAX_VALUE else 5, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(tafsir, Modifier.then(Modifier.animateContentSize(androidx.compose.animation.core.tween(380, easing = app.sakina.reader.ui.Motion.ease))), maxLines = if (expanded) Int.MAX_VALUE else 5, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 TextButton({ expanded = !expanded }, contentPadding = PaddingValues(0.dp)) { Text(if (expanded) "Свернуть" else "Читать полностью") }
                             }
                         }

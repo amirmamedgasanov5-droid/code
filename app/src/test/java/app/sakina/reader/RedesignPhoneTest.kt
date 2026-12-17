@@ -39,6 +39,7 @@ class RedesignPhoneTest {
         runCatching { rule.onRoot().performTouchInput { swipeLeft() } }; Thread.sleep(500)
         click("Коран"); Thread.sleep(600); shot("3_quran")
         click("Поминание"); Thread.sleep(600); shot("4_azkar")
+        click("Утро - Вечер"); Thread.sleep(900); shot("4b_open")
         click("Вместе"); Thread.sleep(600); shot("5_together")
     }
 }

@@ -11,6 +11,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -56,13 +57,14 @@ fun brandBrush(): androidx.compose.ui.graphics.Brush =
 
 @Composable
 fun SCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val m = modifier.fillMaxWidth()
+    val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val m = modifier.fillMaxWidth().appear().pressScale(src, 0.975f).animateContentSize(androidx.compose.animation.core.tween(380, easing = Motion.ease))
     val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
     val elev = CardDefaults.cardElevation(defaultElevation = 0.dp, pressedElevation = 0.dp, focusedElevation = 0.dp, hoveredElevation = 0.dp, draggedElevation = 0.dp)
     val border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     if (onClick != null) {
-        androidx.compose.material3.Card(onClick, m, shape = shape, colors = colors, elevation = elev, border = border) { Column(Modifier.padding(16.dp), content = content) }
+        androidx.compose.material3.Card(onClick, m, shape = shape, colors = colors, elevation = elev, border = border, interactionSource = src) { Column(Modifier.padding(16.dp), content = content) }
     } else {
         androidx.compose.material3.Card(m, shape = shape, colors = colors, elevation = elev, border = border) { Column(Modifier.padding(16.dp), content = content) }
     }

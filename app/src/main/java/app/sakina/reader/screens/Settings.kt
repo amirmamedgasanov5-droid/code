@@ -173,6 +173,20 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                     if (taps >= 7) { taps = 0; if (Broadcast.isAdmin(ctx)) nav.navigate("admin") else passDialog = true }
                 })
             }
+            SCard {
+                var credits by remember { mutableStateOf(false) }
+                SectionLabel("Лицензия")
+                Text("© 2026 Авторы приложения «Сакина». Все права защищены.", style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(6.dp))
+                Text("Код, дизайн, анимации, иконки, фон и озвучка имён Аллаха принадлежат авторам. Копирование, распространение, изменение и использование в других приложениях без письменного разрешения авторов запрещены.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton({ credits = true }, Modifier.fillMaxWidth()) { Text("Сторонние материалы и благодарности") }
+                if (credits) AlertDialog(onDismissRequest = { credits = false }, confirmButton = { TextButton({ credits = false }) { Text("Закрыть") } }, title = { Text("Благодарности") }, text = {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        Text("Иконки эмодзи: Twemoji (CC BY 4.0), Noto Emoji (Apache 2.0).\nЗначки: Phosphor Icons (MIT).\nШрифты: Aref Ruqaa, Amiri (SIL OFL 1.1), Manrope (SIL OFL 1.1), KFGQPC Uthmanic Hafs.\nБиблиотеки: Android Jetpack, Compose, Media3, Firebase.\n\nСвященные тексты, переводы и пояснения принадлежат их переводчикам и издателям. Подробный перечень источников и условий — в файлах CREDITS.md и LICENSES_AUDIT.md в репозитории проекта.", style = MaterialTheme.typography.bodySmall)
+                    }
+                })
+            }
         }
     }
     if (codeDialog) MessageCodeDialog { codeDialog = false }

@@ -71,6 +71,20 @@ private val type = Typography().run {
     )
 }
 
+/** Смена темы или палитры — не рывок, а плавное перетекание цветов. */
+@Composable
+private fun animatedScheme(t: androidx.compose.material3.ColorScheme): androidx.compose.material3.ColorScheme {
+    val spec = androidx.compose.animation.core.tween<Color>(420)
+    @Composable fun a(c: Color) = androidx.compose.animation.animateColorAsState(c, spec, label = "scheme").value
+    return t.copy(
+        primary = a(t.primary), onPrimary = a(t.onPrimary), primaryContainer = a(t.primaryContainer), onPrimaryContainer = a(t.onPrimaryContainer),
+        secondary = a(t.secondary), secondaryContainer = a(t.secondaryContainer), onSecondaryContainer = a(t.onSecondaryContainer),
+        background = a(t.background), onBackground = a(t.onBackground), surface = a(t.surface), onSurface = a(t.onSurface),
+        surfaceVariant = a(t.surfaceVariant), onSurfaceVariant = a(t.onSurfaceVariant), outline = a(t.outline), outlineVariant = a(t.outlineVariant),
+        surfaceContainer = a(t.surfaceContainer), surfaceContainerHigh = a(t.surfaceContainerHigh), surfaceContainerLow = a(t.surfaceContainerLow),
+    )
+}
+
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Unit) {
@@ -79,10 +93,11 @@ fun SakinaTheme(mode: ThemeMode, palette: Palette, content: @Composable () -> Un
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    val cs = scheme(Color(palette.seed), dark)
+    val target = scheme(Color(palette.seed), dark)
+    val cs = animatedScheme(target)
     // The window itself is painted in the app background, so no white frame shows between screens.
     val view = androidx.compose.ui.platform.LocalView.current
-    SideEffect { (view.context as? android.app.Activity)?.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(cs.background.toArgb())) }
+    SideEffect { (view.context as? android.app.Activity)?.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(target.background.toArgb())) }
     MaterialTheme(
         colorScheme = cs,
         typography = type,

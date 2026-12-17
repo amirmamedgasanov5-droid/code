@@ -94,13 +94,14 @@ fun GuideScreen(c: AppContainer, nav: NavController) {
 @Composable
 private fun GroupHeader(title: String, open: Boolean, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        ExpandChevron(open)
         Text(title, Modifier.weight(1f), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.width(24.dp))
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outline)
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun BookGroups(nav: NavController, groups: List<Pair<String?, String>>, collapsible: Boolean) {
     val open = remember { mutableStateMapOf<String, Boolean>() }
@@ -110,7 +111,7 @@ private fun BookGroups(nav: NavController, groups: List<Pair<String?, String>>, 
             val shown = !collapsible || open[id] == true
             if (title != null) item(key = "h$id") { GroupHeader(title, shown) { open[id] = !shown } }
             if (shown) itemsIndexed(book.chapters, key = { i, _ -> "$id$i" }) { i, ch ->
-                Row(Modifier.fillMaxWidth().clickable { nav.navigate("bookRead/$id/$i") }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().appear(i).animateItemPlacement().clickable { nav.navigate("bookRead/$id/$i") }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${i + 1}", Modifier.width(32.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(RichText.plain(ch), style = MaterialTheme.typography.bodyLarge)
                 }

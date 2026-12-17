@@ -14,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
@@ -148,11 +149,11 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                     topBar = {
                         Row(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                             HeaderButton(Icons.Outlined.Menu, "Меню") { scope.launch { drawer.open() } }
-                            Text(
+                            androidx.compose.animation.AnimatedContent(
                                 if (tab == 0) (if (wide) (if (who != null) "Ассаламу алейкум, $who" else "Ассаламу алейкум") else (who ?: "Сакина")) else tabTitles[tab],
-                                Modifier.weight(1f).padding(horizontal = 14.dp), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.titleLarge,
-                            )
+                                Modifier.weight(1f).padding(horizontal = 14.dp), label = "title",
+                                transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(280, 90)) + androidx.compose.animation.slideInVertically(androidx.compose.animation.core.tween(380, easing = Motion.ease)) { it / 3 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) },
+                            ) { t -> Text(t, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge) }
                             if (!wide) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
                         }
                     },
@@ -163,7 +164,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                                 NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                                     tabTitles.forEachIndexed { i, t ->
-                                        NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) },
+                                        NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { val sc by androidx.compose.animation.core.animateFloatAsState(if (tab == i) 1.18f else 1f, Motion.pop, label = "tabIcon"); Icon(tabIcons[i], t, Modifier.graphicsLayer { scaleX = sc; scaleY = sc }) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) },
                                             colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent, selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary, unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
                                     }
                                 }
@@ -199,9 +200,11 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                         Spacer(Modifier.weight(1f))
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             tabTitles.forEachIndexed { i, t ->
-                                val col = if (tab == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                                Column(Modifier.width(88.dp).clip(RoundedCornerShape(16.dp)).clickable { tab = i }.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Icon(tabIcons[i], t, tint = col, modifier = Modifier.size(30.dp))
+                                val col by androidx.compose.animation.animateColorAsState(if (tab == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, androidx.compose.animation.core.tween(280), label = "railCol")
+                                val sc by androidx.compose.animation.core.animateFloatAsState(if (tab == i) 1.16f else 1f, Motion.pop, label = "railScale")
+                                val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                                Column(Modifier.width(88.dp).pressScale(src, 0.92f).clip(RoundedCornerShape(16.dp)).clickable(src, null) { tab = i }.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Icon(tabIcons[i], t, tint = col, modifier = Modifier.size(30.dp).graphicsLayer { scaleX = sc; scaleY = sc })
                                     Text(t, color = col, style = MaterialTheme.typography.labelSmall, maxLines = 1)
                                 }
                             }
@@ -216,8 +219,12 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
 
 @Composable
 private fun HeaderButton(icon: ImageVector, desc: String, onClick: () -> Unit) {
-    Surface(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
-        Box(contentAlignment = Alignment.Center) { Icon(icon, desc, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(24.dp)) }
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    Surface(onClick = onClick, modifier = Modifier.size(48.dp).pressScale(src, 0.9f), interactionSource = src, shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
+        Box(contentAlignment = Alignment.Center) {
+            // смена значка (луна ↔ солнце) — плавное превращение
+            androidx.compose.animation.Crossfade(icon, animationSpec = androidx.compose.animation.core.tween(300), label = "hdr") { ic -> Icon(ic, desc, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(24.dp)) }
+        }
     }
 }
 
@@ -307,7 +314,7 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
                                 Icon(Icons.Rounded.Check, "Цель выполнена", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(44.dp))
                             }
                         } else {
-                            CircularProgressIndicator(progress = { (seconds / (prefs.goalMinutes * 60f)).coerceIn(0f, 1f) }, Modifier.fillMaxSize(), strokeWidth = 8.dp, trackColor = MaterialTheme.colorScheme.primaryContainer, strokeCap = androidx.compose.ui.graphics.StrokeCap.Round)
+                            SmoothRing(progress = { seconds / (prefs.goalMinutes * 60f) }, Modifier.fillMaxSize(), strokeWidth = 8.dp, trackColor = MaterialTheme.colorScheme.primaryContainer)
                             Text("${minutes}/${prefs.goalMinutes}", style = MaterialTheme.typography.labelLarge)
                         }
                     }
@@ -331,7 +338,7 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
                     Column(horizontalAlignment = Alignment.End) { Text("${next}д", fontWeight = FontWeight.Bold); Text("Следующая веха", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 Spacer(Modifier.height(8.dp))
-                LinearProgressIndicator(progress = { (streak / next.toFloat()).coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), trackColor = MaterialTheme.colorScheme.primaryContainer, strokeCap = androidx.compose.ui.graphics.StrokeCap.Round)
+                SmoothBar(progress = { streak / next.toFloat() }, Modifier.fillMaxWidth().height(8.dp), trackColor = MaterialTheme.colorScheme.primaryContainer)
             }
         }
         item { SectionTitle("Награды") }
@@ -541,13 +548,15 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
                                 NumberBadge(gi + 1)
                                 Text(g.title, Modifier.weight(1f).padding(horizontal = 14.dp), style = MaterialTheme.typography.titleMedium)
                                 Text("${g.chapters.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Icon(if (open[gi] == true) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+                                ExpandChevron(open[gi] == true)
                             }
-                            if (open[gi] == true) {
-                                Spacer(Modifier.height(8.dp))
-                                g.chapters.forEach { ch ->
-                                    azkarEntries().filter { it.chapter == ch }.forEach { e ->
-                                        Text(e.title, Modifier.fillMaxWidth().clickable { nav.navigate(e.route) }.padding(vertical = 10.dp, horizontal = 4.dp))
+                            Reveal(open[gi] == true) {
+                                Column {
+                                    Spacer(Modifier.height(8.dp))
+                                    g.chapters.forEach { ch ->
+                                        azkarEntries().filter { it.chapter == ch }.forEach { e ->
+                                            Text(e.title, Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { nav.navigate(e.route) }.padding(vertical = 10.dp, horizontal = 4.dp))
+                                        }
                                     }
                                 }
                             }
@@ -563,10 +572,12 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
                 ) {
                     items(pics.size) { i ->
                         val e = pics[i]
+                        val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
                         Surface(
-                            onClick = { nav.navigate(e.route) }, shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            onClick = { nav.navigate(e.route) }, shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface,
                             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                            modifier = Modifier.fillMaxWidth().height(150.dp),
+                            interactionSource = src,
+                            modifier = Modifier.fillMaxWidth().height(150.dp).appear(i % 12 / 3).pressScale(src, 0.94f),
                         ) {
                             Column(Modifier.padding(horizontal = 6.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(e.icon), null, Modifier.size(76.dp))
@@ -652,12 +663,14 @@ fun RabbanaTab(nav: NavController) {
                         NumberBadge(gi + 1)
                         Text(title, Modifier.weight(1f).padding(horizontal = 14.dp), style = MaterialTheme.typography.titleMedium)
                         Text(if (book == null) "${Content.moreDuas.size}" else "${book.chapters.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (book != null) Icon(if (open[gi] == true) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+                        if (book != null) ExpandChevron(open[gi] == true)
                     }
-                    if (book != null && open[gi] == true) {
-                        Spacer(Modifier.height(8.dp))
-                        book.chapters.forEachIndexed { i, ch ->
-                            Text(RichText.parse(ch, link), Modifier.fillMaxWidth().clickable { nav.navigate("bookRead/${book.id}/$i") }.padding(vertical = 10.dp, horizontal = 4.dp))
+                    if (book != null) Reveal(open[gi] == true) {
+                        Column {
+                            Spacer(Modifier.height(8.dp))
+                            book.chapters.forEachIndexed { i, ch ->
+                                Text(RichText.parse(ch, link), Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { nav.navigate("bookRead/${book.id}/$i") }.padding(vertical = 10.dp, horizontal = 4.dp))
+                            }
                         }
                     }
                 }

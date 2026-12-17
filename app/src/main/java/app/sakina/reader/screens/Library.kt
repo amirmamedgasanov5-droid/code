@@ -397,7 +397,7 @@ private fun AudioPlayerCard(items: List<String>, titles: List<String>) {
         }
         if (items.size > 1) {
             TextButton({ open = !open }) { Text(if (open) "Скрыть части" else "Все части (${items.size})") }
-            if (open) titles.forEachIndexed { i, t -> Text(t, Modifier.fillMaxWidth().clickable { player.seekTo(i, 0); player.play() }.padding(vertical = 8.dp), color = if (i == idx) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, fontWeight = if (i == idx) FontWeight.Bold else FontWeight.Normal) }
+            androidx.compose.animation.AnimatedVisibility(open, enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.tween(380, easing = app.sakina.reader.ui.Motion.ease)) + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()) { Column { titles.forEachIndexed { i, t -> Text(t, Modifier.fillMaxWidth().clickable { player.seekTo(i, 0); player.play() }.padding(vertical = 8.dp), color = if (i == idx) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, fontWeight = if (i == idx) FontWeight.Bold else FontWeight.Normal) } } }
         }
     }
 }

@@ -54,7 +54,7 @@ fun MentorListScreen(c: AppContainer, nav: NavController) {
                     Spacer(Modifier.height(6.dp))
                     Text("Пройдено сур: $done из ${mentorSuras.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(8.dp))
-                    LinearProgressIndicator(progress = { done / mentorSuras.size.toFloat() }, Modifier.fillMaxWidth())
+                    SmoothBar(progress = { done / mentorSuras.size.toFloat() }, Modifier.fillMaxWidth())
                     Spacer(Modifier.height(10.dp))
                     Text("Каждое слово — с произношением, переводом и озвучкой. В конце аята — целиком его перевод.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -104,7 +104,7 @@ fun MentorScreen(c: AppContainer, nav: NavController, sura: Int) {
     fun nextWord() { if (wi < words.size - 1) wi++ else whole = true }
     IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("${info.ruTranscription} · $aya/${info.ayahCount}", onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            LinearProgressIndicator(progress = { ((aya - 1) + (if (whole) 1f else (wi + 1f) / words.size.coerceAtLeast(1))) / info.ayahCount }, Modifier.fillMaxWidth())
+            SmoothBar(progress = { ((aya - 1) + (if (whole) 1f else (wi + 1f) / words.size.coerceAtLeast(1))) / info.ayahCount }, Modifier.fillMaxWidth())
             CompositionLocalRtl {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     words.forEachIndexed { i, w ->
@@ -247,7 +247,7 @@ fun LessonListScreen(c: AppContainer, nav: NavController, title: String, subtitl
                     Spacer(Modifier.height(8.dp))
                     Row { Text("Пройдено $done из ${all.size}", Modifier.weight(1f), fontWeight = FontWeight.SemiBold); Text("${done * 100 / all.size}%", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
                     Spacer(Modifier.height(6.dp))
-                    LinearProgressIndicator(progress = { done / all.size.toFloat() }, Modifier.fillMaxWidth())
+                    SmoothBar(progress = { done / all.size.toFloat() }, Modifier.fillMaxWidth())
                     if (!grid) Text("${done * 10} XP", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.height(14.dp))
                     Button({ nav.navigate("$route/${next.id.replace(":", "_")}") }, Modifier.fillMaxWidth()) { Text(if (done == 0) "Начать · ${next.title}" else if (done == all.size) "Повторить · ${next.title}" else "Продолжить · ${next.title}") }
@@ -311,7 +311,7 @@ fun LessonScreen(c: AppContainer, nav: NavController, route: String, all: List<L
     val ar = TextStyle(fontFamily = ArabicFont, color = MaterialTheme.colorScheme.onSurface)
     IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar(l.title, onBack = { nav.popBackStack() }) }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            LinearProgressIndicator(progress = { (i + 1) / all.size.toFloat() }, Modifier.fillMaxWidth())
+            SmoothBar(progress = { (i + 1) / all.size.toFloat() }, Modifier.fillMaxWidth())
             if (l.big != null) Text(l.big, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = ar.copy(fontSize = 96.sp))
             SCard { Text(l.body, style = MaterialTheme.typography.bodyLarge) }
             if (l.ex.isNotEmpty()) {

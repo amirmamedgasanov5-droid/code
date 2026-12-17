@@ -1,5 +1,6 @@
 package app.sakina.reader.screens
 
+import androidx.compose.animation.animateContentSize
 import app.sakina.reader.ui.IosScaffold
 
 import app.sakina.reader.ui.Text
@@ -214,7 +215,7 @@ fun DailyAzkarScreen(c: AppContainer, nav: NavController, startEvening: Boolean)
                         var open by remember(page, evening) { mutableStateOf(false) }
                         SCard(onClick = { open = !open }) {
                             Text("Разъяснение", style = MaterialTheme.typography.labelLarge, color = link)
-                            Text(sh, maxLines = if (open) Int.MAX_VALUE else 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = bodyStyle.copy(fontSize = (c.prefs.textSize - 1).sp))
+                            Text(sh, Modifier.then(Modifier.animateContentSize(androidx.compose.animation.core.tween(380, easing = app.sakina.reader.ui.Motion.ease))), maxLines = if (open) Int.MAX_VALUE else 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = bodyStyle.copy(fontSize = (c.prefs.textSize - 1).sp))
                             if (open) Text(app.sakina.reader.data.AzkarSharh.NOTE, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
                             else Text("Читать полностью", style = MaterialTheme.typography.labelMedium, color = link, modifier = Modifier.padding(top = 4.dp))
                         }
