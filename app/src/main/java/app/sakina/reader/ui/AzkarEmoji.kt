@@ -2,142 +2,142 @@ package app.sakina.reader.ui
 
 import app.sakina.reader.R
 
-/** Плоские цветные иконки Twemoji (CC BY 4.0) и Noto v1 (Apache 2.0), без лиц, животных и глаз для глав азкаров: номер главы (с 1) → картинка. */
+/** Цветные плитки глав азкаров (собственные, значки Phosphor — MIT; шрифты Aref Ruqaa/Amiri — OFL): номер главы (с 1) → картинка. */
 object AzkarEmoji {
     private val byIndex = intArrayOf(
-        R.drawable.em_c_1f305,  // 1 пробуждение ото сна
-        R.drawable.em_c_1f455,  // 2 при одевании
-        R.drawable.em_c_1f455,  // 3 при облачении в новую одежду
-        R.drawable.em_c_1f455,  // 4 "поздравления" за новую одежду
-        R.drawable.em_c_1f455,  // 5 снимая одежду
-        R.drawable.em_c_1f6bd,  // 6 входя в отхожее место
-        R.drawable.em_c_1f6bd,  // 7 выходя из отхожего места
-        R.drawable.em_c_1f4a7,  // 8 перед омовением (вуду)
-        R.drawable.em_c_1f4a7,  // 9 после омовения (вуду)
-        R.drawable.em_c_1f3e0,  // 10 выходя из дома
-        R.drawable.em_c_1f3e0,  // 11 входя в дом
-        R.drawable.em_c_1f54c,  // 12 отправляясь в мечеть
-        R.drawable.em_c_1f54c,  // 13 при входе в мечеть
-        R.drawable.em_c_1f54c,  // 14 при выходе из мечети
-        R.drawable.em_c_1f54c,  // 15 во время азана
-        R.drawable.em_c_262a_fe0f,  // 16 перед началом молитвы
-        R.drawable.em_c_262a_fe0f,  // 17 "во время поясного поклона (руку')"
-        R.drawable.em_c_262a_fe0f,  // 18 "при выпрямлении после руку'"
-        R.drawable.em_c_262a_fe0f,  // 19 во время земного поклона (суджуд)
-        R.drawable.em_c_262a_fe0f,  // 20 между двумя земными поклонами
-        R.drawable.em_c_262a_fe0f,  // 21 суджуд при чтении корана - ۩
-        R.drawable.em_c_1f4ff,  // 22 слова ташаххуда
-        R.drawable.em_c_1f4ff,  // 23 салават после ташаххуда
-        R.drawable.em_c_1f4ff,  // 24 перед приветствием (таслимом)
-        R.drawable.em_c_1f4ff,  // 25 после таслима - в конце молитвы
-        R.drawable.em_c_262a_fe0f,  // 26 испрошение благословения (истихара)
-        R.drawable.em_c_1f305,  // 27 утром и вечером
-        R.drawable.p_bed,  // 28 перед сном
-        R.drawable.p_bed,  // 29 тому, кто ворочается ночью
-        R.drawable.p_bed,  // 30 тревога или испуг "во сне"
-        R.drawable.p_bed,  // 31 видение или бессвязный сон
-        R.drawable.em_c_262a_fe0f,  // 32 во время витра
-        R.drawable.em_c_262a_fe0f,  // 33 после витра
-        R.drawable.em_c_1f327_fe0f,  // 34 беспокойство и грусть
-        R.drawable.em_c_1f327_fe0f,  // 35 скорбь
-        R.drawable.em_c_1f6e1_fe0f,  // 36 враг или несправедливый правитель
-        R.drawable.em_c_1f6e1_fe0f,  // 37 несправедливость правителя
-        R.drawable.em_c_1f6e1_fe0f,  // 38 проклятие на врага
-        R.drawable.em_c_1f327_fe0f,  // 39 страх перед человеком
-        R.drawable.em_c_1f932,  // 40 испытание сомнения в вере
-        R.drawable.em_c_1f4b0,  // 41 уплата долга
-        R.drawable.em_c_262a_fe0f,  // 42 во время молитвы и чтения корана
-        R.drawable.em_c_1f932,  // 43 при трудностях
-        R.drawable.em_c_1f932,  // 44 если совершил грех
-        R.drawable.em_c_1f6e1_fe0f,  // 45 удаление шайтана, наущений
-        R.drawable.em_c_1f932,  // 46 что-то не нравится или бессилие
-        R.drawable.em_c_1f37c,  // 47 поздравление за новорождённого
-        R.drawable.em_c_1f37c,  // 48 защита детей
-        R.drawable.em_c_1fa7a,  // 49 посещение больного
-        R.drawable.em_c_1fa7a,  // 50 польза посещения больного
-        R.drawable.em_c_1fa7a,  // 51 больному потерявщему надежду выжить
-        R.drawable.em_c_1faa6,  // 52 напоминание умирающему
-        R.drawable.em_c_1f327_fe0f,  // 53 несчастье
-        R.drawable.em_c_1faa6,  // 54 за покойного после закрытия глаз
-        R.drawable.em_c_1faa6,  // 55 за умершего
-        R.drawable.em_c_1faa6,  // 56 за умершего ребёнка
-        R.drawable.em_c_1faa6,  // 57 выражение утешений
-        R.drawable.em_c_1faa6,  // 58 опускание в могилу
-        R.drawable.em_c_1faa6,  // 59 после погребения
-        R.drawable.em_c_1faa6,  // 60 посещения могил
-        R.drawable.em_c_1f4a8,  // 61 сильный ветер
-        R.drawable.em_c_26c8_fe0f,  // 62 раскаты грома
-        R.drawable.em_c_1f327_fe0f,  // 63 о ниспослании дождя
-        R.drawable.em_c_1f327_fe0f,  // 64 во время дождя
-        R.drawable.em_c_1f327_fe0f,  // 65 после дождя
-        R.drawable.em_c_1f327_fe0f,  // 66 очищении неба от туч
-        R.drawable.em_c_1f319,  // 67 молодой месяц
-        R.drawable.em_c_1f37d_fe0f,  // 68 после разговения
-        R.drawable.em_c_1f37d_fe0f,  // 69 перед едой
-        R.drawable.em_c_1f37d_fe0f,  // 70 после еды
-        R.drawable.em_c_1f37d_fe0f,  // 71 за угощение
-        R.drawable.em_c_1f37d_fe0f,  // 72 за предложенное питье
-        R.drawable.em_c_1f37d_fe0f,  // 73 при разговении в гостях
-        R.drawable.em_c_1f37d_fe0f,  // 74 ответ не желающего прерывать пост
-        R.drawable.em_c_1f37d_fe0f,  // 75 ответ постящегося на брань
-        R.drawable.em_c_1f37d_fe0f,  // 76 первые плоды
-        R.drawable.em_c_1f9fb,  // 77 при чихании
-        R.drawable.em_c_1f9fb,  // 78 при чихании неверного
-        R.drawable.em_c_1f48d,  // 79 мольба за молодожёна
-        R.drawable.em_c_1f48d,  // 80 женитьба, покупка служанки
-        R.drawable.em_c_1f48d,  // 81 половое сношение
-        R.drawable.em_c_1f525,  // 82 гнев
-        R.drawable.em_c_1fa7a,  // 83 увидев больного
-        R.drawable.em_c_1f465,  // 84 находясь в собрании
-        R.drawable.em_c_1f465,  // 85 искупление за собрание
-        R.drawable.em_c_1f932,  // 86 ответ на: «да простит тебя аллах»
-        R.drawable.em_c_1f54c,  // 87 за оказанное добро
-        R.drawable.em_c_1f6e1_fe0f,  // 88 защита от лжемессии (ад-даджжаль)
-        R.drawable.em_c_2764_fe0f,  // 89 «поистине, я люблю тебя ради аллаха»
-        R.drawable.em_c_1f4b0,  // 90 за предложенные деньги
-        R.drawable.em_c_1f4b0,  // 91 должник - возвращая долг
-        R.drawable.em_c_1f327_fe0f,  // 92 боязнь многобожия
-        R.drawable.em_c_1f44b,  // 93 ответ на благословление
-        R.drawable.em_c_1f31f,  // 94 "дурное" знамение
-        R.drawable.em_c_1f9f3,  // 95 садясь верхом
-        R.drawable.em_c_1f9f3,  // 96 отправляясь в путь
-        R.drawable.em_c_1f9f3,  // 97 при въезде в селение
-        R.drawable.em_c_1f6d2,  // 98 при входе на рынок
-        R.drawable.em_c_1f9f3,  // 99 если верховое животное споткнётся
-        R.drawable.em_c_1f9f3,  // 100 за остающихся (путнику)
-        R.drawable.em_c_1f9f3,  // 101 мольба остающегося
-        R.drawable.em_c_1f9f3,  // 102 зикры в пути
-        R.drawable.em_c_1f9f3,  // 103 путнику перед рассветом
-        R.drawable.em_c_1f9f3,  // 104 остановка где-либо
-        R.drawable.em_c_1f3e0,  // 105 возвращение домой
-        R.drawable.em_c_2600_fe0f,  // 106 радость, неприязнь
-        R.drawable.em_c_1f4ff,  // 107 достоинство салавата
-        R.drawable.em_c_1f44b,  // 108 приветствие
-        R.drawable.em_c_1f44b,  // 109 приветствие неверного
-        R.drawable.em_c_1f514,  // 110 крик петуха, осла
-        R.drawable.em_c_1f50a,  // 111 собачий лай
-        R.drawable.em_c_1f525,  // 112 поношение
-        R.drawable.em_c_1f64f,  // 113 похвала мусульманина
-        R.drawable.em_c_1f64f,  // 114 восхваление мусульманина
-        R.drawable.em_c_1f54b,  // 115 тальбийя в  состоянии ихрама
-        R.drawable.em_c_1f54b,  // 116 подходя к чёрному камню
-        R.drawable.em_c_1f54b,  // 117 между йеменским углом каабы
-        R.drawable.em_c_1f54b,  // 118 холмы ас-сафа и аль-марва
-        R.drawable.em_c_1f54b,  // 119 стояние у ‘арафата
-        R.drawable.em_c_1f54b,  // 120 у аль-маш‘ар аль-харам
-        R.drawable.em_c_1f54b,  // 121 бросание в столбы
-        R.drawable.em_c_2728,  // 122 удивление
-        R.drawable.em_c_2600_fe0f,  // 123 радость
-        R.drawable.em_c_1fa7a,  // 124 боль
-        R.drawable.em_c_1f6e1_fe0f,  // 125 сглаз
-        R.drawable.em_c_1f327_fe0f,  // 126 испуг
-        R.drawable.em_c_1f969,  // 127 жертвоприношение
-        R.drawable.em_c_1f6e1_fe0f,  // 128 защита от козней шайтанов
-        R.drawable.em_c_1f932,  // 129 принесение покаяния
-        R.drawable.em_c_1f4ff,  // 130 о пользе зикра
-        R.drawable.em_c_1f932,  // 131 поминание аллаха
-        R.drawable.em_c_1f48e,  // 132 благие правила и нормы этики
-        R.drawable.em_c_1f932,  // 133 мольбы пророка ﷺ
+        R.drawable.az_wake,  // 1
+        R.drawable.az_cloth,  // 2
+        R.drawable.az_cloth,  // 3
+        R.drawable.az_cloth,  // 4
+        R.drawable.az_cloth,  // 5
+        R.drawable.az_toilet,  // 6
+        R.drawable.az_toilet,  // 7
+        R.drawable.az_wudu,  // 8
+        R.drawable.az_wudu,  // 9
+        R.drawable.az_exithome,  // 10
+        R.drawable.az_homein,  // 11
+        R.drawable.az_mosquein,  // 12
+        R.drawable.az_mosquein,  // 13
+        R.drawable.az_mosqueout,  // 14
+        R.drawable.az_azan,  // 15
+        R.drawable.az_prayerstart,  // 16
+        R.drawable.az_sujud,  // 17
+        R.drawable.az_sujud,  // 18
+        R.drawable.az_sujud,  // 19
+        R.drawable.az_sujud,  // 20
+        R.drawable.az_sujud,  // 21
+        R.drawable.az_prayerstart,  // 22
+        R.drawable.az_prophet,  // 23
+        R.drawable.az_taslim,  // 24
+        R.drawable.az_taslim,  // 25
+        R.drawable.az_istikhara,  // 26
+        R.drawable.az_morning,  // 27
+        R.drawable.az_sleep,  // 28
+        R.drawable.az_sleep,  // 29
+        R.drawable.az_sleep,  // 30
+        R.drawable.az_sleep,  // 31
+        R.drawable.az_moon,  // 32
+        R.drawable.az_moon,  // 33
+        R.drawable.az_grief,  // 34
+        R.drawable.az_grief,  // 35
+        R.drawable.az_enemy,  // 36
+        R.drawable.az_enemy,  // 37
+        R.drawable.az_enemy,  // 38
+        R.drawable.az_shield,  // 39
+        R.drawable.az_worry,  // 40
+        R.drawable.az_debt,  // 41
+        R.drawable.az_worry,  // 42
+        R.drawable.az_worry,  // 43
+        R.drawable.az_repent,  // 44
+        R.drawable.az_shield,  // 45
+        R.drawable.az_worry,  // 46
+        R.drawable.az_kids,  // 47
+        R.drawable.az_kids,  // 48
+        R.drawable.az_sick,  // 49
+        R.drawable.az_sick,  // 50
+        R.drawable.az_sick,  // 51
+        R.drawable.az_grave,  // 52
+        R.drawable.az_calamity,  // 53
+        R.drawable.az_grave,  // 54
+        R.drawable.az_grave,  // 55
+        R.drawable.az_grave,  // 56
+        R.drawable.az_grave,  // 57
+        R.drawable.az_grave,  // 58
+        R.drawable.az_grave,  // 59
+        R.drawable.az_grave,  // 60
+        R.drawable.az_wind,  // 61
+        R.drawable.az_thunder,  // 62
+        R.drawable.az_rain,  // 63
+        R.drawable.az_rain,  // 64
+        R.drawable.az_rain,  // 65
+        R.drawable.az_rain,  // 66
+        R.drawable.az_moon,  // 67
+        R.drawable.az_iftar,  // 68
+        R.drawable.az_eat,  // 69
+        R.drawable.az_eat,  // 70
+        R.drawable.az_eat,  // 71
+        R.drawable.az_eat,  // 72
+        R.drawable.az_eat,  // 73
+        R.drawable.az_eat,  // 74
+        R.drawable.az_eat,  // 75
+        R.drawable.az_fruit,  // 76
+        R.drawable.az_sneeze,  // 77
+        R.drawable.az_sneeze,  // 78
+        R.drawable.az_wedding,  // 79
+        R.drawable.az_wedding,  // 80
+        R.drawable.az_wedding,  // 81
+        R.drawable.az_anger,  // 82
+        R.drawable.az_sick,  // 83
+        R.drawable.az_gather,  // 84
+        R.drawable.az_gather,  // 85
+        R.drawable.az_zikr,  // 86
+        R.drawable.az_thanks,  // 87
+        R.drawable.az_shield,  // 88
+        R.drawable.az_love,  // 89
+        R.drawable.az_debt,  // 90
+        R.drawable.az_debt,  // 91
+        R.drawable.az_shield,  // 92
+        R.drawable.az_thanks,  // 93
+        R.drawable.az_omen,  // 94
+        R.drawable.az_ride,  // 95
+        R.drawable.az_travel,  // 96
+        R.drawable.az_travel,  // 97
+        R.drawable.az_market,  // 98
+        R.drawable.az_ride,  // 99
+        R.drawable.az_travel,  // 100
+        R.drawable.az_travel,  // 101
+        R.drawable.az_travel,  // 102
+        R.drawable.az_travel,  // 103
+        R.drawable.az_travel,  // 104
+        R.drawable.az_homein,  // 105
+        R.drawable.az_joy,  // 106
+        R.drawable.az_prophet,  // 107
+        R.drawable.az_greet,  // 108
+        R.drawable.az_greet,  // 109
+        R.drawable.az_bell,  // 110
+        R.drawable.az_bell,  // 111
+        R.drawable.az_anger,  // 112
+        R.drawable.az_praise,  // 113
+        R.drawable.az_praise,  // 114
+        R.drawable.az_kaaba,  // 115
+        R.drawable.az_kaaba,  // 116
+        R.drawable.az_kaaba,  // 117
+        R.drawable.az_kaaba,  // 118
+        R.drawable.az_kaaba,  // 119
+        R.drawable.az_kaaba,  // 120
+        R.drawable.az_kaaba,  // 121
+        R.drawable.az_wonder,  // 122
+        R.drawable.az_joy,  // 123
+        R.drawable.az_pain,  // 124
+        R.drawable.az_shield,  // 125
+        R.drawable.az_worry,  // 126
+        R.drawable.az_sacrifice,  // 127
+        R.drawable.az_shield,  // 128
+        R.drawable.az_repent,  // 129
+        R.drawable.az_zikr,  // 130
+        R.drawable.az_zikr,  // 131
+        R.drawable.az_gem,  // 132
+        R.drawable.az_prophet,  // 133
     )
-    fun of(chapter: Int): Int = byIndex.getOrElse(chapter - 1) { R.drawable.em_dua }
+    fun of(chapter: Int): Int = byIndex.getOrElse(chapter - 1) { R.drawable.az_quran }
 }

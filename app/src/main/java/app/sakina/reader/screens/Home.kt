@@ -475,10 +475,10 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
     Column(Modifier.fillMaxSize().swipeNav({ if (mode < 3) mode++ else toNext() }, { if (mode > 0) mode-- else toPrev() })) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
-            EmojiChip("Утро", R.drawable.em_sunrise) { nav.navigate("daily/0") }
-            EmojiChip("Вечер", R.drawable.em_moon) { nav.navigate("daily/1") }
-            EmojiChip("Дуа из Корана", R.drawable.em_dua) { nav.navigate("azkar/${Content.QURAN_CHAPTER}") }
-            EmojiChip("Мои азкары", R.drawable.em_card) { nav.navigate("azkarMine") }
+            EmojiChip("Утро", R.drawable.az_morning) { nav.navigate("daily/0") }
+            EmojiChip("Вечер", R.drawable.az_evening) { nav.navigate("daily/1") }
+            EmojiChip("Дуа из Корана", R.drawable.az_quran) { nav.navigate("azkar/${Content.QURAN_CHAPTER}") }
+            EmojiChip("Мои азкары", R.drawable.sec_card) { nav.navigate("azkarMine") }
         }
         when (mode) {
             0 -> {
@@ -665,36 +665,36 @@ private fun GridTile(icon: ImageVector, label: String, modifier: Modifier, onCli
 private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) {
     class Item(val icon: Int, val label: String, val go: () -> Unit)
     val azkar = listOf(
-        Item(R.drawable.em_sunrise, "Азкары утром") { nav.navigate("daily/0") },
-        Item(R.drawable.em_moon, "Азкары вечером") { nav.navigate("daily/1") },
-        Item(R.drawable.em_dua, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
-        Item(R.drawable.em_shield, "Крепость") { onTab(2) },
+        Item(R.drawable.az_morning, "Азкары утром") { nav.navigate("daily/0") },
+        Item(R.drawable.az_evening, "Азкары вечером") { nav.navigate("daily/1") },
+        Item(R.drawable.az_quran, "Дуа из Корана") { nav.navigate("azkar/${Content.QURAN_CHAPTER}") },
+        Item(R.drawable.az_shield, "Крепость") { onTab(2) },
     )
     val read = listOf(
-        Item(R.drawable.em_quran, "Коран") { onTab(1) },
-        Item(R.drawable.em_hadith, "Хадисы") { onTab(4) },
-        Item(R.drawable.em_names, "Имена") { onTab(3) },
-        Item(R.drawable.em_guide, "Указатели") { nav.navigate("guide") },
-        Item(R.drawable.em_ramadan, "Рамадан") { nav.navigate("ramadan") },
+        Item(R.drawable.az_quran, "Коран") { onTab(1) },
+        Item(R.drawable.sec_hadith, "Хадисы") { onTab(4) },
+        Item(R.drawable.sec_names, "Имена") { onTab(3) },
+        Item(R.drawable.sec_guide, "Указатели") { nav.navigate("guide") },
+        Item(R.drawable.sec_ramadan, "Рамадан") { nav.navigate("ramadan") },
     )
     val learn = listOf(
-        Item(R.drawable.em_library, "Библиотека") { nav.navigate("library") },
-        Item(R.drawable.em_books, "Книги") { nav.navigate("books") },
-        Item(R.drawable.em_quiz, "Викторина") { nav.navigate("quiz") },
-        Item(R.drawable.em_alphabet, "Алфавит") { nav.navigate("alphabet") },
-        Item(R.drawable.em_audio, "Красивое чтение") { nav.navigate("selections") },
-        Item(R.drawable.em_alphabet, "Учитель Корана") { nav.navigate("teacher") },
-        Item(R.drawable.em_guide, "Чтение с наставником") { nav.navigate("mentor") },
-        Item(R.drawable.em_wisdom, "Арабская грамматика") { nav.navigate("grammar") },
-        Item(R.drawable.em_scholars, "Личности ислама") { nav.navigate("people") },
+        Item(R.drawable.sec_library, "Библиотека") { nav.navigate("library") },
+        Item(R.drawable.sec_bookm, "Книги") { nav.navigate("books") },
+        Item(R.drawable.sec_quiz, "Викторина") { nav.navigate("quiz") },
+        Item(R.drawable.sec_alpha, "Алфавит") { nav.navigate("alphabet") },
+        Item(R.drawable.sec_audio, "Красивое чтение") { nav.navigate("selections") },
+        Item(R.drawable.sec_teacher, "Учитель Корана") { nav.navigate("teacher") },
+        Item(R.drawable.sec_mentor, "Чтение с наставником") { nav.navigate("mentor") },
+        Item(R.drawable.sec_grammar, "Арабская грамматика") { nav.navigate("grammar") },
+        Item(R.drawable.sec_people, "Личности ислама") { nav.navigate("people") },
     )
     val more = listOf(
-        Item(R.drawable.em_calendar, "Календарь") { nav.navigate("calendar") },
-        Item(R.drawable.em_guide, "Руководство по намазу") { nav.navigate("salah") },
-        Item(R.drawable.em_wisdom, "Мудрость") { nav.navigate("wisdom") },
-        Item(R.drawable.em_sunrise, "Чудеса Аллаха") { nav.navigate("cosmos") },
-        Item(R.drawable.em_card, "Своя карточка") { Cards.open(CardContent("")) },
-        Item(R.drawable.em_scholars, "Слова учёных") { nav.navigate("sayings") },
+        Item(R.drawable.sec_calendar, "Календарь") { nav.navigate("calendar") },
+        Item(R.drawable.az_prayerstart, "Руководство по намазу") { nav.navigate("salah") },
+        Item(R.drawable.sec_wisdom, "Мудрость") { nav.navigate("wisdom") },
+        Item(R.drawable.sec_cosmos, "Чудеса Аллаха") { nav.navigate("cosmos") },
+        Item(R.drawable.sec_card, "Своя карточка") { Cards.open(CardContent("")) },
+        Item(R.drawable.sec_sayings, "Слова учёных") { nav.navigate("sayings") },
     )
     val sections = listOf("Азкары" to azkar, "Читать" to read, "Учиться" to learn, "Ещё" to more)
     var filter by rememberSaveable { mutableIntStateOf(-1) }
@@ -761,8 +761,8 @@ private fun azkarEntries(): List<AzkarEntry> = buildList {
     Content.duaChapterShort.forEachIndexed { i, t ->
         val n = i + 1
         if (n == 27) {
-            add(AzkarEntry(n, "Азкары утром", "daily/0", R.drawable.em_sunrise))
-            add(AzkarEntry(n, "Азкары вечером", "daily/1", R.drawable.em_moon))
+            add(AzkarEntry(n, "Азкары утром", "daily/0", R.drawable.az_morning))
+            add(AzkarEntry(n, "Азкары вечером", "daily/1", R.drawable.az_evening))
         } else add(AzkarEntry(n, t, "azkar/$n", AzkarEmoji.of(n)))
     }
 }
