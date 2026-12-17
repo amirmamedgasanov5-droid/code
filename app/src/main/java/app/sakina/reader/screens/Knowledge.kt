@@ -74,27 +74,52 @@ fun NamesScreen(nav: NavController) {
     }
 }
 
+/** Привычный порядок — как в списке ат-Тирмизи (ар-Рахман, ар-Рахим, аль-Малик…). Имена, которых в нём нет, идут в конце. */
+private val TRADITIONAL = ("الله الرحمن الرحيم الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر الخالق البارئ المصور الغفار القهار الوهاب الرزاق الفتاح العليم القابض الباسط الخافض الرافع المعز المذل السميع البصير الحكم العدل اللطيف الخبير الحليم العظيم الغفور الشكور العلي الكبير الحفيظ المقيت الحسيب الجليل الكريم الرقيب المجيب الواسع الحكيم الودود المجيد الباعث الشهيد الحق الوكيل القوي المتين الولي الحميد المحصي المبدئ المعيد المحيي المميت الحي القيوم الواجد الماجد الواحد الصمد القادر المقتدر المقدم المؤخر الأول الآخر الظاهر الباطن الوالي المتعالي البر التواب المنتقم العفو الرؤوف مالك_الملك ذو_الجلال_والإكرام المقسط الجامع الغني المغني المانع الضار النافع النور الهادي البديع الباقي الوارث الرشيد الصبور").split(" ")
+
+private fun normName(s: String): String {
+    val t = s.replace(Regex("[\\u064B-\\u0652\\u0670\\u0640]"), "").replace(Regex("[إأآٱ]"), "ا").replace('ى', 'ي').replace('ة', 'ه')
+        .replace(Regex("[ءؤئ]"), "").replace(Regex("[^\\u0621-\\u064A]"), "")
+    return if (t.startsWith("ال")) t.substring(2) else t
+}
+
+private val traditionalOrder: List<Name> by lazy {
+    val tn = TRADITIONAL.map(::normName)
+    fun pos(n: Name): Int { val k = normName(n.arabic); val i = tn.indexOf(k); return if (i >= 0) i else tn.indexOf(k + "ي").let { if (it >= 0) it else Int.MAX_VALUE } }
+    Content.names.sortedBy { pos(it) }
+}
+
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun NamesList(nav: NavController) {
     val link = MaterialTheme.colorScheme.primary
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val sp = remember { ctx.getSharedPreferences("sakina_ui", 0) }
+    var order by remember { mutableIntStateOf(sp.getInt("names_order", 0)) }   // 0 — привычный порядок, 1 — по смыслу
+    val list = if (order == 0) traditionalOrder else Content.names
     run {
         LazyColumn(Modifier, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SCard(Modifier.weight(1f), onClick = { nav.navigate("quiz") }) { Icon(Icons.Rounded.Quiz, null, tint = link); Text("Викторина", fontWeight = FontWeight.SemiBold) }
-                    SCard(Modifier.weight(1f), onClick = { nav.navigate("name/1") }) { Icon(Icons.Rounded.Star, null, tint = link); Text("Читать по порядку", fontWeight = FontWeight.SemiBold) }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill("Привычный порядок", order == 0) { order = 0; sp.edit().putInt("names_order", 0).apply() }
+                    Pill("По смыслу", order == 1) { order = 1; sp.edit().putInt("names_order", 1).apply() }
                 }
             }
-            items(Content.names) { n ->
-                SCard(onClick = { nav.navigate("name/${n.index}") }) {
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SCard(Modifier.weight(1f), onClick = { nav.navigate("quiz") }) { Icon(Icons.Rounded.Quiz, null, tint = link); Text("Викторина", fontWeight = FontWeight.SemiBold) }
+                    SCard(Modifier.weight(1f), onClick = { nav.navigate("name/${list.first().index}") }) { Icon(Icons.Rounded.Star, null, tint = link); Text("Читать по порядку", fontWeight = FontWeight.SemiBold) }
+                }
+            }
+            itemsIndexed(list, key = { _, n -> n.index }) { pos, n ->
+                SCard(Modifier.animateItemPlacement(), onClick = { nav.navigate("name/${n.index}") }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        NumberBadge(n.index)
+                        NumberBadge(pos + 1)
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                             Text(RichText.parse(n.translit, link), style = MaterialTheme.typography.titleMedium)
                             Text(n.meaning, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Text(n.arabic, fontFamily = ArabicFont, fontSize = 26.sp, color = link)
-                        val ctx = androidx.compose.ui.platform.LocalContext.current
                         if (NameAudio.has(ctx, n.index)) IconButton({ NameAudio.play(ctx, n.index) }) { Icon(Icons.Rounded.VolumeUp, "Произношение", tint = link) }
                     }
                 }
