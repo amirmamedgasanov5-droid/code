@@ -232,7 +232,7 @@ fun PlayerBar(c: AppContainer, sura: Int, onMemorize: () -> Unit, onReciter: () 
     val p = c.prefs
     val cur = rec.current
     val playingNow = if (L.active) !L.paused else rec.isPlaying
-    Surface(tonalElevation = 3.dp, color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
+    Surface(tonalElevation = 0.dp, border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline), color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
         Column {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Слушать:", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

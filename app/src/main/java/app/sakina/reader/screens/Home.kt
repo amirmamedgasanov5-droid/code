@@ -13,6 +13,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.verticalScroll
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
@@ -23,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -44,8 +46,8 @@ import app.sakina.reader.data.*
 import app.sakina.reader.ui.*
 import java.util.Calendar
 
-private val tabTitles = listOf("Главная", "Коран", "Азкары", "Имена", "Хадис")
-private val tabIcons = listOf(Icons.Rounded.BarChart, Icons.Rounded.MenuBook, Icons.Rounded.WbSunny, Icons.Rounded.Star, Icons.Rounded.Book)
+private val tabTitles = listOf("Главная", "Коран", "Поминание", "Вместе")
+private val tabIcons = listOf(Icons.Outlined.Home, Icons.Outlined.MenuBook, Icons.Outlined.Schedule, Icons.Outlined.Groups)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,38 +57,78 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
     val scope = rememberCoroutineScope()
     fun pick(i: Int) = scope.launch { drawer.close(); tab = i }
     fun go(route: String) = scope.launch { drawer.close(); nav.navigate(route) }
-    val bar = barColor()
+    val dark = MaterialTheme.colorScheme.background.red < 0.3f
+    val email = Cloud.email
+    val who = email?.substringBefore('@')?.replaceFirstChar { it.uppercase() }
+    val toggleTheme = { c.prefs.setThemeMode(if (dark) ThemeMode.Light else ThemeMode.Dark) }
     ModalNavigationDrawer(
         drawerState = drawer,
         drawerContent = {
-            ModalDrawerSheet {
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 12.dp)) {
-                    Text("Сакина", Modifier.padding(horizontal = 28.dp, vertical = 14.dp), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                    DrawerRow("Главная", Icons.Rounded.Home) { pick(0) }
-                    DrawerRow("Коран", Icons.Rounded.MenuBook) { pick(1) }
-                    DrawerRow("Имена Аллаха", Icons.Rounded.Star) { pick(3) }
-                    DrawerRow("Крепость Мусульманина", Icons.Rounded.WbSunny) { pick(2) }
-                    DrawerRow("Хадисы", Icons.Rounded.Book) { pick(4) }
-                    DrawerRow("Закладки", Icons.Rounded.BookmarkBorder) { go("bookmarks") }
-                    DrawerRow("Указатели", Icons.Rounded.Explore) { go("guide") }
-                    DrawerRow("Уведомления без ограничений", Icons.Rounded.NotificationsActive) { go("permissions") }
-                    DrawerRow("Руководство по намазу", Icons.Rounded.MenuBook) { go("salah") }
-                    DrawerRow("Понимай свой намаз", Icons.Rounded.Translate) { go("understand") }
-                    DrawerRow("Личности ислама", Icons.Rounded.Hub) { go("people") }
-                    DrawerRow("Учитель Корана", Icons.Rounded.School) { go("teacher") }
-                    DrawerRow("Чтение с наставником", Icons.Rounded.AutoStories) { go("mentor") }
-                    DrawerRow("Арабская грамматика", Icons.Rounded.Translate) { go("grammar") }
-                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                    DrawerRow("Красивое чтение", Icons.Rounded.GraphicEq) { go("selections") }
-                    DrawerRow("Все книги", Icons.Rounded.LibraryBooks) { go("books") }
-                    DrawerRow("Чудеса Аллаха и то, что Он создал", Icons.Rounded.Public) { go("cosmos") }
-                    DrawerRow("Слова учёных", Icons.Rounded.FormatQuote) { go("sayings") }
-                    DrawerRow("Хадисы о Рамадане", Icons.Rounded.NightsStay) { go("ramadan") }
-                    DrawerRow("Мои азкары", Icons.Rounded.EditNote) { go("azkarMine") }
-                    DrawerRow("Дуа из Корана", Icons.Rounded.MenuBook) { go("azkar/${Content.QURAN_CHAPTER}") }
-                    DrawerRow("Мои напоминания", Icons.Rounded.Alarm) { go("tasks") }
-                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                    DrawerRow("Настройки", Icons.Rounded.Settings) { go("settings") }
+            ModalDrawerSheet(
+                modifier = Modifier.padding(8.dp).width(320.dp), drawerShape = RoundedCornerShape(28.dp),
+                drawerContainerColor = MaterialTheme.colorScheme.surface, drawerTonalElevation = 0.dp, windowInsets = WindowInsets(0),
+            ) {
+                Column(Modifier.statusBarsPadding().navigationBarsPadding().fillMaxHeight()) {
+                    Row(Modifier.padding(horizontal = 24.dp, vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.az_quran), null, Modifier.size(44.dp))
+                        Spacer(Modifier.width(14.dp))
+                        Column {
+                            Text("Сакина", style = MaterialTheme.typography.titleLarge)
+                            Text("Коран, поминание, знания", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                        DrawerGroup("Основное")
+                        DrawerRow("Главная", Icons.Outlined.Home, tab == 0) { pick(0) }
+                        DrawerRow("Коран", Icons.Outlined.MenuBook, tab == 1) { pick(1) }
+                        DrawerRow("Поминание (азкары)", Icons.Outlined.Schedule, tab == 2) { pick(2) }
+                        DrawerRow("Вместе", Icons.Outlined.Groups, tab == 3) { pick(3) }
+                        DrawerRow("Имена Аллаха", Icons.Outlined.AutoAwesome) { go("names") }
+                        DrawerRow("Хадисы", Icons.Outlined.Book) { go("hbooks") }
+                        DrawerRow("Закладки", Icons.Outlined.BookmarkBorder) { go("bookmarks") }
+                        DrawerGroup("Поклонение")
+                        DrawerRow("Руководство по намазу", Icons.Outlined.Mosque) { go("salah") }
+                        DrawerRow("Понимай свой намаз", Icons.Outlined.Translate) { go("understand") }
+                        DrawerRow("Исламский календарь", Icons.Outlined.CalendarMonth) { go("calendar") }
+                        DrawerRow("Хадисы о Рамадане", Icons.Outlined.NightsStay) { go("ramadan") }
+                        DrawerRow("Указатели", Icons.Outlined.Explore) { go("guide") }
+                        DrawerGroup("Поминание")
+                        DrawerRow("Азкары утром", Icons.Outlined.WbSunny) { go("daily/0") }
+                        DrawerRow("Азкары вечером", Icons.Outlined.DarkMode) { go("daily/1") }
+                        DrawerRow("Дуа из Корана", Icons.Outlined.MenuBook) { go("azkar/${Content.QURAN_CHAPTER}") }
+                        DrawerRow("Мои азкары", Icons.Outlined.EditNote) { go("azkarMine") }
+                        DrawerGroup("Чтение")
+                        DrawerRow("Красивое чтение", Icons.Outlined.GraphicEq) { go("selections") }
+                        DrawerRow("Библиотека", Icons.Outlined.LocalLibrary) { go("library") }
+                        DrawerRow("Все книги", Icons.Outlined.LibraryBooks) { go("books") }
+                        DrawerRow("Чудеса Аллаха", Icons.Outlined.Public) { go("cosmos") }
+                        DrawerRow("Слова учёных", Icons.Outlined.FormatQuote) { go("sayings") }
+                        DrawerRow("Мудрость", Icons.Outlined.Lightbulb) { go("wisdom") }
+                        DrawerGroup("Изучение")
+                        DrawerRow("Учитель Корана", Icons.Outlined.School) { go("teacher") }
+                        DrawerRow("Чтение с наставником", Icons.Outlined.AutoStories) { go("mentor") }
+                        DrawerRow("Арабская грамматика", Icons.Outlined.Language) { go("grammar") }
+                        DrawerRow("Личности ислама", Icons.Outlined.AccountBalance) { go("people") }
+                        DrawerRow("Алфавит", Icons.Outlined.SortByAlpha) { go("alphabet") }
+                        DrawerRow("Викторина", Icons.Outlined.Quiz) { go("quiz") }
+                        DrawerRow("Открытка", Icons.Outlined.Image) { go("card") }
+                        DrawerGroup("Напоминания")
+                        DrawerRow("Мои напоминания", Icons.Outlined.Alarm) { go("tasks") }
+                        DrawerRow("Уведомления без ограничений", Icons.Outlined.NotificationsActive) { go("permissions") }
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    Surface(
+                        Modifier.padding(12.dp).fillMaxWidth().clickable { go("settings") }, shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    ) {
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+                                Text((who ?: "С").take(2).uppercase(), color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
+                            }
+                            Text(who ?: "Настройки и аккаунт", Modifier.weight(1f).padding(horizontal = 12.dp), maxLines = 1)
+                            Icon(Icons.Outlined.Tune, "Настройки", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                 }
             }
         },
@@ -94,46 +136,36 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val wide = maxWidth >= 600.dp
             val panel = maxWidth >= 840.dp
+            val actions: @Composable () -> Unit = {
+                HeaderButton(Icons.Outlined.Search, "Поиск") { nav.navigate("search") }
+                HeaderButton(if (dark) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, "Тема", toggleTheme)
+                HeaderButton(Icons.Outlined.NotificationsNone, "Уведомления") { nav.navigate("tasks") }
+            }
             Row(Modifier.fillMaxSize()) {
-                if (panel) {
-                    SidePanel(tab, onTab = { tab = it }, onGo = { nav.navigate(it) })
-                } else if (wide) {
-                    NavigationRail(containerColor = bar, contentColor = Color.White, header = {
-                        Spacer(Modifier.height(12.dp))
-                        Icon(Icons.Rounded.AutoStories, null, tint = Color.White, modifier = Modifier.size(32.dp))
-                        Spacer(Modifier.height(12.dp))
-                    }) {
-                        tabTitles.forEachIndexed { i, t ->
-                            NavigationRailItem(
-                                selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) },
-                                label = { Text(t, style = MaterialTheme.typography.labelSmall) }, alwaysShowLabel = true,
-                                colors = NavigationRailItemDefaults.colors(selectedIconColor = Color.White, selectedTextColor = Color.White, unselectedIconColor = Color.White.copy(alpha = 0.75f), unselectedTextColor = Color.White.copy(alpha = 0.75f), indicatorColor = Color.White.copy(alpha = 0.22f)),
-                            )
-                        }
-                    }
-                }
                 IosScaffold(
                     modifier = Modifier.weight(1f),
                     containerColor = MaterialTheme.colorScheme.background,
                     topBar = {
-                        TopAppBar(
-                            title = { Text(if (tab == 0) "Сакина" else tabTitles[tab], fontWeight = FontWeight.Bold) },
-                            navigationIcon = { IconButton({ scope.launch { drawer.open() } }) { Icon(Icons.Rounded.Menu, "Меню") } },
-                            actions = {
-                                IconButton({ nav.navigate("search") }) { Icon(Icons.Rounded.Search, "Поиск") }
-                                IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.StarBorder, "Закладки") }
-                                IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Settings, "Настройки") }
-                            },
-                            modifier = Modifier.background(brandBrush()),
-                            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
-                        )
+                        Row(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            HeaderButton(Icons.Outlined.Menu, "Меню") { scope.launch { drawer.open() } }
+                            Text(
+                                if (tab == 0) (if (wide) (if (who != null) "Ассаламу алейкум, $who" else "Ассаламу алейкум") else (who ?: "Сакина")) else tabTitles[tab],
+                                Modifier.weight(1f).padding(horizontal = 14.dp), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                            if (!wide) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+                        }
                     },
                     bottomBar = {
                         Column {
                             MiniPlayer(c, nav)
-                            if (!wide) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                                tabTitles.forEachIndexed { i, t ->
-                                    NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) }, colors = NavigationBarItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer, selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary))
+                            if (!wide) {
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                                NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
+                                    tabTitles.forEachIndexed { i, t ->
+                                        NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Icon(tabIcons[i], t) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) },
+                                            colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent, selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary, unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
+                                    }
                                 }
                             }
                         }
@@ -152,10 +184,29 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                                 0 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 1 }, {})) { TodayTab(c, nav) { tab = it } }
                                 1 -> QuranTab(c, nav, { tab = 2 }, { tab = 0 })
                                 2 -> AzkarTab(c, nav, { tab = 3 }, { tab = 1 })
-                                3 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 4 }, { tab = 2 })) { NamesList(nav) }
-                                else -> Box(Modifier.fillMaxSize().swipeNav({}, { tab = 3 })) { HadithBooksList(nav) }
+                                else -> Box(Modifier.fillMaxSize().swipeNav({}, { tab = 2 })) { TogetherTab(nav) }
                             } }
                         }
+                    }
+                }
+                if (wide) {
+                    // Справа: поиск, тема, уведомления сверху; разделы внизу.
+                    Column(
+                        Modifier.width(104.dp).fillMaxHeight().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding().padding(vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) { actions() }
+                        Spacer(Modifier.weight(1f))
+                        Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            tabTitles.forEachIndexed { i, t ->
+                                val col = if (tab == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                Column(Modifier.width(88.dp).clip(RoundedCornerShape(16.dp)).clickable { tab = i }.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Icon(tabIcons[i], t, tint = col, modifier = Modifier.size(30.dp))
+                                    Text(t, color = col, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(8.dp))
                     }
                 }
             }
@@ -164,56 +215,49 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
 }
 
 @Composable
-private fun SidePanel(tab: Int, onTab: (Int) -> Unit, onGo: (String) -> Unit) {
-    Column(
-        Modifier.width(280.dp).fillMaxHeight().background(MaterialTheme.colorScheme.surface)
-            .verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
-    ) {
-        Row(Modifier.padding(horizontal = 24.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
-            Spacer(Modifier.width(12.dp))
-            Text("Сакина", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-        }
-        @Composable fun item(title: String, icon: ImageVector, selected: Boolean = false, click: () -> Unit) =
-            NavigationDrawerItem(label = { Text(title) }, icon = { Icon(icon, null) }, selected = selected, onClick = click, modifier = Modifier.padding(horizontal = 12.dp))
-        @Composable fun group(t: String) = Text(t.uppercase(), Modifier.padding(start = 28.dp, top = 16.dp, bottom = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        item("Главная", Icons.Rounded.Home, tab == 0) { onTab(0) }
-        item("Коран", Icons.Rounded.MenuBook, tab == 1) { onTab(1) }
-        item("Азкары", Icons.Rounded.WbSunny, tab == 2) { onTab(2) }
-        item("Имена Аллаха", Icons.Rounded.Star, tab == 3) { onTab(3) }
-        item("Хадисы", Icons.Rounded.Book, tab == 4) { onTab(4) }
-        group("Поклонение")
-        item("Руководство по намазу", Icons.Rounded.MenuBook) { onGo("salah") }
-        item("Понимай свой намаз", Icons.Rounded.Translate) { onGo("understand") }
-        item("Календарь", Icons.Rounded.CalendarMonth) { onGo("calendar") }
-        item("Хадисы о Рамадане", Icons.Rounded.NightsStay) { onGo("ramadan") }
-        item("Мои напоминания", Icons.Rounded.Alarm) { onGo("tasks") }
-        group("Чтение")
-        item("Закладки", Icons.Rounded.BookmarkBorder) { onGo("bookmarks") }
-        item("Красивое чтение", Icons.Rounded.GraphicEq) { onGo("selections") }
-        item("Библиотека", Icons.Rounded.LibraryBooks) { onGo("library") }
-        item("Чудеса Аллаха", Icons.Rounded.Public) { onGo("cosmos") }
-        item("Слова учёных", Icons.Rounded.FormatQuote) { onGo("sayings") }
-        group("Изучение")
-        item("Учитель Корана", Icons.Rounded.School) { onGo("teacher") }
-        item("Чтение с наставником", Icons.Rounded.AutoStories) { onGo("mentor") }
-        item("Арабская грамматика", Icons.Rounded.Translate) { onGo("grammar") }
-        item("Личности ислама", Icons.Rounded.Hub) { onGo("people") }
-        item("Алфавит", Icons.Rounded.SortByAlpha) { onGo("alphabet") }
-        item("Викторина", Icons.Rounded.Quiz) { onGo("quiz") }
-        item("Мудрость", Icons.Rounded.Lightbulb) { onGo("wisdom") }
-        item("Открытка", Icons.Rounded.Image) { onGo("card") }
-        Spacer(Modifier.weight(1f, fill = false).height(12.dp))
-        item("Настройки", Icons.Rounded.Settings) { onGo("settings") }
+private fun HeaderButton(icon: ImageVector, desc: String, onClick: () -> Unit) {
+    Surface(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
+        Box(contentAlignment = Alignment.Center) { Icon(icon, desc, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(24.dp)) }
     }
 }
 
 @Composable
-private fun DrawerRow(title: String, icon: ImageVector, onClick: () -> Unit) {
+private fun DrawerGroup(title: String) =
+    Text(title.uppercase(), Modifier.padding(start = 28.dp, top = 18.dp, bottom = 6.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, letterSpacing = 1.sp)
+
+@Composable
+private fun DrawerRow(title: String, icon: ImageVector, selected: Boolean = false, onClick: () -> Unit) {
     NavigationDrawerItem(
-        label = { Text(title) }, icon = { Icon(icon, null) }, selected = false, onClick = onClick,
-        modifier = Modifier.padding(horizontal = 12.dp),
+        label = { Text(title, style = MaterialTheme.typography.bodyMedium) }, icon = { Icon(icon, null, modifier = Modifier.size(22.dp)) }, selected = selected, onClick = onClick,
+        modifier = Modifier.padding(horizontal = 12.dp).height(46.dp),
+        colors = NavigationDrawerItemDefaults.colors(selectedContainerColor = MaterialTheme.colorScheme.primaryContainer, unselectedContainerColor = Color.Transparent, selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.onSurface, unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurface),
     )
+}
+
+@Composable
+private fun TogetherTab(nav: NavController) {
+    data class Item(val icon: Int, val title: String, val sub: String, val route: String)
+    val items = listOf(
+        Item(R.drawable.sec_card, "Открытка", "Оформите аят или хадис и поделитесь с близкими", "card"),
+        Item(R.drawable.sec_quiz, "Викторина", "Проверьте знания и сыграйте вместе с семьёй", "quiz"),
+        Item(R.drawable.sec_people, "Личности ислама", "Пророки, сподвижники и учёные", "people"),
+        Item(R.drawable.sec_wisdom, "Мудрость", "Мудрые слова на каждый день", "wisdom"),
+        Item(R.drawable.sec_sayings, "Слова учёных", "Наставления и напоминания", "sayings"),
+    )
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        items(items) { it ->
+            SCard(onClick = { nav.navigate(it.route) }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(it.icon), null, Modifier.size(56.dp))
+                    Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                        Text(it.title, style = MaterialTheme.typography.titleMedium)
+                        Text(it.sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -475,9 +519,6 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
     Column(Modifier.fillMaxSize().swipeNav({ if (mode < 3) mode++ else toNext() }, { if (mode > 0) mode-- else toPrev() })) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
-            EmojiChip("Утро", R.drawable.az_morning) { nav.navigate("daily/0") }
-            EmojiChip("Вечер", R.drawable.az_evening) { nav.navigate("daily/1") }
-            EmojiChip("Дуа из Корана", R.drawable.az_quran) { nav.navigate("azkar/${Content.QURAN_CHAPTER}") }
             EmojiChip("Мои азкары", R.drawable.sec_card) { nav.navigate("azkarMine") }
         }
         when (mode) {
@@ -575,7 +616,7 @@ private fun KnowledgeTab(nav: NavController) {
 private fun MiniPlayer(c: AppContainer, nav: NavController) {
     val rec = c.recitation
     val cur = rec.current ?: return
-    Surface(tonalElevation = 6.dp, color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
+    Surface(tonalElevation = 0.dp, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline), color = MaterialTheme.colorScheme.surface, modifier = Modifier.navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().clickable { nav.navigate("reader/${cur.sura}/${cur.aya}") }.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("${Quran.sura(cur.sura).transcription}, аят ${cur.aya}", maxLines = 1)
@@ -700,19 +741,19 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
     var filter by rememberSaveable { mutableIntStateOf(-1) }
     Column {
         Box(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
-                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(barColor(), MaterialTheme.colorScheme.secondary)))
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                .background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(24.dp))
                 .clickable { nav.navigate("reader/${c.prefs.lastSura}/${c.prefs.lastAya}") }.padding(horizontal = 22.dp, vertical = 20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(hijriLabel(), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f))
+                    Text(hijriLabel(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(8.dp))
-                    Text("Продолжить чтение", style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.85f))
-                    Text("${Quran.sura(c.prefs.lastSura).transcription}, аят ${c.prefs.lastAya}", style = MaterialTheme.typography.titleLarge, color = Color.White)
+                    Text("Продолжить чтение", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("${Quran.sura(c.prefs.lastSura).transcription}, аят ${c.prefs.lastAya}", style = MaterialTheme.typography.titleLarge)
                 }
-                Box(Modifier.size(56.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.PlayArrow, "Продолжить", tint = barColor(), modifier = Modifier.size(32.dp))
+                Box(Modifier.size(56.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.PlayArrow, "Продолжить", tint = Color.White, modifier = Modifier.size(32.dp))
                 }
             }
         }
@@ -729,7 +770,7 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
                         items.chunked(cols).forEach { row ->
                             Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 row.forEach { it ->
-                                    Card(it.go, Modifier.weight(1f).height(112.dp), shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(2.dp)) {
+                                    Card(it.go, Modifier.weight(1f).height(112.dp), shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(0.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
                                         Column(Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                                             androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(it.icon), null, Modifier.size(58.dp))
                                             Spacer(Modifier.height(6.dp))

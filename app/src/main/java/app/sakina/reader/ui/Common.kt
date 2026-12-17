@@ -46,8 +46,7 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Назад") }
         },
         actions = actions,
-        modifier = Modifier.background(brandBrush()),
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background, scrolledContainerColor = MaterialTheme.colorScheme.background, titleContentColor = MaterialTheme.colorScheme.onSurface, navigationIconContentColor = MaterialTheme.colorScheme.onSurface, actionIconContentColor = MaterialTheme.colorScheme.onSurface),
     )
 }
 
@@ -59,29 +58,27 @@ fun brandBrush(): androidx.compose.ui.graphics.Brush =
 fun SCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     val m = modifier.fillMaxWidth()
     val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
-    val elev = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+    val elev = CardDefaults.cardElevation(defaultElevation = 0.dp, pressedElevation = 0.dp, focusedElevation = 0.dp, hoveredElevation = 0.dp, draggedElevation = 0.dp)
+    val border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     if (onClick != null) {
-        androidx.compose.material3.Card(onClick, m, shape = shape, colors = colors, elevation = elev) { Column(Modifier.padding(18.dp), content = content) }
+        androidx.compose.material3.Card(onClick, m, shape = shape, colors = colors, elevation = elev, border = border) { Column(Modifier.padding(16.dp), content = content) }
     } else {
-        androidx.compose.material3.Card(m, shape = shape, colors = colors, elevation = elev) { Column(Modifier.padding(18.dp), content = content) }
+        androidx.compose.material3.Card(m, shape = shape, colors = colors, elevation = elev, border = border) { Column(Modifier.padding(16.dp), content = content) }
     }
 }
 
 @Composable
 fun NumberBadge(n: Int, modifier: Modifier = Modifier) {
     Box(
-        modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+        modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center,
-    ) { Text("$n", color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold, fontSize = 14.sp) }
+    ) { Text("$n", color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 14.sp) }
 }
 
 @Composable
 fun SectionLabel(text: String) {
-    Row(Modifier.padding(top = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(4.dp).height(16.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
-        Text(text, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp))
-    }
+    Text(text.uppercase(), Modifier.padding(top = 4.dp, bottom = 8.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, letterSpacing = 1.sp)
 }
 
 /** Rich text with tappable links (footnotes, ayah references). */
