@@ -116,6 +116,9 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                         DrawerGroup("Напоминания")
                         DrawerRow("Мои напоминания", Icons.Outlined.Alarm) { go("tasks") }
                         DrawerRow("Уведомления без ограничений", Icons.Outlined.NotificationsActive) { go("permissions") }
+                        DrawerGroup("Помощь")
+                        val ctxH = androidx.compose.ui.platform.LocalContext.current
+                        DrawerRow("Написать в поддержку", Icons.Outlined.MailOutline) { scope.launch { drawer.close(); app.sakina.reader.Support.write(ctxH) } }
                         Spacer(Modifier.height(8.dp))
                     }
                     Surface(
@@ -726,8 +729,8 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
     )
     val read = listOf(
         Item(R.drawable.az_quran, "Коран") { onTab(1) },
-        Item(R.drawable.sec_hadith, "Хадисы") { onTab(4) },
-        Item(R.drawable.sec_names, "Имена") { onTab(3) },
+        Item(R.drawable.sec_hadith, "Хадисы") { nav.navigate("hbooks") },
+        Item(R.drawable.sec_names, "Имена") { nav.navigate("names") },
         Item(R.drawable.sec_guide, "Указатели") { nav.navigate("guide") },
         Item(R.drawable.sec_ramadan, "Рамадан") { nav.navigate("ramadan") },
     )

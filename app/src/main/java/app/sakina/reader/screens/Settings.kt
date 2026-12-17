@@ -174,6 +174,12 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 })
             }
             SCard {
+                SectionLabel("Поддержка")
+                Text("Нашли ошибку или есть вопрос? Напишите нам, письмо откроется в вашей почте.", style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton({ app.sakina.reader.Support.write(ctx) }, Modifier.fillMaxWidth()) { Text("Написать в поддержку") }
+            }
+            SCard {
                 var credits by remember { mutableStateOf(false) }
                 SectionLabel("Лицензия")
                 Text("© 2026 Авторы приложения «Сакина». Все права защищены.", style = MaterialTheme.typography.bodyMedium)
