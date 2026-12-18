@@ -29,6 +29,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
@@ -68,7 +69,6 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
     val isQuran = key.startsWith("d${Content.QURAN_CHAPTER}.")
     var sheetFor by remember { mutableStateOf<DuaBlock.Verse?>(null) }
     SCard(onClick = if (target > 0) ({ if (count < target) { count++; c.prefs.setCounter(key, count); if (count >= target) { onNext?.invoke() } } else { onNext?.invoke() }; Unit }) else onNext) {
-        if (isQuran) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.sakina.reader.R.drawable.az_quran), null, Modifier.size(120.dp)) }
         if (title.isNotBlank()) { Text(title, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelLarge, color = link, textAlign = if (isQuran) androidx.compose.ui.text.style.TextAlign.Center else null ?: androidx.compose.ui.text.style.TextAlign.Start); Spacer(Modifier.height(8.dp)) }
         parts.forEach { b ->
             when (b) {
@@ -76,7 +76,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                     'A' -> {
                         val an = parts.take(parts.indexOf(b) + 1).count { it is DuaBlock.Text && it.kind == 'A' }
                         val kk = key.removePrefix("d").split('.')
-                        if (key.startsWith("d") && kk.size == 2) app.sakina.reader.audio.AzkarListenRow(app.sakina.reader.audio.AzkarAudio.run { app.sakina.reader.audio.AzkarAudio.init(ctx); file(kk[0].toIntOrNull() ?: 0, kk[1].toIntOrNull() ?: 0, an) })
+                        if (!isQuran && key.startsWith("d") && kk.size == 2) app.sakina.reader.audio.AzkarListenRow(app.sakina.reader.audio.AzkarAudio.run { app.sakina.reader.audio.AzkarAudio.init(ctx); file(kk[0].toIntOrNull() ?: 0, kk[1].toIntOrNull() ?: 0, an) })
                         RtlText(RichText.parse(b.text, link), style = arabicStyle); Spacer(Modifier.height(8.dp))
                     }
                     'T' -> {
@@ -92,10 +92,12 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                     RichLinkText(RichText.parse(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya).let { if (isQuran && c.prefs.mainTranslation.lang == "ru") DuaCut.translation(it, b.sura, b.aya) else it }, link), style = bodyStyle, onLink = links::open)
                     Spacer(Modifier.height(6.dp))
                     val playingThis = (c.listen.active || c.recitation.isPlaying) && c.recitation.current?.let { it.sura == b.sura && it.aya == b.aya } == true
-                    FilledTonalIconButton({ if (playingThis) c.listen.stop() else c.listen.play(b.sura, b.aya, b.aya) }) {
-                        Icon(if (playingThis) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playingThis) "Пауза" else "Слушать аят")
+                    if (!isQuran) {
+                        FilledTonalIconButton({ if (playingThis) c.listen.stop() else c.listen.play(b.sura, b.aya, b.aya) }) {
+                            Icon(if (playingThis) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playingThis) "Пауза" else "Слушать аят")
+                        }
+                        Spacer(Modifier.height(6.dp))
                     }
-                    Spacer(Modifier.height(6.dp))
                     if (isQuran) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button({ links.open("skr-read://ayah?sura=${b.sura}&aya=${b.aya}") }) { Text("Перейти к аяту") }
@@ -155,13 +157,15 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
                 Text(if (chapter == Content.QURAN_CHAPTER) "Мольбы, приведённые в Коране (${duas.size})" else Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 3)
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton({ scope.launch { pager.animateScrollToPage((pager.currentPage - 1).coerceAtLeast(0)) } }, enabled = pager.currentPage > 0) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Назад") }
-                    LinearProgressIndicator({ (pager.currentPage + 1f) / duas.size }, Modifier.weight(1f).height(4.dp))
-                    Text("  ${pager.currentPage + 1} / ${duas.size}", style = MaterialTheme.typography.labelLarge)
+                    Text("${pager.currentPage + 1} из ${duas.size}", Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
                     IconButton({ scope.launch { pager.animateScrollToPage((pager.currentPage + 1).coerceAtMost(duas.size - 1)) } }, enabled = pager.currentPage < duas.size - 1) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Дальше") }
                 }
                 androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.weight(1f), beyondBoundsPageCount = 1) { i ->
                     val d = duas[i]
-                    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
+                    Column(Modifier.graphicsLayer {
+                        val off = kotlin.math.abs((pager.currentPage - i) + pager.currentPageOffsetFraction).coerceIn(0f, 1f)
+                        alpha = 1f - 0.55f * off; scaleX = 1f - 0.06f * off; scaleY = scaleX
+                    }.verticalScroll(rememberScrollState()).padding(16.dp)) {
                         DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks, onNext = if (i < duas.size - 1) ({ scope.launch { kotlinx.coroutines.delay(300); pager.animateScrollToPage(i + 1) } }) else null)
                         Text("Нажмите на текст — дальше. Или листайте влево и вправо", Modifier.fillMaxWidth().padding(top = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
