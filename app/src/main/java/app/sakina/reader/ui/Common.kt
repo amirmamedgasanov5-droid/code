@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
@@ -46,9 +47,16 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Назад") }
         },
         actions = actions,
-        modifier = Modifier.background(brandBrush()),
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background, scrolledContainerColor = MaterialTheme.colorScheme.background, titleContentColor = MaterialTheme.colorScheme.onBackground, navigationIconContentColor = MaterialTheme.colorScheme.onBackground, actionIconContentColor = MaterialTheme.colorScheme.onBackground),
     )
+}
+
+/** Плавное появление элемента списка: сдвиг снизу и проявление, с задержкой по номеру. */
+@Composable
+fun Modifier.appear(index: Int = 0): Modifier {
+    val a = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay((index.coerceAtMost(8)) * 55L); a.animateTo(1f, androidx.compose.animation.core.spring(0.8f, 220f)) }
+    return this.graphicsLayer { alpha = a.value.coerceIn(0f, 1f); translationY = (1f - a.value) * 36f }
 }
 
 @Composable
@@ -57,14 +65,18 @@ fun brandBrush(): androidx.compose.ui.graphics.Brush =
 
 @Composable
 fun SCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val m = modifier.fillMaxWidth()
-    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
-    val elev = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val pr by src.collectIsPressedAsState()
+    val sc by androidx.compose.animation.core.animateFloatAsState(if (pr && onClick != null) 0.975f else 1f, androidx.compose.animation.core.spring(0.55f, 600f), label = "scard")
+    val m = modifier.fillMaxWidth().graphicsLayer { scaleX = sc; scaleY = sc }
+    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.93f))
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(26.dp)
+    val elev = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    val border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     if (onClick != null) {
-        androidx.compose.material3.Card(onClick, m, shape = shape, colors = colors, elevation = elev) { Column(Modifier.padding(18.dp), content = content) }
+        androidx.compose.material3.Card(onClick, m, shape = shape, colors = colors, elevation = elev, border = border, interactionSource = src) { Column(Modifier.padding(20.dp), content = content) }
     } else {
-        androidx.compose.material3.Card(m, shape = shape, colors = colors, elevation = elev) { Column(Modifier.padding(18.dp), content = content) }
+        androidx.compose.material3.Card(m, shape = shape, colors = colors, elevation = elev, border = border) { Column(Modifier.padding(20.dp), content = content) }
     }
 }
 

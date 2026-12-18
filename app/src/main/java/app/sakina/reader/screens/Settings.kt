@@ -76,7 +76,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
                 Spacer(Modifier.height(12.dp))
                 Text("Цветовая схема", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Palette.entries.forEach { pal ->
                         Box(
                             Modifier.size(44.dp).clip(CircleShape).background(Color(pal.seed))

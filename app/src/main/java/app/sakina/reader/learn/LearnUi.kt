@@ -44,21 +44,21 @@ import kotlin.random.Random
 
 /** Palette taken from the Sakina logo: deep green, emerald, gold, warm paper. */
 class LC(val dark: Boolean) {
-    val bg = if (dark) Color(0xFF0C1512) else Color(0xFFF8F0D8)
-    val bgTop = if (dark) Color(0xFF12201A) else Color(0xFFFCF6E4)
-    val card = if (dark) Color(0xFF16231D) else Color(0xFFFFFCF2)
-    val cardEdge = if (dark) Color(0xFF2A3D34) else Color(0xFFE3D6AE)
-    val ink = if (dark) Color(0xFFE9F0EA) else Color(0xFF123A2C)
-    val sub = if (dark) Color(0xFF9DB1A5) else Color(0xFF6B7F70)
-    val green = Color(0xFF1E8E63)
-    val greenDark = Color(0xFF136B49)
-    val deep = Color(0xFF0E5A43)
+    val bg = if (dark) Color(0xFF121110) else Color(0xFFF8F0D8)
+    val bgTop = if (dark) Color(0xFF1A1816) else Color(0xFFFCF6E4)
+    val card = if (dark) Color(0xFF1F1D1A) else Color(0xFFFFFCF2)
+    val cardEdge = if (dark) Color(0xFF3A362E) else Color(0xFFE3D6AE)
+    val ink = if (dark) Color(0xFFF0EBDD) else Color(0xFF2B2418)
+    val sub = if (dark) Color(0xFFB0A68F) else Color(0xFF7A705C)
+    val green = Color(0xFFC99A2E)
+    val greenDark = Color(0xFF9C7418)
+    val deep = Color(0xFF7A5A12)
     val gold = Color(0xFFD9A62B)
     val goldDark = Color(0xFFA97C14)
     val red = Color(0xFFE5484D)
     val redDark = Color(0xFFB02E33)
-    val locked = if (dark) Color(0xFF2B3732) else Color(0xFFDCD3B8)
-    val lockedDark = if (dark) Color(0xFF1C2622) else Color(0xFFBDB394)
+    val locked = if (dark) Color(0xFF332F28) else Color(0xFFDCD3B8)
+    val lockedDark = if (dark) Color(0xFF221F1A) else Color(0xFFBDB394)
     val okBg = if (dark) Color(0xFF123324) else Color(0xFFD8F2DF)
     val badBg = if (dark) Color(0xFF3A1A1C) else Color(0xFFFFE0E0)
 }
@@ -176,7 +176,7 @@ fun Gem(size: Dp, modifier: Modifier = Modifier) {
 /** Confetti burst. Increase [trigger] to fire again. */
 @Composable
 fun Confetti(trigger: Int, modifier: Modifier = Modifier, count: Int = 90) {
-    val colors = listOf(Color(0xFFD9A62B), Color(0xFF1E8E63), Color(0xFFE5484D), Color(0xFF4F7DDB), Color(0xFFFF8A3D), Color(0xFF8E6BD0), Color(0xFF3CC8B4))
+    val colors = listOf(Color(0xFFD9A62B), Color(0xFFC99A2E), Color(0xFFE5484D), Color(0xFF4F7DDB), Color(0xFFFF8A3D), Color(0xFF8E6BD0), Color(0xFF3CC8B4))
     class P(val x: Float, val vx: Float, val vy: Float, val rot: Float, val vr: Float, val col: Color, val sz: Float, val round: Boolean)
     val parts = remember(trigger) {
         val r = Random(trigger * 31 + 7)

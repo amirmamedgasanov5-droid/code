@@ -35,6 +35,9 @@ en=open(os.path.join(H,'en_ui.txt'),encoding='utf-8').read().rstrip('\n').split(
 eo=dict(zip(ks[:184],en))
 eo.update({'Один':'One','Два':'Two','Три':'Three','Четыре':'Four','Пять':'Five','Шесть':'Six','Семь':'Seven','Во':'','Восемь':'Eight','Девять':'Nine','Десять':'Ten','Язык':'Language','Учиться':'Learn'})
 eo.pop('Во')
+for l in open(os.path.join(H,'en_extra.tsv'),encoding='utf-8'):
+    l=l.rstrip('\n')
+    if '\t' in l: k,v=l.split('\t',1); eo[k]=v
 open(os.path.join(A,'i18n_en.tsv'),'w',encoding='utf-8').write(''.join(f'{k}\t{v}\n' for k,v in eo.items()))
 open(os.path.join(A,'i18n_en_frag.tsv'),'w',encoding='utf-8').write(open(os.path.join(H,'en_frag.tsv'),encoding='utf-8').read())
 print('en',len(eo))

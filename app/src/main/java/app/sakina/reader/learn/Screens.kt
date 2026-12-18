@@ -353,7 +353,7 @@ private fun PathNode(r: Row_.Node, isCurrent: Boolean, onClick: () -> Unit) {
 private fun LessonSheet(l: LessonDef, onStart: () -> Unit) {
     val c = lc()
     val u = unitOf(l.id)
-    val col = Color(u?.color ?: 0xFF1E8E63)
+    val col = Color(u?.color ?: 0xFFC99A2E)
     val open = LP.unlocked(l.id)
     val done = LP.isDone(l)
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(c.card).navigationBarsPadding().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -383,7 +383,7 @@ private fun PracticeTab(nav: NavController) {
     val due = LP.dueCount()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Повтор", color = c.ink, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Brush.linearGradient(listOf(Color(0xFF1E8E63), Color(0xFF0E5A43)))).padding(20.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Brush.linearGradient(listOf(Color(0xFFC99A2E), Color(0xFF8A6618)))).padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("Интервальное повторение", color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
@@ -393,7 +393,7 @@ private fun PracticeTab(nav: NavController) {
                 Sakin(88.dp, hop = true)
             }
             Spacer(Modifier.height(14.dp))
-            Chunky("НАЧАТЬ ПОВТОР", { nav.navigate("learnPractice") }, Modifier.fillMaxWidth(), Color.White, Color(0xFFCFE7DA), content = Color(0xFF0E5A43), enabled = seen.size >= 4)
+            Chunky("НАЧАТЬ ПОВТОР", { nav.navigate("learnPractice") }, Modifier.fillMaxWidth(), Color.White, Color(0xFFF3E6C4), content = Color(0xFF8A6618), enabled = seen.size >= 4)
             if (seen.size < 4) Text("Пройдите урок, чтобы открыть повторение.", color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -599,19 +599,21 @@ private fun QuestsCard() {
 private class Exp(val title: String, val sub: String, val route: String, val icon: ImageVector, val color: Long)
 
 private val exploreItems = listOf(
-    Exp("Читать Коран", "Текст, чтение по словам, звук", "home", Icons.Rounded.MenuBook, 0xFF1E8E63),
+    Exp("Читать Коран", "Текст, чтение по словам, звук", "home", Icons.Rounded.MenuBook, 0xFFC99A2E),
     Exp("Учитель Корана", "Учимся читать Коран шаг за шагом", "teacher", Icons.Rounded.School, 0xFF4F7DDB),
     Exp("Арабская грамматика", "82 урока грамматики", "grammar", Icons.Rounded.Translate, 0xFF8E6BD0),
     Exp("Руководство по намазу", "Как совершать намаз по шагам", "salah", Icons.Rounded.SelfImprovement, 0xFF2E9E8F),
     Exp("Понимай свой намаз", "13 уроков о значении слов намаза", "understand", Icons.Rounded.Hearing, 0xFFC25B7A),
+    Exp("Чётки", "Зикр со счётчиком и целью", "tasbih", Icons.Rounded.RadioButtonChecked, 0xFFB58A2E),
     Exp("Личности ислама", "Пророки, сподвижники и учёные", "people", Icons.Rounded.Hub, 0xFFD9962B),
-    Exp("Чтение с наставником", "Читайте суру по словам", "mentor", Icons.Rounded.AutoStories, 0xFF0E5A43),
+    Exp("Чтение с наставником", "Читайте суру по словам", "mentor", Icons.Rounded.AutoStories, 0xFF8A6618),
 )
 
 @Composable
 private fun ExploreTab(nav: NavController) {
     val c = lc()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        app.sakina.reader.ui.CalligraphyBanner("وَقُل رَّبِّ زِدْنِي عِلْمًا", "«Скажи: Господи, приумножь мои знания» (20:114)")
         Text("Ещё", color = c.ink, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
         Text("Глубокие материалы из полной «Сакины».", color = c.sub, fontSize = 14.sp)
         exploreItems.forEachIndexed { i, e ->
@@ -644,7 +646,7 @@ private fun ProfileTab() {
     val level = LP.xp / 100 + 1
     val into = LP.xp % 100
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Brush.linearGradient(listOf(Color(0xFF1E8E63), Color(0xFF0E5A43)))).padding(20.dp)) {
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Brush.linearGradient(listOf(Color(0xFFC99A2E), Color(0xFF8A6618)))).padding(20.dp)) {
             Twinkle(Modifier.matchParentSize(), 18)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Sakin(100.dp, hop = true)
@@ -670,7 +672,7 @@ private fun ProfileTab() {
         Shop()
         Badges()
         SettingsCard()
-        Text("Sakina Learn  ·  0.1.0-beta3", color = c.sub, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        Text("Sakina Learn  ·  0.1.0-beta4", color = c.sub, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
     }
 }

@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
                 androidx.compose.foundation.layout.Box {
                     if (!prefs.langChosen) app.sakina.reader.screens.LanguageScreen(prefs) {}
                     else app.sakina.reader.cloud.AccountGate {
-                        if (!app.sakina.reader.data.Db.ready) StartupSkeleton() else AppNav(container)
+                        if (!app.sakina.reader.data.Db.ready) StartupSkeleton() else { AppNav(container); app.sakina.reader.screens.UpdateLetter((runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "1")) }
                     }
                 }
             }

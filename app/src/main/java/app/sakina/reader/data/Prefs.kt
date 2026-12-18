@@ -8,11 +8,18 @@ import androidx.compose.runtime.setValue
 
 enum class ThemeMode(val title: String) { System("Как в системе"), Light("Светлая"), Dark("Тёмная") }
 
-enum class Palette(val title: String, val seed: Long) {
+enum class Palette(val title: String, val seed: Long, val paper: Boolean = false) {
+    Paper("Бумага", 0xFFB08A2E, true),
+    Ink("Чернила", 0xFF3F4A66, true),
     Green("Хвоя", 0xFF4F9A5A),
     Ocean("Океан", 0xFF1E6A8C),
     Plum("Слива", 0xFF7A3E7E),
     Sand("Песок", 0xFFA66A2C),
+    Rose("Роза", 0xFFB8476B),
+    Gold("Золото", 0xFFC99A2E),
+    Teal("Бирюза", 0xFF1F8A8A),
+    Indigo("Ночь", 0xFF4452A8),
+    Graphite("Графит", 0xFF5B6770),
 }
 
 /** User settings backed by SharedPreferences and exposed as Compose state. */
@@ -23,7 +30,7 @@ class Prefs(context: Context) {
     var themeMode by mutableStateOf(ThemeMode.entries.getOrElse(sp.getInt("theme", 0)) { ThemeMode.System })
         private set
     @set:JvmName("_palette")
-    var palette by mutableStateOf(Palette.entries.getOrElse(sp.getInt("palette", 0)) { Palette.Green })
+    var palette by mutableStateOf(Palette.entries.firstOrNull { it.name == sp.getString("paletteName", null) } ?: Palette.Paper)
         private set
     @set:JvmName("_script")
     var script by mutableStateOf(Script.entries.getOrElse(sp.getInt("script", 1)) { Script.Tajweed })
@@ -72,7 +79,7 @@ class Prefs(context: Context) {
         private set
 
     fun setThemeMode(v: ThemeMode) { themeMode = v; sp.edit().putInt("theme", v.ordinal).apply() }
-    fun setPalette(v: Palette) { palette = v; sp.edit().putInt("palette", v.ordinal).apply() }
+    fun setPalette(v: Palette) { palette = v; sp.edit().putString("paletteName", v.name).apply() }
     fun setScript(v: Script) { script = v; sp.edit().putInt("script", v.ordinal).apply() }
     fun toggleTranslation(t: Translation) {
         translations = if (t in translations) translations - t else translations + t

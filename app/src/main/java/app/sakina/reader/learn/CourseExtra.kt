@@ -300,7 +300,7 @@ fun fiqhUnits(): List<UnitDef> = listOf(
     UnitDef("fq4", "Намаз", "Количество ракаатов, части намаза, условия", 0xFF136B49, quizLessons("fqs", "Намаз", "صَلَاةٌ", salat)),
     UnitDef("fq5", "Пост", "Рамадан, сухур, ифтар, ид", 0xFFD9962B, quizLessons("fqp", "Пост", "صَوْمٌ", saum)),
     UnitDef("fq6", "Закят и садака", "Нисаб, получатели, закят аль-фитр", 0xFFC9A227, quizLessons("fqz", "Закят", "زَكَاةٌ", zakat)),
-    UnitDef("fq7", "Хадж и умра", "Ихрам, таваф, Арафат, жертвоприношение", 0xFF0E5A43, quizLessons("fqh", "Хадж", "حَجٌّ", hajj)),
+    UnitDef("fq7", "Хадж и умра", "Ихрам, таваф, Арафат, жертвоприношение", 0xFF8A6618, quizLessons("fqh", "Хадж", "حَجٌّ", hajj)),
     UnitDef("fq8", "Семья и наследство", "Никах, махр, идда, завещание", 0xFFC25B7A, quizLessons("fqf", "Семья", "نِكَاحٌ", family)),
     UnitDef("fq9", "Сделки и еда", "Риба, гарар, забиха, долги", 0xFF4F7DDB, quizLessons("fqm", "Сделки", "بَيْعٌ", muamalat)),
 )
@@ -311,5 +311,5 @@ private fun termLessons(): List<LessonDef> = fiqhTerms.chunked(8).let { if (it.s
 
 fun islamQuizUnits(): List<UnitDef> = listOf(
     UnitDef("is1", "Основы ислама", "Пять столпов, шесть столпов веры, главные понятия", 0xFF2E9E8F, quizLessons("isb", "Основы", "إِسْلَامٌ", basics)),
-    UnitDef("is2", "Вера и история", "Столпы веры, пророки, праведные халифы", 0xFF1E8E63, quizLessons("isi", "Вера и история", "إِيمَانٌ", iman)),
+    UnitDef("is2", "Вера и история", "Столпы веры, пророки, праведные халифы", 0xFFC99A2E, quizLessons("isi", "Вера и история", "إِيمَانٌ", iman)),
 )

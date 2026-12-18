@@ -1,6 +1,6 @@
 package app.sakina.reader.learn
 
-private val palette = listOf(0xFF0E5A43, 0xFF1E8E63, 0xFF2E7D9B, 0xFF8E6BD0, 0xFFC25B7A, 0xFFD9962B, 0xFF2E9E8F, 0xFF4F7DDB, 0xFF35708C, 0xFF5B4B9A)
+private val palette = listOf(0xFF8A6618, 0xFFC99A2E, 0xFF2E7D9B, 0xFF8E6BD0, 0xFFC25B7A, 0xFFD9962B, 0xFF2E9E8F, 0xFF4F7DDB, 0xFF35708C, 0xFF5B4B9A)
 
 private fun mergeTail(parts: List<List<Item>>, min: Int): List<List<Item>> =
     if (parts.size > 1 && parts.last().size < min) parts.dropLast(2) + listOf(parts[parts.size - 2] + parts.last()) else parts

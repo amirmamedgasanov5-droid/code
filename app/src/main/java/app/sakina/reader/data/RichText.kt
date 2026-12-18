@@ -33,6 +33,16 @@ object RichText {
         return result
     }
 
+    private val quote = Regex("«[^»]{1,600}»")
+    private val ref = Regex("\\(\\s*(?:[\\p{L}\\s.]{0,24}\\s)?\\d{1,3}\\s*:\\s*\\d{1,3}(?:\\s*[-–]\\s*\\d{1,3})?\\s*\\)")
+
+    /** Plain commentary text: quotations in «» become bold, ayah references like (104:1) take the accent colour. */
+    fun emphasize(text: String, accent: Color): AnnotatedString = buildAnnotatedString {
+        append(text)
+        quote.findAll(text).forEach { addStyle(SpanStyle(fontWeight = FontWeight.ExtraBold), it.range.first, it.range.last + 1) }
+        ref.findAll(text).forEach { addStyle(SpanStyle(color = accent, fontWeight = FontWeight.Bold), it.range.first, it.range.last + 1) }
+    }
+
     private fun isMark(c: Char) = Character.getType(c).let { it == Character.NON_SPACING_MARK.toInt() || it == Character.ENCLOSING_MARK.toInt() }
 
     private fun convert(html: String, linkColor: Color, colors: Boolean): AnnotatedString {

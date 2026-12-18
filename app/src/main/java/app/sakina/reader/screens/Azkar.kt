@@ -8,6 +8,8 @@ import androidx.compose.material.icons.rounded.PlayArrow
 
 import android.content.Intent
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -47,6 +49,26 @@ private val quranDuaImages = listOf(
 )
 
 private fun quranDuaImage(title: String): String = "qd_" + (quranDuaImages.firstOrNull { title.contains(it.first) }?.second ?: "default")
+
+/** Круглый счётчик: дуга заполняется плавно, при нажатии круг слегка пружинит. */
+@Composable
+private fun CounterRing(count: Int, target: Int, done: Boolean, onTap: () -> Unit) {
+    val frac by androidx.compose.animation.core.animateFloatAsState((count.toFloat() / target).coerceIn(0f, 1f), androidx.compose.animation.core.tween(450, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "ring")
+    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val pr by src.collectIsPressedAsState()
+    val sc by androidx.compose.animation.core.animateFloatAsState(if (pr) 0.9f else 1f, androidx.compose.animation.core.spring(0.45f, 700f), label = "rs")
+    val track = MaterialTheme.colorScheme.outline
+    val col = if (done) GoldDeep else MaterialTheme.colorScheme.primary
+    Box(Modifier.size(64.dp).graphicsLayer { scaleX = sc; scaleY = sc }.clickable(src, null) { onTap() }, contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+            val w = 5.dp.toPx(); val i = w / 2
+            drawArc(track, 0f, 360f, false, androidx.compose.ui.geometry.Offset(i, i), androidx.compose.ui.geometry.Size(size.width - w, size.height - w), style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+            drawArc(col, -90f, 360f * frac, false, androidx.compose.ui.geometry.Offset(i, i), androidx.compose.ui.geometry.Size(size.width - w, size.height - w), style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        }
+        androidx.compose.material3.Text("$count", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface)
+    }
+    Text("  из $target", color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
+}
 
 @Composable
 private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String, text: String, translit: String, target: Int, links: LinkHandler, blocks: List<DuaBlock> = emptyList(), onNext: (() -> Unit)? = null) {
@@ -108,7 +130,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                                 Spacer(Modifier.height(8.dp))
                                 Text("Подробности · тафсир", style = MaterialTheme.typography.labelMedium, color = link)
-                                Text(tafsir, maxLines = if (expanded) Int.MAX_VALUE else 5, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(RichText.emphasize(tafsir, link), maxLines = if (expanded) Int.MAX_VALUE else 5, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 TextButton({ expanded = !expanded }, contentPadding = PaddingValues(0.dp)) { Text(if (expanded) "Свернуть" else "Читать полностью") }
                             }
                         }
@@ -119,9 +141,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (target > 0) {
-                FilledTonalButton({ count++; c.prefs.setCounter(key, count) }, colors = if (done) ButtonDefaults.filledTonalButtonColors(containerColor = link, contentColor = MaterialTheme.colorScheme.onPrimary) else ButtonDefaults.filledTonalButtonColors()) {
-                    Text("$count / $target", fontWeight = FontWeight.Bold)
-                }
+                CounterRing(count, target, done) { count++; c.prefs.setCounter(key, count) }
                 IconButton({ count = 0; c.prefs.setCounter(key, 0) }) { Icon(Icons.Rounded.Refresh, "Сбросить") }
             }
             Spacer(Modifier.weight(1f))
@@ -167,9 +187,9 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
                 }
             }
         } else {
-            LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LazyColumn(Modifier.padding(pad).calligraphyBackdrop("أَذْكَار", 0.06f, 130.sp), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 item { Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, style = MaterialTheme.typography.titleMedium) }
-                itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
+                itemsIndexed(duas) { idx, d -> Box(Modifier.appear(idx)) { DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) } }
             }
         }
     }

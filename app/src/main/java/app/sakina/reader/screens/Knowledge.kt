@@ -365,7 +365,7 @@ fun SharhCard(ctx: android.content.Context, s: Sharh, title: String, index: Int)
         Spacer(Modifier.height(10.dp))
         Text("Смысл", fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(4.dp))
-        Text(s.meaning, style = MaterialTheme.typography.bodyLarge)
+        Text(RichText.emphasize(s.meaning, MaterialTheme.colorScheme.primary), style = MaterialTheme.typography.bodyLarge)
         if (s.benefits.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
             Text("Пользы и выводы", fontWeight = FontWeight.SemiBold)
@@ -374,7 +374,7 @@ fun SharhCard(ctx: android.content.Context, s: Sharh, title: String, index: Int)
                 Row(Modifier.padding(vertical = 3.dp)) {
                     Text("•", color = link, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.width(8.dp))
-                    Text(b, style = MaterialTheme.typography.bodyLarge)
+                    Text(RichText.emphasize(b, MaterialTheme.colorScheme.primary), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

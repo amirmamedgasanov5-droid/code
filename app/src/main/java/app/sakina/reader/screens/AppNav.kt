@@ -30,6 +30,7 @@ fun AppNav(c: AppContainer) {
         composable("learnLesson/{id}", listOf(navArgument("id") { type = NavType.StringType })) { app.sakina.reader.learn.LessonPlayer(it.arguments!!.getString("id")!!) { nav.popBackStack() } }
         composable("learnPractice") { app.sakina.reader.learn.LessonPlayer(null) { nav.popBackStack() } }
         composable("home") { HomeScreen(c, nav) }
+        composable("tasbih") { TasbihScreen(nav) }
         composable("reader/{sura}/{aya}", listOf(int("sura"), int("aya"))) {
             ReaderScreen(c, nav, it.arguments!!.getInt("sura"), it.arguments!!.getInt("aya"))
         }

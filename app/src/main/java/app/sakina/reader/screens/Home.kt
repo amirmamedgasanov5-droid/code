@@ -123,8 +123,8 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                                 IconButton({ nav.navigate("bookmarks") }) { Icon(Icons.Rounded.StarBorder, "Закладки") }
                                 IconButton({ nav.navigate("settings") }) { Icon(Icons.Rounded.Settings, "Настройки") }
                             },
-                            modifier = Modifier.background(brandBrush()),
-                            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, titleContentColor = Color.White, navigationIconContentColor = Color.White, actionIconContentColor = Color.White),
+                            modifier = Modifier,
+                            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background, titleContentColor = MaterialTheme.colorScheme.onBackground, navigationIconContentColor = MaterialTheme.colorScheme.onBackground, actionIconContentColor = MaterialTheme.colorScheme.onBackground),
                         )
                     },
                     bottomBar = {
@@ -239,6 +239,7 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
     val streak = prefs.streak()
     val goalMet = seconds >= prefs.goalMinutes * 60L
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
+        item { app.sakina.reader.ui.CalligraphyBanner("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "Во имя Аллаха, Милостивого, Милосердного") }
         item { NotifyBanner(nav) }
         item { HomeGrid(c, nav, onTab) }
         item { SectionTitle("Ежедневное чтение") }
@@ -686,6 +687,7 @@ private fun HomeGrid(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
         Item(R.drawable.em_scholars, "Личности ислама") { nav.navigate("people") },
     )
     val more = listOf(
+        Item(R.drawable.tasbih_beads, "Чётки") { nav.navigate("tasbih") },
         Item(R.drawable.em_calendar, "Календарь") { nav.navigate("calendar") },
         Item(R.drawable.em_guide, "Руководство по намазу") { nav.navigate("salah") },
         Item(R.drawable.em_wisdom, "Мудрость") { nav.navigate("wisdom") },
