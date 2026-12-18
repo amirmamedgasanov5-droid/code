@@ -33,13 +33,13 @@ class RedesignPhoneTest {
     @Test fun run() {
         rule.waitUntil(30000) { app.sakina.reader.data.Db.ready }
         click("Русский"); Thread.sleep(800); rule.waitForIdle()
-        click("Понятно"); Thread.sleep(500)
+        Thread.sleep(500); shot("0_letter"); click("Спасибо, начать"); Thread.sleep(4500); rule.waitForIdle()
         shot("1_home")
         clickDesc("Меню"); Thread.sleep(600); shot("2_drawer")
         runCatching { rule.onRoot().performTouchInput { swipeLeft() } }; Thread.sleep(500)
         click("Коран"); Thread.sleep(600); shot("3_quran")
         click("Поминание"); Thread.sleep(600); shot("4_azkar")
         click("Утро - Вечер"); Thread.sleep(900); shot("4b_open")
-        click("Вместе"); Thread.sleep(600); shot("5_together")
+        clickDesc("Меню"); Thread.sleep(500); click("Чётки"); Thread.sleep(800); repeat(7) { click("Нажимайте на круг"); rule.onAllNodesWithText("0", useUnmergedTree = true).onFirst() }; shot("6_tasbih")
     }
 }

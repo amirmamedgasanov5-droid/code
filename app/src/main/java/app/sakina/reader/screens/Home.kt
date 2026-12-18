@@ -89,6 +89,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                         DrawerRow("Закладки", Icons.Outlined.BookmarkBorder) { go("bookmarks") }
                         DrawerGroup("Поклонение")
                         DrawerRow("Руководство по намазу", Icons.Outlined.Mosque) { go("salah") }
+                        DrawerRow("Чётки", Icons.Outlined.Adjust) { go("tasbih") }
                         DrawerRow("Понимай свой намаз", Icons.Outlined.Translate) { go("understand") }
                         DrawerRow("Исламский календарь", Icons.Outlined.CalendarMonth) { go("calendar") }
                         DrawerRow("Хадисы о Рамадане", Icons.Outlined.NightsStay) { go("ramadan") }
@@ -281,6 +282,12 @@ private fun TodayTab(c: AppContainer, nav: NavController, onTab: (Int) -> Unit) 
     val streak = prefs.streak()
     val goalMet = seconds >= prefs.goalMinutes * 60L
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
+        item {
+            // Бисмилля золотой каллиграфией — без орнаментов, только буква и цвет
+            Column(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                androidx.compose.material3.Text("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", style = MaterialTheme.typography.headlineMedium.copy(fontFamily = app.sakina.reader.ui.CalligraphyFont, fontWeight = FontWeight.Bold, lineHeight = 52.sp), color = MaterialTheme.colorScheme.primary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+        }
         item { NotifyBanner(nav) }
         item { HomeGrid(c, nav, onTab) }
         item { SectionTitle("Ежедневное чтение") }
@@ -516,6 +523,7 @@ private fun AzkarTab(c: AppContainer, nav: NavController, toNext: () -> Unit, to
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Все", "Группы", "Картинки", "Раббана").forEachIndexed { i, t -> Pill(t, mode == i) { mode = i } }
             EmojiChip("Мои азкары", R.drawable.sec_card) { nav.navigate("azkarMine") }
+            EmojiChip("Чётки", R.drawable.az_zikr) { nav.navigate("tasbih") }
         }
         when (mode) {
             0 -> {

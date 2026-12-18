@@ -9,6 +9,10 @@ import androidx.compose.runtime.setValue
 enum class ThemeMode(val title: String) { System("Как в системе"), Light("Светлая"), Dark("Тёмная") }
 
 enum class Palette(val title: String, val seed: Long) {
+    Gold("Золото", 0xFFB8861C),
+    Emerald("Изумруд", 0xFF1F7A5A),
+    Rose("Роза", 0xFFB5476B),
+    Graphite("Графит", 0xFF4A5560),
     Green("Хвоя", 0xFF4F9A5A),
     Ocean("Океан", 0xFF1E6A8C),
     Plum("Слива", 0xFF7A3E7E),
@@ -23,7 +27,7 @@ class Prefs(context: Context) {
     var themeMode by mutableStateOf(ThemeMode.entries.getOrElse(sp.getInt("theme", 0)) { ThemeMode.System })
         private set
     @set:JvmName("_palette")
-    var palette by mutableStateOf(Palette.entries.getOrElse(sp.getInt("palette", 0)) { Palette.Green })
+    var palette by mutableStateOf(Palette.entries.getOrElse(sp.getInt("palette_v2", Palette.Gold.ordinal)) { Palette.Gold })
         private set
     @set:JvmName("_script")
     var script by mutableStateOf(Script.entries.getOrElse(sp.getInt("script", 1)) { Script.Tajweed })
@@ -72,7 +76,7 @@ class Prefs(context: Context) {
         private set
 
     fun setThemeMode(v: ThemeMode) { themeMode = v; sp.edit().putInt("theme", v.ordinal).apply() }
-    fun setPalette(v: Palette) { palette = v; sp.edit().putInt("palette", v.ordinal).apply() }
+    fun setPalette(v: Palette) { palette = v; sp.edit().putInt("palette_v2", v.ordinal).apply() }
     fun setScript(v: Script) { script = v; sp.edit().putInt("script", v.ordinal).apply() }
     fun toggleTranslation(t: Translation) {
         translations = if (t in translations) translations - t else translations + t

@@ -23,7 +23,12 @@ import app.sakina.reader.R
 import app.sakina.reader.data.Palette
 import app.sakina.reader.data.ThemeMode
 
-val UiFont = FontFamily(Font(R.font.manrope, FontWeight.Normal), Font(R.font.manrope, FontWeight.Medium), Font(R.font.manrope, FontWeight.SemiBold), Font(R.font.manrope, FontWeight.Bold))
+/** Manrope — вариативный шрифт с осью веса 200–800: без явной оси он всегда рисуется самым тонким, поэтому вес задаём здесь. */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+private fun ui(w: Int, fw: FontWeight) = Font(R.font.manrope, fw, variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(w)))
+val UiFont = FontFamily(ui(400, FontWeight.Normal), ui(500, FontWeight.Medium), ui(600, FontWeight.SemiBold), ui(700, FontWeight.Bold), ui(800, FontWeight.ExtraBold))
+/** Арабская каллиграфия (Ruqʿa) для заголовков и украшения. */
+val CalligraphyFont = FontFamily(Font(R.font.aref_ruqaa_bold, FontWeight.Bold))
 val ArabicFont = FontFamily(Font(R.font.kfgqpc_uthmanic_hafs))
 
 private fun scheme(seed: Color, dark: Boolean) =

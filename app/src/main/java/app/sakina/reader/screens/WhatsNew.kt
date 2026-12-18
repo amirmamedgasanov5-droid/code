@@ -12,6 +12,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.sakina.reader.data.Prefs
 
 /** Окно «Что нового» — один раз после установки или обновления. */
@@ -32,6 +33,16 @@ private val news = listOf(
     "Поддержка: «Написать в поддержку» в меню и настройках. Лицензия и благодарности — в настройках",
 )
 
+private val letterNews = listOf(
+    "Золотая тема и новый значок: чёрный фон и золотая каллиграфия",
+    "Арабская каллиграфия на главной и в заголовках",
+    "Чётки (тасбих): золотое кольцо, счёт кругов, вибрация",
+    "Тафсир читать легче: плотный шрифт, главное выделено жирным",
+    "Больше тем оформления: Золото, Изумруд, Роза, Графит, Хвоя, Океан",
+    "Азербайджанский язык: интерфейс и азкары на русском и азербайджанском",
+)
+
+/** Письмо-поздравление с обновлением: обращение по имени, золотая каллиграфия, короткий список нового. */
 @Composable
 fun WhatsNewDialog(version: String) {
     val ctx = LocalContext.current
@@ -41,13 +52,38 @@ fun WhatsNewDialog(version: String) {
     var salute by remember { mutableStateOf(false) }
     if (salute) { Fireworks { salute = false }; return }
     if (!show) return
-    fun close() { sp.edit().putString("seen", key).apply(); show = false; salute = true }
-    AlertDialog(
-        onDismissRequest = { close() },
-        title = { Text("Что нового · $version") },
-        text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) { news.forEach { Text("•  $it") } } },
-        confirmButton = { TextButton({ close() }) { Text("Понятно") } },
-    )
+    val fromAccount = app.sakina.reader.data.Cloud.email?.substringBefore('@')?.replaceFirstChar { it.uppercase() }
+    var typed by remember { mutableStateOf(sp.getString("name", "") ?: "") }
+    val name = (fromAccount ?: typed).trim()
+    fun close() { if (typed.isNotBlank()) sp.edit().putString("name", typed.trim()).apply(); sp.edit().putString("seen", key).apply(); show = false; salute = true }
+    androidx.compose.ui.window.Dialog(onDismissRequest = { close() }, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        LetterCard(fromAccount, typed, { typed = it }, ::close)
+    }
+}
+
+@Composable
+internal fun LetterCard(fromAccount: String?, typed: String, onTyped: (String) -> Unit, close: () -> Unit) {
+    val name = (fromAccount ?: typed).trim()
+    run {
+        val gold = MaterialTheme.colorScheme.primary
+        Surface(Modifier.padding(16.dp).widthIn(max = 560.dp).fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, border = androidx.compose.foundation.BorderStroke(1.5.dp, gold)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 26.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                androidx.compose.material3.Text("السلام عليكم ورحمة الله وبركاته", style = MaterialTheme.typography.headlineSmall.copy(fontFamily = app.sakina.reader.ui.CalligraphyFont, lineHeight = 44.sp), color = gold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                HorizontalDivider(Modifier.width(72.dp), color = gold, thickness = 2.dp)
+                if (name.isNotBlank() || fromAccount == null) {
+                    Text(if (name.isNotBlank()) "$name, добро пожаловать в обновлённую «Сакину»!" else "Добро пожаловать в обновлённую «Сакину»!", style = MaterialTheme.typography.titleLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
+                if (fromAccount == null) OutlinedTextField(typed, onTyped, singleLine = true, label = { Text("Как вас зовут?") }, modifier = Modifier.fillMaxWidth())
+                Text("Мы обновили приложение: стало больше золота и света, а читать — удобнее. Вот что вас ждёт:", textAlign = androidx.compose.ui.text.style.TextAlign.Start, modifier = Modifier.fillMaxWidth())
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    letterNews.forEach { Row { androidx.compose.material3.Text("◆", color = gold, modifier = Modifier.padding(end = 10.dp, top = 2.dp), style = MaterialTheme.typography.labelSmall); Text(it) } }
+                }
+                Text("Пусть Аллах примет ваши дела и сделает это приложение причиной пользы. Не забывайте нас в своих дуа.", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic))
+                Text("С уважением, команда «Сакины»", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium, color = gold, textAlign = androidx.compose.ui.text.style.TextAlign.End)
+                Button({ close() }, Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = gold)) { Text("Спасибо, начать") }
+            }
+        }
+    }
 }
 
 private class FwSpark(val x: Float, val y: Float, val vx: Float, val vy: Float, val color: Color, val delay: Float)
