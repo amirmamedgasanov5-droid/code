@@ -82,7 +82,7 @@ class Prefs(context: Context) {
     var language by mutableStateOf(sp.getString("language", "") ?: "")
         private set
 
-    init { Quran.tafsirLang = if (language == "az") "az_" else ""; app.sakina.reader.ui.UiLang.code = if (language == "" || language == "ru") "ru" else "en" }
+    init { app.sakina.reader.ui.AzStrings.load(context); Quran.tafsirLang = if (language == "az") "az_" else ""; app.sakina.reader.ui.UiLang.code = if (language == "" || language == "ru") "ru" else if (language == "az") "az" else "en" }
 
     /** Tafsir text is bundled in Russian only. */
     val tafsirAvailable: Boolean get() = language == "" || language == "ru" || language == "az"
@@ -93,7 +93,7 @@ class Prefs(context: Context) {
     fun setLanguage(code: String) {
         val l = Languages.byCode(code) ?: return
         language = code; Quran.tafsirLang = if (code == "az") "az_" else ""
-        app.sakina.reader.ui.UiLang.code = if (code == "ru") "ru" else "en"
+        app.sakina.reader.ui.UiLang.code = if (code == "ru") "ru" else if (code == "az") "az" else "en"
         translations = setOf(l.translation)
         sp.edit().putString("language", code).putStringSet("translations", setOf(l.translation.name)).apply()
     }

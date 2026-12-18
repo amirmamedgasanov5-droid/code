@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.TextUnit
 object UiLang {
     var code by mutableStateOf("ru")
     val isRu get() = code == "ru"
+    val isAz get() = code == "az"
 }
 
 private val fragments = listOf(
@@ -32,6 +33,7 @@ private val fragments = listOf(
 /** Translates a Russian source string into the current interface language. */
 fun tr(s: String): String {
     if (UiLang.isRu || s.isBlank()) return s
+    if (UiLang.isAz) return AzStrings.tr(s)
     EnglishStrings[s]?.let { return it }
     var out = s
     for ((ru, en) in fragments) if (out.contains(ru)) out = out.replace(ru, en)
