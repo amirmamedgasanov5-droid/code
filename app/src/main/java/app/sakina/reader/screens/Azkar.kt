@@ -99,22 +99,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                         Spacer(Modifier.height(6.dp))
                     }
                     if (isQuran) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button({ links.open("skr-read://ayah?sura=${b.sura}&aya=${b.aya}") }) { Text("Перейти к аяту") }
-                            OutlinedButton({ sheetFor = b }) { Text("Слова и подробности") }
-                        }
-                        if (c.prefs.tafsirAvailable) {
-                            val tafsir = remember(b.sura, b.aya) { Quran.tafsir(b.sura, b.aya) }
-                            if (tafsir.isNotBlank()) {
-                                var expanded by remember { mutableStateOf(false) }
-                                Spacer(Modifier.height(10.dp))
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-                                Spacer(Modifier.height(8.dp))
-                                Text("Подробности · тафсир", style = MaterialTheme.typography.labelMedium, color = link)
-                                Text(tafsir, Modifier.then(Modifier.animateContentSize(androidx.compose.animation.core.tween(380, easing = app.sakina.reader.ui.Motion.ease))), maxLines = if (expanded) Int.MAX_VALUE else 5, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                TextButton({ expanded = !expanded }, contentPadding = PaddingValues(0.dp)) { Text(if (expanded) "Свернуть" else "Читать полностью") }
-                            }
-                        }
+                        Button({ links.open("skr-read://ayah?sura=${b.sura}&aya=${b.aya}") }) { Text("Перейти к аяту") }
                     }
                 }
                 DuaBlock.Divider -> HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outline)

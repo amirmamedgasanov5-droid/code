@@ -237,8 +237,12 @@ object Content {
  * narrative before it ("Когда Ибрахим возводил основы Дома…").
  */
 object DuaCut {
+    // explicit starts / ends so that every supplication shows only the supplication itself
     private val arabicStart = mapOf("2:285" to "سمعنا", "21:87" to "لا", "2:67" to "اعوذ", "28:22" to "عسى")
-    private val ruStart = mapOf("2:285" to "Мы услышали и повинуемся", "21:87" to "Нет бога, кроме Тебя", "2:67" to "Я прибегаю к Аллаху", "28:22" to "Быть может, мой Господь")
+    private val arabicIdx = mapOf("3:38" to 5, "21:89" to 4, "28:16" to 1)
+    private val arabicEnd = mapOf("28:16" to 7)
+    private val ruStart = mapOf("2:285" to "Слушаем и повинуемся", "21:87" to "Нет божества, кроме Тебя", "2:67" to "Упаси меня Аллах", "28:22" to "Быть может, мой Господь")
+    private val ruEnd = mapOf("28:16" to "Прости же меня!»")
     private val whole = setOf("23:98")
     private val generic = Regex("(Господь наш|Господи|Господь мой|Мой Господь|О Господь|Рабби|Раббана)")
     private val diacritics = Regex("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
@@ -251,9 +255,16 @@ object DuaCut {
         val key = "$sura:$aya"
         if (key in whole || words.isEmpty()) return words.joinToString(" ")
         val start = arabicStart[key]
-        val idx = if (start != null) words.indexOfFirst { val n = norm(it); if (start == "لا") n == start else n.startsWith(start) }
-        else words.indexOfFirst { val n = norm(it); n.startsWith("رب") && !n.startsWith("ربا") }
-        return words.drop(if (idx < 0) 0 else idx).joinToString(" ")
+        val idx = arabicIdx[key] ?: if (start != null) words.indexOfFirst { val n = norm(it); if (start == "لا") n == start else n.startsWith(start) }
+        else words.indexOfFirst { val n = norm(it); n.startsWith("رب") && !n.startsWith("ربا") && !n.startsWith("ربه") }
+        return words.drop(if (idx < 0) 0 else idx).let { w -> arabicEnd[key]?.let { e -> w.take((e - (if (idx < 0) 0 else idx)).coerceAtLeast(1)) } ?: w }.joinToString(" ")
+    }
+
+    private fun tidy(t: String): String {
+        var r = t.trim()
+        while (r.endsWith("«") || r.endsWith("—") || r.endsWith("-")) r = r.dropLast(1).trimEnd()
+        if (r.endsWith(",") || r.endsWith(";")) r = r.dropLast(1).trimEnd() + "."
+        return r
     }
 
     /** The supplication part of a (Russian) translation; other languages keep the whole verse. */
@@ -262,10 +273,10 @@ object DuaCut {
         if (key in whole) return text
         val plain = RichText.plain(text)
         val from = ruStart[key]?.let { plain.indexOf(it) } ?: generic.find(plain)?.range?.first ?: -1
-        if (from <= 0) return text
-        var cut = plain.substring(from).trim()
+        var cut = if (from <= 0) plain else plain.substring(from).trim()
+        ruEnd[key]?.let { e -> val i = cut.indexOf(e); if (i >= 0) cut = cut.substring(0, i + e.length) }
         // drop an unmatched closing quote left from the narrative
         while (cut.endsWith("»") && cut.count { it == '»' } > cut.count { it == '«' }) cut = cut.dropLast(1).trimEnd()
-        return cut
+        return tidy(cut)
     }
 }
