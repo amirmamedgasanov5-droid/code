@@ -575,12 +575,12 @@ krepost_chapters_short|81	Qəzəb
 krepost_chapters_short|123	Ağrı
 krepost_exList_groups|2	Yemək
 namesofGod_rus|62	Çar
-krepost_chapters_short|124	Göz
+krepost_chapters_short|124	Göz dəyməsi
 krepost_chapters_short|125	Qorxu
 krepost_exList_groups|5	Namaz
 namesofGod_rus|57	Canlı
 namesofGod_rus|61	Allah!
-krepost_chapters_short|34	Kədər
+krepost_chapters_short|34	Dərd
 krepost_exList_groups|6	Tələb
 namesofGod_rus|0	Birinci
 namesofGod_rus|22	Ağıllı
@@ -605,10 +605,10 @@ namesofGod_rus|48	Bağışlayan
 namesofGod_rus|50	O, çox mehribandır.
 namesofGod_rus|55	Qidalandırıcı
 namesofGod_rus|82	Həqiqi
-krepost_chapters_short|52	Bədbəxtlik
+krepost_chapters_short|52	Müsibət
 krepost_chapters_short|69	Yeməkdən sonra
-krepost_chapters_short|111	İstifadə
-krepost_chapters_short|121	Təəccüb
+krepost_chapters_short|111	Təhqir
+krepost_chapters_short|121	Heyrət
 krepost_exList_groups|7	Həcc/Umra
 namesofGod_rus|1	Sonuncu
 namesofGod_rus|3	Ən yaxın
@@ -637,10 +637,10 @@ namesofGod_rus|98	Təmizləyici
 krepost_chapters_short|10	Evə girərkən
 krepost_chapters_short|54	Ölən üçün
 krepost_chapters_short|64	Yağışdan sonra
-krepost_chapters_short|70	Qidalanma üçün
-krepost_chapters_short|76	Sızlanarkən
-krepost_chapters_short|107	Salamlama
-krepost_chapters_short|110	Köpək lalığı
+krepost_chapters_short|70	Qonaqpərvərliyə görə
+krepost_chapters_short|76	Asqırarkən
+krepost_chapters_short|107	Salamlaşma
+krepost_chapters_short|110	İtin hürməsi
 krepost_exList_groups|1	Ev və Ailə
 krepost_exList_groups|4	Səyahət
 namesofGod_rus|4	Yüksəkdir.
@@ -650,9 +650,9 @@ namesofGod_rus|36	Minnətdar
 namesofGod_rus|39	Döyüş
 namesofGod_rus|80	Yetərli
 namesofGod_rus|95	Mühafizəçi
-krepost_chapters_short|1	Paltar geyinərkən
+krepost_chapters_short|1	Geyinərkən
 krepost_chapters_short|40	Borcun ödənilməsi
-krepost_chapters_short|47	Uşaqların müdafiəsi
+krepost_chapters_short|47	Uşaqların qorunması
 krepost_chapters_short|75	İlk meyvələr
 krepost_exList_groups|0	Səhər - Axşam
 namesofGod_rus|26	Bağışlayandır.
@@ -662,17 +662,17 @@ namesofGod_rus|58	Hər şeyi saxlayan
 namesofGod_rus|65	Yeganə
 namesofGod_rus|89	Genişləndirici
 namesofGod_rus|93	Açıqlama
-krepost_chapters_short|4	Paltarları çıxarmaq
+krepost_chapters_short|4	Paltarı çıxararkən
 krepost_chapters_short|60	Güclü külək
-krepost_chapters_short|61	Göy gürültüsü
-krepost_chapters_short|66	Gənc ay
-krepost_chapters_short|94	At sürmək
+krepost_chapters_short|61	Ildırım gurultusu
+krepost_chapters_short|66	Təzə ay
+krepost_chapters_short|94	Minikə minərkən
 namesofGod_rus|14	Şöhrətlidir.
 namesofGod_rus|35	Minnətdar
 namesofGod_rus|74	Hərtərəfli
 krepost_chapters_short|9	Evdən çıxarkən
-krepost_chapters_short|42	Çətinliklər zamanı
-krepost_chapters_short|63	Yağış zamanı
+krepost_chapters_short|42	Çətinlik zamanı
+krepost_chapters_short|63	Yağış yağarkən
 krepost_exList_groups|8	Mehriban qaydalar
 namesofGod_rus|6	Təkəbbürlü
 namesofGod_rus|15	Güclüdür.
@@ -681,44 +681,44 @@ namesofGod_rus|71	Dəyərli görünüş
 namesofGod_rus|84	Yumuşak, mehriban.
 krepost_chapters|21	Təşəhhüdün sözləri
 krepost_chapters_short|26	Səhər və axşam
-krepost_chapters_short|59	Qəbir ziyarətləri
+krepost_chapters_short|59	Qəbir ziyarəti
 krepost_chapters_short|82	Xəstəni görəndə
 namesofGod_rus|24	Bağışlayandır.
 namesofGod_rus|38	Özünü təmin edən
 namesofGod_rus|53	Şəfqətli
 krepost_chapters|132	Peyğəmbərin duaları
-krepost_chapters_short|58	Dəfn edildikdən sonra
-krepost_chapters_short|67	Müzakirədən sonra
-krepost_chapters_short|80	Cinsi əlaqə
-krepost_chapters_short|126	Qurban vermək
-krepost_chapters_short|130	Allahın zikri
-krepost_chapters_short|132	Peyğəmbərin duaları
+krepost_chapters_short|58	Dəfndən sonra
+krepost_chapters_short|67	İftardan sonra
+krepost_chapters_short|80	Cinsi yaxınlıq
+krepost_chapters_short|126	Qurbanlıq
+krepost_chapters_short|130	Allahı zikr
+krepost_chapters_short|132	Peyğəmbərin ﷺ duaları
 krepost_exList_groups|10	Xəstəlik və Ölüm
 krepost_exList_groups|11	Peyğəmbərin duaları
 namesofGod_rus|34	Sevən, sevilən.
 namesofGod_rus|42	Hesabat tələb edən
 namesofGod_rus|78	İnsanları toplayan
 namesofGod_rus|94	O, çox bağışlayandır.
-krepost_chapters_short|91	Putlardan qorxmaq
-krepost_chapters_short|93	"Yaxşı" işarə
-krepost_chapters_short|104	Evə qayıtmaq
-krepost_chapters_short|109	Xoruzun qışqırışı, eşşək
-krepost_chapters_short|120	Dirəklərə atmaq
+krepost_chapters_short|91	Şirkdən qorxmaq
+krepost_chapters_short|93	«Pis» əlamət
+krepost_chapters_short|104	Evə qayıdarkən
+krepost_chapters_short|109	Xoruzun banı, eşşəyin anqırtısı
+krepost_chapters_short|120	Cəmrələrə daş atarkən
 namesofGod_rus|56	Qismət verən,
 krepost_chapters_short|12	Məscidə girərkən
-krepost_chapters_short|32	Vitradan sonra
-krepost_chapters_short|37	Düşmənə lənət
-krepost_chapters_short|43	Günah edirsə
-krepost_chapters_short|48	Xəstəni ziyarət etmək
-krepost_chapters_short|56	Teselli ifadələri
-krepost_chapters_short|57	Qəbirə endirilməsi
-krepost_chapters_short|86	Xeyirxahlığa görə
-krepost_chapters_short|95	Yolda gedərkən
+krepost_chapters_short|32	Vitrdən sonra
+krepost_chapters_short|37	Düşmənə qarşı bəddua
+krepost_chapters_short|43	Günah edərkən
+krepost_chapters_short|48	Xəstəni ziyarət
+krepost_chapters_short|56	Başsağlığı sözləri
+krepost_chapters_short|57	Qəbrə endirilərkən
+krepost_chapters_short|86	Edilən yaxşılığa görə
+krepost_chapters_short|95	Yola çıxarkən
 krepost_chapters_short|97	Bazara girərkən
-krepost_chapters_short|100	Qalanların duaları
-krepost_chapters_short|103	Hansısa yerdə dayandırmaq
-krepost_chapters_short|105	Sevinc, Nifrət
-krepost_chapters_short|118	Arafat yanında dayanma
+krepost_chapters_short|100	Qalanın duası
+krepost_chapters_short|103	Bir yerdə dayandıqda
+krepost_chapters_short|105	Sevinc, nifrət
+krepost_chapters_short|118	Ərəfatda dayanarkən
 namesofGod_rus|17	Qüdrətli, qüvvətlidir.
 namesofGod_rus|44	Ədalətli Hakim
 namesofGod_rus|52	Ən mərhəmətli
@@ -726,110 +726,110 @@ namesofGod_rus|59	Göylərin və yerin nurudur.
 namesofGod_rus|64	Qüdrət sahibi
 namesofGod_rus|91	Öndə sürükləyici
 namesofGod_rus|97	Bir köməkçi, bir qoruyucudur.
-krepost_chapters_short|0	Yuxudan oyanmaq
+krepost_chapters_short|0	Yuxudan oyananda
 krepost_chapters_short|55	Ölən uşaq üçün
-krepost_chapters_short|62	Yağmuru göndərən,
-krepost_chapters_short|83	Cemaat içində
-krepost_chapters_short|101	Zikirlər yolda
+krepost_chapters_short|62	Yağış diləmək
+krepost_chapters_short|83	Məclisdə olarkən
+krepost_chapters_short|101	Yolda zikrlər
 krepost_chapters_short|128	Tövbə etmək
 namesofGod_rus|92	Geri atıcı
 krepost_chapters|78	Gəlin üçün dua
 krepost_chapters_short|11	Məscidə gedərkən
 krepost_chapters_short|13	Məsciddən çıxarkən
-krepost_chapters_short|65	Göyün buluddan təmizlənməsi ilə,
-krepost_chapters_short|78	Gəlin üçün dua
+krepost_chapters_short|65	Göyün buludlardan açılması
+krepost_chapters_short|78	Təzə evlənən üçün dua
 krepost_chapters_short|96	Kəndə girərkən
-krepost_chapters_short|112	Müsəlmanın tərifləri
+krepost_chapters_short|112	Müsəlmanın tərifi
 namesofGod_rus|27	Tövbəni qəbul edən
-krepost_chapters_short|5	Çölə girərkən
+krepost_chapters_short|5	Ayaqyoluna girərkən
 krepost_chapters_short|14	Azan zamanı
-krepost_chapters_short|15	Namaz qılmadan əvvəl
-krepost_chapters_short|31	Vitrin zamanı
+krepost_chapters_short|15	Namaza başlamazdan əvvəl
+krepost_chapters_short|31	Vitr zamanı
 krepost_chapters_short|33	Narahatlıq və kədər
 krepost_chapters_short|38	İnsan qorxusu
 krepost_chapters_short|71	Təklif olunan içkiyə görə
-krepost_chapters_short|77	Kafirin sıxışması zamanı.
+krepost_chapters_short|77	Kafir asqırdıqda
 krepost_chapters_short|108	Kafirin salamı
-krepost_chapters_short|129	Zikrin faydaları haqqında
+krepost_chapters_short|129	Zikrin faydası haqqında
 namesofGod_rus|20	Güclü, Qələmlidir.
 namesofGod_rus|96	Rəbbim, himayədarım!
-krepost_chapters_short|21	Təşəhhüdün sözləri
-krepost_chapters_short|51	Ölməkdə olan üçün bir xatırlatma
-krepost_chapters_short|84	Cemaat üçün fidye
-krepost_chapters_short|89	Təklif olunan pul üçün
-krepost_chapters_short|119	Əl-Məşər əl-Haramda.
+krepost_chapters_short|21	Təşəhhüd sözləri
+krepost_chapters_short|51	Can verənə xatırlatma
+krepost_chapters_short|84	Məclisin kəffarəsi
+krepost_chapters_short|89	Təklif olunan pula görə
+krepost_chapters_short|119	Məş‘ərul-Haramda
 krepost_exList_groups|3	Sevinc və narahatlıq
 namesofGod_rus|31	Gözləyici, Mehriban.
 namesofGod_rus|76	Müvəkkil və Qoruyucudur.
-krepost_chapters_short|72	Qonaqlarda söhbət edərkən
-krepost_chapters_short|92	Mübarəkliyə cavab
-krepost_chapters_short|99	Qalanlar üçün (səyahətçi)
-krepost_chapters_short|102	Səhər əvvəllərində səyahət edənlərə
+krepost_chapters_short|72	Qonaqlıqda iftar edərkən
+krepost_chapters_short|92	Xeyir-duaya cavab
+krepost_chapters_short|99	Qalanlar üçün (yolçuya)
+krepost_chapters_short|102	Səhər tezdən yola çıxana
 krepost_chapters_short|115	Qara Daşa yaxınlaşarkən
 namesofGod_rus|86	Qoruyucu və qoruyucudur.
 namesofGod_rus|88	Tənha və darıxdırıcıdır.
-krepost_chapters_short|6	Çölə çıxarkən
-krepost_chapters_short|90	Borclu olan borcunu qaytarır
-krepost_chapters_short|113	Müsəlmanın tərifləri
-krepost_chapters_short|39	Şübhənin imtahanı
-krepost_chapters_short|49	Xəstəni ziyarət etməkdən fayda
-krepost_chapters_short|117	As-Safa və əl-Marva təpələri
-krepost_chapters_short|127	Şeytanların hiylələrindən qorunmaq
-krepost_chapters_short|28	Qaranlıq gecəni gəzənlərə,
-krepost_chapters_short|29	"Yuxuda" narahatlıq və ya qorxu
-krepost_chapters_short|30	Görüş və ya əlaqəsiz yuxu
-krepost_chapters_short|36	Hökumətin haqsızlığı
-krepost_chapters_short|44	Şeytana və fitnə-fəsadlara qovuşmaq.
-krepost_chapters_short|74	Oruc tutanın Bran'a cavabı
-krepost_chapters_short|79	Evlənmək, xidmətçi almaq
+krepost_chapters_short|6	Ayaqyolundan çıxarkən
+krepost_chapters_short|90	Borclunun borcunu qaytararkən
+krepost_chapters_short|113	Müsəlmana tərif
+krepost_chapters_short|39	İmanda şübhə sınağı
+krepost_chapters_short|49	Xəstəni ziyarətin faydası
+krepost_chapters_short|117	Səfa və Mərvə təpələri
+krepost_chapters_short|127	Şeytanların hiylələrindən qorunma
+krepost_chapters_short|28	Gecə yuxusuz qalan üçün
+krepost_chapters_short|29	Yuxuda qorxu və ya vahimə
+krepost_chapters_short|30	Yuxu və ya mənasız yuxu
+krepost_chapters_short|36	Hökmdarın zülmü
+krepost_chapters_short|44	Şeytanı və vəsvəsələri uzaqlaşdırmaq
+krepost_chapters_short|74	Oruclunun təhqirə cavabı
+krepost_chapters_short|79	Evlənmək, kənizi satın almaq
 krepost_chapters|49	Xəstəni ziyarət etməyin faydaları
 krepost_chapters|107	Təbriklərin paylanması
-krepost_chapters_short|106	Salavatın ləyaqəti
-krepost_chapters_short|116	Kəbənin Yəmən burnu arasında
+krepost_chapters_short|106	Salavatın fəziləti
+krepost_chapters_short|116	Kəbənin Yəmən küncü ilə arasında
 krepost_chapters_short|2	Yeni paltar geyinərkən
-krepost_chapters_short|8	Yuyulduqdan sonra (vudu)
-krepost_chapters_short|131	Xeyirxahlıq qaydaları və etik normalar
+krepost_chapters_short|8	Dəstəmazdan sonra (vüdu)
+krepost_chapters_short|131	Gözəl qaydalar və əxlaq normaları
 namesofGod_rus|79	Göylərin və yerin ilk yaradıcısı
 krepost_chapters|37	Düşmənə lənət çağırmaq
-krepost_chapters_short|7	Yuyulmadan əvvəl (vudu)
-krepost_chapters_short|19	İki torpaq səcdəsi arasında
-krepost_chapters_short|3	Yeni paltar üçün təbriklər.
-krepost_chapters_short|46	Yeni doğulan uşaq üçün təbriklər
-krepost_chapters_short|45	Bəyənmədiyiniz bir şey və ya gücsüzlük
+krepost_chapters_short|7	Dəstəmazdan əvvəl (vüdu)
+krepost_chapters_short|19	İki səcdə arasında
+krepost_chapters_short|3	Yeni paltar üçün «təbriklər»
+krepost_chapters_short|46	Yeni doğulan körpə üçün təbrik
+krepost_chapters_short|45	Xoşa gəlməyən şey və ya gücsüzlük
 namesofGod_rus|77	O, böyükdür və nemət sahibidir.
-krepost_chapters_short|41	Namaz və Quran oxumaq zamanı
-krepost_chapters_short|53	Gözlərini yumduqdan sonra ölən üçün
+krepost_chapters_short|41	Namaz və Quran oxuyarkən
+krepost_chapters_short|53	Gözləri yumulduqdan sonra mərhum üçün
 namesofGod_rus|75	Rızıq verən, (hər şeyi) görən.
-krepost_chapters_short|35	Düşmən və ya haqsız hökmdar
-krepost_chapters_short|73	Orucunu kəsmək istəməyənin cavabı
-krepost_chapters_short|85	Cavab: "Allah səni bağışlasın".
-krepost_chapters_short|98	Atlı heyvan büdrədikdə
+krepost_chapters_short|35	Düşmən və ya zalım hökmdar
+krepost_chapters_short|73	Orucunu pozmaq istəməyənin cavabı
+krepost_chapters_short|85	«Allah səni bağışlasın» sözünə cavab
+krepost_chapters_short|98	Minik büdrədikdə
 namesofGod_rus|41	O, qüdrətlidir.
 namesofGod_rus|72	Qoruyucudur, əmin-amanlıq vericidir.
 krepost_chapters|1	Paltarlarınızda Allah'ı zikr edin.
 krepost_chapters|40	Borcun ödənilməsində yardım üçün müraciət
 krepost_chapters|51	Öləndə nə demək lazımdır
-krepost_chapters_short|50	Sağ qalmaq ümidini itirən xəstə
-krepost_chapters_short|17	"Qoldan sonra düzəltdikdə"
-krepost_chapters_short|23	Salamlama (təslim) əvvəlində
-krepost_chapters_short|88	Allah üçün səni sevirəm.
+krepost_chapters_short|50	Sağalmaqdan ümidini üzmüş xəstə üçün
+krepost_chapters_short|17	Rükudan qalxdıqda
+krepost_chapters_short|23	Salamdan (təslimdən) əvvəl
+krepost_chapters_short|88	«Həqiqətən, mən səni Allah üçün sevirəm»
 namesofGod_rus|54	Hökmdar, Fəaliyyətçi və Qələbəli.
 krepost_chapters_short|22	Təşəhhüddən sonra salavat
 krepost_chapters|10	Evlərə girərkən Allahı zikr edin.
-krepost_chapters_short|24	Təslimdən sonra - namazın sonunda
+krepost_chapters_short|24	Salamdan sonra - namazın sonunda
 namesofGod_rus|46	Təmiz, sülh və rifah verən.
 krepost_chapters|0	Yuxudan oyanarkən zikr sözləri
 krepost_chapters|125	Qorxduğunuz zaman nə demək lazımdır
 krepost_chapters|44	Şeytanı və onun fitnələrini uzaqlaşdıran dualar
 krepost_chapters|128	Bağışlanma və tövbə
-krepost_chapters_short|18	Səcdə edərkən.
-krepost_chapters_short|87	Yalançı Məsihdən (əd-Dəccaldan) qorunmaq
+krepost_chapters_short|18	Səcdədə
+krepost_chapters_short|87	Yalançı Məsihdən (Dəccaldan) qorunma
 krepost_chapters|9	Evdən çıxdığınız zaman Allahı zikr edin.
 krepost_chapters|56	Təsəlli verən sözlər
 krepost_chapters|111	Zülm etdiyin kəs üçün dua et.
-krepost_chapters_short|16	"Bölgədəki (qolu) əyləncə zamanı"
-krepost_chapters_short|25	Mübarək istəmək (istixar)
-krepost_chapters_short|114	İhram vəziyyətində olan Talbiya
+krepost_chapters_short|16	Rükuda
+krepost_chapters_short|25	Xeyir diləmək (istixarə)
+krepost_chapters_short|114	İhram halında təlbiyə
 krepost_chapters|46	Yeni doğulan uşağın atasına təbrik və cavabı
 krepost_chapters|83	İclasda nə danışmaq lazımdır
 krepost_chapters|86	Sənə yaxşılıq edən üçün dua sözləri.
@@ -946,6 +946,7 @@ krepost_chapters|29	Bu, qorxudan və ya həyəcanlı olanların dualarıdır.
 krepost_chapters|116	Həcc ziyarətçisinin Qəbənin yəmənli küncü ilə Qara Daş arasındakı vaxtda Allaha müraciət etməsi istədiyi dua.
 krepost_chapters|45	İnsanın bəyənmədiyi və ya edə bilmədiyi bir şey olduqda deyilməsi lazım olan Allahın zikri sözləri.
 krepost_chapters|103	Səfərdə və ya digər hallarda Allaha müraciət etmək istəyən dua sözləri
+krepost_chapters_short|20	Quran oxuyarkən səcdə - ۩
 snoski_krepost|39	Yəni bədən.
 snoski_krepost|132	Xoşbəxtlikdən.
 snoski_krepost|212	Yəni iki cümlə.
