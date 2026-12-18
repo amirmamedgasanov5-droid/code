@@ -46,23 +46,75 @@ object Content {
     /** Pseudo-chapter: the supplications quoted in the Quran, one verse per page. */
     const val QURAN_CHAPTER = 134
 
+    /** One piece of a verse: Arabic words [aS, aE) and the Russian text between two phrases. */
+    private class Q(val sura: Int, val aya: Int, val aS: Int = 0, val aE: Int = -1, val ruS: String? = null, val ruE: String? = null)
+
+    // The 39 supplications of the Quran in the order of the list the family is used to.
+    private val quranSpec: List<List<Q>> = listOf(
+        listOf(Q(2, 127, 7, ruS = "Господь наш! Прими")),
+        listOf(Q(2, 128)),
+        listOf(Q(2, 201, 3)),
+        listOf(Q(2, 250, 5, ruS = "Господь наш! Пролей")),
+        listOf(Q(2, 286, 12, 19, "Господь наш! Не наказывай", "ошиблись.")),
+        listOf(Q(2, 286, 19, 30, "Господь наш! Не возлагай", "предшественников.")),
+        listOf(Q(2, 286, 30, 49, "Господь наш! Не обременяй")),
+        listOf(Q(3, 8)),
+        listOf(Q(3, 9)),
+        listOf(Q(3, 16, 2, ruS = "Господь наш! Воистину")),
+        listOf(Q(3, 38, 5, ruS = "Господи! Одари")),
+        listOf(Q(3, 53)),
+        listOf(Q(3, 147, 6, ruS = "Господь наш! Прости")),
+        listOf(Q(3, 194)),
+        listOf(Q(5, 114, 4, ruS = "О Аллах, Господь наш")),
+        listOf(Q(7, 23, 1, ruS = "Господь наш! Мы поступили")),
+        listOf(Q(7, 47, 7, ruS = "Господь наш! Не помещай")),
+        listOf(Q(7, 89, 33, ruS = "Господь наш! Рассуди")),
+        listOf(Q(7, 126, 10, ruS = "Господь наш! Ниспошли")),
+        listOf(Q(10, 85, 4, ruS = "Господь наш, не делай")),
+        listOf(Q(14, 35, 3, ruS = "Господи! Сделай")),
+        listOf(Q(14, 38)),
+        listOf(Q(14, 40)),
+        listOf(Q(14, 41)),
+        listOf(Q(18, 10, 6, ruS = "Господь наш! Даруй")),
+        listOf(Q(20, 25, 1, ruS = "Господи! Раскрой"), Q(20, 26), Q(20, 27), Q(20, 28)),
+        listOf(Q(21, 89, 4, ruS = "Господи! Не оставляй")),
+        listOf(Q(23, 109, 6, ruS = "Господи! Мы уверовали")),
+        listOf(Q(25, 65, 2, ruS = "Господь наш! Отврати"), Q(25, 66)),
+        listOf(Q(25, 74, 2, ruS = "Господь наш! Даруй")),
+        listOf(Q(27, 19, 5, ruS = "Господи! Внуши")),
+        listOf(Q(28, 16, 1, 7, "Господи! Я поступил", "Прости же меня!")),
+        listOf(Q(46, 15, 21, ruS = "Господи! Внуши")),
+        listOf(Q(59, 10, 5, ruS = "Господь наш! Прости нас и наших")),
+        listOf(Q(60, 4, 45, ruS = "Господь наш! На Тебя")),
+        listOf(Q(60, 5)),
+        listOf(Q(66, 8, 34, ruS = "Господь наш! Дай нам")),
+        listOf(Q(66, 11, 9, ruS = "Господи! Спаси")),
+        listOf(Q(71, 28)),
+    )
+
+    private fun ruPiece(text: String, q: Q): String {
+        var cut = RichText.plain(text)
+        val st = q.ruS?.let { cut.indexOf(it) } ?: -1
+        if (st > 0) cut = cut.substring(st)
+        q.ruE?.let { e -> val i = cut.indexOf(e); if (i >= 0) cut = cut.substring(0, i + e.length) }
+        cut = cut.trim()
+        while (cut.endsWith("»") && cut.count { it == '»' } > cut.count { it == '«' }) cut = cut.dropLast(1).trimEnd()
+        while (cut.endsWith("«") || cut.endsWith("—") || cut.endsWith("-")) cut = cut.dropLast(1).trimEnd()
+        if (cut.endsWith(",") || cut.endsWith(";")) cut = cut.dropLast(1).trimEnd() + "."
+        return cut
+    }
+
     val quranDuas: List<Dua> by lazy {
-        val out = ArrayList<Dua>()
-        val sets = listOf(
-            Triple("dua_Prorokov_chap", "dua_Prorokov_cont", "Пророки"),
-            Triple("dua_Musulman_chap", "dua_Musulman_cont", "Мусульмане"),
-            Triple("dua_Other_chap", "dua_Other_cont", "Остальные"),
-        )
-        for ((chap, cont, group) in sets) {
-            Db.list(chap).forEachIndexed { ci, name ->
-                for (x in Db.list(cont + (ci + 1))) {
-                    val r = refOrNull(x.trim()) ?: continue
-                    val title = RichText.plain("$group · $name")
-                    out.add(Dua(out.size + 1, title, "", "", "", -1, listOf(DuaBlock.Verse(r.sura, r.aya, true))))
-                }
+        quranSpec.mapIndexed { i, segs ->
+            val ar = segs.joinToString(" ") { q ->
+                val w = Quran.words(q.sura, q.aya, true)
+                w.subList(q.aS.coerceIn(0, w.size), (if (q.aE < 0) w.size else q.aE).coerceIn(0, w.size)).joinToString(" ")
             }
+            val ru = segs.joinToString(" ") { q -> ruPiece(Quran.translated(Translation.Kuliev, q.sura, q.aya), q) }
+            val f = segs.first(); val l = segs.last()
+            val ref = if (segs.size == 1) "${f.sura}:${f.aya}" else "${f.sura}:${f.aya}-${l.aya}"
+            Dua(i + 1, "", ru, ar, "", -1, listOf(DuaBlock.Text('A', ar), DuaBlock.Text('P', ru), DuaBlock.Text('Q', ref)))
         }
-        out
     }
 
     private fun refOrNull(s: String): AyahRef? = Quran.refOrNull(s)

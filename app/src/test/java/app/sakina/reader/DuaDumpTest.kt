@@ -16,13 +16,10 @@ class DuaDumpTest {
     @Test fun dump() {
         rule.waitUntil(30000) { Db.ready }
         val sb = StringBuilder()
-        Content.duas(Content.QURAN_CHAPTER).forEachIndexed { i, d ->
-            d.blocks.filterIsInstance<DuaBlock.Verse>().forEach { v ->
-                val w = Quran.words(v.sura, v.aya, false)
-                val cutA = RichText.plain(DuaCut.arabic(v.sura, v.aya))
-                val ru = RichText.plain(Quran.translated(Translation.Kuliev, v.sura, v.aya))
-                sb.append("#$i ${v.sura}:${v.aya} | ${d.title}\nWORDS(${w.size}): ${w.mapIndexed{k,x->"$k=$x"}.joinToString(" ")}\nCUTA: $cutA\nRU: $ru\nCUTRU: ${DuaCut.translation(ru, v.sura, v.aya)}\n\n")
-            }
+        for ((su, ay) in listOf(2 to 250, 3 to 9, 3 to 16, 5 to 114, 7 to 47, 7 to 89, 7 to 126, 14 to 38, 25 to 65, 25 to 66, 20 to 28, 25 to 74, 46 to 15, 59 to 10, 66 to 8, 66 to 11, 2 to 286, 3 to 194, 7 to 23, 14 to 41)) {
+            val w = Quran.words(su, ay, false)
+            val ru = RichText.plain(Quran.translated(Translation.Kuliev, su, ay))
+            sb.append("#$su:$ay WORDS(${w.size}): ${w.mapIndexed{k,x->"$k=$x"}.joinToString(" ")}\nRU: $ru\n\n")
         }
         File("/tmp/duadump.txt").writeText(sb.toString())
     }

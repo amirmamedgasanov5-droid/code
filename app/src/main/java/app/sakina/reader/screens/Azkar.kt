@@ -83,6 +83,12 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
                         TextButton({ showTranslit = !showTranslit }, contentPadding = PaddingValues(0.dp)) { Text(if (showTranslit) "Скрыть транскрипцию" else "Транскрипция") }
                         androidx.compose.animation.AnimatedVisibility(showTranslit, enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.tween(380, easing = app.sakina.reader.ui.Motion.ease)) + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(300, 60)), exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.tween(280)) + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(150))) { Column { Text(RichText.parse(b.text, link), fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.height(8.dp)) } }
                     }
+                    'Q' -> {
+                        val sa = b.text.split(':')
+                        Text("Коран, ${b.text}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(6.dp))
+                        Button({ links.open("skr-read://ayah?sura=${sa[0]}&aya=${sa[1].substringBefore('-')}") }) { Text("Перейти к аяту") }
+                    }
                     else -> { RichLinkText(RichText.parse(b.text, link), style = bodyStyle, onLink = links::open); Spacer(Modifier.height(8.dp)) }
                 }
                 is DuaBlock.Verse -> {
@@ -115,7 +121,7 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
             Spacer(Modifier.weight(1f))
             sheetFor?.let { v -> AyahSheet(c, v.sura, v.aya, { c.listen.play(v.sura, v.aya, v.aya) }) { sheetFor = null } }
             IconButton({
-                val s = parts.joinToString("\n\n") { b -> when (b) { is DuaBlock.Text -> if (b.kind == 'T') "" else RichText.plain(b.text); is DuaBlock.Verse -> RichText.plain(Quran.arabic(Script.Uthmani, b.sura, b.aya)) + "\n" + RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)); else -> "" } }.trim()
+                val s = parts.joinToString("\n\n") { b -> when (b) { is DuaBlock.Text -> if (b.kind == 'T' || b.kind == 'Q') "" else RichText.plain(b.text); is DuaBlock.Verse -> RichText.plain(Quran.arabic(Script.Uthmani, b.sura, b.aya)) + "\n" + RichText.plain(Quran.translated(c.prefs.mainTranslation, b.sura, b.aya)); else -> "" } }.trim()
                 ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s), "Поделиться"))
             }) { Icon(Icons.Rounded.Share, "Поделиться") }
         }
@@ -127,12 +133,14 @@ private fun DuaCard(c: AppContainer, key: String, title: String, arabic: String,
 fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
     val duas = remember(chapter) { Content.duas(chapter) }
     val links = rememberLinks(nav)
-    val paged = c.prefs.azkarPager && duas.size > 1
+    val isQ = chapter == Content.QURAN_CHAPTER
+    var qList by remember { mutableStateOf(true) }
+    val paged = if (isQ) !qList else c.prefs.azkarPager && duas.size > 1
     val pager = androidx.compose.foundation.pager.rememberPagerState { duas.size }
     val scope = rememberCoroutineScope()
     IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopBar(if (chapter == Content.QURAN_CHAPTER) "Дуа из Корана" else Content.duaChapterShort.getOrElse(chapter - 1) { "Азкары" }, onBack = { nav.popBackStack() }) {
-            if (duas.size > 1) IconButton({ c.prefs.setAzkarPager(!c.prefs.azkarPager) }) {
+            if (duas.size > 1) IconButton({ if (isQ) qList = !qList else c.prefs.setAzkarPager(!c.prefs.azkarPager) }) {
                 Icon(if (paged) Icons.AutoMirrored.Rounded.ViewList else Icons.Rounded.ViewCarousel, if (paged) "Списком" else "Листать")
             }
         }
@@ -151,15 +159,33 @@ fun AzkarScreen(c: AppContainer, nav: NavController, chapter: Int) {
                         val off = kotlin.math.abs((pager.currentPage - i) + pager.currentPageOffsetFraction).coerceIn(0f, 1f)
                         alpha = 1f - 0.55f * off; scaleX = 1f - 0.06f * off; scaleY = scaleX
                     }.verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks, onNext = if (i < duas.size - 1) ({ scope.launch { kotlinx.coroutines.delay(300); pager.animateScrollToPage(i + 1) } }) else null)
+                        DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks, onNext = if (i < duas.size - 1) ({ scope.launch { kotlinx.coroutines.delay(300); pager.animateScrollToPage(i + 1) } }) else null)
                         Text("Нажмите на текст — дальше. Или листайте влево и вправо", Modifier.fillMaxWidth().padding(top = 12.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                }
+            }
+        } else if (isQ) {
+            LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+                item { Text("Мольбы, приведённые в Коране", Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                itemsIndexed(duas) { i, d ->
+                    val ref = (d.blocks.firstOrNull { it is DuaBlock.Text && it.kind == 'Q' } as? DuaBlock.Text)?.text ?: ""
+                    Row(Modifier.fillMaxWidth().clickable { qList = false; scope.launch { pager.scrollToPage(i) } }.padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Surface(shape = androidx.compose.foundation.shape.CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(34.dp)) {
+                            Box(contentAlignment = Alignment.Center) { Text("${d.index}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary) }
+                        }
+                        Spacer(Modifier.width(14.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(d.translation, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                            Text("Коран, $ref", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    if (i < duas.size - 1) HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 }
             }
         } else {
             LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item { Text(Content.duaChapterTitles.getOrElse(chapter - 1) { "" }, style = MaterialTheme.typography.titleMedium) }
-                itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", if (chapter == Content.QURAN_CHAPTER) d.title else "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
+                itemsIndexed(duas) { _, d -> DuaCard(c, "d$chapter.${d.index}", "", d.arabic, d.translation, d.transcription, d.counter, links, d.blocks) }
             }
         }
     }
