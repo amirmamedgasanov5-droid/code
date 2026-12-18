@@ -20,7 +20,8 @@ import java.util.zip.GZIPOutputStream
  */
 object Cloud {
     /** Файлы настроек, которые уходят в облако (закладки, избранное, задачи, прогресс, настройки). */
-    val FILES = listOf("sakina", "sakina_user", "sakina_tasks", "sakina_azkar", "learn")
+    val FILES = listOf("sakina", "sakina_user", "sakina_tasks", "sakina_azkar", "learn", "sakina_tasbih", "sakina_ui")
+    const val ADMIN_EMAIL = "amiruiux143@gmail.com"
     private val SKIP = Regex("(?i)token|device|seen|install|first_?run|launch|crash|cloud")
     private const val DEBOUNCE_MS = 30_000L
 
@@ -29,14 +30,17 @@ object Cloud {
     var busy by mutableStateOf(false); private set
     var needsRestart by mutableStateOf(false)
     var lastSync by mutableStateOf(0L); private set
+    var verified by mutableStateOf(false); private set
+    /** Администратор: нужная почта и она подтверждена (то же проверяют правила Firestore). */
+    val isAdmin get() = signedIn && verified && email.equals(ADMIN_EMAIL, ignoreCase = true)
 
-    private lateinit var app: Context
+    internal lateinit var app: Context
     private val main = Handler(Looper.getMainLooper())
     private val listeners = ArrayList<SharedPreferences.OnSharedPreferenceChangeListener>()
     private val pushRunnable = Runnable { push() }
     private var pulled = false
 
-    private fun meta() = app.getSharedPreferences("sakina_cloud", 0)
+    internal fun meta() = app.getSharedPreferences("sakina_cloud", 0)
 
     fun init(ctx: Context) {
         app = ctx.applicationContext
@@ -45,12 +49,25 @@ object Cloud {
         if (!available) return
         val auth = com.google.firebase.auth.FirebaseAuth.getInstance()
         email = auth.currentUser?.email
-        auth.addAuthStateListener { email = it.currentUser?.email }
+        verified = auth.currentUser?.isEmailVerified == true
+        auth.addAuthStateListener { email = it.currentUser?.email; verified = it.currentUser?.isEmailVerified == true }
+        auth.currentUser?.reload()?.addOnCompleteListener { verified = auth.currentUser?.isEmailVerified == true }
         FILES.forEach { f ->
             val l = SharedPreferences.OnSharedPreferenceChangeListener { _, k -> if (k == null || !SKIP.containsMatchIn(k)) schedulePush() }
             listeners.add(l); app.getSharedPreferences(f, 0).registerOnSharedPreferenceChangeListener(l)
         }
-        if (auth.currentUser != null) pull()
+        if (auth.currentUser != null) { pull(); Analytics.flush() }
+    }
+
+    /** Письмо с подтверждением почты (нужно администратору, чтобы правила пустили в консоль). */
+    fun sendVerification(done: (String?) -> Unit) {
+        val u = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser ?: return done("Сначала войдите")
+        u.sendEmailVerification().addOnCompleteListener { done(if (it.isSuccessful) null else err(it.exception)) }
+    }
+    /** Обновить признак «почта подтверждена» (и токен, который читают правила). */
+    fun refreshVerified(done: (Boolean) -> Unit) {
+        val u = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser ?: return done(false)
+        u.reload().addOnCompleteListener { u.getIdToken(true).addOnCompleteListener { verified = u.isEmailVerified; done(verified) } }
     }
 
     val signedIn get() = available && email != null
@@ -66,7 +83,7 @@ object Cloud {
     fun postponed() { meta().edit().putLong("lastPrompt", System.currentTimeMillis()).apply() }
     fun never() { meta().edit().putBoolean("never", true).apply() }
 
-    private fun err(e: Exception?): String = when (e) {
+    internal fun err(e: Exception?): String = when (e) {
         null -> ""
         is com.google.firebase.FirebaseNetworkException -> "Нет сети. Данные сохранены на телефоне, попробуйте позже."
         is com.google.firebase.auth.FirebaseAuthException -> when (e.errorCode) {
@@ -85,7 +102,7 @@ object Cloud {
         busy = true
         com.google.firebase.auth.FirebaseAuth.getInstance().createUserWithEmailAndPassword(mail.trim(), pass).addOnCompleteListener { t ->
             busy = false
-            if (t.isSuccessful) { email = mail.trim(); push(force = true); done(null) } else done(err(t.exception))
+            if (t.isSuccessful) { email = mail.trim(); runCatching { t.result?.user?.sendEmailVerification() }; push(force = true); Analytics.flush(); done(null) } else done(err(t.exception))
         }
     }
 
@@ -94,7 +111,7 @@ object Cloud {
         busy = true
         com.google.firebase.auth.FirebaseAuth.getInstance().signInWithEmailAndPassword(mail.trim(), pass).addOnCompleteListener { t ->
             busy = false
-            if (t.isSuccessful) { email = mail.trim(); pulled = false; pull(); done(null) } else done(err(t.exception))
+            if (t.isSuccessful) { email = mail.trim(); verified = t.result?.user?.isEmailVerified == true; pulled = false; pull(); Analytics.flush(); done(null) } else done(err(t.exception))
         }
     }
 
@@ -110,6 +127,7 @@ object Cloud {
         if (!signedIn) return
         val u = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser ?: return
         val doc = com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("users").document(u.uid)
+        com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("profiles").document(u.uid).delete()
         doc.delete().addOnCompleteListener {
             u.delete().addOnCompleteListener { t -> if (t.isSuccessful) { email = null; pulled = false; done(null) } else done("Войдите заново и повторите: так требует безопасность. ${err(t.exception)}") }
         }
@@ -117,9 +135,9 @@ object Cloud {
 
     private fun schedulePush() { if (!signedIn) return; main.removeCallbacks(pushRunnable); main.postDelayed(pushRunnable, DEBOUNCE_MS) }
     /** Вызывается при сворачивании приложения: отправить накопленное. */
-    fun flush() { if (signedIn) { main.removeCallbacks(pushRunnable); push() } }
+    fun flush() { if (signedIn) { main.removeCallbacks(pushRunnable); push(); Analytics.flush() } }
 
-    private fun uid() = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
+    internal fun uid() = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid
 
     fun push(force: Boolean = false) {
         val uid = uid() ?: return

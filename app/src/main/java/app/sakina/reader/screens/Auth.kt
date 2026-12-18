@@ -1,6 +1,9 @@
 package app.sakina.reader.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -60,9 +63,7 @@ fun AuthDialog(onClose: () -> Unit) {
 /** Показывает окно регистрации один раз в нужный момент и окно «перезапустить» после загрузки данных из облака. */
 @Composable
 fun CloudHost() {
-    var show by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { kotlinx.coroutines.delay(2500); show = Cloud.shouldPrompt() }
-    if (show && !Cloud.signedIn) AuthDialog { show = false }
+    LaunchedEffect(Cloud.signedIn) { if (Cloud.signedIn) AdminMessages.fetch() }
     if (Cloud.needsRestart) {
         AlertDialog(
             onDismissRequest = { Cloud.needsRestart = false },
@@ -106,4 +107,39 @@ fun AccountCard() {
         confirmButton = { Button({ Cloud.deleteAccount { note = it ?: "Аккаунт удалён" }; confirmDelete = false }) { Text("Удалить") } },
         dismissButton = { TextButton({ confirmDelete = false }) { Text("Отмена") } },
     )
+}
+
+
+/** Обязательный вход: полноэкранный, закрыть нельзя. Данные с телефона при входе сливаются с облаком. */
+@Composable
+fun AuthGate() {
+    var register by remember { mutableStateOf(true) }
+    var mail by remember { mutableStateOf("") }
+    var pass by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
+    var info by remember { mutableStateOf<String?>(null) }
+    val busy = Cloud.busy
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding().imePadding(), contentAlignment = Alignment.Center) {
+        Column(Modifier.widthIn(max = 460.dp).padding(24.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("سكينة", style = MaterialTheme.typography.displayMedium.copy(fontFamily = app.sakina.reader.ui.CalligraphyFont), color = MaterialTheme.colorScheme.primary)
+            Text(if (register) "Создайте аккаунт" else "Вход в аккаунт", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                if (register) "Аккаунт нужен, чтобы всё ваше сохранялось: закладки, избранное, задачи, зикры и настройки. Они появятся на любом вашем телефоне." else "Войдите: данные из облака объединятся с теми, что уже на телефоне, ничего не потеряется.",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedTextField(mail, { mail = it; error = null }, label = { Text("Почта") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(pass, { pass = it; error = null }, label = { Text("Пароль (от 6 символов)") }, singleLine = true, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
+            error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+            info?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall) }
+            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            Button({
+                error = null
+                val cb: (String?) -> Unit = { e -> error = e }
+                if (register) Cloud.register(mail, pass, cb) else Cloud.login(mail, pass, cb)
+            }, enabled = !busy && mail.contains("@") && pass.length >= 6, modifier = Modifier.fillMaxWidth()) { Text(if (register) "Создать аккаунт" else "Войти") }
+            TextButton({ register = !register; error = null; info = null }) { Text(if (register) "Уже есть аккаунт? Войти" else "Нет аккаунта? Создать") }
+            if (!register) TextButton({ Cloud.resetPassword(mail) { info = if (it == null) "Письмо для смены пароля отправлено" else null; error = it } }) { Text("Забыли пароль?") }
+            Text("Мы сохраняем почту, облачную копию ваших данных и простую статистику: какие разделы открываются. Тексты поиска и заметок в статистику не попадают.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
 }

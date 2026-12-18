@@ -3,6 +3,7 @@ package app.sakina.reader.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -13,6 +14,11 @@ import app.sakina.reader.AppContainer
 @Composable
 fun AppNav(c: AppContainer) {
     val nav = rememberNavController()
+    DisposableEffect(nav) {
+        val l = androidx.navigation.NavController.OnDestinationChangedListener { _, d, a -> runCatching { app.sakina.reader.data.Analytics.track(d.route, a) } }
+        nav.addOnDestinationChangedListener(l)
+        onDispose { nav.removeOnDestinationChangedListener(l) }
+    }
     Cards.nav = nav
     val int = { n: String -> navArgument(n) { type = NavType.IntType } }
     val reduced = app.sakina.reader.ui.rememberReducedMotion()
@@ -37,7 +43,8 @@ fun AppNav(c: AppContainer) {
         composable("search") { SearchScreen(c, nav) }
         composable("bookmarks") { BookmarksScreen(c, nav) }
         composable("import") { ImportScreen(c, nav) }
-        composable("admin") { BroadcastAdminScreen(c, nav) }
+        composable("admin") { AdminConsoleScreen(c, nav) }
+        composable("adminCode") { BroadcastAdminScreen(c, nav) }
         composable("tasks") { TasksScreen(c, nav) }
         composable("settings") { SettingsScreen(c, nav) }
         composable("azkar/{chapter}", listOf(int("chapter"))) {

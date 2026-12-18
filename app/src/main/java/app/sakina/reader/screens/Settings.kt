@@ -168,10 +168,10 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
             }
             SCard {
                 SectionLabel("О приложении")
-                if (Broadcast.isAdmin(ctx)) OutlinedButton({ nav.navigate("admin") }, Modifier.fillMaxWidth()) { Text("Панель администратора") }
+                if (Broadcast.isAdmin(ctx) || app.sakina.reader.data.Cloud.isAdmin) OutlinedButton({ nav.navigate("admin") }, Modifier.fillMaxWidth()) { Text("Панель администратора") }
                 Text("Сакина 2.0 — чтение Корана, азкары, имена Аллаха, хадисы и книги. Аудио потоком с everyayah.com; тексты хранятся в приложении.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clickable {
                     taps++
-                    if (taps >= 7) { taps = 0; if (Broadcast.isAdmin(ctx)) nav.navigate("admin") else passDialog = true }
+                    if (taps >= 7) { taps = 0; if (Broadcast.isAdmin(ctx) || app.sakina.reader.data.Cloud.isAdmin) nav.navigate("admin") else passDialog = true }
                 })
             }
             SCard {

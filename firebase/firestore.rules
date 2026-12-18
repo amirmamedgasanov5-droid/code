@@ -1,16 +1,49 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Один документ на человека: users/{uid}. Читать и писать его может только сам владелец.
-    match /users/{uid} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['data', 'updatedAt', 'v', 'email'])
+    function signedIn() { return request.auth != null; }
+    // Администратор: нужная почта И она подтверждена (иначе кто угодно мог бы зарегистрировать чужую почту).
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'amiruiux143@gmail.com' && request.auth.token.email_verified == true;
+    }
+    function validBlob() {
+      return request.resource.data.keys().hasOnly(['data', 'updatedAt', 'v', 'email'])
         && request.resource.data.data is string
         && request.resource.data.data.size() < 900000
         && request.resource.data.v is int;
     }
-    // Всё остальное закрыто.
+
+    // Сакина: users/{uid}. Свои данные читает и пишет только владелец (администратор чужие данные НЕ читает).
+    match /users/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && validBlob();
+      // Sakina Learn: users/{uid}/apps/learn. Не менять: от этого зависит второе приложение.
+      match /apps/{app} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid && validBlob();
+      }
+    }
+
+    // Профиль и счётчики разделов для консоли: пишет владелец, читает и удаляет администратор.
+    match /profiles/{uid} {
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'firstSeen', 'lastSeen', 'sessions', 'ver', 'device', 'sdk', 'lastRoute', 'stats'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.stats is map
+        && request.resource.data.stats.size() <= 200;
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    // Письма: пишет только администратор; пользователь читает «всем» и адресованные ему.
+    match /messages/{id} {
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['to', 'title', 'body', 'effect', 'createdAt'])
+        && request.resource.data.body.size() < 5000;
+      allow delete: if isAdmin();
+      allow read: if isAdmin() || (signedIn() && (resource.data.to == 'all' || resource.data.to == request.auth.uid));
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
