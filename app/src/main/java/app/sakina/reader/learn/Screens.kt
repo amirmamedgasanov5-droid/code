@@ -670,7 +670,7 @@ private fun ProfileTab() {
         Shop()
         Badges()
         SettingsCard()
-        Text("Sakina Learn  ·  0.1.0-beta2", color = c.sub, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        Text("Sakina Learn  ·  0.1.0-beta3", color = c.sub, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
     }
 }
