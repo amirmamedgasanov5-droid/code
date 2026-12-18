@@ -24,7 +24,7 @@ object CourseCtx { var app: android.content.Context? = null }
 // ---------------------------------------------------------------- помощники
 
 private fun parse(s: String): List<Item> = s.trim().lines().filter { it.isNotBlank() }.map {
-    val f = it.split("|"); Item(f[0].trim(), f[1].trim(), f.getOrElse(2) { "" }.trim())
+    val f = it.split("|"); Item(f[0].trim(), f[1].trim(), f.getOrElse(2) { "" }.trim().let { if (it.isEmpty()) it else app.sakina.reader.ui.TM + it })
 }
 
 private const val CHECK = "Текст написан для этого приложения и пока не проверен знающим человеком. Сверьтесь с учителем."
@@ -80,11 +80,11 @@ private val fatha = "َ"; private val damma = "ُ"; private val kasra = "ِ"
 private val sukun = "ْ"; private val shadda = "ّ"
 private val tanF = "ً"; private val tanD = "ٌ"; private val tanK = "ٍ"
 
-private fun syl(base: String, mark: String, ru: String, name: String) = Item(base + mark, ru, name)
+private fun syl(base: String, mark: String, ru: String, name: String) = Item(base + mark, app.sakina.reader.ui.TM + ru, name)
 
 private fun vowelSet(cons: List<Pair<String, String>>, longToo: Boolean = false): List<Item> = cons.flatMap { (c, r) ->
     val l = mutableListOf(syl(c, fatha, r + "а", "с фатхой"), syl(c, damma, r + "у", "с даммой"), syl(c, kasra, r + "и", "с кясрой"))
-    if (longToo) { l += Item(c + fatha + "ا", r + "аа", "долгий"); l += Item(c + damma + "و", r + "уу", "долгий"); l += Item(c + kasra + "ي", r + "ии", "долгий") }
+    if (longToo) { l += Item(c + fatha + "ا", app.sakina.reader.ui.TM + r + "аа", "долгий"); l += Item(c + damma + "و", app.sakina.reader.ui.TM + r + "уу", "долгий"); l += Item(c + kasra + "ي", app.sakina.reader.ui.TM + r + "ии", "долгий") }
     l
 }
 
@@ -792,7 +792,7 @@ private fun quranLesson(id: String, title: String, sura: Int, first: Int, last: 
                 val clean = Quran.clean(ar)
                 if (seen.add(clean)) items += Item(clean, ms[i].trim().replace(Regex("^\\((.*?)\\)\\s*"), ""), ts.getOrElse(i) { "" }.trim(), audio = "https://audio.qurancdn.com/wbw/%03d_%03d_%03d.mp3".format(sura, a, i + 1))
             }
-            val ru = cleanRu(Quran.translated(Translation.Kuliev, sura, a))
+            val ru = cleanRu(Quran.translated(app.sakina.reader.ui.UiLang.quranTranslation, sura, a))
             if (ws.size in 2..12) verses += Item(ws.joinToString(" ") { Quran.clean(it) }, ru.ifBlank { ms.joinToString(" ") }, ts.joinToString(" "), audio = "https://everyayah.com/data/Alafasy_128kbps/%03d%03d.mp3".format(sura, a))
         }
         Pack(items, verses, "Перевод аята дан по Э. Кулиеву, значения слов составлены по подстрочнику и могут быть неточными. Для заучивания и точного понимания обратитесь к учителю.")

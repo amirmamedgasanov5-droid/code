@@ -16,8 +16,8 @@ android {
         applicationId = "app.sakina.learn"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0-beta1"
+        versionCode = 2
+        versionName = "0.1.0-beta2"
         ndk { abiFilters += ((project.findProperty("abiOnly") as String?)?.let { listOf(it) } ?: listOf("arm64-v8a", "armeabi-v7a")) }
     }
 

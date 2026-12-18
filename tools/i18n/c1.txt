@@ -1,0 +1,290 @@
+1	Mətn bu tətbiq üçün yazılıb və hələ biliyi olan şəxs tərəfindən yoxlanılmayıb. Müəllimlə yoxlayın.
+2	əlif
+3	uzun «aa»; həmzənin dayağı da olur
+4	bə
+5	«b» — «bal» sözündəki kimi
+6	tə
+7	«t» — «tac» sözündəki kimi
+8	sə
+9	dişarası «s», ingiliscə think sözündəki th kimi
+10	cim
+11	«c» — «can» sözündəki kimi
+12	hə
+13	boğazdan çıxan dərin nəfəsli «h»
+14	xə
+15	«x» — «xəbər» sözündəki kimi
+16	dal
+17	«d» — «dəniz» sözündəki kimi
+18	zal
+19	dişarası «z», ingiliscə this sözündəki th kimi
+20	rə
+21	titrək «r»
+22	zay
+23	«z» — «zaman» sözündəki kimi
+24	sin
+25	«s» — «su» sözündəki kimi
+26	şin
+27	«ş» — «şam» sözündəki kimi
+28	sad
+29	ağır «s», dil aşağı salınır və geri çəkilir
+30	dad
+31	ağır «d»
+32	ağır «t»
+33	zı
+34	ağır dişarası «z»
+35	ayn
+36	boğaz səsi, Azərbaycan dilində analoqu yoxdur
+37	ğayn
+38	boğazdan xırıltılı «ğ»
+39	fə
+40	«f» — «fil» sözündəki kimi
+41	qaf
+42	boğazın dərinliyindən çıxan «q»
+43	kaf
+44	«k» — «kitab» sözündəki kimi
+45	lam
+46	«l» — «lalə» sözündəki kimi
+47	mim
+48	«m» — «məktəb» sözündəki kimi
+49	nun
+50	«n» — «nar» sözündəki kimi
+51	yüngül nəfəs «h»
+52	vav
+53	«v/u»: samit və ya uzun «uu»
+54	yə
+55	«y» və ya uzun «ii»
+56	həmzə
+57	boğazda səsin kəskin kəsilməsi
+58	a
+59	fəthə ilə
+60	u
+61	zəmmə ilə
+62	i
+63	kəsrə ilə
+64	aa
+65	uzun
+66	uu
+67	ii
+68	b
+69	t
+70	m
+71	n
+72	l
+73	k
+74	d
+75	s
+76	r
+77	f
+78	q
+79	ş
+80	c
+81	z
+82	h
+83	əl-Fatihə
+84	ən-Nəbə
+85	ən-Naziat
+86	Əbəsə
+87	ət-Təkvir
+88	əl-İnfitar
+89	əl-Mütəffifin
+90	əl-İnşiqaq
+91	əl-Buruc
+92	ət-Tariq
+93	əl-Əla
+94	əl-Qaşiyə
+95	əl-Fəcr
+96	əl-Bələd
+97	əş-Şəms
+98	əl-Leyl
+99	əd-Duha
+100	əş-Şərh
+101	ət-Tin
+102	əl-Ələq
+103	əl-Qədr
+104	əl-Bəyyinə
+105	əz-Zəlzələ
+106	əl-Adiyat
+107	əl-Qariə
+108	ət-Təkasür
+109	əl-Əsr
+110	əl-Hümazə
+111	əl-Fil
+112	Qureyş
+113	əl-Maun
+114	əl-Kövsər
+115	əl-Kafirun
+116	ən-Nəsr
+117	əl-Məsəd
+118	əl-İxlas
+119	əl-Fələq
+120	ən-Nas
+121	Ayənin tərcüməsi seçdiyiniz dildəki tərcümədən verilir. Söz mənaları ingilis dilindəki sətiraltı tərcümə əsasında verilir və dəqiq olmaya bilər. Əzbərləmək və dəqiq anlamaq üçün müəllimə müraciət edin.
+122	Bütün surə
+129	Adlar və mənalar tətbiqin verilənlərindən götürülüb.
+130	Peyğəmbərlər
+131	Səhabələr
+132	İmamlar və alimlər
+133	Peyğəmbər
+134	Səhabə
+135	Peyğəmbərin ailəsi
+136	Mətnlər tətbiq üçün yazılıb və biliyi olan şəxs tərəfindən yoxlanılmalıdır.
+137	Bu kimdir?
+138	Ərəb yazısı sağdan sola gedir. Hərflər sözdə yerindən asılı olaraq formasını dəyişir, lakin əvvəlcə hər birini ayrıca öyrənək. Karta toxunun: hərfin adı səslənəcək (məsələn, «dal»). Səs sintez olunub, canlı qarinin səsindən bir qədər fərqlənə bilər.
+139	Hərflərlə tanışlıq
+140	Ərəb əlifbasının 28 hərfi və həmzə
+141	Hərflər 1
+142	Hərflər 2
+143	Hərflər 3
+144	Hərflər 4
+145	Hərflər 5
+146	Hərflər 6
+147	Hərflərin təkrarı
+148	Bütün hərflərin qarışığı. Adları ucadan deyin.
+149	Hərəkələr və işarələr
+150	Qısa və uzun saitlər, sükun, şəddə, tənvin
+151	Fəthə, zəmmə, kəsrə 1
+152	Üç kiçik işarə samitə qısa sait verir: hərfin üstündə fəthə (a), hərfin üstündə zəmmə (u), hərfin altında kəsrə (i).
+153	Fəthə, zəmmə, kəsrə 2
+154	Fəthə, zəmmə, kəsrə 3
+155	Fəthə, zəmmə, kəsrə 4
+156	Uzun saitlər
+157	Fəthədən sonra əlif «aa», zəmmədən sonra vav «uu», kəsrədən sonra yə «ii» verir. Uzun səs qısadan təxminən iki dəfə uzundur.
+158	Sükun və şəddə
+159	b (saitsiz)
+160	sükun
+161	t (saitsiz)
+162	m (saitsiz)
+163	bba (ikiqat b)
+164	şəddə
+165	tta (ikiqat t)
+166	mma (ikiqat m)
+167	Sükun (ْ) — hərfin saiti yoxdur. Şəddə (ّ) samiti ikiqat edir: səs iki dəfə tələffüz olunur.
+168	Tənvin
+169	-an
+170	tənvin fəthə
+171	-un
+172	tənvin zəmmə
+173	-in
+174	tənvin kəsrə
+175	Sözün sonundakı ikiqat işarə «n» səsi əlavə edir: -an, -un, -in.
+176	Salamlaşma
+177	Hər gün eşitdiyiniz kimi salamlaşın
+178	Nəzakət sözləri
+179	İslam salamlaşması
+180	Tanışlıq və söhbət
+181	Ailə və insanlar
+182	Sizin ətrafınızda kim kimdir
+183	Ailə
+184	İnsanlar və peşələr
+185	Rəqəmlər və rənglər
+186	Milyonadək say və rənglərin adları
+187	Rəqəmlər
+188	Sıra sayları
+189	Rənglər
+190	Yemək və ev
+191	Nə yeyirik və harada yaşayırıq
+192	Yemək və içkilər
+193	Meyvə və tərəvəz
+194	Ev və şəhər
+195	Əşyalar
+196	Geyim
+197	Bədən, təbiət, zaman
+198	Ətrafımızdakı və içimizdəki dünya
+199	Bədən
+200	Təbiət
+201	Heyvanlar
+202	Zaman
+203	Həftənin günləri
+204	Hicri ayları
+205	Ay təqvimi ayları. Haram aylar: Zilqəddə, Zilhiccə, Məhərrəm və Rəcəb.
+206	O necədir?
+207	Sifətlər və təsvir
+208	Sifətlər
+209	Qrammatikanın əsasları
+210	Əvəzliklər, sual sözləri, ismin halları, yerlər
+211	Əvəzliklər
+212	Ərəb dilində «sən» (kişi), «sən» (qadın) və «siz» üçün fərqli sözlər var. İndiki zamanda «olmaq» felı yoxdur: «أَنَا طَالِبٌ» — sözbəsöz «mən tələbə».
+213	Bu və o
+214	Sual sözləri
+215	Qoşmalar
+216	Qoşmadan sonra isim yiyəlik halında durur: فِي الْبَيْتِ «evdə».
+217	Yerlər və istiqamətlər
+218	Fellər
+219	Keçmiş, indiki zaman və əmr
+220	Keçmiş zaman felləri
+221	Ərəb fellərini adətən keçmiş zamanın 3-cü şəxs təkində adlandırırlar: «etdi». Sözlərin çoxu üç hərfli kökdən yaranır: k-t-b → kətəbə «yazdı», kitab «kitab», məktəb «kabinet».
+222	Daha çox fel
+223	İndiki zaman felləri
+224	İndiki zaman يَـ prefiksi ilə düzəlir: «o ...».
+225	Əmr və qadağa
+226	Cümlələr
+227	Sözlərdən cümlə yığın
+228	İsim cümlələri
+229	İsim cümləsində bağlayıcı fel yoxdur: «Kitab böyükdür» — الْكِتَابُ كَبِيرٌ. الـ (əl) prefiksi müəyyənlik artikli rolunu oynayır.
+230	Fel cümlələri
+231	Fel cümləsində fel adətən birinci gəlir: ذَهَبَ الْوَلَدُ — «getdi oğlan».
+232	Suallar
+233	İman sözləri
+234	Quranda və məscidde rast gələcəyiniz lüğət
+235	İmanın əsasları
+236	Axirət
+237	Əxlaqi keyfiyyətlər
+238	Namaz
+239	Namazda dediyiniz sözləri başa düşün
+240	Namaz vaxtları
+241	Namaza hazırlıq
+242	Namazın vəziyyətləri
+243	Namazdakı sözlər
+244	Oruc və həcc
+245	Surə adları
+246	114 surə: ərəbcə adı, mənası və ayələrin sayı
+247	İslam şəxsiyyətləri
+248	Peyğəmbərlər, səhabələr, alimlər: təsvirə görə tanıyın
+249	Quran müəllimi
+250	Oxu: hərflər, işarələr, təcvid (oxuyuruq və qeyd edirik)
+251	Ərəb qrammatikası
+253	Namazını başa düş
+254	Namaz sözlərinin mənası haqqında 13 dərs (oxuyuruq və qeyd edirik)
+255	Ərəb dili
+256	Hərflər, sözlər, qrammatika, ayələr, dualar və hədislər tərcümə ilə
+257	İslam
+258	Əhli-sünnə əqidəsi, hədislər, iman və əxlaq
+259	Fiqh
+260	Təmizlik, namaz, oruc, zəkat, həcc, əqdlər və dəlil hədislər
+261	Quran
+262	Bütün Quran söz-söz: 114 surə, canlı oxu
+263	Tətbiq üçün yazılıb, biliyi olan şəxs tərəfindən yoxlanılmayıb. Təfərrüatlarda məzhəblər fərqlənir: öz müəlliminizdən dəqiqləşdirin.
+264	Düzgün cavabı seçin
+265	Fiqhin əsasları
+266	Məzhəb, fətva, fərz, sünnə, haram nədir
+267	Əsaslar
+268	Fiqh terminləri
+269	Kitablarda rast gəlinən ərəb sözləri
+270	Təmizlik (təharət)
+271	Dəstəmaz, qüsl, təyəmmüm
+272	Təmizlik
+273	Rəkətlərin sayı, namazın hissələri, şərtlər
+274	Oruc
+275	Ramazan, səhur, iftar, bayram
+276	Zəkat və sədəqə
+277	Nisab, alanlar, fitrə zəkatı
+278	Zəkat
+279	Həcc və ümrə
+280	İhram, təvaf, Ərəfat, qurbanlıq
+281	Həcc
+282	Ailə və miras
+283	Nikah, mehr, iddə, vəsiyyət
+284	Əqdlər və yemək
+285	Riba, qərər, zəbh, borclar
+286	Əqdlər
+288	İslamın əsasları
+289	Beş rükn, altı iman əsası, əsas anlayışlar
+290	İman və tarix
+291	İman əsasları, peyğəmbərlər, doğru yolda olan xəlifələr
+295	Nəvəvinin «Qırx hədis» toplusundan hədis ifadələri. Tərcümə tətbiqin verilənlərindəndir.
+297	«Hisn əl-müslim»dən zikr sözləri
+299	«Hisn əl-müslim»dən dualar. Tərcümə və transkripsiya tətbiqin verilənlərindəndir. Biliyi olan şəxs tərəfindən yoxlanılmayıb.
+304	Meşari Əlafasi oxuyur, internet lazımdır. Tərcümə: ayələrin mənaları seçilmiş dilin tərcüməsindən götürülür; Allahın sifətləri məsələsində tərcümələrdə təfsir ola bilər, Sədi və ya İbn Kəsir təfsiri ilə yoxlayın.
+305	İman və əxlaq haqqında hədislər
+306	Oxuyuruq, sözləri əlavə edirik, hədisi davam etdiririk
+308	Mövzu üzrə dəlilləri başa düşürük və yadda saxlayırıq

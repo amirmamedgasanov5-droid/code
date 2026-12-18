@@ -112,7 +112,7 @@ object Quran {
         Db.list((if (tajweed) "S_WordsTjvd" else "S_Words") + "${sura}_$aya")
 
     /** Word-by-word meaning and transliteration for one ayah. */
-    fun wordMeanings(sura: Int, aya: Int): List<String> = Db.list("wbw_${sura}_$aya").map { Gloss.ru(it) }
+    fun wordMeanings(sura: Int, aya: Int): List<String> = Db.list("wbw_${sura}_$aya").map { if (app.sakina.reader.ui.UiLang.isRu) Gloss.ru(it) else it }
     fun wordTranslit(sura: Int, aya: Int): List<String> = Db.list("wbwtr_${sura}_$aya")
 
     /** Commentary for an ayah; ayahs explained together share the text of the first one in the group. */

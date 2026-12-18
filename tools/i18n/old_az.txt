@@ -1,0 +1,233 @@
+ardıcıl 3 gün
+40 hədis
+Allahın 99 adı
+Android bir tətbiqə digərinin məlumatını oxumağa icazə vermir, ona görə köçürmə fayl vasitəsilə gedir: əvvəlcə köhnə tətbiqdə nüsxə saxlayın, sonra həmin faylı burada seçin. SQLite bazaları («Quran və Sünnə» daxil), JSON ixracları və 2:255 kimi mətn siyahıları başa düşülür.
+Əbu Adil
+Əzkarlar
+Ərəb mətni
+Ərəb mətni, tərcümə, əzbərləmə
+Audio
+Günün ayəsi
+Ekranda bir ayə
+Ayə
+Səcdə ayələri
+Verilənlər bazası
+Hərəkəsiz
+Daha çox
+Bu qrup hələ boşdur. Oxuyarkən ayənin əlfəcininə toxunun.
+Axşam əzkarları (17:00)
+Axşam əzkarları
+Görünüş
+Adlar üzrə viktorina
+Viktorina
+Fayldan bərpa et
+İrəli
+Oxu vaxtı
+Oxumaq vaxtıdır
+Bütün kitablar
+Hamısı
+Allahın adının düzgün mənasını seçin.
+Əlfəcin faylını seç
+Əsas səhifə
+Hazırdır!
+Qruplar
+Davam
+Məlumatlar bərpa olundu
+Cüzlər
+Ana ekrana «Günün ayəsi» vidjetini əlavə et
+Əlavə et
+Öz dualarınızı və zikrlərinizi əlavə edin — onlar cihazda saxlanılacaq.
+Digər dualar
+Başqa ayə
+Gündəlik oxu
+Bir də
+Peyğəmbərin ﷺ tərcümeyi-halı
+Günü zikrlə bitirin.
+Ana ekranı uzun basın → Vidjetlər → Səkinə
+Əlfəcin
+Əlfəcinlər → menyu → «Ehtiyat nüsxə».
+Əlfəcinlər → menyu → «İxrac» (əlfəcin faylı).
+Əlfəcinlər
+Bağla
+Qeyd
+Əzbərləmə
+Təvhidi bil
+«Səhih əl-Buxari»dən
+Seçilmişlər
+Dəyiş
+Alimlərin sözləri
+Allahın adları
+Adlar
+İdxal
+Yekun
+Hər ayə seçilmiş sayda təkrarlanır.
+Sistem üzrə
+Bu necə işləyir
+Şəkillər
+Şəkil kimi
+Kitablar və məqalələr
+Kopyala
+Avtomatik axtarış
+Əlfəcinləri avtomatik tap
+Axtarılır…
+Quran və Sünnə
+Quran
+Gözəl oxu
+Müsəlmanın qalası
+Mədinə
+Mədinədə nazil olan
+Məkk
+Məkkə
+Məkkədə nazil olan
+Az
+Menyu
+Mənim əzkarlarım
+Mənim məlumatlarım
+Mənim xatırlatmalarım
+Günün duası
+Möminlərin duaları
+Peyğəmbərlərin ﷺ duaları
+Peyğəmbərlərin duaları
+Mükafatlar
+Tərcüməni görmək üçün toxunun
+Geri
+Ad
+Xatırlatma
+Hələ xatırlatma yoxdur. Əlavə etmək üçün «+» düyməsinə basın.
+Xatırlatmalar
+Ayarlar → «Ehtiyat nüsxə».
+Ayarlar
+Başla
+Günə Allahı zikr etməklə başlayın.
+Ekranı söndürmə
+Bu cihazda tapılmadı
+Faylı oxumaq alınmadı.
+Yükləmək alınmadı
+Oxu həftəsi
+Yeni qrup
+Yeni qeyd
+Yeni xatırlatma
+Şirk haqqında
+Tətbiq haqqında
+Nə barədə xatırlatmaq lazımdır
+Təfsir müəllifi haqqında
+Tərcüməni səsləndir
+Okean
+Sinənni aç
+Quranı açın — bir neçə ayə belə günün hədəfinə yaxınlaşdırır.
+Onu açın → Əlfəcinlər/Ayarlar → «Ehtiyat nüsxə». Fayl vaiQuran qovluğunda görünəcək (GBookmarks.vai faylı).
+Tətbiqi aç
+Aç
+Ləğv et
+Tərtibat
+Fasilə
+İlk addım
+Tərcümə
+Keç…
+Keç…
+Başqa tətbiqdən köçür
+Məlumatların köçürülməsi
+Qum
+Nüzul sırası ilə
+Söz-söz
+Qarilərlə seçilmiş parçalar
+Şəkil kimi paylaş
+Paylaş
+Adlar üzrə axtarış
+Axtarış
+Tərcüməni göstər
+Ayənin altında təfsiri göstər
+Adı dinlə
+Bu cihazdakı tətbiqlər
+Qeyd mövcud deyil.
+Qeyd
+Adları nə dərəcədə bildiyinizi yoxlayın
+Oxumağa davam et
+Tələffüz
+Qarini izləyərək sürüşdür
+Söz-söz dinlə
+Profil → «Ehtiyat nüsxə».
+Bu gün oxunub
+Rəbbənə
+Əzbərləmə rejimi
+Səkinə ehtiyat nüsxəsi
+Ehtiyat nüsxə: əlfəcinlər və mənim əzkarlarım
+Rüqyə
+Səkinə — Quran oxu, əzkarlar, Allahın adları, hədislər və kitablar. Audio everyayah.com saytından axınla verilir; mətnlər tətbiqin içində saxlanılır.
+Səkinə
+Sıfırla
+Yığ
+Açıq
+Şəhadət
+Vaxtla öz qeydləriniz
+Öz ehtiyat nüsxənizi (əlfəcinlər, qruplar, öz əzkarlarınız) «Ayarlar → Mənim məlumatlarım» bölməsində yaradıb bərpa edə bilərsiniz.
+Bu gün
+Yüklənmiş audio silindi
+Yüklə
+Oxu sürəti
+Transkripsiyanı gizlət
+Qarini izlə
+Növbəti mərhələ
+Gavalı
+Alimlərin sözləri
+Söz öz dilinizdə və ya ərəbcə
+Surəni dinlə
+Dinlə
+Yarat
+Nəvəvinin qırx hədisi
+Qırx hədis
+Nüsxəni saxla
+Saxla
+Siyahı kimi
+Siyahı, izah, viktorina
+Səhabələr
+Statistika
+Dayan
+Səhifələr
+Surə (1–114)
+Surə oflayn üçün saxlanıldı
+Surələr
+Təcvid (rəngli)
+Yuxu taymeri
+Təvhid, sirə, rüqyə, dualar
+Sədinin təfsiri
+Bölmənin mətni mövcud deyil.
+Mətn
+Cari seriya
+Allahın adlarının izahı
+Transkripsiya
+Üç əsas və onların dəlilləri
+Türk
+Tünd
+Sil
+Sadələşdirilmiş
+Osmani (Mədinə)
+Osmani
+Quraşdırılıb
+Səhər əzkarları (6:00)
+Səhər əzkarları
+Fayl uyğun deyil
+Fon
+Hədis
+Ramazan haqqında hədislər
+Küknar
+Hizblər
+Rəng sxemi
+Hədəf yerinə yetirildi
+Günün hədəfi
+Quranla bir saat
+Ardıcıl oxu
+Tam oxu
+Oxu
+Qari
+E. Kuliev (yeni)
+E. Kuliev
+Bu həftə
+ayə
+ayə
+ayə
+gün
+gün
+gün
+və ya cüz (1–30)
+və ya səhifə (1–604)

@@ -1,0 +1,313 @@
+o (kişi, uzaqdakı)
+o (qadın, uzaqdakı)
+bu insanlar
+burada
+orada
+hansı (kişi)
+hansı (qadın)
+nə
+kim
+harada, hara
+necə
+niyə
+nə vaxt
+neçə
+mi (bəli/xeyr sualı)
+hansı
+haradan
+-da, -də
+-dan, -dən
+-a, -ə (istiqamət)
+üstündə
+haqqında, -dan
+ilə (birlikdə)
+ilə (vasitə ilə)
+üçün, -ın (mənsubiyyət)
+yanında
+arasında
+altında
+üstündə (yuxarıda)
+qarşısında
+arxasında
+-dək (zaman)
+sonra
+-ə qədər
+məscid
+məktəb
+universitet
+xəstəxana
+bazar
+kitabxana
+hava limanı
+stansiya
+restoran
+zavod
+ölkə, şəhər
+vətən
+sağ
+sol
+şərq
+qərb
+şimal
+cənub
+getdi
+gəldi
+yazdı
+oxudu
+yedi
+içdi
+oturdu
+açdı
+eşitdi
+bildi
+baxdı
+daxil oldu
+çıxdı
+yatdı
+qalxdı
+qayıtdı
+dedi
+etdi
+götürdü
+verdi
+işlədi, etdi
+öyrəndi
+başa düşdü
+əzbərlədi
+güldü
+ağladı
+soruşdu
+cavab verdi
+gördü
+tapdı
+tərk etdi, qoydu
+başladı
+yazır
+oxuyur
+gedir
+yeyir
+içir
+dinləyir, eşidir
+baxır
+açır
+bilir
+öyrənir
+işləyir
+sevir
+istəyir
+deyir
+yaz!
+oxu!
+otur!
+ayağa qalx!
+daxil ol!
+aç!
+sus!
+bura gəl!
+dinlə!
+bax!
+getmə
+yalan danışma
+Bu kitabdır
+Bu məktəbdir
+Mən tələbəyəm
+O müəllimdir
+O tələbədir
+Kitab böyükdür
+Ev gözəldir
+Məscid yaxındır
+Su soyuqdur
+Hava istidir
+Atam həkimdir
+Anam evdədir
+Oğlan məktəbə getdi
+Tələbə kitabı oxudu
+Uşaq xurma yedi
+Ata qapını açdı
+Qız su içdi
+Müəllim dərsi yazdı
+Kişi məscidə daxil oldu
+Uşaq azanı eşitdi
+Tələbə Quran oxuyur
+Anam çay içir
+Qardaşım bazara gedir
+Mən ərəb dilini sevirəm
+Ev haradadır?
+Bu nədir?
+Bu kimdir?
+Necəsən?
+Sən tələbəsən?
+Niyə ağlayırsan?
+Nə vaxt gedirsən?
+Neçə kitabın var?
+Haradan gəldin?
+Nə edirsən?
+Qələmin varmı?
+Vaxtım yoxdur
+Allah
+Rəbb
+ilah
+peyğəmbər
+elçi
+Quran
+kitab (müqəddəs)
+mələklər
+Cəbrail
+vəhy
+ayə, əlamət
+surə
+iman
+İslam, təslimiyyət
+əməldə kamillik (ehsan)
+təvhid
+cənnət
+od, cəhənnəm
+axirət
+dünya
+ölüm
+dirilmə
+hesab
+qədər
+mükafat
+cəza
+halal
+haram
+günah
+tövbə
+bağışlanma
+rəhmət
+səbr
+şükür
+düzlük
+əmanətə sadiqlik
+ədalət
+Allahdan qorxma (təqva)
+səmimilik
+təvəkkül
+həya
+elm
+hikmət
+xeyir
+şər
+haqq
+yalan
+zikr
+dua
+namaz
+sübh (fəcr)
+günorta (zöhr)
+ikindi (əsr)
+axşam (məğrib)
+gecə (işa)
+cümə namazı
+vitr (tək namaz)
+azan
+iqamə
+müəzzin
+kiçik dəstəmaz
+böyük dəstəmaz (qüsl)
+təmizlik
+torpaqla təmizlənmə (təyəmmüm)
+qiblə
+Kəbə
+mehrab
+minbər
+imam
+imama uyan (müqtədi)
+namaz xalçası
+örtülməli yerlər (əvrət)
+niyyət
+qiyam (ayaq üstə durma)
+rüku (belin əyilməsi)
+səcdə
+oturma
+rəkət
+iftitah təkbiri
+qiraət
+təşəhhüd
+namazı bitirən salam
+qünut
+unutma, namazda səhv
+fərz
+sünnə
+nafilə namaz
+Allah ən uludur
+Pak sənsən, Allahım, həmd sənədir
+Qovulmuş şeytandan Allaha sığınıram
+Rəhman və Rəhim Allahın adı ilə
+Böyük Rəbbim pakdır
+Allah Ona həmd edəni eşidir
+Rəbbimiz, həmd Sənədir
+Ən uca Rəbbim pakdır
+Rəbbim, məni bağışla
+Sizə salam və Allahın rəhməti olsun
+Şahidlik edirəm ki, Allahdan başqa ilah yoxdur
+Şahidlik edirəm ki, Məhəmməd Allahın elçisidir
+iman şəhadəti
+zəkat
+oruc
+həcc
+ümrə
+iftar
+səhər yeməyi (səhur)
+sədəqə
+fitrə zəkatı
+Ramazan bayramı
+Qurban bayramı
+Kəbənin təvafı
+Səfa ilə Mərvə arasında səy
+Ərəfat
+ihram halı
+fiqh (şəri hökmləri bilmək)
+şəriət, yol, qanun
+məzhəb, hüquq məktəbi
+fətva
+müftü (fətva verən)
+ictihad (alimin hökm çıxarmaq səyi)
+icma (alimlərin yekdilliyi)
+qiyas
+dəlil, sübut
+hökm
+vacib
+fərz (qəti vacib)
+müstəhəb, Peyğəmbərin nümunəsi
+məqbul, arzu olunan
+məkruh
+rükn (vacib hissə)
+şərt
+pozan
+pozucu (məsələn, dəstəmazı)
+nəcasət
+pak
+böyük murdarlıq (cənabət)
+heyz
+nifas
+kəffarə
+fidyə
+qəza (buraxılmışın əvəzi)
+vaxtında yerinə yetirmə (əda)
+səfərdə namazı qısaltma
+iki namazı birləşdirmə
+unutma səcdəsi
+nikah
+mehr
+boşanma
+iddə müddəti
+ailənin saxlanması (nəfəqə)
+miras
+vəsiyyət
+vəqf
+satış
+alış
+faiz (riba)
+icarə
+borc
+zamin olma
+əqddə qeyri-müəyyənlik (qərər)
+kəsilmiş heyvan
+qurbanlıq heyvan
+doğuş münasibətilə qurban (əqiqə)
+zəkat üçün minimum mal miqdarı (nisab)
+il (zəkat üçün müddət)
+ihram yeri və ya vaxtı (miqat)
+həccdə qayda pozuntusuna görə qurban

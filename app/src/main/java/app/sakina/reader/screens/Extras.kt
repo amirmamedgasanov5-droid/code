@@ -306,11 +306,11 @@ fun LanguageScreen(prefs: Prefs, onDone: () -> Unit) {
             item {
                 Column(Modifier.padding(vertical = 16.dp)) {
                     Text("Сакина", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
-                    androidx.compose.material3.Text("Выберите язык  ·  Choose your language", style = MaterialTheme.typography.titleMedium)
-                    androidx.compose.material3.Text("Перевод Корана и язык интерфейса можно изменить позже в настройках.\nThe Quran translation and interface language can be changed later in Settings.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    androidx.compose.material3.Text("Выберите язык  ·  Dil seçin  ·  Choose your language", style = MaterialTheme.typography.titleMedium)
+                    androidx.compose.material3.Text("Язык можно изменить позже: Ещё, Настройки.\nDil sonra dəyişdirilə bilər: Daha çox, Ayarlar.\nYou can change it later in Settings.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            items(Languages.all) { l ->
+            items(Languages.all.sortedBy { when (it.code) { "ru" -> 0; "az" -> 1; "en" -> 2; else -> 3 } }) { l ->
                 SCard(onClick = { prefs.setLanguage(l.code); onDone() }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(l.native, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)

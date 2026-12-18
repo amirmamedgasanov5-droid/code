@@ -19,7 +19,35 @@ import androidx.compose.ui.unit.TextUnit
 /** Interface language: "ru" (the source language of all strings) or "en". */
 object UiLang {
     var code by mutableStateOf("ru")
+    /** Точный код выбранного языка (az, tr, uz, ...); [code] сводит его к ru/az/en для интерфейса. */
+    var lang by mutableStateOf("ru")
+    /** Перевод Корана для уроков: язык, выбранный при входе. */
+    val quranTranslation: app.sakina.reader.data.Translation get() = app.sakina.reader.data.Languages.byCode(lang)?.translation ?: app.sakina.reader.data.Translation.Kuliev
     val isRu get() = code == "ru"
+    /** Язык интерфейса для выбранного языка: ru, az, иначе en. */
+    fun forLanguage(l: String) = when (l) { "", "ru" -> "ru"; "az" -> "az"; else -> "en" }
+}
+
+/** Переводы из assets/i18n_{код}.tsv: «русский текст TAB перевод». Загружаются один раз. */
+object I18n {
+    private val cache = HashMap<String, Map<String, String>>()
+    var ctx: android.content.Context? = null
+    private val fragCache = HashMap<String, List<Pair<String, String>>>()
+    fun frags(code: String): List<Pair<String, String>> = synchronized(fragCache) {
+        fragCache.getOrPut(code) { map(code + "_frag").toList().sortedByDescending { it.first.length } }
+    }
+    fun map(code: String): Map<String, String> = synchronized(cache) {
+        cache.getOrPut(code) {
+            val c = ctx ?: return@getOrPut emptyMap()
+            runCatching {
+                val m = HashMap<String, String>()
+                c.assets.open("i18n_$code.tsv").bufferedReader().useLines { ls ->
+                    ls.forEach { l -> val i = l.indexOf('\t'); if (i > 0) m[l.substring(0, i)] = l.substring(i + 1).replace("\\n", "\n") }
+                }
+                m
+            }.getOrDefault(emptyMap())
+        }
+    }
 }
 
 private val fragments = listOf(
@@ -29,12 +57,59 @@ private val fragments = listOf(
     "Новых данных нет." to "No new data.", "Ниспослана" to "Revealed", "ниспослана" to "revealed",
 )
 
+/** Маркер в начале строки: русская «практическая транскрипция» арабского, её надо перевести в письмо нужного языка. */
+const val TM = "\u200B"
+
+/** Русская практическая транскрипция -> латиница. [az] даёт азербайджанское письмо, иначе английское. */
+object Translit {
+    private val vowels = "аеёиоуыэюя"
+    fun convert(src: String, az: Boolean): String {
+        val s = src.replace("аль-", if (az) "əl-" else "al-").replace("Аль-", if (az) "Əl-" else "Al-")
+        val sb = StringBuilder()
+        var i = 0
+        while (i < s.length) {
+            val c = s[i]; val low = c.lowercaseChar(); val up = c.isUpperCase()
+            val prev = if (i > 0) s[i - 1].lowercaseChar() else ' '
+            val afterCons = prev.isLetter() && prev !in vowels && prev != 'й' && prev != 'ь' && prev != 'ъ'
+            val two = if (i + 1 < s.length) "" + low + s[i + 1].lowercaseChar() else ""
+            var out: String? = null; var adv = 1
+            when {
+                two == "къ" -> { out = "q"; adv = 2 }
+                two == "дж" -> { out = if (az) "c" else "j"; adv = 2 }
+                two == "кх" -> { out = "kh"; adv = 2 }
+                else -> out = when (low) {
+                    'а' -> "a"; 'б' -> "b"; 'в' -> "v"; 'г' -> if (az) "ğ" else "gh"; 'д' -> "d"; 'е', 'э' -> "e"; 'ё' -> "yo"
+                    'ж' -> "j"; 'з' -> "z"; 'и' -> "i"; 'й' -> "y"; 'к' -> "k"; 'л' -> "l"; 'м' -> "m"; 'н' -> "n"; 'о' -> "o"
+                    'п' -> "p"; 'р' -> "r"; 'с' -> "s"; 'т' -> "t"; 'у' -> "u"; 'ф' -> "f"; 'х' -> if (az) "h" else "kh"; 'ц' -> "ts"
+                    'ч' -> if (az) "ç" else "ch"; 'ш', 'щ' -> if (az) "ş" else "sh"; 'ы' -> if (az) "ı" else "y"
+                    'ю' -> if (afterCons) "u" else "yu"; 'я' -> if (afterCons) "a" else "ya"
+                    'ь', 'ъ' -> ""; '‘' -> "ʿ"; '’' -> "ʾ"
+                    else -> null
+                }
+            }
+            if (out == null) sb.append(c) else sb.append(if (up && out.isNotEmpty()) out.replaceFirstChar { it.uppercase() } else out)
+            i += adv
+        }
+        return sb.toString()
+    }
+}
+
 /** Translates a Russian source string into the current interface language. */
 fun tr(s: String): String {
+    if (s.startsWith(TM)) {
+        val rest = s.substring(1)
+        return when (UiLang.code) {
+            "ru" -> rest
+            else -> Translit.convert(rest, UiLang.code == "az")
+        }
+    }
     if (UiLang.isRu || s.isBlank()) return s
-    EnglishStrings[s]?.let { return it }
+    val code = UiLang.code
+    I18n.map(code)[s]?.let { return it }
+    if (code == "en") EnglishStrings[s]?.let { return it }
     var out = s
-    for ((ru, en) in fragments) if (out.contains(ru)) out = out.replace(ru, en)
+    for ((ru, t) in I18n.frags(code)) if (out.contains(ru)) out = out.replace(ru, t)
+    if (code == "en") for ((ru, en) in fragments) if (out.contains(ru)) out = out.replace(ru, en)
     return out
 }
 

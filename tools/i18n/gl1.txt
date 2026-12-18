@@ -1,0 +1,330 @@
+Salam, salam
+Xoş gəlmisiniz
+Sabahınız xeyir
+Axşamınız xeyir
+Təşəkkür edirəm
+Buyurun, dəyməz
+Bəli
+Xeyr
+Zəhmət olmasa (xahiş)
+Sağ olun, əlvida
+Buyurun (qonaq edərkən, içəri dəvət edərkən)
+Bağışlayın
+Sizə salam olsun (salamlaşma)
+Sizə də salam olsun (cavab)
+Necəsiniz?
+Yaxşı
+Allaha həmd olsun
+Allahın adı ilə
+Allah istəsə
+Allah necə istədisə
+Allah sənə xeyirlə əvəz versin
+Allah sənə bərəkət versin
+Allah pakdır
+Allahdan bağışlanma diləyirəm
+Allahdan başqa ilah yoxdur
+Allah daha yaxşı bilir
+Amin
+Mübarək bayram
+Adın nədir?
+Mənim adım Məhəmmədir
+Haralısan?
+Mən Rusiyadanam
+Çox şadam
+Neçə yaşın var?
+Mən bir az ərəbcə danışıram
+Başa düşmürəm
+Zəhmət olmasa, təkrar et
+Məscid haradadır?
+Saat neçədir?
+Bu nə qədərdir?
+Su istəyirəm
+Köməyə ehtiyacım var
+ata
+ana
+qardaş
+bacı
+oğul
+qız
+baba
+nənə
+əmi (atanın qardaşı)
+dayı (ananın qardaşı)
+bibi (atanın bacısı)
+xala (ananın bacısı)
+ər
+arvad
+oğlan, oğul
+uşaq
+ailə
+valideynlər
+kişi
+qadın
+gənc oğlan
+qoca, şeyx
+dost
+qonşu
+qonaq
+müəllim
+tələbə, şagird
+həkim
+mühəndis
+tacir
+fəhlə
+polis
+sürücü
+çörəkçi
+müsəlman
+insanlar
+bir
+iki
+üç
+dörd
+beş
+altı
+yeddi
+səkkiz
+doqquz
+on
+sıfır
+on bir
+on iki
+iyirmi
+otuz
+qırx
+əlli
+yüz
+min
+milyon
+birinci
+ikinci
+üçüncü
+dördüncü
+beşinci
+altıncı
+yeddinci
+səkkizinci
+doqquzuncu
+onuncu
+yarım
+dörddə bir
+qırmızı
+mavi
+yaşıl
+sarı
+ağ
+qara
+narıncı
+qəhvəyi
+boz
+çəhrayı
+qızılı
+gümüşü
+su
+çörək
+xurma
+süd
+ət
+toyuq
+balıq
+düyü
+yumurta
+pendir
+kərə yağı
+bal
+duz
+şəkər
+çay
+qəhvə
+şirə
+yemək
+içki
+səhər yeməyi
+nahar
+şam yeməyi
+alma
+banan
+portağal
+üzüm
+nar
+əncir
+zeytun
+qarpız
+xiyar
+pomidor
+soğan
+kartof
+meyvə
+tərəvəz
+ev
+qapı
+pəncərə
+otaq
+mətbəx
+vanna otağı
+çarpayı
+masa
+stul
+açar
+tavan
+divar
+bağ
+küçə
+şəhər
+kənd
+kitab
+qələm
+kağız vərəqi
+dəftər
+çanta
+saat
+telefon
+kompüter
+avtomobil
+velosiped
+qatar
+təyyarə
+lampa
+güzgü
+eynək
+pul, var-dövlət
+geyim, paltar
+köynək
+şalvar
+ayaqqabı
+papaq
+əmmamə
+hicab, örtük
+uzun üst geyim
+palto
+corab
+baş
+üz
+göz
+qulaq
+burun
+ağız
+diş
+dil
+əl, bilək
+ayaq
+ürək
+qarın
+kürək
+saç
+barmaq
+bədən
+günəş
+ay
+ulduz
+səma
+yer
+dəniz
+çay (axar su)
+dağ
+ağac
+çiçək
+yağış
+külək
+buludlar
+qar
+od
+nur, işıq
+qaranlıq
+səhra
+at
+dəvə
+inək
+qoyunlar
+it
+pişik
+quş
+balıq (bir dənə)
+arı
+qarışqa
+aslan
+fil
+gün
+gecə
+səhər
+axşam
+günorta
+sabah
+dünən
+bu gün
+indi
+həftə
+ay (zaman)
+il
+saat (müddət)
+dəqiqə
+vaxt
+həmişə
+bəzən
+heç vaxt, əbədi
+bazar günü
+bazar ertəsi
+çərşənbə axşamı
+çərşənbə
+cümə axşamı
+cümə
+şənbə
+Məhərrəm
+Səfər
+Rəbiüləvvəl
+Rəbiülaxır
+Cümadiəlla
+Cümadiəlaxır
+Rəcəb
+Şəban
+Ramazan
+Şəvval
+Zilqəddə
+Zilhiccə
+böyük
+kiçik
+gözəl
+yeni
+köhnə, qədim
+uzun, hündür
+qısa, alçaq
+yaxın
+uzaq
+asan
+çətin
+isti
+soyuq
+ağır
+yüngül (çəki)
+sürətli
+yavaş
+yaxşı
+pis
+xoşbəxt
+kədərli
+zəngin
+kasıb
+güclü
+zəif
+təmiz
+geniş
+dar
+açıq
+bağlı
+məşğul
+sağlam
+xəstə
+səxavətli
+düzgün, doğru danışan
+mən
+sən (kişi)
+sən (qadın)
+o (kişi)
+o (qadın)
+biz
+siz (kişilər)
+onlar (kişilər)
+onlar (qadınlar)
+siz (qadınlar)
+bu (kişi)
+bu (qadın)

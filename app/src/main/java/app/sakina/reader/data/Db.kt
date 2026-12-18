@@ -22,7 +22,7 @@ object Db {
     /** Fast path runs right away; the one-time unpacking runs in the background so the app can show a skeleton meanwhile. */
     @Volatile var appCtx: Context? = null
     fun init(context: Context, version: Int) {
-        appCtx = context.applicationContext
+        appCtx = context.applicationContext; app.sakina.reader.ui.I18n.ctx = appCtx
         val target = File(context.noBackupFilesDir, "$FILE.v$version")
         if (target.exists()) { open(context, version); return }
         Thread { open(context, version) }.start()

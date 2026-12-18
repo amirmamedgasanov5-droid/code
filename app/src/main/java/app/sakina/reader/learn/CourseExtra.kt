@@ -137,7 +137,7 @@ private val fiqhTerms = """
 حَوْلٌ|год (срок для закята)|хауль
 مِيقَاتٌ|место или время ихрама|микат
 دَمٌ|жертва за нарушение в хадже|дам
-""".trim().lines().map { val f = it.split("|"); Item(f[0].trim(), f[1].trim(), f[2].trim()) }
+""".trim().lines().map { val f = it.split("|"); Item(f[0].trim(), f[1].trim(), app.sakina.reader.ui.TM + f[2].trim()) }
 
 private val tahara = qa("""
 Чем совершают малое омовение (вуду)?|Чистой водой

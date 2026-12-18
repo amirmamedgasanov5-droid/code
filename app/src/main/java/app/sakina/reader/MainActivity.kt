@@ -66,7 +66,8 @@ class MainActivity : ComponentActivity() {
             }
             SakinaTheme(prefs.themeMode, prefs.palette) {
                 androidx.compose.foundation.layout.Box {
-                    app.sakina.reader.cloud.AccountGate {
+                    if (!prefs.langChosen) app.sakina.reader.screens.LanguageScreen(prefs) {}
+                    else app.sakina.reader.cloud.AccountGate {
                         if (!app.sakina.reader.data.Db.ready) StartupSkeleton() else AppNav(container)
                     }
                 }

@@ -71,7 +71,7 @@ object Exercises {
         fun arabicChoice(it: Item): Step {
             val (opts, ans) = optionsFor(it, pack.pool.ifEmpty { items }, rnd) { x -> x.ar }
             val title = if (letters) "Какая это буква?" else "Выберите арабский вариант"
-            val text = if (letters) "“${it.tr}”  ·  ${it.en}" else if (vowels) "${it.en}  ·  ${it.tr}" else it.en
+            val text = if (letters) "“${app.sakina.reader.ui.tr(it.tr)}”  ·  ${app.sakina.reader.ui.tr(it.en)}" else if (vowels) "${app.sakina.reader.ui.tr(it.en)}  ·  ${app.sakina.reader.ui.tr(it.tr)}" else it.en
             return Step.Choice(title, null, text, null, opts, ans, true, it, if (it.tr.isNotBlank() && !letters) it.tr else null)
         }
         fun listenChoice(it: Item): Step {

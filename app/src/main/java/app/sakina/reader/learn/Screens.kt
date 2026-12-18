@@ -19,7 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import app.sakina.reader.ui.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -670,7 +670,7 @@ private fun ProfileTab() {
         Shop()
         Badges()
         SettingsCard()
-        Text("Sakina Learn  ·  0.1.0-beta1", color = c.sub, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        Text("Sakina Learn  ·  0.1.0-beta2", color = c.sub, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
     }
 }
@@ -786,6 +786,13 @@ private fun SettingsCard() {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.card).border(2.dp, c.cardEdge, RoundedCornerShape(24.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Настройки", color = c.ink, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
         app.sakina.reader.cloud.AccountCard()
+        run {
+            val appCtx = LocalContext.current.applicationContext as? app.sakina.reader.SakinaApp
+            if (appCtx != null) Row(Modifier.fillMaxWidth().clickable { appCtx.container.prefs.resetLanguageChoice() }, verticalAlignment = Alignment.CenterVertically) {
+                Text("Язык", color = c.ink, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                Text(app.sakina.reader.data.Languages.byCode(app.sakina.reader.ui.UiLang.lang)?.native ?: "", color = c.green, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+            }
+        }
         Row(Modifier.fillMaxWidth().clickable { LP.chooseSound(!LP.sound) }, verticalAlignment = Alignment.CenterVertically) {
             Text("Звуковые эффекты", color = c.ink, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
             androidx.compose.material3.Switch(LP.sound, { LP.chooseSound(it) })

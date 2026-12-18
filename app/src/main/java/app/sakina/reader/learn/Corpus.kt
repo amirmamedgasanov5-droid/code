@@ -93,7 +93,7 @@ object Corpus {
 
     fun verseItem(s: Int, a: Int): Item? {
         val ws = Quran.words(s, a, false); if (ws.isEmpty()) return null
-        val ru = cleanRu(Quran.translated(Translation.Kuliev, s, a))
+        val ru = cleanRu(Quran.translated(app.sakina.reader.ui.UiLang.quranTranslation, s, a))
         val ts = Quran.wordTranslit(s, a).joinToString(" ")
         return Item(ws.joinToString(" ") { Quran.clean(it) }, ru, ts, note = "$s:$a", audio = "https://everyayah.com/data/Alafasy_128kbps/%03d%03d.mp3".format(s, a))
     }
