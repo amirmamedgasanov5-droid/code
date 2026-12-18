@@ -47,8 +47,8 @@ import app.sakina.reader.data.*
 import app.sakina.reader.ui.*
 import java.util.Calendar
 
-private val tabTitles = listOf("Главная", "Коран", "Поминание", "Вместе")
-private val tabIcons = listOf(Icons.Outlined.Home, Icons.Outlined.MenuBook, Icons.Outlined.Schedule, Icons.Outlined.Groups)
+private val tabTitles = listOf("Главная", "Коран", "Поминание", "Намаз")
+private val tabIcons = listOf(Icons.Outlined.Home, Icons.Outlined.MenuBook, Icons.Outlined.Schedule, Icons.Outlined.Mosque)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,7 +83,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                         DrawerRow("Главная", Icons.Outlined.Home, tab == 0) { pick(0) }
                         DrawerRow("Коран", Icons.Outlined.MenuBook, tab == 1) { pick(1) }
                         DrawerRow("Поминание (азкары)", Icons.Outlined.Schedule, tab == 2) { pick(2) }
-                        DrawerRow("Вместе", Icons.Outlined.Groups, tab == 3) { pick(3) }
+                        DrawerRow("Намаз", Icons.Outlined.Mosque, tab == 3) { pick(3) }
                         DrawerRow("Имена Аллаха", Icons.Outlined.AutoAwesome) { go("names") }
                         DrawerRow("Хадисы", Icons.Outlined.Book) { go("hbooks") }
                         DrawerRow("Закладки", Icons.Outlined.BookmarkBorder) { go("bookmarks") }
@@ -164,12 +164,8 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                         Column {
                             MiniPlayer(c, nav)
                             if (!wide) {
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-                                NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
-                                    tabTitles.forEachIndexed { i, t ->
-                                        NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { val sc by androidx.compose.animation.core.animateFloatAsState(if (tab == i) 1.18f else 1f, Motion.pop, label = "tabIcon"); Icon(tabIcons[i], t, Modifier.graphicsLayer { scaleX = sc; scaleY = sc }) }, label = { Text(t, maxLines = 1, style = MaterialTheme.typography.labelSmall) },
-                                            colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent, selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary, unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
-                                    }
+                                Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+                                    TabCapsule(tab, vertical = false) { tab = it }
                                 }
                             }
                         }
@@ -188,7 +184,7 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                                 0 -> Box(Modifier.fillMaxSize().swipeNav({ tab = 1 }, {})) { TodayTab(c, nav) { tab = it } }
                                 1 -> QuranTab(c, nav, { tab = 2 }, { tab = 0 })
                                 2 -> AzkarTab(c, nav, { tab = 3 }, { tab = 1 })
-                                else -> Box(Modifier.fillMaxSize().swipeNav({}, { tab = 2 })) { TogetherTab(nav) }
+                                else -> Box(Modifier.fillMaxSize().swipeNav({}, { tab = 2 })) { app.sakina.reader.screens.SalahGuideBody(nav) }
                             } }
                         }
                     }
@@ -196,27 +192,42 @@ fun HomeScreen(c: AppContainer, nav: NavController) {
                 if (wide) {
                     // Справа: поиск, тема, уведомления сверху; разделы внизу.
                     Column(
-                        Modifier.width(104.dp).fillMaxHeight().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding().padding(vertical = 10.dp),
+                        Modifier.width(100.dp).fillMaxHeight().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding().padding(vertical = 10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) { actions() }
                         Spacer(Modifier.weight(1f))
-                        Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            tabTitles.forEachIndexed { i, t ->
-                                val col by androidx.compose.animation.animateColorAsState(if (tab == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, androidx.compose.animation.core.tween(280), label = "railCol")
-                                val sc by androidx.compose.animation.core.animateFloatAsState(if (tab == i) 1.16f else 1f, Motion.pop, label = "railScale")
-                                val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-                                Column(Modifier.width(88.dp).pressScale(src, 0.92f).clip(RoundedCornerShape(16.dp)).clickable(src, null) { tab = i }.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Icon(tabIcons[i], t, tint = col, modifier = Modifier.size(30.dp).graphicsLayer { scaleX = sc; scaleY = sc })
-                                    Text(t, color = col, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                                }
-                            }
-                        }
+                        TabCapsule(tab, vertical = true) { tab = it }
                         Spacer(Modifier.height(8.dp))
                     }
                 }
             }
         }
+    }
+}
+
+/** Плавающая «капсула» с четырьмя разделами: вертикальная на планшете, горизонтальная на телефоне. */
+@Composable
+private fun TabCapsule(tab: Int, vertical: Boolean, onTab: (Int) -> Unit) {
+    val items: @Composable () -> Unit = {
+        tabTitles.forEachIndexed { i, t ->
+            val sel = tab == i
+            val col by androidx.compose.animation.animateColorAsState(if (sel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, androidx.compose.animation.core.tween(280), label = "capCol")
+            val bg by androidx.compose.animation.animateColorAsState(if (sel) MaterialTheme.colorScheme.primaryContainer else Color.Transparent, androidx.compose.animation.core.tween(280), label = "capBg")
+            val sc by androidx.compose.animation.core.animateFloatAsState(if (sel) 1.1f else 1f, Motion.pop, label = "capSc")
+            val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+            Column(
+                (if (vertical) Modifier.width(76.dp) else Modifier.width(76.dp)).pressScale(src, 0.92f).clip(RoundedCornerShape(26.dp)).background(bg).clickable(src, null) { onTab(i) }.padding(vertical = 9.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Icon(tabIcons[i], t, tint = col, modifier = Modifier.size(26.dp).graphicsLayer { scaleX = sc; scaleY = sc })
+                Text(t, color = col, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            }
+        }
+    }
+    Surface(shape = RoundedCornerShape(36.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline), shadowElevation = 0.dp) {
+        if (vertical) Column(Modifier.padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) { items() }
+        else Row(Modifier.padding(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) { items() }
     }
 }
 
@@ -244,31 +255,6 @@ private fun DrawerRow(title: String, icon: ImageVector, selected: Boolean = fals
     )
 }
 
-@Composable
-private fun TogetherTab(nav: NavController) {
-    data class Item(val icon: Int, val title: String, val sub: String, val route: String)
-    val items = listOf(
-        Item(R.drawable.sec_card, "Открытка", "Оформите аят или хадис и поделитесь с близкими", "card"),
-        Item(R.drawable.sec_quiz, "Викторина", "Проверьте знания и сыграйте вместе с семьёй", "quiz"),
-        Item(R.drawable.sec_people, "Личности ислама", "Пророки, сподвижники и учёные", "people"),
-        Item(R.drawable.sec_wisdom, "Мудрость", "Мудрые слова на каждый день", "wisdom"),
-        Item(R.drawable.sec_sayings, "Слова учёных", "Наставления и напоминания", "sayings"),
-    )
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        items(items) { it ->
-            SCard(onClick = { nav.navigate(it.route) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(it.icon), null, Modifier.size(56.dp))
-                    Column(Modifier.weight(1f).padding(start = 14.dp)) {
-                        Text(it.title, style = MaterialTheme.typography.titleMedium)
-                        Text(it.sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
-    }
-}
 
 // ---------------------------------------------------------------------------------------------
 // Today

@@ -139,9 +139,17 @@ private fun KindChip(kind: String) {
 
 @Composable
 fun SalahGuideScreen(c: AppContainer, nav: NavController) {
-    var sel by rememberSaveable { mutableStateOf("fajr") }
     IosScaffold(containerColor = MaterialTheme.colorScheme.background, topBar = { TopBar("Руководство по намазу", onBack = { nav.popBackStack() }) }) { pad ->
-        BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
+        Box(Modifier.padding(pad).fillMaxSize()) { SalahGuideBody(nav) }
+    }
+}
+
+/** Содержимое руководства без собственной шапки — его же показывает вкладка «Намаз». */
+@Composable
+fun SalahGuideBody(nav: NavController) {
+    var sel by rememberSaveable { mutableStateOf("fajr") }
+    run {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
             val wide = maxWidth >= 820.dp
             val list: @Composable ColumnScope.() -> Unit = {
                 Text("По ханафитскому мазхабу. В других мазхабах есть отличия в деталях.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
