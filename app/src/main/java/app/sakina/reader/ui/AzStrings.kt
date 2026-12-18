@@ -26,7 +26,22 @@ object AzStrings {
                 }
             }
         }
-        full = f; frags = g.sortedByDescending { it.first.length }; loaded = true
+        loadData(ctx); full = f; frags = g.sortedByDescending { it.first.length }; loaded = true
+    }
+
+    private var dataMap: Map<String, String> = emptyMap()
+
+    /** Переводы массивов базы данных: ключ «имя|номер». */
+    fun data(key: String): String? = dataMap[key]
+
+    fun loadData(ctx: Context) {
+        val m = HashMap<String, String>(2048)
+        runCatching {
+            ctx.assets.open("i18n_az_data.tsv").bufferedReader().useLines { lines ->
+                for (l in lines) { val t = l.split('\t'); if (t.size >= 2) m[t[0]] = t[1].replace("\\n", "\n") }
+            }
+        }
+        dataMap = m
     }
 
     fun tr(s: String): String {

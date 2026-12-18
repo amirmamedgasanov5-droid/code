@@ -19,6 +19,7 @@ class AzTest {
         assertEquals("Əlfəcinlər", tr("Закладки"))
         assertEquals("Namaz bələdçisi", tr("Руководство по намазу"))
         assertEquals("Surə 36", tr("Сура 36"))
+        assertEquals("Yuxudan oyananda", AzStrings.data("krepost_chapters_short|0"))
         UiLang.code = "ru"
         assertEquals("Закладки", tr("Закладки"))
     }

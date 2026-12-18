@@ -50,6 +50,7 @@ fun SettingsScreen(c: AppContainer, nav: NavController) {
             SCard {
                 SectionLabel("Язык / Language")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Languages.all.forEach { l -> Pill(l.native, p.language == l.code) { p.setLanguage(l.code) } } }
+                if (p.language == "az") Text("Azərbaycan dili: duaların və izahların bir hissəsi əl ilə, qalanı avtomatik tərcümə olunub və bilən şəxs tərəfindən yoxlanılmalıdır. Tərcümə olunmamış mətnlər rusca qalır.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(if (UiLang.isRu) "Выбор языка меняет интерфейс и перевод Корана по умолчанию." else "The language sets the interface and the default Quran translation.", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             SCard {

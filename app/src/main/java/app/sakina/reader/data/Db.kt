@@ -39,11 +39,12 @@ object Db {
 
     /** All items of the named list in order; empty when the list does not exist. */
     @Synchronized
-    fun list(name: String): List<String> = cache.getOrPut(name) {
+    fun list(name: String): List<String> = cache.getOrPut(if (app.sakina.reader.ui.UiLang.isAz) "az:$name" else name) {
         latch.await()
         val out = ArrayList<String>()
-        db.rawQuery("select v from arr where name=? order by i", arrayOf(name)).use { c ->
-            while (c.moveToNext()) out.add(c.getString(0).replace("\u06DD", "").replace("\u06DE", "").replace("\u06DF", "").replace("\u06E0", "").replace("\u060C", ","))
+        val az = app.sakina.reader.ui.UiLang.isAz
+        db.rawQuery("select v, i from arr where name=? order by i", arrayOf(name)).use { c ->
+            while (c.moveToNext()) out.add(((if (az) app.sakina.reader.ui.AzStrings.data("$name|${c.getInt(1)}") else null) ?: c.getString(0)).replace("\u06DD", "").replace("\u06DE", "").replace("\u06DF", "").replace("\u06E0", "").replace("\u060C", ","))
         }
         out
     }
