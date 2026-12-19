@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
                     if (!app.sakina.reader.data.Db.ready) StartupSkeleton() else if (chosen) AppNav(container) else app.sakina.reader.screens.LanguageScreen(prefs) { chosen = true }
                     app.sakina.reader.screens.BroadcastOverlay()
                     if (chosen && app.sakina.reader.data.Db.ready) app.sakina.reader.screens.CloudHost()
-                    if (chosen && app.sakina.reader.data.Db.ready && app.sakina.reader.data.Cloud.available && !app.sakina.reader.data.Cloud.signedIn) app.sakina.reader.screens.AuthGate()
+                    if (chosen && app.sakina.reader.data.Db.ready && app.sakina.reader.data.Cloud.gateRequired) app.sakina.reader.screens.AuthGate()
                     if (chosen && app.sakina.reader.data.Db.ready) SakinOverlay(prefs)
                     if (chosen && app.sakina.reader.data.Db.ready) app.sakina.reader.screens.WhatsNewDialog(runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "")
                 }

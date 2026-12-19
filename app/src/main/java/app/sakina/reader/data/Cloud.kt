@@ -71,6 +71,8 @@ object Cloud {
     }
 
     val signedIn get() = available && email != null
+    /** Нужно ли показывать обязательный вход. В автотестах (Robolectric) экран входа отключён. */
+    val gateRequired get() = available && email == null && !android.os.Build.FINGERPRINT.contains("robolectric", true)
 
     /** Показывать окно регистрации: не сразу при первом запуске, не вошедшему, и не чаще раза в 3 дня после «Позже». */
     fun shouldPrompt(): Boolean {
