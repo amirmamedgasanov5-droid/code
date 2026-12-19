@@ -16,7 +16,7 @@ android {
         applicationId = "app.sakina.reader"
         minSdk = 26
         targetSdk = 34
-        versionCode = 130
+        versionCode = 131
         versionName = "1.0.0"
         ndk { abiFilters += ((project.findProperty("abiOnly") as String?)?.let { listOf(it) } ?: listOf("arm64-v8a", "armeabi-v7a")) }
     }
@@ -32,8 +32,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
