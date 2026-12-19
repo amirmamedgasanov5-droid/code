@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
-  <defs>
-    <clipPath id="top"><polygon points="-100,0 900,0 900,143 -100,149"/></clipPath>
-    <clipPath id="bot"><polygon points="-100,159 900,153 900,400 -100,400"/></clipPath>
-    <g id="L"><polygon points="0,100 54,100 84,204 122,100 178,100 216,204 246,100 300,100 236,260 184,260 150,170 116,260 64,260"/><polygon points="324,100 474,100 474,142 376,142 376,160 458,160 458,200 376,200 376,260 324,260"/><polygon points="498,100 552,100 552,200 634,200 634,100 688,100 688,226 654,260 532,260 498,226"/></g>
-  </defs>
   <rect width="800" height="320" fill="#0b0b0d"/>
-  <g transform="translate(46 -20) translate(0 260) skewX(-8) translate(0 -260)">
-    <g clip-path="url(#top)" fill="#d71920"><use href="#L" x="12"/></g>
-    <g clip-path="url(#bot)" fill="#f4f4f4"><use href="#L"/></g>
+  <g transform="translate(56 22) translate(0 260) skewX(-8) translate(0 -260)">
+    <g fill="#f4f4f4">
+      <polygon points="0,100 54,100 84,204 150,24 216,204 246,100 300,100 236,260 184,260 150,170 116,260 64,260"/><polygon points="324,100 474,100 474,142 376,142 376,160 458,160 458,200 376,200 376,260 324,260"/><polygon points="498,100 552,100 552,200 634,200 634,100 688,100 688,226 654,260 532,260 498,226"/>
+    </g>
   </g>
 </svg>
