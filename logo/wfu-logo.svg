@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
+  <rect width="600" height="760" fill="#0d0d0f"/>
+  <!-- shield -->
+  <polygon points="300,50 520,120 520,330 300,600 80,330 80,120" fill="#15151a" stroke="#d71920" stroke-width="10" stroke-linejoin="miter"/>
+  <polygon points="300,78 494,140 494,322 300,562 106,322 106,140" fill="none" stroke="#f2f2f2" stroke-width="3"/>
+  <!-- W -->
+  <polygon points="140,170 205,170 245,355 300,215 355,355 395,170 460,170 385,440 325,440 300,375 275,440 215,440" fill="#f2f2f2"/>
+  <!-- red slash -->
+  <polygon points="300,215 338,300 300,375 262,300" fill="#d71920"/>
+  <!-- wordmark -->
+  <text x="300" y="705" text-anchor="middle" font-family="Impact, 'Arial Black', 'DejaVu Sans', sans-serif" font-weight="900" font-size="64" letter-spacing="14" fill="#f2f2f2">WFU</text>
+  <text x="300" y="740" text-anchor="middle" font-family="Arial, 'DejaVu Sans', sans-serif" font-weight="700" font-size="17" letter-spacing="9" fill="#d71920">WORLD FIGHTING UNION</text>
+</svg>
