@@ -1,0 +1,13 @@
+import { mkUser, clearAll, launch, newPage, loginUI, sleep } from './lib.mjs';
+await clearAll();
+const owner = await mkUser('amirmamedgasanov5@gmail.com', 'Passw0rd!', 'Owner');
+const b = await launch();
+const pub = await newPage(b, 'index.html'); await sleep(1500);
+await pub.screenshot({ path: '/tmp/shot-home.png' });
+const adm = await newPage(b, 'admin.html'); await sleep(1200);
+await adm.screenshot({ path: '/tmp/shot-admin-gate.png' });
+await loginUI(adm, owner.email); await sleep(1500);
+await adm.screenshot({ path: '/tmp/shot-admin.png' });
+console.log('sidebar:', await adm.locator('.side .nv[data-n]').allInnerTexts());
+console.log('pub errs', pub.errs, 'adm errs', adm.errs);
+await b.close();

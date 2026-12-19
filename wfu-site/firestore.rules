@@ -1,0 +1,114 @@
+rules_version = '2';
+
+// WFU — Firestore security rules.
+// Владелец: amirmamedgasanov5@gmail.com (только с подтверждённым email — вход через Google подтверждён автоматически).
+// Роли персонала хранятся в staff/{email}: admin | operator | checker.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    function realUser() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function verified() {
+      return realUser() && request.auth.token.email != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isOwner() { return verified() && myEmail() == 'amirmamedgasanov5@gmail.com'; }
+    function staffPath() { return /databases/$(database)/documents/staff/$(myEmail()); }
+    function hasStaff() { return verified() && exists(staffPath()); }
+    function role() { return hasStaff() ? get(staffPath()).data.role : ''; }
+    function isAdmin() { return isOwner() || role() == 'admin'; }
+    function isOperator() { return isAdmin() || role() == 'operator'; }
+    function isChecker() { return isAdmin() || role() == 'checker'; }
+    function isStaff() { return isOwner() || hasStaff(); }
+
+    // ---------- staff ----------
+    match /staff/{email} {
+      allow read: if isAdmin() || (verified() && myEmail() == email);
+      allow create, update: if isOwner()
+        || (isAdmin() && request.resource.data.role in ['operator', 'checker']
+            && (resource == null || resource.data.role in ['operator', 'checker']));
+      allow delete: if isOwner() || (isAdmin() && resource.data.role in ['operator', 'checker']);
+    }
+
+    // ---------- events ----------
+    match /events/{eventId} {
+      allow read: if resource == null || resource.data.status in ['published', 'live', 'finished'] || isStaff();
+      allow write: if isAdmin();
+    }
+
+    // ---------- tournaments / brackets ----------
+    match /tournaments/{tid} {
+      allow read: if resource == null || resource.data.status != 'draft' || isStaff();
+      allow create, delete: if isAdmin();
+      // operators may only move the tournament status / champion when a fight result is recorded
+      allow update: if isAdmin()
+        || (isOperator() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'championName', 'championId']));
+
+      match /fighters/{fid} {
+        allow read: if get(/databases/$(database)/documents/tournaments/$(tid)).data.status != 'draft' || isStaff();
+        allow write: if isAdmin();
+      }
+      match /matches/{mid} {
+        allow read: if get(/databases/$(database)/documents/tournaments/$(tid)).data.status != 'draft' || isStaff();
+        allow create, delete: if isAdmin();
+        allow update: if isOperator();
+      }
+    }
+
+    // ---------- fighter applications ----------
+    match /applications/{id} {
+      allow create: if realUser()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120;
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid && resource.data.status == 'pending');
+    }
+
+    // ---------- tickets ----------
+    match /tickets/{code} {
+      allow read: if isChecker() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isAdmin()
+        || (realUser()
+            && request.resource.data.uid == request.auth.uid
+            && request.resource.data.kind == 'spectator'
+            && request.resource.data.code == code
+            && request.resource.data.status == (get(/databases/$(database)/documents/events/$(request.resource.data.eventId)).data.requireApproval == true ? 'pending' : 'valid'));
+      allow update: if isAdmin()
+        || (isChecker() && resource.data.status == 'valid' && request.resource.data.status == 'used'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'usedAt', 'usedBy']));
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid && resource.data.status == 'pending');
+    }
+
+    // ---------- live scoreboard & stream ----------
+    match /eventState/{eventId} {
+      allow read: if true;
+      allow write: if isOperator();
+    }
+    match /streams/{eventId} {
+      allow read: if true;
+      allow write: if isOperator();
+
+      match /nodes/{nodeId} {
+        allow read: if true;
+        allow create, update, delete: if signedIn();
+      }
+      match /signals/{sid} {
+        allow read, delete: if signedIn();
+        allow create: if signedIn() && request.resource.data.payload.size() < 30000;
+      }
+    }
+
+    // ---------- misc ----------
+    match /clock/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    match /audit/{id} {
+      allow create: if isStaff();
+      allow read: if isAdmin();
+    }
+  }
+}

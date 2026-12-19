@@ -1,0 +1,13 @@
+import { mkUser, clearAll, launch, newPage, loginUI, sleep } from './lib.mjs';
+await clearAll();
+const owner = await mkUser('amirmamedgasanov5@gmail.com');
+const b = await launch();
+const adm = await newPage(b, 'admin.html'); await loginUI(adm, owner.email);
+await adm.click('[data-n=staff]');
+await adm.fill('#f [name=email]', 'operator@test.dev'); await adm.selectOption('#f [name=role]', 'operator'); await adm.click('#f button[type=submit]');
+await sleep(1500);
+console.log('toasts:', await adm.locator('.toast').allInnerTexts());
+console.log('rows', await adm.locator('#list tbody tr').count());
+await adm.screenshot({path:'/tmp/dbg.png'});
+console.log(adm.errs);
+await b.close();
