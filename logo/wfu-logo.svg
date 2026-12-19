@@ -1,14 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <rect width="800" height="450" fill="#0b0b0d"/>
-  <g transform="translate(70 30) translate(0 300) skewX(-11) translate(0 -300)">
-    <!-- W -->
-    <polygon fill="#f4f4f4" points="0,100 56,100 86,218 120,100 168,100 202,218 232,100 288,100 230,300 178,300 144,184 110,300 58,300"/>
-    <!-- F -->
-    <polygon fill="#f4f4f4" points="312,100 456,100 456,148 366,148 366,176 440,176 440,222 366,222 366,300 312,300"/>
-    <!-- U -->
-    <polygon fill="#f4f4f4" points="482,100 534,100 534,242 576,242 576,100 628,100 628,266 594,300 516,300 482,266"/>
-    <!-- red blade -->
-    <polygon fill="#d71920" points="-20,322 640,322 620,346 -40,346"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360">
+  <rect width="820" height="360" fill="#0b0b0d"/>
+  <g transform="rotate(20 170 180)" fill="none" stroke-width="30">
+    <path d="M139.5 294.0 A118 118 0 0 1 139.5 66.0" stroke="#f4f4f4"/>
+    <path d="M200.5 66.0 A118 118 0 0 1 200.5 294.0" stroke="#d71920"/>
   </g>
-  <text x="400" y="414" text-anchor="middle" font-family="'Arial Narrow', Arial, 'DejaVu Sans Condensed', sans-serif" font-weight="700" font-size="22" letter-spacing="16" fill="#f4f4f4">WORLD FIGHTING UNION</text>
+  <g transform="translate(170 182) scale(0.4) translate(-300 -305)">
+    <polygon fill="#f4f4f4" points="140,170 205,170 245,355 300,215 355,355 395,170 460,170 385,440 325,440 300,375 275,440 215,440"/>
+    <polygon fill="#d71920" points="300,215 338,300 300,375 262,300"/>
+  </g>
+  <g transform="translate(340 112) scale(0.6) translate(0 -100) translate(0 300) skewX(-11) translate(0 -300)">
+    <polygon fill="#f4f4f4" points="0,100 56,100 86,218 120,100 168,100 202,218 232,100 288,100 230,300 178,300 144,184 110,300 58,300"/>
+    <polygon fill="#f4f4f4" points="312,100 456,100 456,148 366,148 366,176 440,176 440,222 366,222 366,300 312,300"/>
+    <polygon fill="#f4f4f4" points="482,100 534,100 534,242 576,242 576,100 628,100 628,266 594,300 516,300 482,266"/>
+  </g>
+  <polygon fill="#d71920" points="336,252 742,252 735,262 329,262"/>
+  <text x="340" y="296" font-family="Arial, 'DejaVu Sans', sans-serif" font-weight="700" font-size="16" letter-spacing="9.5" fill="#f4f4f4">WORLD FIGHTING UNION</text>
 </svg>
