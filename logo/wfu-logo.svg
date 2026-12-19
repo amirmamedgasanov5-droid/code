@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">
-  <rect width="600" height="760" fill="#0d0d0f"/>
-  <!-- shield -->
-  <polygon points="300,50 520,120 520,330 300,600 80,330 80,120" fill="#15151a" stroke="#d71920" stroke-width="10" stroke-linejoin="miter"/>
-  <polygon points="300,78 494,140 494,322 300,562 106,322 106,140" fill="none" stroke="#f2f2f2" stroke-width="3"/>
-  <!-- W -->
-  <polygon points="140,170 205,170 245,355 300,215 355,355 395,170 460,170 385,440 325,440 300,375 275,440 215,440" fill="#f2f2f2"/>
-  <!-- red slash -->
-  <polygon points="300,215 338,300 300,375 262,300" fill="#d71920"/>
-  <!-- wordmark -->
-  <text x="300" y="705" text-anchor="middle" font-family="Impact, 'Arial Black', 'DejaVu Sans', sans-serif" font-weight="900" font-size="64" letter-spacing="14" fill="#f2f2f2">WFU</text>
-  <text x="300" y="740" text-anchor="middle" font-family="Arial, 'DejaVu Sans', sans-serif" font-weight="700" font-size="17" letter-spacing="9" fill="#d71920">WORLD FIGHTING UNION</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0b0b0d"/>
+  <g transform="translate(70 30) translate(0 300) skewX(-11) translate(0 -300)">
+    <!-- W -->
+    <polygon fill="#f4f4f4" points="0,100 56,100 86,218 120,100 168,100 202,218 232,100 288,100 230,300 178,300 144,184 110,300 58,300"/>
+    <!-- F -->
+    <polygon fill="#f4f4f4" points="312,100 456,100 456,148 366,148 366,176 440,176 440,222 366,222 366,300 312,300"/>
+    <!-- U -->
+    <polygon fill="#f4f4f4" points="482,100 534,100 534,242 576,242 576,100 628,100 628,266 594,300 516,300 482,266"/>
+    <!-- red blade -->
+    <polygon fill="#d71920" points="-20,322 640,322 620,346 -40,346"/>
+  </g>
+  <text x="400" y="414" text-anchor="middle" font-family="'Arial Narrow', Arial, 'DejaVu Sans Condensed', sans-serif" font-weight="700" font-size="22" letter-spacing="16" fill="#f4f4f4">WORLD FIGHTING UNION</text>
 </svg>
