@@ -23,7 +23,7 @@ export const can = {
 };
 
 async function resolveRole(u) {
-  if (!u || u.isAnonymous || !u.email || !u.emailVerified) return { role: null, isOwner: false };
+  if (!u || u.isAnonymous || !u.email) return { role: null, isOwner: false };
   const email = u.email.toLowerCase();
   if (email === OWNER_EMAIL) return { role: 'admin', isOwner: true };
   try {
@@ -39,7 +39,7 @@ onAuthStateChanged(auth, async (u) => {
   if (my !== seq) return;
   session.user = u && !u.isAnonymous ? u : null;
   session.anon = !!(u && u.isAnonymous);
-  session.verified = !!(u && u.emailVerified);
+  session.verified = true;
   session.role = r.role; session.isOwner = r.isOwner; session.ready = true;
   emit();
 });
@@ -47,7 +47,7 @@ onAuthStateChanged(auth, async (u) => {
 export async function refreshSession() {
   if (auth.currentUser) { await auth.currentUser.reload(); await auth.currentUser.getIdToken(true); }
   const u = auth.currentUser; const r = await resolveRole(u);
-  session.verified = !!(u && u.emailVerified); session.role = r.role; session.isOwner = r.isOwner; emit();
+  session.verified = true; session.role = r.role; session.isOwner = r.isOwner; emit();
 }
 
 export async function loginGoogle() {
@@ -62,7 +62,6 @@ export const loginEmail = (email, pass) => signInWithEmailAndPassword(auth, emai
 export async function registerEmail(name, email, pass) {
   const c = await createUserWithEmailAndPassword(auth, email, pass);
   if (name) await updateProfile(c.user, { displayName: name });
-  await sendEmailVerification(c.user);
   return c;
 }
 export const resetPassword = (email) => sendPasswordResetEmail(auth, email);
