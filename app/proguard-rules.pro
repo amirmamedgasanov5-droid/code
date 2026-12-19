@@ -3,3 +3,7 @@
 -keep class app.sakina.reader.ReminderReceiver { *; }
 -keep class app.sakina.reader.BootReceiver { *; }
 -keep class com.k2fsa.sherpa.onnx.** { *; }
+-keep class ai.onnxruntime.** { *; }
+-keep class com.tom_roush.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
